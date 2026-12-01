@@ -1,0 +1,98 @@
+"""Settings loaded from backend/.env through Pydantic Settings. Keys never leave the backend."""
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import BaseModel
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+BACKEND_DIR = Path(__file__).resolve().parents[2]
+
+
+class ModelOption(BaseModel):
+    """One entry of the Overview model selector."""
+
+    key: str
+    label: str
+    openrouter_id: str
+    price_in: float  # USD per 1M input tokens
+    price_out: float  # USD per 1M output tokens
+    supports_temperature: bool = True
+
+
+MODELS: dict[str, ModelOption] = {
+    m.key: m
+    for m in [
+        ModelOption(
+            key="gpt-6-luna",
+            label="gpt-6-luna",
+            openrouter_id="openai/gpt-6-luna",
+            price_in=0.10,
+            price_out=0.50,
+        ),
+        ModelOption(
+            key="opus-5.5",
+            label="Opus 5.5",
+            openrouter_id="anthropic/claude-opus-5.5",
+            price_in=4.0,
+            price_out=20.0,
+            supports_temperature=False,
+        ),
+        ModelOption(
+            key="gemini",
+            label="Gemini",
+            openrouter_id="google/gemini-3.5-flash-lite",
+            price_in=0.30,
+            price_out=2.50,
+        ),
+        ModelOption(
+            key="llama",
+            label="Llama",
+            openrouter_id="meta-llama/llama-4-scout",
+            price_in=0.10,
+            price_out=0.30,
+        ),
+    ]
+}
+DEFAULT_MODEL = "gpt-6-luna"
+EMBEDDING_MODEL = "openai/text-embedding-3-small"
+EMBEDDING_DIMS = 1536
+EMBEDDING_PRICE = 0.02  # USD per 1M tokens
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=BACKEND_DIR / ".env", env_file_encoding="utf-8", extra="ignore"
+    )
+
+    openrouter_api_key: str = ""
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
+
+    langsmith_tracing: bool = False
+    langsmith_api_key: str = ""
+    langsmith_project: str = "eu-proposal-agents"
+    # EU accounts: https://eu.api.smith.langchain.com (empty = LangSmith default, US)
+    langsmith_endpoint: str = ""
+    langsmith_workspace_id: str = ""
+
+    database_url: str = ""
+    pgdata_dir: Path = BACKEND_DIR / ".pgdata"
+
+    sedia_api_key: str = "SEDIA"
+    portal_search_url: str = "https://api.tech.ec.europa.eu/search-api/prod/rest/search"
+    portal_topic_url: str = (
+        "https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/{id}.json"
+    )
+    openalex_api_key: str = ""
+
+    cors_origins: list[str] = ["http://localhost:3000"]
+    actions_per_hour: int = 30
+
+    @property
+    def llm_available(self) -> bool:
+        return bool(self.openrouter_api_key)
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

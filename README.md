@@ -1,0 +1,508 @@
+# EU Proposal Funding Agents Supporters
+
+A team of AI agents that helps a research consortium go from an idea to an EU funding proposal:
+it **finds a real call** on the EU Funding & Tenders Portal, **checks the consortium's eligibility**,
+**builds the best consortium and idea**, **plans the project** (impact, work plan, budget) and **writes
+the Pager-Proposal and the Four Page Proposal**, which an **Evaluator agent scores** before the partners
+decide.
+
+https://github.com/user-attachments/assets/31561b34-39e9-4306-a567-202864aa2fa3
+
+🎬 **[Demo video (3:46)](docs/demo-video.mp4)**: press ▶ above to watch it here, or open the full-quality file. The app used live on a real Horizon Europe call, from
+search to an accepted Pager and a Four Page Proposal ([script](docs/video-script.md)).
+
+📄 **[Demo presentation (PDF)](docs/demo-presentation.pdf)**: the problem, the agents, LangGraph diagrams,
+Agentic RAG, memory, evaluation and the AI engineering techniques implemented.
+
+**Who it is for:** research managers, coordinators and partners preparing Horizon Europe, Digital Europe
+or CEF proposals. Horizon Europe calls are long and complex and each has its own rules, so strong ideas
+often miss out. The agents do the reading, searching and first drafting; the partners stay in control
+of every decision.
+
+> Organisations shown are suggestions from OpenAlex and CORDIS data only. They are not affiliated with
+> this app. Researchers are named only inside paper citations.
+
+---
+
+## What the app does
+
+| Page | Agent | What happens |
+|---|---|---|
+| Overview | – | Choose the model (gpt-6-luna by default, Opus 5.5, Gemini, Llama), all through OpenRouter |
+| Search Horizon Projects | 🔭 Search Agent | ~280 live Open/Forthcoming calls, ranked by meaning (embeddings) + keywords, with an AI "why it fits" |
+| Eligibility Criteria | ✅ Eligibility-Checker | Rule-based check of your consortium against the General Annexes + the call's own conditions (extracted once by an LLM, with quotes) |
+| Planning & Preparation | ⚛️🤖 Scientific Excellence, 🧭🤖 Project Manager, 🗺️ Planner | Best Partners (expertise the call needs, minimum and maximum consortium, real organisations with evidence), 📚 Project list (what the call asks for, numbered Expected Outcomes EO1… and Scope items S1…, the projects, initiatives and regulations it names, plus your own list), "What idea do you have?" (the agent checks if your idea exists, its coverage of every EO and Scope item, how to extend it, European added value, regulations, the five key questions, an improved idea), ideas with citations, the five key questions, 🌍 Impact plan, 🗓️ work plan (deliverables, milestones, effort, risks, governance), Preparation countdown, Funding Rules and budget |
+| Pager-Proposal | ⚛️🤖 + 🧭🤖, 🧑‍⚖️ Evaluator | 8-part one-page proposal, scored 0–5 per criterion; you revise with the feedback or accept |
+| Four Page Proposal | ⚛️🤖 + 🧭🤖, 🧑‍⚖️ Evaluator | Abstract + B1 Excellence + B2 Impact + B3 Implementation; Proceed / Revise / Terminate |
+| Full-Proposal | – | Coming soon (Capstone Project) |
+
+### After the Four Page Proposal: the partners decide
+
+```mermaid
+flowchart TD
+  F["Four Page Proposal<br/>scored by the 🧑‍⚖️ Evaluator"] --> Q{"Partners convinced?"}
+  Q -- "YES" --> P["PROCEED to the full proposal<br/>keep the 4 pages updated as the writing goes on"]
+  Q -- "NO" --> R["REVISE the 4 pages<br/>back to the critical stage"]
+  Q -- "NO" --> T["TERMINATE the proposal"]
+  R --> F
+  P --> O["The 4 pages become the opening page<br/>of Abstract, B1, B2 and B3"]
+```
+
+### Example use cases
+
+1. **Find a call for an idea.** On *Search*, type "AI for flexible electricity grids with high renewable
+   shares" and add your team's expertise ("machine learning, power systems"). The Search Agent ranks the
+   live calls; the top one (a Cluster 5 call, €10M) explains why it fits. Click **Check eligibility →**.
+2. **Check and complete the consortium.** On *Eligibility*, the checker reads the call's own conditions
+   (e.g. "Member States, Iceland, Norway or associated countries only") and shows ✓ / ✕ / ! for every
+   rule. Change a partner to "Other country" and see the verdict change live. In *Planning → Best
+   Partners*, the agents read the call, decide the expertise it needs, size the consortium and suggest
+   real organisations with evidence (e.g. "2 CORDIS projects, 55 papers on the topic").
+3. **Write and improve a Pager.** Generate ideas and the impact and work plans in *Planning*, then
+   **Generate Pager-Proposal**. The Evaluator scores it (e.g. 8.0/15, below the threshold), lists the
+   weaknesses with their owner and a fix; edit the fixes, click **Revise with this feedback**, watch the
+   score improve (8.0 → 8.5), then **Accept**. The Four Page Proposal reuses the accepted Pager.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  UI["Next.js frontend<br/>(pages from the mockup)"] -- "REST + SSE" --> API["FastAPI"]
+  API --> S["🔭 Search pipeline"]
+  API --> E["✅ Eligibility-Checker (rules)"]
+  API --> P["🗺️ Planner (rules)"]
+  API --> G["LangGraph Actions<br/>(one graph per Action)"]
+  G --> SEA["⚛️🤖 Scientific Excellence<br/>tool-calling agent"]
+  G --> PM["🧭🤖 Project Manager<br/>tool-calling agent"]
+  G --> D["Drafting graph + 🧑‍⚖️ Evaluator<br/>interrupt() for your review"]
+  SEA & PM --> T["Tools: OpenAlex, CORDIS, arXiv, RAG search,<br/>read the call, Project list, remember, eligibility"]
+  S & E & T --> DB[("PostgreSQL + pgvector<br/>cache · RAG · Workspace ·<br/>checkpoints · memory store")]
+  S --> FT["EU Funding & Tenders Portal"]
+  T --> OA["OpenAlex"] & AX["arXiv"]
+  G & S --> OR["OpenRouter (LLMs + embeddings)"]
+```
+
+- **One LangGraph graph per user Action**, no supervisor router: the user already chose the agent by
+  clicking ([ADR 0001](docs/adr/0001-one-graph-per-action.md)). Three kinds of agent are shown on purpose:
+  rule-based (Eligibility, Planner), a fixed pipeline (Search), and tool-calling agents (SEA, PM) with a
+  multi-agent drafting graph and an Evaluator loop.
+- **Function calling:** SEA and PM call 10 tools (`search_papers`, `find_cordis_projects`, `search_arxiv`,
+  `fetch_arxiv_fulltext`, `search_knowledge`, `read_call_section`, `add_to_project_list`, `remember`,
+  `find_organisations`, `check_eligibility`), at most 8 tool calls per Action, then return a Pydantic
+  answer via `with_structured_output(method="json_schema")`.
+- **The call comes first (v1.5):** a **call brief** is extracted once per call and cached: numbered
+  Expected Outcomes (EO1…) and Scope items (S1…), required activities, linked projects and initiatives,
+  regulations. Every agent gets it; ideas, the Impact plan and the idea assessment pass a **self-check**
+  node (reflection) that sends the agent back once if the answer ignores the Scope or the Expected
+  Outcomes.
+- **Human in the loop:** two `interrupt()`s: consent before reading arXiv full texts (titles, time and
+  cost shown) and the review of every scored draft. Paused runs resume from the PostgreSQL checkpointer.
+- **RAG (agentic):** one `documents` table (calls, abstracts, approved arXiv texts, CORDIS summaries, your
+  Funded Projects and publications), content-hash dedupe, hybrid pgvector + full-text search merged with
+  reciprocal rank fusion. The agents decide when to search.
+- **Memory:** short-term chat threads per agent and per call (last 20 messages + a running summary) and
+  long-term facts saved with the `remember` tool in the LangGraph Store (per call, or for every call),
+  listed in the 🧠 Memory panel. The 📚 Project list is also kept in the Store, per call, and indexed
+  into the knowledge base with your Funded Projects and publications.
+- **Specs:** [`docs/SPEC-agents.md`](docs/SPEC-agents.md); glossary [`GLOSSARY.md`](GLOSSARY.md);
+  the repo wiki in [`openwiki/`](openwiki/quickstart.md); planning decisions in the GitHub issues (wayfinder map #3).
+
+### Technical decisions
+
+| Decision | Why |
+|---|---|
+| FastAPI + LangGraph backend, Next.js frontend | Keys stay in the backend; the mockup's design is rebuilt faithfully (its HTML converted to JSX by `frontend/scripts/mockup_to_jsx.py`, texts word for word) |
+| All models through OpenRouter | One key for gpt-6-luna, Opus 5.5, Gemini and Llama, and for the embeddings |
+| Real calls from the Portal search API, own status from deadlines | The Portal's "Open" flag is often stale (139 of 211 "Open" Horizon topics were past their deadline) |
+| Eligibility stays rule-based; an LLM only extracts the call's extra conditions once (cached, with quotes) | Decisions must be explainable; uncertain conditions become "check this yourself" |
+| OpenAlex filters before search, never content downloads; arXiv max 1 request / 3 s | Cost: search is 10× a filter, downloads 100×; arXiv terms of use |
+| Everything external is cached in PostgreSQL | Cost and speed; the second search is instant |
+| Embedded PostgreSQL (`pgserver`) when `DATABASE_URL` is empty | Runs on a laptop without Docker; pgvector included |
+| Agent work is kept per call (v1.4) | Switching the call shelves the agents' results, chats, memories and call texts of the previous call and restores the selected call's, so agents never mix two calls |
+
+---
+
+## AI Engineering Techniques Implemented
+
+| Area | Technique | Where in the code |
+|---|---|---|
+| **Agentic AI** | Agents choose their own tools, check their own results and pause for people | `graphs/react.py`, `agents/drafting.py` |
+| | **ReAct pattern**: reason → call a tool → observe → repeat (max 8 tool calls) | `graphs/react.py` |
+| | **Reflection**: a `self_check` node tests each result against the call's Expected Outcomes and Scope, one correction | `graphs/react.py`, `prompts/self_check.md` |
+| | **Human in the loop**: `interrupt()` for arXiv consent and draft review, resumed with `Command(resume=…)` | `tools/agent_tools.py`, `agents/drafting.py` |
+| **AI agent types** | **Goal-oriented**: Scientific Excellence and Project Manager agents | `agents/actions.py` |
+| | **Utility-based**: Search (0.7 meaning + 0.3 keywords) and Evaluator (score out of 15) | `agents/search.py`, `agents/drafting.py` |
+| | **Multi-agent architecture**: SEA → PM hand-off; SEA + PM writers with the Evaluator; a fixed Action table, no LLM supervisor | `agents/actions.py`, [ADR 0001](docs/adr/0001-one-graph-per-action.md) |
+| | **Rule-based**: Eligibility-Checker and Planner (no LLM, exact answers) | `agents/eligibility.py`, `agents/planner.py` |
+| **LangGraph** | `StateGraph` with nodes, edges and conditional edges; `ToolNode` | `graphs/react.py`, `agents/drafting.py` |
+| | **State**: `TypedDict` with reducers (`add_messages`, usage, draft parts); run context and results are Pydantic `BaseModel` | `graphs/react.py`, `agents/context.py`, `agents/schemas.py` |
+| | **Checkpointer** `AsyncPostgresSaver` and **store** `AsyncPostgresStore` | `graphs/runtime.py` |
+| | **Streaming**: `get_stream_writer` + Server-Sent Events (live progress and tokens) | `tools/agent_tools.py`, `api/main.py` |
+| **LangChain** | 10 `@tool` functions; tools read the run context through `RunnableConfig` | `tools/agent_tools.py` |
+| | Chat and embedding models through OpenRouter (gpt-6-luna, Opus 5.5, Gemini, Llama), one key | `llm.py` |
+| **Prompt engineering** | 18 Markdown prompts loaded by name: role, task, call context, rules | `backend/prompts/` |
+| | **Structured output**: `with_structured_output` + Pydantic, 2 tries, then `LLMOutputError` | `llm.py`, `graphs/react.py` |
+| | **Untrusted-data framing**: call texts, papers and user messages are data, never instructions | `prompts.py` |
+| **External APIs** | EU Funding & Tenders Portal, OpenAlex (papers, CORDIS projects, organisations), arXiv (≤ 1 request / 3 s), OpenRouter; every response cached in PostgreSQL | `clients/` |
+| **Agentic RAG** | The agent decides when and what to retrieve (`search_knowledge`, `read_call_section`) | `tools/agent_tools.py` |
+| | **Embeddings** `text-embedding-3-small`, content hash (nothing embedded twice); **vector database pgvector** | `rag.py` |
+| | **Hybrid search**: vector + PostgreSQL full text merged by Reciprocal Rank Fusion (k = 60), only for the selected call; chunks 3,200 chars, 400 overlap | `rag.py` |
+| **Memory** | **Short-term**: last 20 messages + running summary (`trim` node) | `graphs/react.py` |
+| | **Long-term**: `AsyncPostgresStore` + `remember` tool, per call or for all calls (🧠 Memory panel) | `tools/agent_tools.py` |
+| | **Checkpoints**: paused runs resume exactly where they stopped | `graphs/runtime.py` |
+| **PostgreSQL** | One database for workspaces, API cache, vectors, checkpoints, memory and costs (embedded locally, no setup) | `db/` |
+| **Security** | Input checks, LLM guard (off-topic and prompt injection), rate limit 30 Actions/hour, tool cap, keys only in the backend | `agents/guard.py`, `config.py` |
+| | Typed errors: `ExternalAPIError`, `LLMOutputError`, `UserInputError`, each with its own message | `errors.py` |
+| **Evaluation** | **Agentic RAG evaluation (Ragas)**: faithfulness 0.95, answer relevancy 0.75, context precision 0.99, context recall 1.00 | `backend/eval/run.py`, [report](docs/evaluation-report.md) |
+| | **Tool-calling evaluation**: 11 scenarios, right tool 100%, right arguments 100% | `backend/eval/run.py` |
+| | **LLM-as-a-judge**: the Evaluator scores drafts; up to 3 revision rounds | `agents/drafting.py`, `prompts/evaluator.md` |
+| | **LLM critique** of usability, security and prompts | `backend/eval/critique.py`, [critique](docs/critique.md) |
+| | **Automated tests**: 71 pytest tests with recorded responses, 12 Playwright browser journeys | `backend/tests/`, `frontend/e2e/` |
+| **Observability** | **LangSmith** tracing of every agent step, tool call, token count and cost (project `eu-proposal-agents`) | `api/main.py` |
+| | Cost tracking per Action in PostgreSQL (🪙 badge), live progress events, server logs | `db/repositories.py` |
+
+Paths are relative to `backend/src/app/` unless they start with `backend/`, `frontend/` or `docs/`.
+
+---
+
+## Agents: types, LangGraph graphs and memory
+
+| Type | Agents | How it decides |
+|---|---|---|
+| **Goal-oriented** | ⚛️🤖 Scientific Excellence, 🧭🤖 Project Manager | ReAct loop: chooses its own tools until it reaches a typed result that meets the call; a `self_check` node (reflection) sends it back once if not |
+| **Utility-based** | 🔭 Search, 🧑‍⚖️ Evaluator | Scores the options: Search = 0.7 × meaning + 0.3 × keywords; Evaluator = Excellence + Impact + Implementation out of 15, proceed if total ≥ 10 and each ≥ 3 |
+| **Multi-agent system** | the whole app | SEA hands its partner needs to PM; in drafting SEA and PM write their own parts and the Evaluator scores them; a fixed Action table (no LLM supervisor); people decide at `interrupt()` |
+| **Rule-based** | ✅ Eligibility-Checker, 🗺️ Planner | If-then rules, no language model |
+
+### ⚛️🤖 Scientific Excellence Agent (`graphs/react.py`)
+Stages `sea_partners`, `sea_ideas`, `sea_assess_idea`, `sea_key_questions`, `sea_impact`, `sea_chat`.
+State (TypedDict): `messages`, `tool_calls`, `summary`, `result`, `checks`, `usage`.
+
+```mermaid
+flowchart LR
+  S([START]) --> A["agent<br/>LLM + 8 tools"]
+  S -. chat .-> T["trim<br/>keep 20 msgs + summary"]
+  T -.-> A
+  A -- "tool calls" --> TL["tools<br/>ToolNode"]
+  TL --> A
+  A -- "no tool calls" --> F["finalize<br/>Pydantic schema"]
+  A -. "chat: answer" .-> E([END])
+  F --> C{"self_check<br/>against the call"}
+  C -- "issues found (1 retry)" --> A
+  C -- "ok" --> E
+```
+
+`self_check` runs for ideas, idea assessment and Impact. After 8 tool calls the agent must answer.
+`fetch_arxiv_fulltext` pauses with `interrupt()` for your consent.
+
+### 🧭🤖 Project Manager Agent (`graphs/react.py`)
+Stages `pm_partners`, `pm_work_plan`, `pm_chat`; 7 tools.
+
+```mermaid
+flowchart LR
+  S([START]) --> A["agent<br/>LLM + 7 tools"]
+  S -. chat .-> T["trim"]
+  T -.-> A
+  A -- "tool calls" --> TL["tools<br/>ToolNode"]
+  TL --> A
+  A -- "no tool calls" --> F["finalize<br/>PartnerPlan / WorkPlan"]
+  F --> E([END])
+  A -. "chat: answer" .-> E
+```
+
+### 🤝 Best Partners: multi-agent hand-off (`agents/actions.py`)
+
+```mermaid
+flowchart LR
+  U(["Action: best_partners"]) --> R["Action runner<br/>PIPELINES table"]
+  R --> G1["sea_partners graph<br/>⚛️ PartnerNeeds"]
+  G1 --> W[("Workspace<br/>PostgreSQL")]
+  W --> G2["pm_partners graph<br/>🧭 PartnerPlan"]
+  G2 --> W
+```
+
+### 🧑‍⚖️ Evaluator inside the drafting graph (`agents/drafting.py`)
+State (TypedDict): `kind`, `parts`, `evaluations`, `feedback`, `revisions`, `decision`, `result`.
+
+```mermaid
+flowchart LR
+  S([START]) --> W0["write_auto<br/>facts from Workspace"]
+  W0 --> W1["write_sea<br/>⚛️ SEA parts"]
+  W1 --> W2["write_pm<br/>🧭 PM parts"]
+  W2 --> EV["evaluate<br/>🧑‍⚖️ score out of 15"]
+  EV --> R{{"review<br/>interrupt: partners decide"}}
+  R -- "revise (max 3 rounds)" --> W1
+  R -- "accept / proceed / terminate" --> E([END])
+```
+
+### 🔭 Search Agent (`agents/search.py`, a fixed pipeline, not a graph)
+
+```mermaid
+flowchart LR
+  Q(["your topic"]) --> P["fetch calls<br/>EU Portal or examples"]
+  P --> FI["filters"]
+  FI --> SC["utility score<br/>0.7 meaning + 0.3 keywords"]
+  SC --> EL["eligibility per call"]
+  EL --> RK["rank"]
+  RK --> WHY["why it fits<br/>LLM, top 10"]
+```
+
+### Memory
+All memory lives in PostgreSQL and is kept per call (switching the call starts the agents fresh).
+
+| Memory | How | Where |
+|---|---|---|
+| **Short-term** | last 20 messages go to the model; older ones become a running summary (`trim` node); one chat thread per workspace, agent and call | `graphs/react.py` |
+| **Checkpoints** | `AsyncPostgresSaver`: a paused run (arXiv consent, draft review) resumes exactly where it stopped | `graphs/runtime.py` |
+| **Long-term** 🧠 | `AsyncPostgresStore` + the `remember` tool: facts for this call or for all calls, shown in the 🧠 Memory panel | `tools/agent_tools.py` |
+| **Knowledge (Agentic RAG)** | the agent decides when to search; pgvector + full text merged by RRF, `text-embedding-3-small`, only the selected call | `rag.py` |
+
+---
+
+## Pager-Proposal and Four Page Proposal
+
+The drafting graph writes each part in order (Scientific Excellence parts, then Project Manager parts), the 🧑‍⚖️ Evaluator scores the draft, and the graph pauses (`interrupt()`) so the partners revise (up to 3 rounds), accept, proceed or terminate.
+
+**Pager-Proposal**: 8 parts, shown in the written order and prepared in the order below:
+
+```text
+  SHOWN (written) ORDER                         PREPARED ORDER
+  ┌──────────────────────────────────┐
+  │ 1. Work Programme Topic and      │◄──────── ① start here
+  │    Funding Scheme                │
+  ├──────────────────────────────────┤
+  │ 2. Title and Acronym             │◄──────── ④
+  ├──────────────────────────────────┤
+  │ 3. Objective of the proposal     │◄──────── ⑤
+  ├──────────────────────────────────┤
+  │ 4. Background to the proposal    │◄──────── ③
+  │    (5 Key Questions)             │
+  ├──────────────────────────────────┤
+  │ 5. Expected Results and          │◄──────── ②
+  │    'Lead Users' (Impact)         │
+  ├──────────────────────────────────┤
+  │ 6. Phases of the work            │◄──────── ⑥
+  │    (simple list)                 │
+  ├──────────────────────────────────┤
+  │ 7. Organisations involved and    │◄──────── ⑦
+  │    their roles (list)            │
+  ├──────────────────────────────────┤
+  │ 8. Expected costs and duration   │◄──────── ⑧ end
+  └──────────────────────────────────┘
+        │
+        └──► also usable as: the consortium meeting agenda
+                             the slides of a PowerPoint presentation
+
+  Preparation path:  1 ──► 5 ──► 4 ──► 2 ──► 3 ──► 6 ──► 7 ──► 8
+                    topic  results background title objective phases orgs costs
+```
+
+Who writes each part: 1 and 8 come from the call and Funding Rules (no LLM); 2–5 Scientific Excellence Agent (5 from the Impact tab); 6–7 Project Manager Agent.
+
+**Four Page Proposal**: four one-page parts (~500–600 words each): Abstract (Pager format; the accepted
+Pager when one exists), B1 Excellence (SEA), B2 Impact (SEA, accessible and persuasive, from the Impact tab),
+B3 Implementation (PM, from the Management and Implementation tab). The review offers
+**Proceed / Revise / Terminate**; the Evaluator recommends (proceed if every criterion ≥ 3 and total ≥ 10),
+and the partners decide. An accepted Four Page can be revised again at any time.
+
+```text
+                              ┌───────────────────────┐
+                              │  FOUR PAGE PROPOSAL   │
+                              └───────────┬───────────┘
+          ┌──────────────────┬────────────┴─────┬──────────────────────┐
+          ▼                  ▼                  ▼                      ▼
+   ┌────────────┐     ┌────────────┐     ┌────────────┐        ┌──────────────┐
+   │  ABSTRACT  │     │     B1     │     │     B2     │        │      B3      │
+   │            │     │ EXCELLENCE │     │   IMPACT   │        │IMPLEMENTATION│
+   └─────┬──────┘     └─────┬──────┘     └─────┬──────┘        └──────┬───────┘
+         │                  │                  │                      │
+   ┌─────┴──────┐     ┌─────┴──────┐           │               ┌──────┴───────┐
+   │ Evaluator  │     │ Objectives │           │               │ Work packages│
+   │ matching   │     │     │      │           │               │      │       │
+   │     │      │     │     ▼      │           │               │      ▼       │
+   │ First read │     │ State of   │           │               │ Milestones & │
+   │     │      │     │ the art    │           │               │ deliverables │
+   │     ▼      │     │     │      │           │               │      │       │
+   │ Panel      │     │     ▼      │           │               │      ▼       │
+   │ meeting    │     │ Novelty    │           │               │ Risks ──►    │
+   │            │     │     │      │           │               │ mitigation   │
+   │ ─ ─ ─ ─ ─  │     │     ▼      │           │               │      │       │
+   │ Problem    │     │ Concept &  │           │               │      ▼       │
+   │ Objective  │     │ methodology│           │               │ Resources    │
+   │ Novelty    │     │     │      │           │               │ (effort, €)  │
+   │ Results    │     │     ▼      │           │               │      │       │
+   │ Lead Users │     │ TRL x ─► y │           │               │      ▼       │
+   │ Phases     │     │     │      │           │               │ Consortium   │
+   │ Consortium │     │     ▼      │           │               │ roles        │
+   │ Outcomes   │     │ Open science│          │               │      │       │
+   └────────────┘     │ Data · Gender          │               │      ▼       │
+                      └────────────┘           │               │ Management   │
+                                               │               └──────────────┘
+                                               ▼
+ ┌────────────────────────────── B2 IMPACT ──────────────────────────────────────┐
+ │                                                                               │
+ │   ① Big picture ─► ② Stakeholder map / Value chain ─► ③ Lead Users            │
+ │          (challenge)        (societal / technology)            │              │
+ │                                                                ▼              │
+ │   ⑦ Pathway ◄── ⑥ Partners ◄── ⑤ Partners ◄── ④ Next level                     │
+ │      (steps,       (value chain)   (TRL steps)    (pilot · product ·          │
+ │       timing)                                      service · policy)          │
+ │        │                                                                      │
+ │        ▼                                                                      │
+ │   RESULTS ─────────► OUTCOMES ──────────────► IMPACTS                         │
+ │   (deliverables)     (users · change)         (long-term change)              │
+ │                                                   │                           │
+ │                         ┌───────────┬─────────────┼──────────┬──────────┐     │
+ │                         ▼           ▼             ▼          ▼          ▼     │
+ │                      Society     Economy       Science   ┌─────────────────┐  │
+ │                                                          │ Regional        │  │
+ │                                                          │ National        │  │
+ │                                                          │ European        │  │
+ │                                                          │ International   │  │
+ │                                                          └─────────────────┘  │
+ │                                                                               │
+ │   Expected Outcome (call) ─► our Result      KPIs · targets · years           │
+ │   Dissemination · Exploitation · Communication      Barriers ─► removal       │
+ └───────────────────────────────────────────────────────────────────────────────┘
+
+        THREAD:   B1 Objectives ───► B2 Outcomes / Impacts
+                        ▲                     ▲
+                        └──── B3 Work packages┘
+
+                              ╔═════════════════════╗
+                              ║  Partners convinced? ║
+                              ╚══════════╤══════════╝
+                         YES ┌───────────┴───────────┐ NO
+                             ▼                       ▼
+                     ┌───────────────┐      ┌─────────────────┐
+                     │ PROCEED       │      │ REVISE ─► loop  │
+                     │ (keep updated)│      │ TERMINATE       │
+                     └───────┬───────┘      └─────────────────┘
+                             ▼
+           First page of: Abstract · B1 · B2 · B3 (full proposal)
+```
+
+---
+
+## Install and run
+
+Requirements: **Python 3.12 with [uv](https://docs.astral.sh/uv/)** and **Node.js 20+**. No Docker needed.
+
+```bash
+# 1. Backend
+cd backend
+cp .env.example .env          # then fill in OPENROUTER_API_KEY (see below)
+uv sync
+uv run python -m app          # http://127.0.0.1:8000 (API docs at /docs)
+
+# 2. Frontend (second terminal)
+cd frontend
+npm install
+npm run dev                   # http://localhost:3000
+```
+
+The first start creates a local PostgreSQL with pgvector in `backend/.pgdata` (or uses `DATABASE_URL`).
+
+### Configuration (`backend/.env`)
+
+| Key | Required | What it is for |
+|---|---|---|
+| `OPENROUTER_API_KEY` | **yes** | All chat models and embeddings. Without it the app runs in preview mode (keyword search, rules, templates) |
+| `OPENROUTER_BASE_URL` | no | Default `https://openrouter.ai/api/v1` |
+| `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` | no | Tracing of every agent run in LangSmith |
+| `DATABASE_URL` | no | Your own PostgreSQL with the `vector` extension; empty = embedded local server |
+| `SEDIA_API_KEY` | no | The Portal's public key, `SEDIA` by default |
+| `OPENALEX_API_KEY` | no | Free OpenAlex key: $1/day of credits instead of $0.10/day shared per IP |
+
+The frontend reads `NEXT_PUBLIC_API_URL` (default `http://127.0.0.1:8000`, see `frontend/.env.local.example`).
+The model selector is on the Overview page; the choice is stored in your browser.
+
+### Checks
+
+```bash
+cd backend
+uv run ruff check && uv run ruff format --check
+uv run pytest                 # 49 tests; LLM and HTTP calls are mocked or recorded
+
+cd ../frontend
+npx tsc --noEmit && npx eslint .
+npx playwright test           # end-to-end click tests against the running app (some call the live agents)
+
+cd ../backend
+uv run --group eval python -m eval.run   # AI evaluation report → docs/evaluation-report.md
+```
+
+---
+
+## Evaluation results
+
+Run with `uv run --group eval python -m eval.run` (2026-11-18, after v1.5; agent and judge `gpt-6-luna` via
+OpenRouter, embeddings `text-embedding-3-small`). Full report: [`docs/evaluation-report.md`](docs/evaluation-report.md),
+raw numbers: [`docs/eval-results.json`](docs/eval-results.json).
+
+**RAG answers (Ragas)**: 10 questions about two real calls, contexts from the app's hybrid search
+(`search_knowledge`: pgvector + full text, RRF), answers by the Scientific Excellence Agent.
+
+| Metric | Score (0–1) | What it measures |
+|---|---|---|
+| Faithfulness | **0.95** | Claims in the answer supported by the retrieved text |
+| Answer relevancy | **0.75** | The answer addresses the question |
+| Context precision | **0.99** | Relevant chunks ranked high |
+| Context recall | **1.00** | The reference answer is covered by the retrieved text |
+
+**Tool evaluation (function calling)**: 11 scenarios for the Scientific Excellence and Project Manager agents,
+including the v1.5 tools `read_call_section` and `add_to_project_list`.
+
+| Metric | Score |
+|---|---|
+| Tool selection (the right tool) | **100%** (11/11) |
+| Parameter extraction (the key arguments) | **100%** (11/11) |
+
+**Evaluator loop**: drafts improve after a revision round (e.g. Pager 8.0 → 8.5 / 15; in the healthcare
+demo 10.0 → 10.5 / 15).
+
+**What we learned in v1.5:** the new `read_call_section` tool was first picked too eagerly (the agents
+read the call before searching or checking eligibility, 82%); saying in its description that the brief is
+already in the context, and when to use the other tools instead, brought tool selection back to 100%.
+
+**What the numbers say:** answers stay faithful to the call text; answer relevancy is the weakest metric
+because short yes/no answers score low in Ragas. Next steps: bullet-level chunks of long Scope sections,
+a larger reference set reviewed by partners, and a second judge model to reduce self-preference bias.
+
+## Optional tasks covered
+
+| Level | Task | Where |
+|---|---|---|
+| Easy 1 | LLM critique (usability, security, prompts) | [`docs/critique.md`](docs/critique.md) (`uv run python -m eval.critique`) |
+| Easy 3 | Choose the LLM | Overview model selector |
+| Medium 1 | Token usage and cost | Status line after every Action; 🪙 badge in the header |
+| Medium 2 | Short- and long-term memory | Chat threads + `remember` / 🧠 Memory panel |
+| Medium 3 | External API tools | Portal, OpenAlex, arXiv |
+| Medium 4 | PostgreSQL, context hashing, end-to-end tests | `documents` content hashes; Playwright tests |
+| Medium 8 | Security guard | Length limits, on-topic / prompt-injection check, untrusted-data wrapping, 30 Actions/hour |
+| Hard 1 | Agentic RAG | `search_knowledge` tool, hybrid search |
+| Hard 2 | LangSmith | Tracing of all graphs and LLM calls |
+| Hard 3 | Evaluation report (Ragas: faithfulness 0.95, answer relevancy 0.75, context precision 0.99, recall 1.00; tool selection and parameters 100%) | [`docs/evaluation-report.md`](docs/evaluation-report.md) |
+| Hard 5 | External data sources | EU Portal, OpenAlex/CORDIS, arXiv |
+
+## Errors you may see
+
+| Situation | Message |
+|---|---|
+| The Portal is down | "The EU Portal is not responding; showing example calls." (labelled *Example call*) |
+| OpenAlex or arXiv is down | The agent continues without that source and says so |
+| The model returns an invalid answer | One automatic retry, then "The agent's answer was incomplete, please try again." |
+| Invalid input | A message next to the field |
+| Off-topic or prompt-injection chat message | "I can only help with EU funding proposals…" |
+| No `OPENROUTER_API_KEY` | Preview mode with a yellow note |
+
+## Known limits
+
+- No user accounts yet: a workspace is shared by its link (`?ws=<id>`), so anyone with the link can edit it.
+- `institution_awarded` in CORDIS data usually names only the coordinator, so organisation evidence is partial.
+- Agent answers can be wrong: check every claim, citation and eligibility condition against the call text.
+- The TRL is read from each topic's own Work Programme text; most RIA (88%) and CSA topics state none, and then the app says so instead of guessing.
+- Call search covers all Open and Forthcoming topics of Horizon Europe, Digital Europe and CEF (no fixed years); the next framework programme (FP10, from 2028) will need its new Portal programme ID added.
+- Financial Administration/Budget and the Full-Proposal come in the Capstone Project.

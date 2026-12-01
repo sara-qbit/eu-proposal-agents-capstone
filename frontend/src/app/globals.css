@@ -1,0 +1,44 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+/* Mockup styles (index.html + app.html), copied as is. */
+body{margin:0;background:#ffffff}
+a{color:#111827}a:hover{color:#0b57d0}
+.wb-bot{animation:wb-bob 1.6s ease-in-out infinite}
+.wb-arm{transform-box:view-box;transform-origin:36px 40px;animation:wb-write .45s ease-in-out infinite alternate}
+.wb-laugh{transform-box:view-box;transform-origin:26px 28px;animation:wb-laugh .35s ease-in-out infinite alternate}
+.wb-ink1,.wb-ink2{stroke-dasharray:20;stroke-dashoffset:20;animation:wb-ink 2.4s linear infinite}
+.wb-ink2{animation-delay:1.2s}
+@keyframes wb-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes wb-write{from{transform:rotate(-7deg)}to{transform:rotate(6deg)}}
+@keyframes wb-laugh{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+@keyframes wb-ink{0%{stroke-dashoffset:20}50%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.hz-sun{animation:hz-rise 2.4s ease-out both}
+.hz-glow{transform-box:fill-box;transform-origin:center;animation:hz-pulse 4s ease-in-out infinite}
+.hz-star{animation:hz-twinkle 2.8s ease-in-out infinite}
+.hz-walk{animation:hz-walk 6s ease-in-out infinite alternate}
+.hz-step{animation:hz-step .5s ease-in-out infinite alternate}
+@keyframes hz-rise{from{transform:translateY(40px);opacity:.4}to{transform:translateY(0);opacity:1}}
+@keyframes hz-pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
+@keyframes hz-twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes hz-walk{from{transform:translateX(0)}to{transform:translateX(60px)}}
+@keyframes hz-step{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+@media (prefers-reduced-motion: reduce){.wb-bot,.wb-arm,.wb-laugh,.wb-ink1,.wb-ink2,.hz-sun,.hz-glow,.hz-star,.hz-walk,.hz-step{animation:none;stroke-dashoffset:0;opacity:1}}
+.sc-bot{animation:sc-bob 1.8s ease-in-out infinite}
+.sc-scope{transform-box:view-box;transform-origin:30px 30px;animation:sc-scan 2.6s ease-in-out infinite alternate}
+.sc-beam{animation:sc-beam 2.6s ease-in-out infinite alternate}
+@keyframes sc-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes sc-scan{from{transform:rotate(-14deg)}to{transform:rotate(10deg)}}
+@keyframes sc-beam{from{opacity:.25}to{opacity:.9}}
+.pl-coin{animation:pl-coin 2.4s ease-in-out infinite}.pl-c2{animation-delay:.2s}.pl-c3{animation-delay:.4s}
+@keyframes pl-coin{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.ag-orbit{transform-box:fill-box;transform-origin:center;animation:ag-spin 6s linear infinite}
+.ag-blink{transform-box:fill-box;transform-origin:center;animation:ag-blink 4s ease-in-out infinite}
+.ag-tick{animation:pl-coin 2s ease-in-out infinite}
+@keyframes ag-spin{to{transform:rotate(360deg)}}
+@keyframes ag-blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.ck-bot{animation:ck-bob 1.8s ease-in-out infinite}
+.ck-tick{stroke-dasharray:12;stroke-dashoffset:12;animation:ck-tick 3s ease-in-out infinite}
+.ck-t2{animation-delay:.5s}.ck-t3{animation-delay:1s}
+@keyframes ck-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes ck-tick{0%{stroke-dashoffset:12}25%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+@media (prefers-reduced-motion: reduce){.sc-bot,.sc-scope,.sc-beam,.ck-bot,.pl-coin,.ag-orbit,.ag-blink,.ag-tick{animation:none}.ck-tick{animation:none;stroke-dashoffset:0}}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #0b62e8;outline-offset:2px}

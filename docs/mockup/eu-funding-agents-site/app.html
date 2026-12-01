@@ -1,0 +1,1796 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search, Eligibility, Planning & Proposals · EU Proposal Funding Agents Supporters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#111827}a:hover{color:#0b57d0}
+.sc-bot{animation:sc-bob 1.8s ease-in-out infinite}
+.sc-scope{transform-box:view-box;transform-origin:30px 30px;animation:sc-scan 2.6s ease-in-out infinite alternate}
+.sc-beam{animation:sc-beam 2.6s ease-in-out infinite alternate}
+@keyframes sc-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes sc-scan{from{transform:rotate(-14deg)}to{transform:rotate(10deg)}}
+@keyframes sc-beam{from{opacity:.25}to{opacity:.9}}
+.pl-coin{animation:pl-coin 2.4s ease-in-out infinite}.pl-c2{animation-delay:.2s}.pl-c3{animation-delay:.4s}
+@keyframes pl-coin{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.ag-orbit{transform-box:fill-box;transform-origin:center;animation:ag-spin 6s linear infinite}
+.ag-blink{transform-box:fill-box;transform-origin:center;animation:ag-blink 4s ease-in-out infinite}
+.ag-tick{animation:pl-coin 2s ease-in-out infinite}
+@keyframes ag-spin{to{transform:rotate(360deg)}}
+@keyframes ag-blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.ck-bot{animation:ck-bob 1.8s ease-in-out infinite}
+.ck-tick{stroke-dasharray:12;stroke-dashoffset:12;animation:ck-tick 3s ease-in-out infinite}
+.ck-t2{animation-delay:.5s}.ck-t3{animation-delay:1s}
+@keyframes ck-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes ck-tick{0%{stroke-dashoffset:12}25%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+@media (prefers-reduced-motion: reduce){.sc-bot,.sc-scope,.sc-beam,.ck-bot,.pl-coin,.ag-orbit,.ag-blink,.ag-tick{animation:none}.ck-tick{animation:none;stroke-dashoffset:0}}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #0b62e8;outline-offset:2px}
+</style>
+</head>
+<body>
+<template id="dc-tpl">
+<div style="font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; color: #111827; background: #ffffff; min-height: 100vh; display: flex; flex-direction: column">
+
+  <header id="top" style="border-bottom: 1px solid #e5e7eb; display: flex; flex-direction: column">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 12px 40px">
+      <a href="index.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #111827">
+          <svg width="56" height="28" viewBox="0 0 56 28" aria-hidden="true"><line x1="11" y1="5" x2="11" y2="9" stroke="#111827" stroke-width="1.6" stroke-linecap="round"></line><circle cx="11" cy="4.5" r="1.5" fill="#0b62e8"></circle><rect x="3" y="9" width="16" height="14" rx="4" fill="#111827"></rect><circle cx="8" cy="15" r="1.6" fill="#ffffff"></circle><circle cx="14" cy="15" r="1.6" fill="#ffffff"></circle><path d="M8.5 19 Q11 20.5 13.5 19" stroke="#ffffff" stroke-width="1.3" fill="none" stroke-linecap="round"></path><line x1="45" y1="5" x2="45" y2="9" stroke="#111827" stroke-width="1.6" stroke-linecap="round"></line><circle cx="45" cy="4.5" r="1.5" fill="#0b62e8"></circle><rect x="37" y="9" width="16" height="14" rx="4" fill="#111827"></rect><circle cx="42" cy="15" r="1.6" fill="#ffffff"></circle><circle cx="48" cy="15" r="1.6" fill="#ffffff"></circle><path d="M42.5 19 Q45 20.5 47.5 19" stroke="#ffffff" stroke-width="1.3" fill="none" stroke-linecap="round"></path><line x1="28" y1="3" x2="28" y2="6.5" stroke="#111827" stroke-width="1.8" stroke-linecap="round"></line><circle cx="28" cy="2.4" r="1.8" fill="#0b62e8"></circle><rect x="18" y="6.5" width="20" height="18" rx="5" fill="#111827" stroke="#ffffff" stroke-width="2"></rect><circle cx="23.5" cy="14.5" r="2.2" fill="#ffffff"></circle><circle cx="32.5" cy="14.5" r="2.2" fill="#ffffff"></circle><path d="M24.5 19.5 Q28 22 31.5 19.5" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round"></path></svg>
+          <span style="font-size: 21px; font-weight: 600; letter-spacing: -0.02em; position: relative">EU Proposal Funding Agents Supporters</span>
+        </a>
+    </div>
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 0 40px; font-size: 15px">
+      <a href="index.html" style="color: #374151; text-decoration: none; padding: 8px 0 12px">Overview</a>
+      <sc-if value="{{ isSearch }}" hint-placeholder-val="{{ false }}"><a href="#top" aria-current="page" onClick="{{ goSearch }}" style="color: #111827; font-weight: 600; text-decoration: none; padding: 8px 0 11px; border-bottom: 1.5px solid #111827">Search Horizon Projects</a></sc-if>
+      <sc-if value="{{ notSearch }}" hint-placeholder-val="{{ true }}"><a href="#top" onClick="{{ goSearch }}" style="color: #374151; text-decoration: none; padding: 8px 0 12px">Search Horizon Projects</a></sc-if>
+      <sc-if value="{{ isElig }}" hint-placeholder-val="{{ false }}"><a href="#top" aria-current="page" onClick="{{ goElig }}" style="color: #111827; font-weight: 600; text-decoration: none; padding: 8px 0 11px; border-bottom: 1.5px solid #111827">Eligibility Criteria</a></sc-if>
+      <sc-if value="{{ notElig }}" hint-placeholder-val="{{ true }}"><a href="#top" onClick="{{ goElig }}" style="color: #374151; text-decoration: none; padding: 8px 0 12px">Eligibility Criteria</a></sc-if>
+      <sc-if value="{{ isPlan }}" hint-placeholder-val="{{ false }}"><a href="#top" aria-current="page" onClick="{{ goPlan }}" style="color: #111827; font-weight: 600; text-decoration: none; padding: 8px 0 11px; border-bottom: 1.5px solid #111827">Planning &amp; Preparation</a></sc-if>
+      <sc-if value="{{ notPlan }}" hint-placeholder-val="{{ true }}"><a href="#top" onClick="{{ goPlan }}" style="color: #374151; text-decoration: none; padding: 8px 0 12px">Planning &amp; Preparation</a></sc-if>
+      <sc-if value="{{ isPager }}" hint-placeholder-val="{{ false }}"><a href="#top" aria-current="page" onClick="{{ goPager }}" style="color: #111827; font-weight: 600; text-decoration: none; padding: 8px 0 11px; border-bottom: 1.5px solid #111827">Pager-Proposal</a></sc-if>
+      <sc-if value="{{ notPager }}" hint-placeholder-val="{{ true }}"><a href="#top" onClick="{{ goPager }}" style="color: #374151; text-decoration: none; padding: 8px 0 12px">Pager-Proposal</a></sc-if>
+      <sc-if value="{{ isFour }}" hint-placeholder-val="{{ false }}"><a href="#top" aria-current="page" onClick="{{ goFour }}" style="color: #111827; font-weight: 600; text-decoration: none; padding: 8px 0 11px; border-bottom: 1.5px solid #111827">Four Page Proposal</a></sc-if>
+      <sc-if value="{{ notFour }}" hint-placeholder-val="{{ true }}"><a href="#top" onClick="{{ goFour }}" style="color: #374151; text-decoration: none; padding: 8px 0 12px">Four Page Proposal</a></sc-if>
+      <a href="full-proposal.html" style="color: #374151; text-decoration: none; padding: 8px 0 12px">Full-Proposal</a>
+    </nav>
+  </header>
+
+  <sc-if value="{{ isSearch }}" hint-placeholder-val="{{ true }}">
+  <main style="flex: 1; padding: 40px 32px 64px">
+    <div style="max-width: 1120px; margin: 0 auto">
+      <h1 style="margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; display: flex; align-items: center; gap: 14px">
+        <svg width="76" height="60" viewBox="0 0 76 60" aria-hidden="true" style="flex: none">
+          <path class="sc-beam" d="M52 14 L76 2 L76 30 Z" fill="#fde68a"></path>
+          <g class="sc-bot">
+            <line x1="22" y1="6" x2="22" y2="12" stroke="#111827" stroke-width="2" stroke-linecap="round"></line>
+            <circle cx="22" cy="4.5" r="2.5" fill="#0b62e8"></circle>
+            <rect x="8" y="12" width="28" height="22" rx="7" fill="#111827"></rect>
+            <circle cx="16" cy="22" r="2.4" fill="#ffffff"></circle>
+            <circle cx="28" cy="22" r="3.4" fill="none" stroke="#ffffff" stroke-width="1.6"></circle>
+            <circle cx="28" cy="22" r="1.4" fill="#ffffff"></circle>
+            <path d="M16 28.5 Q22 31.5 28 28.5" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+            <rect x="12" y="35" width="20" height="16" rx="5" fill="#111827"></rect>
+            <line x1="12" y1="40" x2="6" y2="47" stroke="#111827" stroke-width="3" stroke-linecap="round"></line>
+            <g class="sc-scope">
+              <line x1="32" y1="40" x2="38" y2="32" stroke="#111827" stroke-width="3" stroke-linecap="round"></line>
+              <rect x="34" y="20" width="20" height="7" rx="2" fill="#0b62e8" transform="rotate(-28 44 23.5)"></rect>
+              <rect x="50" y="13" width="5" height="9" rx="1.5" fill="#fbbf24" transform="rotate(-28 52.5 17.5)"></rect>
+            </g>
+          </g>
+        </svg>
+        Search Horizon Projects
+      </h1>
+      <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #4b5563; max-width: 640px">Describe your idea and the Search Agent 🔭 scans Horizon Europe calls for the best fit, ranked by how well they match.</p>
+
+      <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 12px; background: #f6f7f9; border: 1px solid #eceef1; border-radius: 16px; padding: 12px">
+       <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+        <label style="flex: 1 1 320px; display: flex; align-items: center; gap: 10px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 0 14px; min-height: 48px; color: #6b7280">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Describe your project idea</span>
+          <input id="sc-query" type="search" value="{{ query }}" onChange="{{ onQuery }}" placeholder="Describe your project idea, e.g. AI for energy grids" style="flex: 1; min-width: 0; border: none; background: transparent; font: inherit; font-size: 16px; color: #111827; outline: none">
+        </label>
+        <a href="#results" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 12px; background: #0b62e8; color: #ffffff; font-size: 15px; font-weight: 600; text-decoration: none">Search with Search Agent <span aria-hidden="true">🔭</span></a>
+       </div>
+       <div style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px">
+        <label for="sc-extra" style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #111827"><span aria-hidden="true">🧠</span> Other key search and expertise</label>
+        <textarea id="sc-extra" rows="2" value="{{ extra }}" onChange="{{ onExtra }}" placeholder="Add more keywords or your team’s expertise, separated by commas, e.g. machine learning, smart grids, life-cycle assessment" style="margin-top: 8px; width: 100%; box-sizing: border-box; resize: vertical; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 15px; line-height: 1.5; color: #111827; background: #fafafa"></textarea>
+        <p style="margin: 6px 0 0; font-size: 13px; color: #4b5563">The Search Agent also uses these keywords and skills when matching calls.</p>
+       </div>
+      </div>
+
+      <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+        <aside aria-label="Filters" style="flex: 1 1 240px; max-width: 300px; display: flex; flex-direction: column; gap: 24px">
+          <div>
+            <p id="sc-funding-label" style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #374151">Funding Type</p>
+            <div role="group" aria-labelledby="sc-funding-label" style="margin-top: 8px; display: flex; flex-direction: column; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden">
+              <sc-for list="{{ programmes }}" as="p" hint-placeholder-count="3">
+                <sc-if value="{{ p.on }}" hint-placeholder-val="{{ false }}">
+                  <button type="button" aria-pressed="true" onClick="{{ p.toggle }}" style="display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 10px; border: none; border-bottom: 1px solid #f1f2f4; background: #eff6ff; font: inherit; font-size: 14px; line-height: 1.35; color: #111827; text-align: left; cursor: pointer">
+                    <span style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 4px; background: #0b62e8; color: #ffffff; font-size: 11px">✓</span>
+                    <span style="flex: 1; min-width: 0">{{ p.name }}</span>
+                  </button>
+                </sc-if>
+                <sc-if value="{{ p.off }}" hint-placeholder-val="{{ true }}">
+                  <button type="button" aria-pressed="false" onClick="{{ p.toggle }}" style="display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 10px; border: none; border-bottom: 1px solid #f1f2f4; background: #ffffff; font: inherit; font-size: 14px; line-height: 1.35; color: #111827; text-align: left; cursor: pointer">
+                    <span style="flex: none; width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid #9ca3af; box-sizing: border-box"></span>
+                    <span style="flex: 1; min-width: 0">{{ p.name }}</span>
+                  </button>
+                </sc-if>
+              </sc-for>
+            </div>
+          </div>
+          <div>
+            <label for="sc-cluster" style="display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #374151">Cluster</label>
+            <select id="sc-cluster" value="{{ cluster }}" onChange="{{ onCluster }}" style="margin-top: 8px; width: 100%; height: 44px; border: 1px solid #d1d5db; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 15px; color: #111827; background: #ffffff">
+              <option value="all">All clusters</option>
+              <option value="1">1 · Health</option>
+              <option value="2">2 · Culture, Creativity &amp; Inclusive Society</option>
+              <option value="3">3 · Civil Security for Society</option>
+              <option value="4">4 · Digital, Industry &amp; Space</option>
+              <option value="5">5 · Climate, Energy &amp; Mobility</option>
+              <option value="6">6 · Food, Bioeconomy &amp; Environment</option>
+            </select>
+          </div>
+          <div>
+            <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #374151">Action type</p>
+            <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 8px">
+              <sc-for list="{{ typePills }}" as="t" hint-placeholder-count="3">
+                <sc-if value="{{ t.on }}" hint-placeholder-val="{{ true }}">
+                  <button type="button" aria-pressed="true" onClick="{{ t.toggle }}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #0b62e8; background: #eff6ff; font: inherit; font-size: 15px; color: #111827; text-align: left; cursor: pointer">
+                    <span style="display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 5px; background: #0b62e8; color: #ffffff; font-size: 12px">✓</span>
+                    <strong>{{ t.label }}</strong> <span style="color: #4b5563; font-size: 14px">{{ t.full }}</span>
+                  </button>
+                </sc-if>
+                <sc-if value="{{ t.off }}" hint-placeholder-val="{{ false }}">
+                  <button type="button" aria-pressed="false" onClick="{{ t.toggle }}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #e5e7eb; background: #ffffff; font: inherit; font-size: 15px; color: #374151; text-align: left; cursor: pointer">
+                    <span style="width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid #9ca3af; box-sizing: border-box"></span>
+                    <strong>{{ t.label }}</strong> <span style="color: #6b7280; font-size: 14px">{{ t.full }}</span>
+                  </button>
+                </sc-if>
+              </sc-for>
+            </div>
+          </div>
+          <div style="border: 1px solid #d4e3fb; background: #f5f9ff; border-radius: 14px; padding: 14px">
+            <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #0b56cc">Your consortium</p>
+            <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #374151">{{ consortiumSummary }}</p>
+            <button type="button" onClick="{{ goElig }}" style="margin-top: 8px; min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #0b62e8; background: #ffffff; font: inherit; font-size: 14px; font-weight: 600; color: #0b56cc; cursor: pointer">Edit partners</button>
+            <label style="margin-top: 12px; display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.4; color: #111827; cursor: pointer">
+              <input type="checkbox" checked="{{ onlyEligible }}" onChange="{{ onOnlyEligible }}" style="flex: none; margin-top: 2px; width: 18px; height: 18px; accent-color: #0b62e8">
+              Only show calls my consortium qualifies for
+            </label>
+          </div>
+          <button type="button" onClick="{{ reset }}" style="align-self: flex-start; min-height: 40px; padding: 0 4px; background: none; border: none; font: inherit; font-size: 14px; color: #0b56cc; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Clear all filters</button>
+        </aside>
+
+        <section id="results" aria-label="Matching calls" style="flex: 999 1 560px; min-width: 0">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+            <h2 style="margin: 0; font-size: 20px; font-weight: 600" aria-live="polite">{{ countLabel }}</h2>
+            <span style="font-size: 13px; color: #6b7280">Example calls for this mockup · ranked by match</span>
+          </div>
+
+          <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top: 16px; border: 1px dashed #d1d5db; border-radius: 16px; padding: 32px; text-align: center; color: #4b5563">
+              <p style="margin: 0; font-size: 16px">The Search Agent couldn’t find a call for that. Try other words or clear the filters.</p>
+            </div>
+          </sc-if>
+
+          <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 14px">
+            <sc-for list="{{ results }}" as="c" hint-placeholder-count="4">
+              <article style="border: 1px solid #e5e7eb; border-radius: 16px; padding: 20px; display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; background: #ffffff">
+                <div style="flex: none; width: 72px; display: flex; flex-direction: column; align-items: center; gap: 2px">
+                  <sc-if value="{{ c.high }}" hint-placeholder-val="{{ true }}">
+                    <span style="display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 999px; border: 5px solid #16a34a; box-sizing: border-box; font-size: 17px; font-weight: 700; color: #15803d">{{ c.score }}%</span>
+                  </sc-if>
+                  <sc-if value="{{ c.mid }}" hint-placeholder-val="{{ false }}">
+                    <span style="display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 999px; border: 5px solid #f59e0b; box-sizing: border-box; font-size: 17px; font-weight: 700; color: #b45309">{{ c.score }}%</span>
+                  </sc-if>
+                  <span style="font-size: 12px; color: #6b7280">match</span>
+                </div>
+                <div style="flex: 1 1 300px; min-width: 0">
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                    <span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #111827; color: #ffffff">{{ c.progCode }}</span>
+                    <span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #eff6ff; color: #0b56cc">{{ c.type }}</span>
+                    <sc-if value="{{ c.hasCluster }}" hint-placeholder-val="{{ true }}">
+                      <span style="font-size: 12px; font-weight: 500; padding: 3px 8px; border-radius: 999px; background: #f3f4f6; color: #374151">Cluster {{ c.cluster }} · {{ c.clusterName }}</span>
+                    </sc-if>
+                  </div>
+                  <h3 style="margin: 10px 0 0; font-size: 18px; font-weight: 600; line-height: 1.35">{{ c.title }}</h3>
+                  <p style="margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: #4b5563">{{ c.why }}</p>
+                  <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: #374151">
+                    <span><span aria-hidden="true">📅</span> Deadline {{ c.deadline }}</span>
+                    <span><span aria-hidden="true">💶</span> {{ c.budget }} per project</span>
+                  </div>
+                  <div style="margin-top: 10px">
+                    <sc-if value="{{ c.ok }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #dcfce7; color: #166534">✅ Your consortium qualifies</span></sc-if>
+                    <sc-if value="{{ c.notOk }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #fee2e2; color: #991b1b">⚠️ Consortium doesn’t qualify yet · {{ c.issue }}</span></sc-if>
+                    <sc-if value="{{ c.closed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #f3f4f6; color: #374151">🔒 Closed call · for learning only</span></sc-if>
+                  </div>
+                </div>
+                <div style="flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-left: auto">
+                  <sc-if value="{{ c.saved }}" hint-placeholder-val="{{ false }}">
+                    <button type="button" aria-pressed="true" onClick="{{ c.toggleSave }}" style="min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #fcd34d; background: #fffbeb; font: inherit; font-size: 14px; color: #92400e; cursor: pointer">★ Saved</button>
+                  </sc-if>
+                  <sc-if value="{{ c.unsaved }}" hint-placeholder-val="{{ true }}">
+                    <button type="button" aria-pressed="false" onClick="{{ c.toggleSave }}" style="min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #e5e7eb; background: #ffffff; font: inherit; font-size: 14px; color: #374151; cursor: pointer">☆ Save</button>
+                  </sc-if>
+                  <button type="button" onClick="{{ c.check }}" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 10px; border: none; background: #111827; color: #ffffff; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Check eligibility →</button>
+                </div>
+              </article>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  </sc-if>
+  <sc-if value="{{ isElig }}" hint-placeholder-val="{{ false }}">
+  <main style="flex: 1; padding: 40px 32px 64px">
+    <div style="max-width: 1120px; margin: 0 auto">
+      <h1 style="margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; display: flex; align-items: center; gap: 14px">
+        <svg width="76" height="60" viewBox="0 0 76 60" aria-hidden="true" style="flex: none">
+          <g class="ck-bot">
+            <line x1="22" y1="6" x2="22" y2="12" stroke="#111827" stroke-width="2" stroke-linecap="round"></line>
+            <circle cx="22" cy="4.5" r="2.5" fill="#16a34a"></circle>
+            <rect x="8" y="12" width="28" height="22" rx="7" fill="#111827"></rect>
+            <circle cx="16" cy="22" r="2.4" fill="#ffffff"></circle>
+            <circle cx="28" cy="22" r="2.4" fill="#ffffff"></circle>
+            <path d="M16 28 Q22 31.5 28 28" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+            <rect x="12" y="35" width="20" height="16" rx="5" fill="#111827"></rect>
+            <line x1="12" y1="40" x2="6" y2="47" stroke="#111827" stroke-width="3" stroke-linecap="round"></line>
+            <line x1="32" y1="40" x2="42" y2="38" stroke="#111827" stroke-width="3" stroke-linecap="round"></line>
+          </g>
+          <rect x="42" y="18" width="28" height="38" rx="3" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"></rect>
+          <rect x="50" y="15" width="12" height="6" rx="2" fill="#6b7280"></rect>
+          <path class="ck-tick" d="M46 28 l3 3 l5 -6" stroke="#16a34a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+          <line x1="57" y1="28" x2="66" y2="28" stroke="#d1d5db" stroke-width="2" stroke-linecap="round"></line>
+          <path class="ck-tick ck-t2" d="M46 38 l3 3 l5 -6" stroke="#16a34a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+          <line x1="57" y1="38" x2="66" y2="38" stroke="#d1d5db" stroke-width="2" stroke-linecap="round"></line>
+          <path class="ck-tick ck-t3" d="M46 48 l3 3 l5 -6" stroke="#16a34a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+          <line x1="57" y1="48" x2="66" y2="48" stroke="#d1d5db" stroke-width="2" stroke-linecap="round"></line>
+        </svg>
+        Eligibility Criteria
+      </h1>
+      <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #4b5563; max-width: 680px">Add your partners, pick a call from your search, and the Eligibility-Checker Agent ✅ tests your consortium against the general rules plus that call’s own conditions, live as you type.</p>
+
+      <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+        <section aria-label="Your consortium" style="flex: 999 1 560px; min-width: 0">
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+            <h2 style="margin: 0; font-size: 20px; font-weight: 600">Your consortium</h2>
+            <label style="flex: 1 1 320px; max-width: 460px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; color: #374151">Check against
+              <select value="{{ target }}" onChange="{{ onTarget }}" style="height: 40px; border: 1px solid #d1d5db; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 400; color: #111827; background: #ffffff; max-width: 100%">
+                <optgroup label="General Horizon Europe rules">
+                  <option value="gen-RIA">General rules · RIA</option>
+                  <option value="gen-IA">General rules · IA</option>
+                  <option value="gen-CSA">General rules · CSA</option>
+                </optgroup>
+                <optgroup label="A specific call">
+                  <option value="c1">AI-driven grid flexibility (HORIZON · RIA)</option>
+                  <option value="c2">Digital twins for circular manufacturing (HORIZON · IA)</option>
+                  <option value="c3">Early detection of neurodegenerative disease (HORIZON · RIA)</option>
+                  <option value="c4">Climate-resilient soil and water (HORIZON · IA)</option>
+                  <option value="c5">Inclusive digital public services (HORIZON · CSA)</option>
+                  <option value="c6">Crisis communication tools (HORIZON · RIA)</option>
+                  <option value="c7">Edge AI testing facilities (DIGITAL)</option>
+                  <option value="c8">Cross-border smart energy grid (CEF)</option>
+                  <option value="c9">Smart grid demonstration (H2020 · closed)</option>
+                </optgroup>
+              </select>
+            </label>
+          </div>
+
+          <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 12px">
+            <sc-for list="{{ partners }}" as="p" hint-placeholder-count="3">
+              <div style="border: 1px solid #e5e7eb; border-radius: 14px; padding: 14px; background: #ffffff">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+                  <span style="font-size: 13px; font-weight: 700; color: #0b56cc; letter-spacing: 0.04em; text-transform: uppercase">Partner {{ p.num }}</span>
+                  <button type="button" onClick="{{ p.remove }}" aria-label="Remove partner {{ p.num }}" style="min-height: 36px; padding: 0 10px; background: none; border: none; font: inherit; font-size: 14px; color: #b91c1c; cursor: pointer">Remove</button>
+                </div>
+                <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 10px">
+                  <label style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #374151">Country
+                    <input type="text" value="{{ p.country }}" onChange="{{ p.onCountry }}" placeholder="e.g. Germany" style="height: 40px; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 400; color: #111827">
+                  </label>
+                  <label style="flex: 1 1 170px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #374151">Country status
+                    <select value="{{ p.status }}" onChange="{{ p.onStatus }}" style="height: 40px; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 15px; font-weight: 400; color: #111827; background: #ffffff">
+                      <option value="MS">EU Member State</option>
+                      <option value="AC">Associated Country</option>
+                      <option value="OTHER">Other country</option>
+                    </select>
+                  </label>
+                  <label style="flex: 1 1 190px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #374151">Organisation type
+                    <select value="{{ p.type }}" onChange="{{ p.onType }}" style="height: 40px; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 15px; font-weight: 400; color: #111827; background: #ffffff">
+                      <option value="HE">University / higher education</option>
+                      <option value="RES">Research organisation</option>
+                      <option value="PUB">Public body</option>
+                      <option value="SME">SME</option>
+                      <option value="COMP">Large company</option>
+                      <option value="NGO">NGO / association</option>
+                    </select>
+                  </label>
+                </div>
+                <sc-if value="{{ p.needsGep }}" hint-placeholder-val="{{ true }}">
+                  <label style="margin-top: 10px; display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 14px; color: #374151; cursor: pointer">
+                    <input type="checkbox" checked="{{ p.gep }}" onChange="{{ p.onGep }}" style="width: 18px; height: 18px; accent-color: #0b62e8">
+                    Has a Gender Equality Plan (required for this organisation type)
+                  </label>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <button type="button" onClick="{{ addPartner }}" style="margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1.5px dashed #0b62e8; background: #f5f9ff; font: inherit; font-size: 15px; font-weight: 600; color: #0b56cc; cursor: pointer">+ Add partner</button>
+        </section>
+
+        <aside aria-label="Eligibility-Checker Agent’s verdict" style="flex: 1 1 320px; max-width: 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+          <div style="border-radius: 16px; padding: 16px; background: #0b1f4d; color: #ffffff">
+            <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #fcd34d">Checking against</p>
+            <p style="margin: 6px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35">{{ targetTitle }}</p>
+            <p style="margin: 4px 0 0; font-size: 13px; color: #c7d4f5">{{ targetMeta }}</p>
+            <ul style="margin: 10px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.55; color: #e6ecff">
+              <sc-for list="{{ conditions }}" as="r" hint-placeholder-count="2"><li>{{ r.text }}</li></sc-for>
+            </ul>
+          </div>
+          <div aria-live="polite">
+            <sc-if value="{{ allPass }}" hint-placeholder-val="{{ true }}">
+              <div style="border-radius: 16px; padding: 18px 20px; background: #f0fdf4; border: 1.5px solid #86efac">
+                <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #15803d">Eligibility-Checker Agent’s verdict</p>
+                <p style="margin: 6px 0 0; font-size: 22px; font-weight: 700; color: #14532d">✅ Looks eligible</p>
+                <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #166534">Your consortium meets the conditions the Eligibility-Checker Agent can test for this call.</p>
+              </div>
+            </sc-if>
+            <sc-if value="{{ notPass }}" hint-placeholder-val="{{ false }}">
+              <div style="border-radius: 16px; padding: 18px 20px; background: #fef2f2; border: 1.5px solid #fca5a5">
+                <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #b91c1c">Eligibility-Checker Agent’s verdict</p>
+                <p style="margin: 6px 0 0; font-size: 22px; font-weight: 700; color: #7f1d1d">⚠️ Not eligible yet</p>
+                <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #991b1b">Fix the points marked in red below.</p>
+              </div>
+            </sc-if>
+<sc-if value="{{ targetClosed }}" hint-placeholder-val="{{ false }}">
+              <div style="border-radius: 16px; padding: 18px 20px; background: #f3f4f6; border: 1.5px solid #d1d5db">
+                <p style="margin: 0; font-size: 22px; font-weight: 700; color: #374151">🔒 Closed call</p>
+                <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #4b5563">You can’t apply anymore. Use it to study funded projects, or pick an open call above.</p>
+              </div>
+            </sc-if>
+          </div>
+
+          <div style="border: 1px solid #e5e7eb; border-radius: 16px; padding: 6px 16px">
+            <sc-for list="{{ checks }}" as="c" hint-placeholder-count="3">
+              <div style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f1f2f4">
+                <sc-if value="{{ c.pass }}" hint-placeholder-val="{{ true }}"><span aria-label="Passed" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 999px; background: #dcfce7; color: #15803d; font-weight: 700">✓</span></sc-if>
+                <sc-if value="{{ c.fail }}" hint-placeholder-val="{{ false }}"><span aria-label="Failed" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 999px; background: #fee2e2; color: #b91c1c; font-weight: 700">✕</span></sc-if>
+                <sc-if value="{{ c.warn }}" hint-placeholder-val="{{ false }}"><span aria-label="Note" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 999px; background: #fef3c7; color: #b45309; font-weight: 700">!</span></sc-if>
+                <div style="min-width: 0">
+                  <p style="margin: 0; font-size: 15px; font-weight: 600">{{ c.title }}</p>
+                  <p style="margin: 3px 0 0; font-size: 14px; line-height: 1.5; color: #4b5563">{{ c.detail }}</p>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="border-radius: 16px; padding: 16px; background: #f6f7f9">
+            <p style="margin: 0; font-size: 15px; font-weight: 600">Before you submit</p>
+            <ul style="margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.6; color: #374151">
+              <li>Submit online in the EU Funding &amp; Tenders Portal before the deadline.</li>
+              <li>Complete every part of the form and required annexes.</li>
+              <li>Respect the page limit and layout rules stated in your call.</li>
+              <li>Check any extra conditions in the topic text, such as budget caps or required partners.</li>
+            </ul>
+          </div>
+          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6b7280">Call conditions here are examples for the mockup. Always read the full topic text of your real call.</p>
+          <button type="button" onClick="{{ goSearch }}" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #e5e7eb; background: #ffffff; font: inherit; font-size: 14px; color: #111827; cursor: pointer">← Back to calls</button>
+        </aside>
+      </div>
+    </div>
+  </main>
+  </sc-if>
+<sc-if value="{{ isPlan }}" hint-placeholder-val="{{ false }}">
+  <main style="flex: 1; padding: 40px 32px 64px">
+    <div style="max-width: 1120px; margin: 0 auto">
+      <h1 style="margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; display: flex; align-items: center; gap: 14px">
+        <svg width="76" height="60" viewBox="0 0 76 60" aria-hidden="true" style="flex: none">
+          <g class="ck-bot">
+            <line x1="22" y1="6" x2="22" y2="12" stroke="#111827" stroke-width="2" stroke-linecap="round"></line>
+            <circle cx="22" cy="4.5" r="2.5" fill="#fbbf24"></circle>
+            <rect x="8" y="12" width="28" height="22" rx="7" fill="#111827"></rect>
+            <circle cx="16" cy="22" r="2.4" fill="#ffffff"></circle>
+            <circle cx="28" cy="22" r="2.4" fill="#ffffff"></circle>
+            <path d="M16 28 Q22 31.5 28 28" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+            <rect x="12" y="35" width="20" height="16" rx="5" fill="#111827"></rect>
+            <line x1="12" y1="40" x2="6" y2="47" stroke="#111827" stroke-width="3" stroke-linecap="round"></line>
+            <line x1="32" y1="40" x2="42" y2="44" stroke="#111827" stroke-width="3" stroke-linecap="round"></line>
+          </g>
+          <ellipse class="pl-coin" cx="58" cy="50" rx="10" ry="3.5" fill="#f59e0b"></ellipse>
+          <ellipse class="pl-coin pl-c2" cx="58" cy="44" rx="10" ry="3.5" fill="#fbbf24"></ellipse>
+          <ellipse class="pl-coin pl-c3" cx="58" cy="38" rx="10" ry="3.5" fill="#fcd34d"></ellipse>
+          <text x="58" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#0b62e8" font-family="Inter, sans-serif">€</text>
+        </svg>
+        Planning &amp; Preparation
+      </h1>
+      <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #4b5563; max-width: 700px">Planner 🗺️ helps you plan the project, prepare the submission step by step, and apply the funding rules of your call.</p>
+
+      <div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+        <label style="flex: 1 1 320px; max-width: 460px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; color: #374151">Your call
+          <select value="{{ target }}" onChange="{{ onTarget }}" style="height: 40px; border: 1px solid #d1d5db; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 400; color: #111827; background: #ffffff; max-width: 100%">
+            <optgroup label="General Horizon Europe rules">
+              <option value="gen-RIA">General rules · RIA</option>
+              <option value="gen-IA">General rules · IA</option>
+              <option value="gen-CSA">General rules · CSA</option>
+            </optgroup>
+            <optgroup label="A specific call">
+              <option value="c1">AI-driven grid flexibility (HORIZON · RIA)</option>
+              <option value="c2">Digital twins for circular manufacturing (HORIZON · IA)</option>
+              <option value="c3">Early detection of neurodegenerative disease (HORIZON · RIA)</option>
+              <option value="c4">Climate-resilient soil and water (HORIZON · IA)</option>
+              <option value="c5">Inclusive digital public services (HORIZON · CSA)</option>
+              <option value="c6">Crisis communication tools (HORIZON · RIA)</option>
+              <option value="c7">Edge AI testing facilities (DIGITAL)</option>
+              <option value="c8">Cross-border smart energy grid (CEF)</option>
+              <option value="c9">Smart grid demonstration (H2020 · closed)</option>
+            </optgroup>
+          </select>
+        </label>
+        <button type="button" onClick="{{ goElig }}" style="min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #0b62e8; background: #ffffff; font: inherit; font-size: 14px; font-weight: 600; color: #0b56cc; cursor: pointer">Edit partners</button>
+      </div>
+      <nav aria-label="Planning &amp; Preparation sections" style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; padding: 6px; border-radius: 999px; background: #f3f4f6; width: fit-content; max-width: 100%">
+        <sc-if value="{{ tabPartners }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ goPartners }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #0b62e8; background: #0b62e8; font: inherit; font-size: 15px; font-weight: 600; color: #ffffff; cursor: pointer"><span aria-hidden="true">🤝</span> Best Partners</button></sc-if>
+        <sc-if value="{{ notTabPartners }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ goPartners }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #d1d5db; background: #ffffff; font: inherit; font-size: 15px; font-weight: 500; color: #374151; cursor: pointer"><span aria-hidden="true">🤝</span> Best Partners</button></sc-if>
+        <sc-if value="{{ tabOpp }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ goOpp }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #0b62e8; background: #0b62e8; font: inherit; font-size: 15px; font-weight: 600; color: #ffffff; cursor: pointer"><span aria-hidden="true">💡</span> Scientific Excellence/Best Idea</button></sc-if>
+        <sc-if value="{{ notTabOpp }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ goOpp }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #d1d5db; background: #ffffff; font: inherit; font-size: 15px; font-weight: 500; color: #374151; cursor: pointer"><span aria-hidden="true">💡</span> Scientific Excellence/Best Idea</button></sc-if>
+        <sc-if value="{{ tabImpact }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ goImpact }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #0b62e8; background: #0b62e8; font: inherit; font-size: 15px; font-weight: 600; color: #ffffff; cursor: pointer"><span aria-hidden="true">🌍</span> Impact</button></sc-if>
+        <sc-if value="{{ notTabImpact }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ goImpact }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #d1d5db; background: #ffffff; font: inherit; font-size: 15px; font-weight: 500; color: #374151; cursor: pointer"><span aria-hidden="true">🌍</span> Impact</button></sc-if>
+        <sc-if value="{{ tabPlanning }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ goPlanning }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #0b62e8; background: #0b62e8; font: inherit; font-size: 15px; font-weight: 600; color: #ffffff; cursor: pointer"><span aria-hidden="true">🗓️</span> Management and Implementation</button></sc-if>
+        <sc-if value="{{ notTabPlanning }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ goPlanning }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #d1d5db; background: #ffffff; font: inherit; font-size: 15px; font-weight: 500; color: #374151; cursor: pointer"><span aria-hidden="true">🗓️</span> Management and Implementation</button></sc-if>
+        <sc-if value="{{ tabPreparation }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ goPreparation }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #0b62e8; background: #0b62e8; font: inherit; font-size: 15px; font-weight: 600; color: #ffffff; cursor: pointer"><span aria-hidden="true">🧰</span> Preparation</button></sc-if>
+        <sc-if value="{{ notTabPreparation }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ goPreparation }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #d1d5db; background: #ffffff; font: inherit; font-size: 15px; font-weight: 500; color: #374151; cursor: pointer"><span aria-hidden="true">🧰</span> Preparation</button></sc-if>
+        <sc-if value="{{ tabFunding }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ goFunding }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #0b62e8; background: #0b62e8; font: inherit; font-size: 15px; font-weight: 600; color: #ffffff; cursor: pointer"><span aria-hidden="true">🤖💶</span> Funding Rules</button></sc-if>
+        <sc-if value="{{ notTabFunding }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ goFunding }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #d1d5db; background: #ffffff; font: inherit; font-size: 15px; font-weight: 500; color: #374151; cursor: pointer"><span aria-hidden="true">🤖💶</span> Funding Rules</button></sc-if>
+        <sc-if value="{{ tabFin }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ goFin }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #0b62e8; background: #0b62e8; font: inherit; font-size: 15px; font-weight: 600; color: #ffffff; cursor: pointer"><span aria-hidden="true">🧾</span> Financial Administration/Budget</button></sc-if>
+        <sc-if value="{{ notTabFin }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ goFin }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #d1d5db; background: #ffffff; font: inherit; font-size: 15px; font-weight: 500; color: #374151; cursor: pointer"><span aria-hidden="true">🧾</span> Financial Administration/Budget</button></sc-if>
+      </nav>
+      <sc-if value="{{ tabPartners }}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top: 28px">
+          <h2 style="margin: 0; font-size: 20px; font-weight: 600">Best partners</h2>
+          <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #4b5563; max-width: 720px">Two agents build your consortium together. The Scientific Excellence Agent reads your call and decides which expertise is truly needed. The Project Manager Agent keeps the consortium manageable and balanced.</p>
+        </div>
+
+        <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px">
+          <div style="flex: 1 1 300px; display: flex; gap: 14px; align-items: center; border-radius: 18px; padding: 16px; background: linear-gradient(135deg, #faf5ff, #ede9fe); border: 1px solid #ddd6fe">
+            <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="flex: none">
+              <g class="ag-orbit"><ellipse cx="32" cy="9" rx="11" ry="4" fill="none" stroke="#7c3aed" stroke-width="1.6"></ellipse><ellipse cx="32" cy="9" rx="11" ry="4" fill="none" stroke="#a78bfa" stroke-width="1.6" transform="rotate(60 32 9)"></ellipse><ellipse cx="32" cy="9" rx="11" ry="4" fill="none" stroke="#c4b5fd" stroke-width="1.6" transform="rotate(120 32 9)"></ellipse></g>
+              <circle cx="32" cy="9" r="2.4" fill="#7c3aed"></circle>
+              <rect x="14" y="18" width="36" height="28" rx="9" fill="#1e1b4b"></rect>
+              <rect x="18" y="25" width="28" height="10" rx="5" fill="#a78bfa"></rect>
+              <circle class="ag-blink" cx="25" cy="30" r="3" fill="#ffffff"></circle>
+              <circle class="ag-blink" cx="39" cy="30" r="3" fill="#ffffff"></circle>
+              <path d="M26 40 Q32 43 38 40" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round"></path>
+              <rect x="20" y="48" width="24" height="12" rx="4" fill="#1e1b4b"></rect>
+              <text x="32" y="57.5" text-anchor="middle" font-size="8" fill="#fde68a" font-family="Inter, sans-serif">✦</text>
+            </svg>
+            <div style="min-width: 0">
+              <p style="margin: 0; font-size: 16px; font-weight: 700">⚛️🤖 Scientific Excellence Agent</p>
+              <p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #4c1d95">Reads the call scope, finds the expertise it demands and proposes the minimum optimum consortium.</p>
+            </div>
+          </div>
+          <div style="flex: 1 1 300px; display: flex; gap: 14px; align-items: center; border-radius: 18px; padding: 16px; background: linear-gradient(135deg, #ecfeff, #cffafe); border: 1px solid #a5f3fc">
+            <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="flex: none">
+              <path d="M14 26 Q14 10 32 10 Q50 10 50 26" stroke="#0e7490" stroke-width="3" fill="none" stroke-linecap="round"></path>
+              <rect x="9" y="24" width="7" height="12" rx="3" fill="#0e7490"></rect>
+              <rect x="48" y="24" width="7" height="12" rx="3" fill="#0e7490"></rect>
+              <path d="M52 36 Q52 44 42 45" stroke="#0e7490" stroke-width="2" fill="none" stroke-linecap="round"></path>
+              <circle cx="41" cy="45" r="2" fill="#0e7490"></circle>
+              <rect x="16" y="16" width="32" height="28" rx="9" fill="#083344"></rect>
+              <circle class="ag-blink" cx="26" cy="28" r="3" fill="#ffffff"></circle>
+              <circle class="ag-blink" cx="38" cy="28" r="3" fill="#ffffff"></circle>
+              <path d="M26 36 Q32 39.5 38 36" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round"></path>
+              <g class="ag-tick"><rect x="20" y="47" width="24" height="14" rx="3" fill="#ffffff" stroke="#0e7490" stroke-width="1.4"></rect><rect x="23" y="51" width="8" height="2.4" rx="1" fill="#0891b2"></rect><rect x="27" y="55" width="12" height="2.4" rx="1" fill="#22d3ee"></rect></g>
+            </svg>
+            <div style="min-width: 0">
+              <p style="margin: 0; font-size: 16px; font-weight: 700">🧭🤖 Project Manager Agent</p>
+              <p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #164e63">Checks roles, balance and size, and tells you the largest consortium you can still manage well.</p>
+            </div>
+          </div>
+        </div>
+
+        <sc-if value="{{ agNoCall }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 16px; border-radius: 16px; padding: 16px 18px; background: #fffbeb; border: 1px solid #fde68a">
+            <p style="margin: 0; font-size: 15px; font-weight: 600; color: #78350f">⚛️🤖 “Please select a call first.”</p>
+            <p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #92400e">Choose a specific call in “Your call” above, or click “Check eligibility” on a call in Search. Until then I can only suggest a general consortium for your TRL.</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{ agHasCall }}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top: 16px; border-radius: 18px; padding: 18px; background: #0b1f4d; color: #ffffff">
+            <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #fcd34d">⚛️🤖 I read the call scope</p>
+            <p style="margin: 6px 0 0; font-size: 17px; font-weight: 600">{{ targetTitle }}</p>
+            <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: #dbe4ff; font-style: italic">“{{ scopeText }}”</p>
+            <p style="margin: 12px 0 0; font-size: 13px; font-weight: 600; color: #c7d4f5">Expertise this scope demands:</p>
+            <div style="margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px">
+              <sc-for list="{{ scopeNeeds }}" as="n" hint-placeholder-count="4"><span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(252,211,77,0.16); color: #fde68a; border: 1px solid rgba(252,211,77,0.4)">{{ n.t }}</span></sc-for>
+            </div>
+            <p style="margin: 10px 0 0; font-size: 12px; color: #a5b4dc">Example scope for this mockup.</p>
+          </div>
+        </sc-if>
+
+        <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px">
+          <div style="flex: 1 1 220px; border-radius: 16px; padding: 18px; background: #faf5ff; border: 1px solid #ddd6fe">
+            <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6d28d9">⚛️🤖 Minimum optimum</p>
+            <p style="margin: 6px 0 0; font-size: 30px; font-weight: 700">{{ pMin }} partners</p>
+            <p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #4c1d95">Every one covers expertise the scope asks for.</p>
+          </div>
+          <div style="flex: 1 1 220px; border-radius: 16px; padding: 18px; background: #ecfeff; border: 1px solid #a5f3fc">
+            <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #0e7490">🧭🤖 Manageable maximum</p>
+            <p style="margin: 6px 0 0; font-size: 30px; font-weight: 700">{{ pMax }} partners</p>
+            <p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #164e63">Beyond this, coordination costs grow faster than value.</p>
+          </div>
+          <div style="flex: 2 1 300px; border-radius: 16px; padding: 18px; background: #f6f7f9; border: 1px solid #eceef1">
+            <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #374151">TRL {{ trlStart }} → {{ trlTarget }} · {{ bandName }}</p>
+            <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: #374151">{{ bandText }}</p>
+            <p style="margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: #4b5563">Set the TRL in 💡 Scientific Excellence/Best Idea. Call rule: {{ legalRule }}</p>
+          </div>
+        </div>
+
+        <h3 style="margin: 24px 0 0; font-size: 17px; font-weight: 600">⚛️🤖 Core partners, the minimum optimum</h3>
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 12px">
+          <sc-for list="{{ coreRoles }}" as="r" hint-placeholder-count="4">
+            <div style="flex: 1 1 280px; border: 1px solid #ddd6fe; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 7px">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+                <span style="font-size: 17px; font-weight: 700">Partner {{ r.num }}</span>
+                <span style="font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #ede9fe; color: #5b21b6">Core</span>
+              </div>
+              <p style="margin: 0; font-size: 15px; font-weight: 600">{{ r.role }}</p>
+              <p style="margin: 0; font-size: 13px; color: #4b5563">Type: {{ r.org }}</p>
+              <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #4c1d95; background: #faf5ff; border-radius: 8px; padding: 6px 8px">Why: {{ r.why }}</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ r.skills }}" as="k" hint-placeholder-count="3"><span style="font-size: 12px; padding: 3px 9px; border-radius: 999px; background: #f3f4f6; color: #374151">{{ k.t }}</span></sc-for></div>
+            </div>
+          </sc-for>
+        </div>
+
+        <h3 style="margin: 24px 0 0; font-size: 17px; font-weight: 600">🧭🤖 Optional partners, up to the manageable maximum</h3>
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px">
+          <sc-for list="{{ optRoles }}" as="r" hint-placeholder-count="3">
+            <div style="flex: 1 1 240px; border: 1px dashed #67e8f9; border-radius: 14px; padding: 12px 14px">
+              <p style="margin: 0; font-size: 14px; font-weight: 700">Partner {{ r.num }} <span style="font-weight: 500; color: #0e7490">· optional</span></p>
+              <p style="margin: 4px 0 0; font-size: 14px; font-weight: 600">{{ r.role }}</p>
+              <p style="margin: 2px 0 0; font-size: 13px; color: #4b5563">{{ r.org }} · {{ r.why }}</p>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top: 14px; border-radius: 16px; padding: 16px; background: #ecfeff; border: 1px solid #cffafe">
+          <p style="margin: 0; font-size: 15px; font-weight: 600">🧭🤖 Project Manager’s notes</p>
+          <ul style="margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.6; color: #164e63"><sc-for list="{{ pmNotes }}" as="t" hint-placeholder-count="3"><li>{{ t.t }}</li></sc-for></ul>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch">
+          <div style="flex: 1 1 340px; min-width: 0; border: 1px solid #ddd6fe; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+            <div style="padding: 12px 14px; background: #faf5ff; border-bottom: 1px solid #ddd6fe">
+              <p style="margin: 0; font-size: 15px; font-weight: 600">💬 Chat with ⚛️🤖 Scientific Excellence Agent</p>
+              <p style="margin: 2px 0 0; font-size: 13px; color: #4b5563">Same agent and conversation as in 💡 Scientific Excellence/Best Idea. Ask about expertise, disciplines and scientific quality.</p>
+              <p style="margin: 6px 0 0; font-size: 12px; line-height: 1.45; color: #6d28d9; background: #ffffff; border: 1px solid #ede9fe; border-radius: 8px; padding: 5px 8px">🧠 {{ seaKnows }}</p>
+            </div>
+            <div style="flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 160px; max-height: 360px; overflow-y: auto" aria-live="polite">
+              <sc-if value="{{ seaEmpty }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 14px; color: #6b7280">Try: “Do we need a social sciences partner for this scope?”</p></sc-if>
+              <sc-for list="{{ seaList }}" as="m" hint-placeholder-count="2">
+                <sc-if value="{{ m.isUser }}" hint-placeholder-val="{{ true }}"><div style="align-self: flex-end; max-width: 85%; background: #0b62e8; color: #ffffff; border-radius: 14px 14px 4px 14px; padding: 9px 12px; font-size: 14px; line-height: 1.5; white-space: pre-wrap">{{ m.text }}</div></sc-if>
+                <sc-if value="{{ m.isAgent }}" hint-placeholder-val="{{ false }}"><div style="align-self: flex-start; max-width: 90%; background: #f5f3ff; color: #111827; border-radius: 14px 14px 14px 4px; padding: 9px 12px; font-size: 14px; line-height: 1.5; white-space: pre-wrap"><span aria-hidden="true">⚛️🤖 </span>{{ m.text }}</div></sc-if>
+              </sc-for>
+            </div>
+            <div style="padding: 10px; border-top: 1px solid #f1f2f4; display: flex; gap: 8px; align-items: flex-end">
+              <label style="flex: 1; min-width: 0"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Message to ⚛️🤖 Scientific Excellence Agent</span>
+                <textarea rows="2" value="{{ seaDraft }}" onChange="{{ seaOnDraft }}" placeholder="Write to the agent…" style="width: 100%; box-sizing: border-box; border: 1px solid #d1d5db; border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 14px; line-height: 1.5; color: #111827; resize: vertical"></textarea>
+              </label>
+              <button type="button" onClick="{{ seaSend }}" style="flex: none; min-height: 44px; padding: 0 16px; border-radius: 12px; border: none; background: #6d28d9; font: inherit; font-size: 15px; font-weight: 600; color: #ffffff; cursor: pointer">Send</button>
+            </div>
+          </div>
+
+          <div style="flex: 1 1 340px; min-width: 0; border: 1px solid #a5f3fc; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+            <div style="padding: 12px 14px; background: #ecfeff; border-bottom: 1px solid #a5f3fc">
+              <p style="margin: 0; font-size: 15px; font-weight: 600">💬 Chat with 🧭🤖 Project Manager Agent</p>
+              <p style="margin: 2px 0 0; font-size: 13px; color: #4b5563">Ask about roles, work package leads, governance, budget split and risks.</p>
+            </div>
+            <div style="flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 160px; max-height: 360px; overflow-y: auto" aria-live="polite">
+              <sc-if value="{{ pmEmpty }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 14px; color: #6b7280">Try: “Who should coordinate, and how do we split work packages?”</p></sc-if>
+              <sc-for list="{{ pmList }}" as="m" hint-placeholder-count="2">
+                <sc-if value="{{ m.isUser }}" hint-placeholder-val="{{ true }}"><div style="align-self: flex-end; max-width: 85%; background: #0b62e8; color: #ffffff; border-radius: 14px 14px 4px 14px; padding: 9px 12px; font-size: 14px; line-height: 1.5; white-space: pre-wrap">{{ m.text }}</div></sc-if>
+                <sc-if value="{{ m.isAgent }}" hint-placeholder-val="{{ false }}"><div style="align-self: flex-start; max-width: 90%; background: #ecfeff; color: #111827; border-radius: 14px 14px 14px 4px; padding: 9px 12px; font-size: 14px; line-height: 1.5; white-space: pre-wrap"><span aria-hidden="true">🧭🤖 </span>{{ m.text }}</div></sc-if>
+              </sc-for>
+            </div>
+            <div style="padding: 10px; border-top: 1px solid #f1f2f4; display: flex; gap: 8px; align-items: flex-end">
+              <label style="flex: 1; min-width: 0"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Message to 🧭🤖 Project Manager Agent</span>
+                <textarea rows="2" value="{{ pmDraft }}" onChange="{{ pmOnDraft }}" placeholder="Write to the agent…" style="width: 100%; box-sizing: border-box; border: 1px solid #d1d5db; border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 14px; line-height: 1.5; color: #111827; resize: vertical"></textarea>
+              </label>
+              <button type="button" onClick="{{ pmSend }}" style="flex: none; min-height: 44px; padding: 0 16px; border-radius: 12px; border: none; background: #0e7490; font: inherit; font-size: 15px; font-weight: 600; color: #ffffff; cursor: pointer">Send</button>
+            </div>
+          </div>
+
+        </div>
+        <p style="margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: #6b7280">Suggestions only. Always confirm partner requirements in the full topic text of your call.</p>
+      </sc-if>
+
+      <sc-if value="{{ tabOpp }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 28px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+          <svg width="56" height="48" viewBox="0 0 56 48" aria-hidden="true" style="flex: none">
+            <g class="ck-bot">
+              <line x1="20" y1="4" x2="20" y2="9" stroke="#111827" stroke-width="2" stroke-linecap="round"></line>
+              <circle cx="20" cy="3.5" r="2.5" fill="#a855f7"></circle>
+              <rect x="7" y="9" width="26" height="20" rx="6" fill="#111827"></rect>
+              <circle cx="14" cy="18" r="2.2" fill="#ffffff"></circle>
+              <circle cx="26" cy="18" r="2.2" fill="#ffffff"></circle>
+              <path d="M14 23.5 Q20 26.5 26 23.5" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+              <rect x="11" y="30" width="18" height="14" rx="4" fill="#111827"></rect>
+            </g>
+            <circle class="pl-coin" cx="44" cy="14" r="8" fill="#fde68a"></circle>
+            <path d="M41 22 h6 M42 25 h4" stroke="#b45309" stroke-width="1.6" stroke-linecap="round"></path>
+            <path d="M44 9 v3 M40 14 h-2 M50 14 h-2" stroke="#b45309" stroke-width="1.4" stroke-linecap="round"></path>
+          </svg>
+          <div style="min-width: 0; flex: 1 1 300px">
+            <h2 style="margin: 0; font-size: 20px; font-weight: 600">Scientific Excellence Agent <span aria-hidden="true">🔬</span></h2>
+            <p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #4b5563">Partners feed the agent with projects and publications whose results you can build on. It proposes ideas with strong Excellence, and you can discuss them with it.</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; border: 1px solid #e5e7eb; border-radius: 18px; padding: 18px">
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
+            <div>
+              <p style="margin: 0; font-size: 15px; font-weight: 600">Technology Readiness Level: from initial to targeted</p>
+              <p style="margin: 4px 0 0; font-size: 13px; color: #4b5563">{{ trlSummary }}</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px">
+              <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #374151">Initial TRL
+                <select value="{{ trlStart }}" onChange="{{ onTrlStart }}" style="height: 40px; border: 1px solid #d1d5db; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 400; color: #111827; background: #ffffff">
+                  <option value="1">TRL 1</option><option value="2">TRL 2</option><option value="3">TRL 3</option><option value="4">TRL 4</option><option value="5">TRL 5</option><option value="6">TRL 6</option><option value="7">TRL 7</option><option value="8">TRL 8</option><option value="9">TRL 9</option>
+                </select>
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #374151">Targeted TRL
+                <select value="{{ trlTarget }}" onChange="{{ onTrlTarget }}" style="height: 40px; border: 1px solid #d1d5db; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 400; color: #111827; background: #ffffff">
+                  <option value="1">TRL 1</option><option value="2">TRL 2</option><option value="3">TRL 3</option><option value="4">TRL 4</option><option value="5">TRL 5</option><option value="6">TRL 6</option><option value="7">TRL 7</option><option value="8">TRL 8</option><option value="9">TRL 9</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div style="margin-top: 14px; display: flex; gap: 4px" role="img" aria-label="{{ trlSummary }}">
+            <sc-for list="{{ trlSteps }}" as="t" hint-placeholder-count="9">
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: stretch">
+                <div style="height: 14px; border-radius: 4px; background: {{ t.color }}"></div>
+                <span style="font-size: 11px; text-align: center; color: #4b5563; font-weight: {{ t.weight }}">{{ t.n }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #4b5563">
+            <span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #9ca3af; vertical-align: middle"></span> Already reached</span>
+            <span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #7c3aed; vertical-align: middle"></span> This project</span>
+            <span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #ede9fe; vertical-align: middle"></span> After the project</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; border: 1px solid #e5e7eb; border-radius: 18px; padding: 18px; display: flex; flex-wrap: wrap; gap: 20px">
+          <div style="flex: 1 1 320px; min-width: 0">
+            <p style="margin: 0; font-size: 15px; font-weight: 600">1. Projects whose results you can use</p>
+            <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px">
+              <sc-for list="{{ projects }}" as="pj" hint-placeholder-count="2">
+                <div style="display: flex; gap: 10px; align-items: flex-start; background: #f6f7f9; border-radius: 12px; padding: 10px 12px">
+                  <span aria-hidden="true">📁</span>
+                  <div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 14px; font-weight: 600">{{ pj.name }}</p><p style="margin: 2px 0 0; font-size: 13px; line-height: 1.45; color: #4b5563">{{ pj.result }}</p></div>
+                  <button type="button" onClick="{{ pj.remove }}" aria-label="Remove {{ pj.name }}" style="flex: none; min-height: 32px; padding: 0 8px; background: none; border: none; font: inherit; font-size: 13px; color: #b91c1c; cursor: pointer">Remove</button>
+                </div>
+              </sc-for>
+            </div>
+            <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px">
+              <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #374151">Project name
+                <input type="text" value="{{ newProjName }}" onChange="{{ onNewProjName }}" placeholder="e.g. a Horizon 2020 or national project" style="height: 40px; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 400; color: #111827">
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #374151">Results you can reuse
+                <input type="text" value="{{ newProjResult }}" onChange="{{ onNewProjResult }}" placeholder="e.g. dataset, algorithm, prototype, pilot site" style="height: 40px; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 400; color: #111827">
+              </label>
+              <button type="button" onClick="{{ addProject }}" style="align-self: flex-start; min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1.5px dashed #7c3aed; background: #faf5ff; font: inherit; font-size: 14px; font-weight: 600; color: #6d28d9; cursor: pointer">+ Add project</button>
+            </div>
+          </div>
+          <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: #111827">2. Publications (one per line, title or DOI)
+              <textarea rows="4" value="{{ pubs }}" onChange="{{ onPubs }}" placeholder="e.g. Deep learning for short-term load forecasting, 2024" style="border: 1px solid #d1d5db; border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 14px; font-weight: 400; line-height: 1.5; color: #111827; resize: vertical"></textarea>
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: #111827">3. Team expertise
+              <textarea rows="2" value="{{ extra }}" onChange="{{ onExtra }}" placeholder="e.g. machine learning, smart grids, life-cycle assessment" style="border: 1px solid #d1d5db; border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 14px; font-weight: 400; line-height: 1.5; color: #111827; resize: vertical"></textarea>
+            </label>
+            <p style="margin: 0; font-size: 13px; color: #4b5563">Ideas are tailored to: <strong style="color: #111827">{{ targetTitle }}</strong></p>
+            <button type="button" onClick="{{ genIdeas }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 12px; border: none; background: #6d28d9; font: inherit; font-size: 15px; font-weight: 600; color: #ffffff; cursor: pointer">💡 Generate ideas</button>
+          </div>
+        </div>
+
+        <div aria-live="polite">
+          <sc-if value="{{ ideasThinking }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 16px 0 0; font-size: 15px; color: #6d28d9">🔬 The agent is thinking…</p>
+          </sc-if>
+          <sc-if value="{{ ideaNote }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 16px 0 0; font-size: 13px; line-height: 1.5; color: #92400e; background: #fffbeb; border-radius: 10px; padding: 8px 12px">{{ ideaNote }}</p>
+          </sc-if>
+        </div>
+        <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px">
+          <sc-for list="{{ ideas }}" as="idea" hint-placeholder-count="3">
+            <div style="flex: 1 1 300px; border: 1px solid #e9d5ff; background: #ffffff; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+              <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6d28d9">Idea {{ idea.num }}</p>
+              <p style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.3">{{ idea.title }}</p>
+              <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #374151">{{ idea.summary }}</p>
+              <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #374151"><strong>Builds on:</strong> {{ idea.buildsOn }}</p>
+              <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #374151"><strong>Beyond the state of the art:</strong> {{ idea.beyond }}</p>
+              <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #374151"><strong>Why it’s excellent:</strong> {{ idea.excellence }}</p>
+              <div>
+                <p style="margin: 0; font-size: 13px; font-weight: 700">Possible publications</p>
+                <ul style="margin: 4px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.5; color: #374151"><sc-for list="{{ idea.pubList }}" as="pb" hint-placeholder-count="2"><li>{{ pb.t }}</li></sc-for></ul>
+              </div>
+              <button type="button" onClick="{{ idea.discuss }}" style="margin-top: auto; align-self: flex-start; min-height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #6d28d9; background: #faf5ff; font: inherit; font-size: 14px; font-weight: 600; color: #6d28d9; cursor: pointer">💬 Discuss this idea</button>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="margin-top: 24px; border: 1px solid #e5e7eb; border-radius: 18px; padding: 18px">
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
+            <div style="max-width: 640px">
+              <h3 style="margin: 0; font-size: 18px; font-weight: 600">The five key questions</h3>
+              <p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #4b5563">Optional for partners. Write your own answer, ask the Scientific Excellence Agent to answer, or both. Your answers also feed the agent.</p>
+            </div>
+            <button type="button" onClick="{{ kqAskAll }}" style="min-height: 42px; padding: 0 16px; border-radius: 12px; border: none; background: #6d28d9; font: inherit; font-size: 14px; font-weight: 600; color: #ffffff; cursor: pointer">⚛️🤖 Agent, answer all</button>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 14px">
+            <sc-for list="{{ kqs }}" as="q" hint-placeholder-count="5">
+              <div style="border-radius: 14px; padding: 14px; background: #fafafa; border: 1px solid #f1f2f4">
+                <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px">
+                  <span style="font-size: 16px; font-weight: 700">{{ q.num }}. {{ q.q }}</span>
+                  <sc-if value="{{ q.killer }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: #fee2e2; color: #b91c1c">Killer question</span></sc-if>
+                </div>
+                <p style="margin: 2px 0 0; font-size: 13px; color: #4b5563">{{ q.hint }}</p>
+                <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 12px">
+                  <label style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #374151">Partners’ answer (optional)
+                    <textarea rows="3" value="{{ q.value }}" onChange="{{ q.onChange }}" placeholder="Write your answer…" style="border: 1px solid #d1d5db; border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 14px; font-weight: 400; line-height: 1.5; color: #111827; background: #ffffff; resize: vertical"></textarea>
+                  </label>
+                  <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px">
+                    <span style="font-size: 13px; font-weight: 600; color: #6d28d9">⚛️🤖 Agent’s answer</span>
+                    <sc-if value="{{ q.busy }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #6d28d9">Thinking…</p></sc-if>
+                    <sc-if value="{{ q.hasAns }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #1f2937; background: #faf5ff; border: 1px solid #ede9fe; border-radius: 10px; padding: 9px 12px; white-space: pre-wrap">{{ q.ans }}</p></sc-if>
+                    <button type="button" onClick="{{ q.ask }}" style="align-self: flex-start; min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #6d28d9; background: #ffffff; font: inherit; font-size: 13px; font-weight: 600; color: #6d28d9; cursor: pointer">{{ q.askLabel }}</button>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ kqNote }}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: #92400e; background: #fffbeb; border-radius: 10px; padding: 8px 12px">{{ kqNote }}</p></sc-if>
+        </div>
+
+        <div id="sea-chat" style="margin-top: 20px; border: 1px solid #e5e7eb; border-radius: 18px; overflow: hidden">
+          <div style="padding: 14px 16px; background: #faf5ff; border-bottom: 1px solid #ede9fe">
+            <p style="margin: 0; font-size: 15px; font-weight: 600">💬 Discuss with the Scientific Excellence Agent</p>
+            <p style="margin: 2px 0 0; font-size: 13px; color: #4b5563">{{ chatContext }}</p>
+            <p style="margin: 6px 0 0; font-size: 12px; line-height: 1.45; color: #6d28d9; background: #ffffff; border: 1px solid #ede9fe; border-radius: 8px; padding: 5px 8px">🧠 {{ seaKnows }}</p>
+          </div>
+          <div style="padding: 16px; display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto" aria-live="polite">
+            <sc-if value="{{ chatEmpty }}" hint-placeholder-val="{{ true }}">
+              <p style="margin: 0; font-size: 14px; color: #6b7280">Ask anything, for example: “How can we make the objectives more ambitious?” or “Which methodology would convince evaluators?”</p>
+            </sc-if>
+            <sc-for list="{{ chat }}" as="m" hint-placeholder-count="2">
+              <sc-if value="{{ m.isUser }}" hint-placeholder-val="{{ true }}"><div style="align-self: flex-end; max-width: 80%; background: #0b62e8; color: #ffffff; border-radius: 14px 14px 4px 14px; padding: 10px 12px; font-size: 14px; line-height: 1.5; white-space: pre-wrap">{{ m.text }}</div></sc-if>
+              <sc-if value="{{ m.isAgent }}" hint-placeholder-val="{{ false }}"><div style="align-self: flex-start; max-width: 85%; background: #f3f4f6; color: #111827; border-radius: 14px 14px 14px 4px; padding: 10px 12px; font-size: 14px; line-height: 1.5; white-space: pre-wrap"><span aria-hidden="true">🔬 </span>{{ m.text }}</div></sc-if>
+            </sc-for>
+          </div>
+          <div style="padding: 12px; border-top: 1px solid #f1f2f4; display: flex; gap: 8px; align-items: flex-end">
+            <label style="flex: 1; min-width: 0"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Message to the agent</span>
+              <textarea rows="2" value="{{ chatDraft }}" onChange="{{ onChatDraft }}" placeholder="Write your question or idea… the agent always knows what you fed it" style="width: 100%; box-sizing: border-box; border: 1px solid #d1d5db; border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 14px; line-height: 1.5; color: #111827; resize: vertical"></textarea>
+            </label>
+            <button type="button" onClick="{{ sendChat }}" style="flex: none; min-height: 46px; padding: 0 18px; border-radius: 12px; border: none; background: #6d28d9; font: inherit; font-size: 15px; font-weight: 600; color: #ffffff; cursor: pointer">Send</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ tabImpact }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 28px; border: 1.5px dashed #86efac; border-radius: 18px; padding: 28px; background: #f0fdf4; text-align: center">
+          <p style="margin: 0; font-size: 40px" aria-hidden="true">🌍</p>
+          <h2 style="margin: 8px 0 0; font-size: 22px; font-weight: 600; color: #14532d">Impact</h2>
+          <p style="margin: 8px auto 0; font-size: 15px; line-height: 1.6; color: #166534; max-width: 520px">This section is coming soon. It will help you show the expected outcomes and wider impacts of your project.</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{ tabPlanning }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+          <div>
+            <h2 style="margin: 0; font-size: 20px; font-weight: 600">Project plan</h2>
+            <p style="margin: 6px 0 0; font-size: 14px; color: #4b5563">Set your work packages, who leads them and when they run. The timeline updates as you type.</p>
+          </div>
+          <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: #374151">Duration
+            <select value="{{ duration }}" onChange="{{ onDuration }}" style="height: 40px; border: 1px solid #d1d5db; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 400; color: #111827; background: #ffffff">
+              <option value="24">24 months</option>
+              <option value="36">36 months</option>
+              <option value="48">48 months</option>
+            </select>
+          </label>
+        </div>
+
+        <div style="margin-top: 16px; border: 1px solid #e5e7eb; border-radius: 16px; padding: 16px; overflow-x: auto">
+          <div style="min-width: 560px">
+            <div style="display: flex; align-items: center; gap: 12px; font-size: 12px; color: #6b7280">
+              <span style="flex: none; width: 190px">Work package</span>
+              <div style="flex: 1; display: flex; justify-content: space-between"><sc-for list="{{ monthTicks }}" as="m" hint-placeholder-count="5"><span>M{{ m.label }}</span></sc-for></div>
+            </div>
+            <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 8px">
+              <sc-for list="{{ gantt }}" as="g" hint-placeholder-count="4">
+                <div style="display: flex; align-items: center; gap: 12px">
+                  <span style="flex: none; width: 190px; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ g.code }} · {{ g.name }}</span>
+                  <div style="flex: 1; height: 26px; border-radius: 8px; background: #f3f4f6; position: relative">
+                    <div style="position: absolute; top: 0; bottom: 0; left: {{ g.left }}%; width: {{ g.width }}%; border-radius: 8px; background: {{ g.color }}; display: flex; align-items: center; padding: 0 8px; box-sizing: border-box; overflow: hidden">
+                      <span style="font-size: 12px; font-weight: 600; color: #ffffff; white-space: nowrap">M{{ g.start }}–M{{ g.end }} · {{ g.leadName }}</span>
+                    </div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 12px">
+          <sc-for list="{{ wps }}" as="w" hint-placeholder-count="4">
+            <div style="border: 1px solid #e5e7eb; border-radius: 14px; padding: 14px">
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
+                <span style="flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 40px; border-radius: 10px; background: {{ w.color }}; color: #ffffff; font-size: 14px; font-weight: 700">{{ w.code }}</span>
+                <label style="flex: 3 1 220px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #374151">Work package name
+                  <input type="text" value="{{ w.name }}" onChange="{{ w.onName }}" style="height: 40px; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 400; color: #111827">
+                </label>
+                <label style="flex: 1 1 90px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #374151">Start month
+                  <input type="number" min="1" max="{{ duration }}" value="{{ w.start }}" onChange="{{ w.onStart }}" style="height: 40px; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 400; color: #111827">
+                </label>
+                <label style="flex: 1 1 90px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #374151">End month
+                  <input type="number" min="1" max="{{ duration }}" value="{{ w.end }}" onChange="{{ w.onEnd }}" style="height: 40px; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 400; color: #111827">
+                </label>
+                <button type="button" onClick="{{ w.remove }}" aria-label="Remove {{ w.code }}" style="min-height: 40px; padding: 0 10px; background: none; border: none; font: inherit; font-size: 14px; color: #b91c1c; cursor: pointer">Remove</button>
+              </div>
+              <div style="margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+                <span style="font-size: 13px; font-weight: 600; color: #374151; margin-right: 4px">Lead</span>
+                <sc-for list="{{ w.leads }}" as="l" hint-placeholder-count="3">
+                  <sc-if value="{{ l.on }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ l.pick }}" style="min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #0b62e8; background: #eff6ff; font: inherit; font-size: 13px; font-weight: 600; color: #0b56cc; cursor: pointer">{{ l.name }}</button></sc-if>
+                  <sc-if value="{{ l.off }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ l.pick }}" style="min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #e5e7eb; background: #ffffff; font: inherit; font-size: 13px; color: #374151; cursor: pointer">{{ l.name }}</button></sc-if>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <button type="button" onClick="{{ addWp }}" style="margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1.5px dashed #0b62e8; background: #f5f9ff; font: inherit; font-size: 15px; font-weight: 600; color: #0b56cc; cursor: pointer">+ Add work package</button>
+
+        <div style="margin-top: 20px; border-radius: 16px; padding: 16px; background: #f6f7f9">
+          <p style="margin: 0; font-size: 15px; font-weight: 600">Planner’s tips <span aria-hidden="true">🗺️</span></p>
+          <ul style="margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.6; color: #374151">
+            <sc-for list="{{ planTips }}" as="t" hint-placeholder-count="2"><li>{{ t.text }}</li></sc-for>
+          </ul>
+        </div>
+      </sc-if>
+      <sc-if value="{{ tabPreparation }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+          <div style="flex: 1 1 260px; border-radius: 16px; padding: 18px 20px; background: #0b1f4d; color: #ffffff">
+            <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #fcd34d">Submission deadline</p>
+            <label style="margin-top: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #c7d4f5">Date
+              <input type="date" value="{{ deadlineIso }}" onChange="{{ onDeadline }}" style="height: 40px; border: 1px solid #3b5bb5; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 15px; color: #111827; background: #ffffff; max-width: 220px">
+            </label>
+            <p style="margin: 12px 0 0; font-size: 30px; font-weight: 700">{{ daysLeftLabel }}</p>
+            <p style="margin: 4px 0 0; font-size: 13px; color: #c7d4f5">{{ deadlineNote }}</p>
+          </div>
+          <div style="flex: 2 1 360px; border: 1px solid #e5e7eb; border-radius: 16px; padding: 18px 20px">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+              <p style="margin: 0; font-size: 15px; font-weight: 600">Preparation progress</p>
+              <p style="margin: 0; font-size: 14px; color: #4b5563">{{ prepDone }} of {{ prepTotal }} done</p>
+            </div>
+            <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ prepPct }}" aria-label="Preparation progress" style="margin-top: 10px; height: 12px; border-radius: 999px; background: #f3f4f6; overflow: hidden">
+              <div style="height: 100%; width: {{ prepPct }}%; border-radius: 999px; background: #16a34a"></div>
+            </div>
+            <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: #374151">{{ prepHint }}</p>
+          </div>
+        </div>
+
+        <h2 style="margin: 28px 0 0; font-size: 20px; font-weight: 600">Countdown plan</h2>
+        <p style="margin: 6px 0 0; font-size: 14px; color: #4b5563">Working back from your deadline. Tick each step when it’s done.</p>
+        <ol style="margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{ steps }}" as="st" hint-placeholder-count="5">
+            <li style="border: 1px solid #e5e7eb; border-radius: 14px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start">
+              <input type="checkbox" checked="{{ st.done }}" onChange="{{ st.toggle }}" aria-label="Done: {{ st.title }}" style="flex: none; margin-top: 3px; width: 20px; height: 20px; accent-color: #16a34a">
+              <div style="flex: 1; min-width: 0">
+                <div style="display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline">
+                  <span style="font-size: 13px; font-weight: 700; color: #0b56cc">{{ st.when }}</span>
+                  <span style="font-size: 15px; font-weight: 600">{{ st.title }}</span>
+                  <sc-if value="{{ st.late }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #fee2e2; color: #991b1b">overdue</span></sc-if>
+                </div>
+                <p style="margin: 3px 0 0; font-size: 14px; line-height: 1.5; color: #4b5563">{{ st.detail }}</p>
+              </div>
+            </li>
+          </sc-for>
+        </ol>
+      </sc-if>
+      <sc-if value="{{ tabFin }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 28px; border: 1.5px dashed #c7d2fe; border-radius: 18px; padding: 28px; background: #f5f9ff; text-align: center">
+          <p style="margin: 0; font-size: 40px" aria-hidden="true">🧾</p>
+          <h2 style="margin: 8px 0 0; font-size: 22px; font-weight: 600">Financial Administration/Budget</h2>
+          <p style="margin: 8px auto 0; font-size: 15px; line-height: 1.6; color: #374151; max-width: 520px">This section is coming soon in the Capstone Project.</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{ tabFunding }}" hint-placeholder-val="{{ false }}">
+
+
+      <h2 style="margin: 28px 0 0; font-size: 20px; font-weight: 600">Funding rules</h2>
+      <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 12px">
+        <div style="flex: 1 1 240px; border-radius: 16px; padding: 18px; background: #eff6ff; border: 1px solid #d4e3fb">
+          <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #0b56cc">Funding rate</p>
+          <p style="margin: 6px 0 0; font-size: 26px; font-weight: 700; color: #111827">{{ fr.rateHeadline }}</p>
+          <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #374151">{{ fr.rateText }}</p>
+        </div>
+        <div style="flex: 1 1 240px; border-radius: 16px; padding: 18px; background: #fffbeb; border: 1px solid #fde68a">
+          <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #b45309">Indirect costs (overheads)</p>
+          <p style="margin: 6px 0 0; font-size: 26px; font-weight: 700; color: #111827">{{ fr.indirectHeadline }}</p>
+          <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #374151">{{ fr.indirectText }}</p>
+        </div>
+        <div style="flex: 1 1 240px; border-radius: 16px; padding: 18px; background: #f6f7f9; border: 1px solid #eceef1">
+          <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #374151">Eligible costs</p>
+          <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: #374151">Real, recorded, needed for the project and spent during it: personnel, travel, equipment, consumables, other goods and services, and subcontracting.</p>
+        </div>
+      </div>
+      <sc-if value="{{ fr.note }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: #92400e; background: #fffbeb; border-radius: 10px; padding: 8px 12px">{{ fr.note }}</p>
+      </sc-if>
+
+      <sc-if value="{{ planClosed }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 24px; border-radius: 16px; padding: 18px 20px; background: #f3f4f6; border: 1.5px solid #d1d5db">
+          <p style="margin: 0; font-size: 20px; font-weight: 700; color: #374151">🔒 Closed call</p>
+          <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #4b5563">You can’t budget for a closed call. Pick an open call above to plan your budget.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ planOpen }}" hint-placeholder-val="{{ true }}">
+        <h2 style="margin: 32px 0 0; font-size: 20px; font-weight: 600">Budget planner</h2>
+        <p style="margin: 6px 0 0; font-size: 14px; color: #4b5563">Amounts in euro for the whole project. Indirect costs and EU contribution are calculated for you.</p>
+        <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 12px">
+          <sc-for list="{{ budgetRows }}" as="b" hint-placeholder-count="3">
+            <div style="border: 1px solid #e5e7eb; border-radius: 14px; padding: 14px; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end">
+              <div style="flex: 1 1 180px; min-width: 0">
+                <p style="margin: 0; font-size: 16px; font-weight: 600">{{ b.label }}</p>
+                <p style="margin: 2px 0 0; font-size: 13px; color: #4b5563">{{ b.kind }} · funded at {{ b.rate }}%</p>
+              </div>
+              <label style="flex: 1 1 130px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #374151">Personnel €
+                <input type="number" min="0" step="1000" value="{{ b.personnel }}" onChange="{{ b.onPersonnel }}" style="height: 40px; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 400; color: #111827">
+              </label>
+              <label style="flex: 1 1 130px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #374151">Other direct €
+                <input type="number" min="0" step="1000" value="{{ b.other }}" onChange="{{ b.onOther }}" style="height: 40px; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 400; color: #111827">
+              </label>
+              <label style="flex: 1 1 130px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #374151">Subcontracting €
+                <input type="number" min="0" step="1000" value="{{ b.sub }}" onChange="{{ b.onSub }}" style="height: 40px; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 400; color: #111827">
+              </label>
+              <div style="flex: 1 1 220px; display: flex; gap: 16px; justify-content: flex-end; flex-wrap: wrap">
+                <div style="text-align: right"><p style="margin: 0; font-size: 12px; color: #6b7280">Indirect</p><p style="margin: 2px 0 0; font-size: 15px; font-weight: 600">{{ b.indirectFmt }}</p></div>
+                <div style="text-align: right"><p style="margin: 0; font-size: 12px; color: #6b7280">Total costs</p><p style="margin: 2px 0 0; font-size: 15px; font-weight: 600">{{ b.totalFmt }}</p></div>
+                <div style="text-align: right"><p style="margin: 0; font-size: 12px; color: #6b7280">EU contribution</p><p style="margin: 2px 0 0; font-size: 15px; font-weight: 700; color: #0b56cc">{{ b.euFmt }}</p></div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="margin-top: 16px; border-radius: 16px; padding: 18px 20px; background: #0b1f4d; color: #ffffff; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+          <div><p style="margin: 0; font-size: 13px; color: #c7d4f5">Total project costs</p><p style="margin: 4px 0 0; font-size: 24px; font-weight: 700">{{ totalCostsFmt }}</p></div>
+          <div><p style="margin: 0; font-size: 13px; color: #c7d4f5">Requested EU contribution</p><p style="margin: 4px 0 0; font-size: 24px; font-weight: 700; color: #fcd34d">{{ totalEuFmt }}</p></div>
+          <div><p style="margin: 0; font-size: 13px; color: #c7d4f5">Your own share</p><p style="margin: 4px 0 0; font-size: 24px; font-weight: 700">{{ ownShareFmt }}</p></div>
+        </div>
+        <div aria-live="polite">
+          <sc-if value="{{ budgetOk }}" hint-placeholder-val="{{ true }}">
+            <p style="margin: 10px 0 0; font-size: 14px; color: #166534; background: #f0fdf4; border-radius: 10px; padding: 8px 12px">✅ {{ budgetMsg }}</p>
+          </sc-if>
+          <sc-if value="{{ budgetOver }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 10px 0 0; font-size: 14px; color: #991b1b; background: #fef2f2; border-radius: 10px; padding: 8px 12px">⚠️ {{ budgetMsg }}</p>
+          </sc-if>
+        </div>
+      </sc-if>
+      <p style="margin: 20px 0 0; font-size: 13px; line-height: 1.5; color: #6b7280">Horizon Europe rates follow the general rules. Digital Europe and CEF figures here are examples; always use the rates in your call documents.</p>
+      </sc-if>
+    </div>
+  </main>
+</sc-if>
+<sc-if value="{{ isPager }}" hint-placeholder-val="{{ false }}">
+  <main style="flex: 1; padding: 40px 32px 64px">
+    <div style="max-width: 960px; margin: 0 auto">
+      <h1 style="margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; display: flex; align-items: center; gap: 14px"><span aria-hidden="true" style="font-size: 40px">📄</span> Pager-Proposal</h1>
+      <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #4b5563; max-width: 700px">A short concept of one to two pages that all partners can agree on before writing the full proposal.</p>
+      <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+        <label style="flex: 1 1 320px; max-width: 460px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; color: #374151">Your call
+          <select value="{{ target }}" onChange="{{ onTarget }}" style="height: 40px; border: 1px solid #d1d5db; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 400; color: #111827; background: #ffffff; max-width: 100%">
+            <optgroup label="General Horizon Europe rules">
+              <option value="gen-RIA">General rules · RIA</option>
+              <option value="gen-IA">General rules · IA</option>
+              <option value="gen-CSA">General rules · CSA</option>
+            </optgroup>
+            <optgroup label="A specific call">
+              <option value="c1">AI-driven grid flexibility (HORIZON · RIA)</option>
+              <option value="c2">Digital twins for circular manufacturing (HORIZON · IA)</option>
+              <option value="c3">Early detection of neurodegenerative disease (HORIZON · RIA)</option>
+              <option value="c4">Climate-resilient soil and water (HORIZON · IA)</option>
+              <option value="c5">Inclusive digital public services (HORIZON · CSA)</option>
+              <option value="c6">Crisis communication tools (HORIZON · RIA)</option>
+              <option value="c7">Edge AI testing facilities (DIGITAL)</option>
+              <option value="c8">Cross-border smart energy grid (CEF)</option>
+              <option value="c9">Smart grid demonstration (H2020 · closed)</option>
+            </optgroup>
+          </select>
+        </label>
+      </div>
+      <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px">
+        <span style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px; background: #faf5ff; border: 1px solid #ddd6fe; font-size: 14px; font-weight: 600; color: #5b21b6">⚛️🤖 Scientific Excellence Agent <span style="font-weight: 400; color: #6d28d9">writes the science and impact</span></span>
+        <span style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px; background: #ecfeff; border: 1px solid #a5f3fc; font-size: 14px; font-weight: 600; color: #155e75">🧭🤖 Project Manager Agent <span style="font-weight: 400; color: #0e7490">writes the work plan, consortium and budget</span></span>
+      </div>
+      <div style="margin-top: 12px; border-radius: 16px; padding: 14px 16px; background: #f6f7f9; font-size: 13px; line-height: 1.55; color: #374151">
+        <strong>Uses everything you prepared:</strong> {{ docInputs }}
+      </div>
+      <button type="button" onClick="{{ pagerGen }}" style="margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 14px; border: none; background: #0b62e8; font: inherit; font-size: 16px; font-weight: 700; color: #ffffff; cursor: pointer; text-align: left">✨ Generate Pager-Proposal for “{{ callName }}”</button>
+      <div aria-live="polite">
+        <sc-if value="{{ pagerBusy }}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 0; font-size: 15px; color: #0b62e8">⚛️🤖 and 🧭🤖 are writing your draft together…</p></sc-if>
+        <sc-if value="{{ pagerNote }}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: #92400e; background: #fffbeb; border-radius: 10px; padding: 8px 12px">{{ pagerNote }}</p></sc-if>
+        <sc-if value="{{ pagerStale }}" hint-placeholder-val="{{ false }}"><p style="margin: 10px 0 0; font-size: 13px; color: #b45309">This draft was made for another call. Generate again for the selected one.</p></sc-if>
+      </div>
+      <sc-if value="{{ pagerHas }}" hint-placeholder-val="{{ false }}">
+        <article style="margin-top: 20px; border: 1px solid #e5e7eb; border-radius: 18px; padding: 28px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.04)">
+          <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0b62e8">Pager-Proposal · draft</p>
+          <h2 style="margin: 6px 0 0; font-size: 24px; font-weight: 700; line-height: 1.3">{{ pagerTitle }}</h2>
+          <p style="margin: 4px 0 0; font-size: 13px; color: #6b7280">For: {{ pagerFor }}</p>
+          <sc-for list="{{ pagerSections }}" as="sec" hint-placeholder-count="4">
+            <section style="margin-top: 20px">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+                <h3 style="margin: 0; font-size: 17px; font-weight: 700; color: #111827">{{ sec.heading }}</h3>
+                <sc-if value="{{ sec.bySea }}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #ede9fe; color: #5b21b6">⚛️🤖 Scientific Excellence Agent</span></sc-if>
+                <sc-if value="{{ sec.byPm }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #cffafe; color: #155e75">🧭🤖 Project Manager Agent</span></sc-if>
+              </div>
+              <sc-for list="{{ sec.paras }}" as="pa" hint-placeholder-count="2"><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.65; color: #1f2937; white-space: pre-wrap">{{ pa.t }}</p></sc-for>
+            </section>
+          </sc-for>
+        </article>
+      </sc-if>
+    </div>
+  </main>
+</sc-if>
+<sc-if value="{{ isFour }}" hint-placeholder-val="{{ false }}">
+  <main style="flex: 1; padding: 40px 32px 64px">
+    <div style="max-width: 960px; margin: 0 auto">
+      <h1 style="margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; display: flex; align-items: center; gap: 14px"><span aria-hidden="true" style="font-size: 40px">📑</span> Four Page Proposal</h1>
+      <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #4b5563; max-width: 700px">A four-page draft that covers the three evaluation criteria: Excellence, Impact, and Quality and efficiency of the implementation.</p>
+      <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+        <label style="flex: 1 1 320px; max-width: 460px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; color: #374151">Your call
+          <select value="{{ target }}" onChange="{{ onTarget }}" style="height: 40px; border: 1px solid #d1d5db; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 400; color: #111827; background: #ffffff; max-width: 100%">
+            <optgroup label="General Horizon Europe rules">
+              <option value="gen-RIA">General rules · RIA</option>
+              <option value="gen-IA">General rules · IA</option>
+              <option value="gen-CSA">General rules · CSA</option>
+            </optgroup>
+            <optgroup label="A specific call">
+              <option value="c1">AI-driven grid flexibility (HORIZON · RIA)</option>
+              <option value="c2">Digital twins for circular manufacturing (HORIZON · IA)</option>
+              <option value="c3">Early detection of neurodegenerative disease (HORIZON · RIA)</option>
+              <option value="c4">Climate-resilient soil and water (HORIZON · IA)</option>
+              <option value="c5">Inclusive digital public services (HORIZON · CSA)</option>
+              <option value="c6">Crisis communication tools (HORIZON · RIA)</option>
+              <option value="c7">Edge AI testing facilities (DIGITAL)</option>
+              <option value="c8">Cross-border smart energy grid (CEF)</option>
+              <option value="c9">Smart grid demonstration (H2020 · closed)</option>
+            </optgroup>
+          </select>
+        </label>
+      </div>
+      <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px">
+        <span style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px; background: #faf5ff; border: 1px solid #ddd6fe; font-size: 14px; font-weight: 600; color: #5b21b6">⚛️🤖 Scientific Excellence Agent <span style="font-weight: 400; color: #6d28d9">writes the science and impact</span></span>
+        <span style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px; background: #ecfeff; border: 1px solid #a5f3fc; font-size: 14px; font-weight: 600; color: #155e75">🧭🤖 Project Manager Agent <span style="font-weight: 400; color: #0e7490">writes the work plan, consortium and budget</span></span>
+      </div>
+      <div style="margin-top: 12px; border-radius: 16px; padding: 14px 16px; background: #f6f7f9; font-size: 13px; line-height: 1.55; color: #374151">
+        <strong>Uses everything you prepared:</strong> {{ docInputs }}
+      </div>
+      <button type="button" onClick="{{ fourGen }}" style="margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 14px; border: none; background: #6d28d9; font: inherit; font-size: 16px; font-weight: 700; color: #ffffff; cursor: pointer; text-align: left">✨ Generate Four Page Proposal for “{{ callName }}”</button>
+      <div aria-live="polite">
+        <sc-if value="{{ fourBusy }}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 0; font-size: 15px; color: #6d28d9">⚛️🤖 and 🧭🤖 are writing your draft together…</p></sc-if>
+        <sc-if value="{{ fourNote }}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: #92400e; background: #fffbeb; border-radius: 10px; padding: 8px 12px">{{ fourNote }}</p></sc-if>
+        <sc-if value="{{ fourStale }}" hint-placeholder-val="{{ false }}"><p style="margin: 10px 0 0; font-size: 13px; color: #b45309">This draft was made for another call. Generate again for the selected one.</p></sc-if>
+      </div>
+      <sc-if value="{{ fourHas }}" hint-placeholder-val="{{ false }}">
+        <article style="margin-top: 20px; border: 1px solid #e5e7eb; border-radius: 18px; padding: 28px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.04)">
+          <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6d28d9">Four Page Proposal · draft</p>
+          <h2 style="margin: 6px 0 0; font-size: 24px; font-weight: 700; line-height: 1.3">{{ fourTitle }}</h2>
+          <p style="margin: 4px 0 0; font-size: 13px; color: #6b7280">For: {{ fourFor }}</p>
+          <sc-for list="{{ fourSections }}" as="sec" hint-placeholder-count="4">
+            <section style="margin-top: 20px">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+                <h3 style="margin: 0; font-size: 17px; font-weight: 700; color: #111827">{{ sec.heading }}</h3>
+                <sc-if value="{{ sec.bySea }}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #ede9fe; color: #5b21b6">⚛️🤖 Scientific Excellence Agent</span></sc-if>
+                <sc-if value="{{ sec.byPm }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #cffafe; color: #155e75">🧭🤖 Project Manager Agent</span></sc-if>
+              </div>
+              <sc-for list="{{ sec.paras }}" as="pa" hint-placeholder-count="2"><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.65; color: #1f2937; white-space: pre-wrap">{{ pa.t }}</p></sc-for>
+            </section>
+          </sc-for>
+        </article>
+      </sc-if>
+    </div>
+  </main>
+</sc-if>
+
+
+</div>
+</template>
+<div id="dc-root"></div>
+<script>
+// Small renderer for the page's template (loops, conditions and {{ holes }})
+class DCLogic { constructor(){ this.state = {}; } setState(p){ Object.assign(this.state, p); render(); } }
+
+class Component extends DCLogic {
+  renderVals() {
+    var self = this;
+    var s = this.state || {};
+    var STD = { minPartners: 3, minCountries: 3, minMS: 1, msOnly: false, allowOther: true, gep: true, fundingNote: true };
+    function R(base, extra) { return Object.assign({}, base, extra); }
+    var STD_TEXT = 'Standard Horizon Europe consortium: 3 independent organisations from 3 different EU or associated countries, at least 1 in an EU Member State.';
+    var GEP_TEXT = 'Universities, research organisations and public bodies from EU or associated countries need a Gender Equality Plan.';
+    var CALLS = [
+      { id: 'c1', score: 92, prog: 'HORIZON', type: 'RIA', cluster: '5', clusterName: 'Climate, Energy & Mobility', title: 'AI-driven grid flexibility for renewable-heavy regions', why: 'Strong fit with your AI and energy focus; asks for pilots in at least two regions.', deadline: '15 Apr 2027', budget: '€6–8M', tags: 'ai energy grid renewable flexibility',
+        rules: R(STD, { text: [STD_TEXT, GEP_TEXT, 'Pilots in at least two regions (described in your proposal, not checked here).'] }) },
+      { id: 'c2', score: 87, prog: 'HORIZON', type: 'IA', cluster: '4', clusterName: 'Digital, Industry & Space', title: 'Digital twins for circular manufacturing', why: 'Matches your industry partners; expects demonstration at higher technology readiness.', deadline: '22 Feb 2027', budget: '€10–12M', tags: 'digital twin manufacturing circular industry ai',
+        rules: R(STD, { require: [{ types: ['SME', 'COMP'], label: 'an industrial partner (SME or company)' }], text: [STD_TEXT, 'At least one industrial partner (SME or company).', GEP_TEXT] }) },
+      { id: 'c3', score: 81, prog: 'HORIZON', type: 'RIA', cluster: '1', clusterName: 'Health', title: 'Early detection of neurodegenerative disease with multimodal data', why: 'Fits your data science work; clinical partners are required in the consortium.', deadline: '11 Apr 2027', budget: '€7M', tags: 'health ai data medicine detection',
+        rules: R(STD, { require: [{ types: ['PUB'], label: 'a clinical partner (public body such as a hospital)' }], text: [STD_TEXT, 'At least one clinical partner, such as a public hospital.', GEP_TEXT] }) },
+      { id: 'c4', score: 76, prog: 'HORIZON', type: 'IA', cluster: '6', clusterName: 'Food, Bioeconomy & Environment', title: 'Climate-resilient soil and water management', why: 'Partial fit; strengthen the field-testing part of your idea to score higher.', deadline: '17 Feb 2027', budget: '€5–6M', tags: 'soil water agriculture climate environment',
+        rules: R(STD, { minPartners: 4, text: ['At least 4 independent organisations (stricter than the standard 3), from 3 different EU or associated countries, at least 1 in an EU Member State.', GEP_TEXT] }) },
+      { id: 'c5', score: 68, prog: 'HORIZON', type: 'CSA', cluster: '2', clusterName: 'Culture, Creativity & Inclusive Society', title: 'Networks for inclusive digital public services', why: 'Coordination action; works if your project centres on uptake and networking rather than research.', deadline: '12 Mar 2027', budget: '€2M', tags: 'digital public services inclusion society network coordination',
+        rules: R(STD, { minPartners: 1, minCountries: 1, minMS: 0, text: ['One organisation from an EU or associated country is enough.', GEP_TEXT] }) },
+      { id: 'c6', score: 64, prog: 'HORIZON', type: 'RIA', cluster: '3', clusterName: 'Civil Security for Society', title: 'Next-generation tools for crisis communication', why: 'Lower match; relevant only if you add an emergency-response use case.', deadline: '20 Nov 2027', budget: '€4M', tags: 'security crisis communication emergency ai',
+        rules: R(STD, { msOnly: true, allowOther: false, text: ['Security-sensitive topic: only organisations from EU Member States can take part.', '3 organisations from 3 different EU Member States.', GEP_TEXT] }) },
+      { id: 'c7', score: 79, prog: 'DIGITAL', type: 'Simple Grant', cluster: '', clusterName: '', title: 'Testing and experimentation facilities for edge AI', why: 'Good fit for deploying your AI work; focuses on uptake rather than research.', deadline: '24 Mar 2027', budget: '€8M', tags: 'ai edge digital testing deployment',
+        rules: { minPartners: 1, minCountries: 1, minMS: 0, msOnly: false, allowOther: false, gep: false, fundingNote: false, text: ['Digital Europe rules: only organisations from EU Member States and countries associated to Digital Europe.', 'No Gender Equality Plan needed (that’s a Horizon Europe rule).'] } },
+      { id: 'c8', score: 71, prog: 'CEF', type: 'Works', cluster: '', clusterName: '', title: 'Cross-border smart energy grid infrastructure', why: 'Infrastructure funding; relevant if your idea includes building real grid links.', deadline: '10 Jun 2027', budget: '€15M', tags: 'energy grid infrastructure cross-border',
+        rules: { minPartners: 2, minCountries: 2, minMS: 2, msOnly: true, allowOther: false, gep: false, fundingNote: false, text: ['Cross-border project: partners from at least 2 different EU Member States.', 'Each Member State concerned must agree to the proposal (not checked here).'] } },
+      { id: 'c9', score: 66, prog: 'H2020', type: 'IA', cluster: '', clusterName: '', title: 'Smart grid demonstration projects (past programme)', why: 'Closed call from the previous programme; useful to study funded projects and results.', deadline: 'Closed (2020)', budget: '€10M', tags: 'energy grid demonstration smart past projects',
+        rules: { closed: true, text: ['This Horizon 2020 call closed in 2020.'] } }
+    ];
+    var GENERAL = {
+      'gen-RIA': { title: 'General Horizon Europe rules', meta: 'Research & Innovation Action (RIA)', rules: R(STD, { text: [STD_TEXT, GEP_TEXT] }) },
+      'gen-IA': { title: 'General Horizon Europe rules', meta: 'Innovation Action (IA)', rules: R(STD, { text: [STD_TEXT, GEP_TEXT] }) },
+      'gen-CSA': { title: 'General Horizon Europe rules', meta: 'Coordination & Support Action (CSA)', rules: R(STD, { minPartners: 1, minCountries: 1, minMS: 0, text: ['One organisation from an EU or associated country is enough.', GEP_TEXT] }) }
+    };
+    var FULL = { RIA: 'Research & Innovation', IA: 'Innovation Action', CSA: 'Coordination & Support' };
+    var PROGS = [
+      { code: 'H2020', name: 'Horizon 2020 Framework Programme' },
+      { code: 'DIGITAL', name: 'Digital Europe Programme' },
+      { code: 'CEF', name: 'Connecting Europe Facility (CEF)' }
+    ];
+    var GEP_TYPES = { HE: 1, RES: 1, PUB: 1 };
+
+    var screen = s.screen || 'search';
+    var partners = s.partners || [
+      { id: 1, country: 'Germany', status: 'MS', type: 'HE', gep: true },
+      { id: 2, country: 'Spain', status: 'MS', type: 'SME', gep: false },
+      { id: 3, country: 'Norway', status: 'AC', type: 'RES', gep: true }
+    ];
+    var nextId = s.nextId || 4;
+    var target = s.target || 'gen-RIA';
+
+    function plabel(p) { var i = partners.indexOf(p); var c = (p.country || '').trim(); return 'Partner ' + (i + 1) + (c ? ' (' + c + ')' : ''); }
+    function names(list) { return list.map(plabel).join(', '); }
+    function evaluate(rules) {
+      var checks = [];
+      function add(st, title, detail) { checks.push({ title: title, detail: detail, pass: st === 'pass', fail: st === 'fail', warn: st === 'warn' }); }
+      if (rules.closed) return { checks: [], ok: false, closed: true, issue: '' };
+      var elig = partners.filter(function (p) { return p.status === 'MS' || (!rules.msOnly && p.status === 'AC'); });
+      var ms = partners.filter(function (p) { return p.status === 'MS'; }).length;
+      var cs = {}; elig.forEach(function (p) { var c = (p.country || '').trim().toLowerCase(); if (c) cs[c] = 1; });
+      var distinct = Object.keys(cs).length;
+      var where = rules.msOnly ? 'EU Member State' : 'EU or associated';
+      var firstIssue = '';
+      if (elig.length >= rules.minPartners && distinct >= rules.minCountries && ms >= rules.minMS) {
+        add('pass', 'Consortium composition', elig.length + ' eligible ' + (elig.length === 1 ? 'organisation' : 'organisations') + ' from ' + distinct + ' different ' + where + (distinct === 1 ? ' country.' : ' countries.'));
+      } else {
+        var need = 'Needs at least ' + rules.minPartners + ' ' + (rules.minPartners === 1 ? 'organisation' : 'organisations') + (rules.minCountries > 1 ? ' from ' + rules.minCountries + ' different ' + where + ' countries' : ' from an ' + where + ' country') + (rules.minMS && !rules.msOnly ? ', at least ' + rules.minMS + ' in an EU Member State' : '') + '.';
+        add('fail', 'Consortium composition', need + ' You have ' + elig.length + ' eligible from ' + distinct + (distinct === 1 ? ' country.' : ' countries.'));
+        firstIssue = firstIssue || 'too few eligible partners';
+      }
+      var ac = partners.filter(function (p) { return p.status === 'AC'; });
+      if (rules.msOnly && ac.length) { add('fail', 'Only EU Member States', names(ac) + ' can’t take part in this call.'); firstIssue = firstIssue || 'associated-country partner'; }
+      var oth = partners.filter(function (p) { return p.status === 'OTHER'; });
+      if (!rules.allowOther && oth.length) { add('fail', 'Countries allowed', names(oth) + ' can’t take part in this call.'); firstIssue = firstIssue || 'partner from a non-eligible country'; }
+      (rules.require || []).forEach(function (rq) {
+        var has = partners.some(function (p) { return rq.types.indexOf(p.type) !== -1 && p.status !== 'OTHER'; });
+        if (has) add('pass', 'Required partner', 'You have ' + rq.label + '.');
+        else { add('fail', 'Required partner', 'This call needs ' + rq.label + '.'); firstIssue = firstIssue || 'missing ' + rq.label.split(' (')[0]; }
+      });
+      if (rules.gep) {
+        var miss = partners.filter(function (p) { return GEP_TYPES[p.type] && p.status !== 'OTHER' && !p.gep; });
+        if (miss.length) { add('fail', 'Gender Equality Plan', 'Needed for: ' + names(miss) + '.'); firstIssue = firstIssue || 'Gender Equality Plan missing'; }
+        else add('pass', 'Gender Equality Plan', 'Every university, research organisation and public body that needs one has it.');
+      }
+      if (rules.fundingNote && rules.allowOther && oth.length) add('warn', 'Funding for other countries', names(oth) + ' can join, but usually without EU funding unless the call allows it or the country is on the low- and middle-income list.');
+      var incomplete = partners.filter(function (p) { return !(p.country || '').trim(); });
+      if (incomplete.length) add('warn', 'Missing details', 'Fill in the country for every partner.');
+      var ok = checks.every(function (c) { return !c.fail; });
+      return { checks: checks, ok: ok, closed: false, issue: firstIssue };
+    }
+
+    // ---------- search screen
+    var query = s.query || '';
+    var extra = s.extra || '';
+    var cluster = s.cluster || 'all';
+    var types = s.types || { RIA: true, IA: true, CSA: true };
+    var saved = s.saved || {};
+    var progs = s.progs || {};
+    var onlyEligible = !!s.onlyEligible;
+    var anyProg = Object.keys(progs).some(function (k) { return progs[k]; });
+    var q = (query + ' ' + extra).trim().toLowerCase();
+    var list = CALLS.slice().sort(function (a, b) { return b.score - a.score; }).map(function (c) {
+      var ev = evaluate(c.rules);
+      var isSaved = !!saved[c.id];
+      return Object.assign({}, c, {
+        high: c.score >= 80, mid: c.score < 80, progCode: c.prog, hasCluster: !!c.cluster,
+        ok: ev.ok, notOk: !ev.ok && !ev.closed, closed: ev.closed, issue: ev.issue,
+        saved: isSaved, unsaved: !isSaved,
+        toggleSave: function () { var n = Object.assign({}, saved); n[c.id] = !isSaved; self.setState({ saved: n }); },
+        check: function () { self.setState({ target: c.id, screen: 'elig' }); }
+      });
+    }).filter(function (c) {
+      if (anyProg && !progs[c.prog]) return false;
+      if (FULL[c.type] && !types[c.type]) return false;
+      if (cluster !== 'all' && c.cluster !== cluster) return false;
+      if (onlyEligible && !c.ok) return false;
+      if (!q) return true;
+      var hay = (c.title + ' ' + c.tags + ' ' + c.clusterName).toLowerCase();
+      return q.split(/[\s,;]+/).some(function (w) { return w.length > 1 && hay.indexOf(w) !== -1; });
+    });
+    var countries = {}; partners.forEach(function (p) { var c = (p.country || '').trim(); if (c) countries[c] = 1; });
+    var cn = Object.keys(countries);
+
+    // ---------- eligibility screen
+    var call = CALLS.filter(function (c) { return c.id === target; })[0];
+    var tgt = call ? { title: call.title, meta: call.prog + ' · ' + call.type + ' · Deadline ' + call.deadline, rules: call.rules } : GENERAL[target];
+    var ev = evaluate(tgt.rules);
+    function set(l) { self.setState({ partners: l }); }
+    function upd(id, field, value) { set(partners.map(function (p) { if (p.id !== id) return p; var n = Object.assign({}, p); n[field] = value; return n; })); }
+    var rows = partners.map(function (p, i) {
+      return Object.assign({}, p, {
+        num: i + 1,
+        needsGep: !!GEP_TYPES[p.type] && p.status !== 'OTHER',
+        onName: function (e) { upd(p.id, 'name', e.target.value); },
+        onCountry: function (e) { upd(p.id, 'country', e.target.value); },
+        onStatus: function (e) { upd(p.id, 'status', e.target.value); },
+        onType: function (e) { upd(p.id, 'type', e.target.value); },
+        onGep: function (e) { upd(p.id, 'gep', e.target.checked); },
+        remove: function () { set(partners.filter(function (x) { return x.id !== p.id; })); }
+      });
+    });
+
+
+
+    // ---------- planning sub-tabs
+    var planTab = s.planTab || 'partners';
+    var duration = s.duration || 36;
+    var COLORS = ['#0b62e8', '#15803d', '#b45309', '#7e22ce', '#0e7490', '#be185d'];
+    var wpsState = s.wps || [
+      { id: 1, name: 'Project management', start: 1, end: 36, lead: 1 },
+      { id: 2, name: 'Research & design', start: 1, end: 18, lead: 3 },
+      { id: 3, name: 'Development & pilots', start: 12, end: 30, lead: 2 },
+      { id: 4, name: 'Dissemination, exploitation & communication', start: 1, end: 36, lead: 1 }
+    ];
+    var nextWp = s.nextWp || 5;
+    function setWps(l) { self.setState({ wps: l }); }
+    function updWp(id, f, v) { setWps(wpsState.map(function (w) { if (w.id !== id) return w; var n = Object.assign({}, w); n[f] = v; return n; })); }
+    function pname(id) { var p = partners.filter(function (x) { return x.id === id; })[0]; return p ? plabel(p) : 'no lead yet'; }
+    var wps = wpsState.map(function (w, i) {
+      var st = Math.min(Math.max(1, w.start || 1), duration), en = Math.min(Math.max(st, w.end || st), duration);
+      return { id: w.id, code: 'WP' + (i + 1), name: w.name, start: st, end: en, color: COLORS[i % COLORS.length],
+        leadName: pname(w.lead),
+        left: ((st - 1) / duration * 100).toFixed(2), width: ((en - st + 1) / duration * 100).toFixed(2),
+        onName: function (e) { updWp(w.id, 'name', e.target.value); },
+        onStart: function (e) { updWp(w.id, 'start', parseInt(e.target.value, 10) || 1); },
+        onEnd: function (e) { updWp(w.id, 'end', parseInt(e.target.value, 10) || 1); },
+        remove: function () { setWps(wpsState.filter(function (x) { return x.id !== w.id; })); },
+        leads: partners.map(function (p) { var on = w.lead === p.id; return { name: plabel(p), on: on, off: !on, pick: function () { updWp(w.id, 'lead', p.id); } }; }) };
+    });
+    var monthTicks = [1, Math.round(duration / 4), Math.round(duration / 2), Math.round(duration * 3 / 4), duration].map(function (m) { return { label: m }; });
+    var planTips = [];
+    var leadIds = {}; wps.forEach(function (w) { var src = wpsState.filter(function (x) { return x.id === w.id; })[0]; if (src && partners.some(function (p) { return p.id === src.lead; })) leadIds[src.lead] = 1; });
+    if (wps.some(function (w) { return w.leadName === 'no lead yet'; })) planTips.push({ text: 'Give every work package a lead partner.' });
+    var idle = partners.filter(function (p) { return !leadIds[p.id]; });
+    if (idle.length) planTips.push({ text: names(idle) + ' doesn’t lead a work package yet. Evaluators like to see every partner with a clear role.' });
+    var lowNames = wps.map(function (w) { return (w.name || '').toLowerCase(); }).join(' | ');
+    if (!/management|coordination/.test(lowNames)) planTips.push({ text: 'Most projects have a project management work package that runs for the whole project.' });
+    if (!/dissemination|exploitation|communication/.test(lowNames)) planTips.push({ text: 'Add a work package for dissemination, exploitation and communication; it supports your Impact section.' });
+    planTips.push({ text: 'Link each work package to your objectives. The work plan is scored under Implementation.' });
+
+    // ---------- preparation
+    var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    function fmt(d) { return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); }
+    function iso(d) { function z(n) { return (n < 10 ? '0' : '') + n; } return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); }
+    function fromCall(txt) { var m = /(\d{1,2}) ([A-Za-z]{3}) (\d{4})/.exec(txt || ''); if (!m) return ''; var mi = MON.indexOf(m[2]); if (mi < 0) return ''; return iso(new Date(+m[3], mi, +m[1])); }
+    var deadlineIso = (s.deadlineFor === target && s.deadlineIso !== undefined) ? s.deadlineIso : (call ? fromCall(call.deadline) : '');
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var dl = deadlineIso ? new Date(deadlineIso + 'T00:00:00') : null;
+    var daysLeft = dl ? Math.round((dl - today) / 86400000) : null;
+    var STEPS = [
+      { w: 12, title: 'Form your consortium', detail: 'Agree the idea, partners and roles, and check eligibility for your call.' },
+      { w: 10, title: 'Pager-proposal', detail: 'A 1–2 page concept that all partners agree on.' },
+      { w: 9, title: 'Register every partner', detail: 'Each organisation needs a Participant Identification Code (PIC) in the EU Funding & Tenders Portal.' },
+      { w: 8, title: 'Four-page proposal', detail: 'Draft the core of Excellence, Impact and Implementation.' },
+      { w: 6, title: 'Full proposal draft', detail: 'Complete the narrative part: work packages, deliverables, milestones and risks.' },
+      { w: 4, title: 'Budget and admin data', detail: 'Collect each partner’s costs and administrative details, then check the budget.' },
+      { w: 3, title: 'Ethics and security', detail: 'Complete the ethics self-assessment and any security questions.' },
+      { w: 2, title: 'Internal review', detail: 'Ask someone outside the writing team to score it like an evaluator.' },
+      { w: 1, title: 'Final checks', detail: 'Page limits, required annexes, Gender Equality Plans and letters of support.' },
+      { w: 0, title: 'Submit', detail: 'Submit early in the portal. You can still resubmit until the deadline; the last version counts.' }
+    ];
+    var stepsDone = s.stepsDone || {};
+    var steps = STEPS.map(function (x, i) {
+      var date = dl ? new Date(dl.getTime() - x.w * 7 * 86400000) : null;
+      var done = !!stepsDone[i];
+      return { title: x.title, detail: x.detail, done: done,
+        when: date ? (x.w === 0 ? 'Deadline · ' + fmt(date) : 'By ' + fmt(date)) : (x.w === 0 ? 'Deadline day' : x.w + ' weeks before'),
+        late: !!date && !done && date < today,
+        toggle: function (e) { var n = Object.assign({}, stepsDone); n[i] = e.target.checked; self.setState({ stepsDone: n }); } };
+    });
+    var doneCount = steps.filter(function (x) { return x.done; }).length;
+    var nextStep = steps.filter(function (x) { return !x.done; })[0];
+    // ---------- planning screen: funding rules
+    var NONPROFIT = { HE: 1, RES: 1, PUB: 1, NGO: 1 };
+    var KIND = { HE: 'University', RES: 'Research organisation', PUB: 'Public body', SME: 'SME', COMP: 'Large company', NGO: 'NGO' };
+    var HE_IND = { indirect: 25, indirectHeadline: '25%', indirectText: 'Flat rate on eligible direct costs. Not applied to subcontracting or financial support to third parties.' };
+    function fundingFor() {
+      var prog = call ? call.prog : 'HORIZON';
+      var t = call ? call.type : target.replace('gen-', '');
+      if (call && call.rules.closed) return { closed: true, rateHeadline: '—', rateText: 'Horizon 2020 used 100% for RIA/CSA and 70% (100% non-profit) for IA.', indirectHeadline: '25%', indirectText: 'Horizon 2020 also used a 25% flat rate.', note: '' };
+      if (prog === 'DIGITAL') return { rate: function () { return 50; }, rateHeadline: '50%', rateText: 'Example for a Digital Europe Simple Grant. Other Digital Europe action types use other rates, such as 100% for coordination and support actions.', indirect: 7, indirectHeadline: '7%', indirectText: 'Flat rate on eligible direct costs in this example, not on subcontracting.', note: 'Digital Europe has its own funding rules, different from Horizon Europe. Check the call document.' };
+      if (prog === 'CEF') return { rate: function () { return 50; }, rateHeadline: 'up to 50%', rateText: 'Example rate. CEF rates depend on the sector and the kind of project, and are set in each call.', indirect: 7, indirectHeadline: '7%', indirectText: 'Example flat rate; check what your CEF call allows.', note: 'CEF has its own funding rules, different from Horizon Europe. Check the call document.' };
+      if (t === 'IA') return Object.assign({ rate: function (p) { return NONPROFIT[p.type] ? 100 : 70; }, rateHeadline: '70% · 100%', rateText: '70% for companies and other for-profit organisations, 100% for non-profit ones such as universities and research organisations.', note: '' }, HE_IND);
+      return Object.assign({ rate: function () { return 100; }, rateHeadline: '100%', rateText: 'Of eligible costs, for every type of organisation.', note: '' }, HE_IND);
+    }
+    var fr = fundingFor();
+    var DEFAULT_COSTS = { 1: { personnel: 600000, other: 80000, sub: 0 }, 2: { personnel: 400000, other: 60000, sub: 50000 }, 3: { personnel: 500000, other: 70000, sub: 0 } };
+    var costs = s.costs || DEFAULT_COSTS;
+    function euro(n) { return '€' + Math.round(n).toLocaleString('en-US'); }
+    function setCost(id, field, v) { var n = Object.assign({}, costs); n[id] = Object.assign({ personnel: 0, other: 0, sub: 0 }, costs[id]); n[id][field] = Math.max(0, Number(v) || 0); self.setState({ costs: n }); }
+    var totCost = 0, totEu = 0;
+    var budgetRows = fr.closed ? [] : partners.map(function (p, i) {
+      var c = Object.assign({ personnel: 0, other: 0, sub: 0 }, costs[p.id]);
+      var direct = c.personnel + c.other + c.sub;
+      var indirect = (c.personnel + c.other) * fr.indirect / 100;
+      var total = direct + indirect;
+      var rate = fr.rate(p);
+      var eu = total * rate / 100;
+      totCost += total; totEu += eu;
+      return { label: plabel(p), kind: (KIND[p.type] || '') + (NONPROFIT[p.type] ? ' · non-profit' : ' · for-profit'), rate: rate,
+        personnel: c.personnel, other: c.other, sub: c.sub,
+        onPersonnel: function (e) { setCost(p.id, 'personnel', e.target.value); },
+        onOther: function (e) { setCost(p.id, 'other', e.target.value); },
+        onSub: function (e) { setCost(p.id, 'sub', e.target.value); },
+        indirectFmt: euro(indirect), totalFmt: euro(total), euFmt: euro(eu) };
+    });
+    var cap = 0;
+    if (call && call.budget) { var nums = call.budget.match(/[\d.]+/g); if (nums) cap = parseFloat(nums[nums.length - 1]) * 1000000; }
+    var over = cap > 0 && totEu > cap;
+    var budgetMsg = cap > 0 ? (over ? 'Your EU contribution (' + euro(totEu) + ') is above this call’s ' + call.budget + ' per project. Reduce costs or check the topic text.' : 'Your EU contribution fits this call’s ' + call.budget + ' per project.') : 'Pick a specific call to compare with its budget per project.';
+
+
+    // ---------- Scientific Excellence Agent
+    var projects = s.projects || [];
+    var nextProj = s.nextProj || 1;
+    var pubs = s.pubs || '';
+    var ideas = s.ideas || [];
+    var chat = s.chat || [];
+    var focus = s.focusIdea;
+    function getSample() {
+      if (!self._samplePromise) {
+        var cl = (typeof window !== 'undefined') ? window.claude : null;
+        self._samplePromise = (cl && cl.use) ? cl.use('sample').catch(function () { return null; }) : Promise.resolve(null);
+      }
+      return self._samplePromise;
+    }
+    function seaKnowledge() {
+      var pubList = pubs.trim() ? pubs.trim().split('\n').filter(function (x) { return x.trim(); }) : [];
+      return { call: (call && !call.rules.closed) ? call.title : 'no specific call yet', projects: projects.map(function (p) { return p.name; }), pubs: pubList.length, expertise: extra.trim(), trl: (s.trlStart || 3) + ' → ' + (s.trlTarget || 5) };
+    }
+    function knowsLine() {
+      var k = seaKnowledge();
+      return 'Always fed with: call (' + k.call + ') · ' + k.projects.length + (k.projects.length === 1 ? ' project' : ' projects') + ' · ' + k.pubs + (k.pubs === 1 ? ' publication' : ' publications') + ' · expertise' + (k.expertise ? ' (' + k.expertise + ')' : ' (none yet)') + ' · TRL ' + k.trl + ' · ' + KQ.filter(function (x) { return ((s.kq || {})[x.key] || '').trim(); }).length + '/5 key questions answered';
+    }
+    function previewReply(question, idea) {
+      var k = seaKnowledge();
+      return 'Preview mode: I can’t think live here yet, but I’m fed with everything you gave me.\n' +
+        '• Call: ' + k.call + '\n• Projects: ' + (k.projects.length ? k.projects.join(', ') : 'none yet') + '\n• Publications: ' + k.pubs + '\n• Expertise: ' + (k.expertise || 'none yet') + '\n• TRL: ' + k.trl +
+        (idea ? '\n• Idea: ' + idea.title : '') + '\nIn the live site I’ll use all of this to answer: “' + question + '”.';
+    }
+    function contextText() {
+      return kqText() + 'Call: ' + tgt.title + ' (' + tgt.meta + ').\n' +
+        'Call conditions: ' + (tgt.rules.text || []).join(' ') + '\n' +
+        'Team expertise: ' + (extra || 'not given') + '\n' +
+        'Technology Readiness Level: from TRL ' + (s.trlStart || 3) + ' to TRL ' + (s.trlTarget || 5) + '\n' +
+        'Projects whose results we can reuse: ' + (projects.length ? projects.map(function (p) { return p.name + ' (' + (p.result || 'no details') + ')'; }).join('; ') : 'none given') + '\n' +
+        'Publications: ' + (pubs.trim() ? pubs.trim().split('\n').join('; ') : 'none given');
+    }
+    function fallbackIdeas() {
+      var base = projects.length ? projects : [{ name: 'your earlier work', result: 'existing results' }];
+      var topic = call ? call.title : 'your call topic';
+      var exp = extra ? extra.split(',')[0].trim() : 'your core expertise';
+      return [
+        { title: 'Scaling ' + base[0].name + ' for ' + topic, summary: 'Take the results of ' + base[0].name + ' from proof of concept to a validated solution for ' + topic + '.', buildsOn: base[0].name + ': ' + base[0].result, beyond: 'Moves from single-case results to validation across several sites.', excellence: 'Clear, measurable objectives built on proven results.', publications: ['Validating ' + exp + ' at scale: results from multi-site pilots', 'Lessons learned from moving ' + base[0].name + ' results to practice'] },
+        { title: 'Combining ' + exp + ' with new data sources', summary: 'Merge ' + exp + ' with new data and methods to address a gap in ' + topic + '.', buildsOn: base.map(function (p) { return p.name; }).join(', '), beyond: 'Brings two fields together that are rarely combined.', excellence: 'Interdisciplinary method with a novel angle.', publications: ['A hybrid ' + exp + ' approach for ' + topic, 'Open dataset and benchmark for ' + topic] },
+        { title: 'Open, trustworthy toolkit for ' + topic, summary: 'Package the consortium’s methods as an open toolkit that others can reuse and test.', buildsOn: base[base.length - 1].name + ': ' + base[base.length - 1].result, beyond: 'Adds transparency, reproducibility and open-science practices.', excellence: 'Strong open science and reusability, valued by evaluators.', publications: ['An open toolkit for ' + topic + ': design and evaluation', 'Reproducibility in ' + exp + ': a community benchmark'] }
+      ];
+    }
+    function genIdeas() {
+      self.setState({ ideasThinking: true, ideaNote: '' });
+      getSample().then(function (sample) {
+        if (!sample) {
+          self.setState({ ideas: fallbackIdeas(), ideasThinking: false, ideaNote: 'Example ideas: the live agent isn’t connected in this preview, so these are built from your inputs with a template. In the live site, the Scientific Excellence Agent writes them.' });
+          return;
+        }
+        var prompt = 'You are the Scientific Excellence Agent helping a European consortium prepare a Horizon Europe-style proposal.\n' + contextText() +
+          '\n\nPropose 3 ambitious but credible project ideas that build on the listed projects and publications, fit the call and go clearly beyond the state of the art. ' +
+          'Return ONLY JSON, no other text: {"ideas":[{"title":"short title","summary":"2 sentences","buildsOn":"which projects, results or publications it reuses","beyond":"what goes beyond the state of the art","excellence":"why evaluators would score Excellence high","publications":["2 or 3 possible paper titles"]}]}';
+        return sample.json(prompt, { modelTier: 'default' }).then(function (res) {
+          var list = res && res.ideas ? res.ideas : [];
+          self.setState({ ideas: list.slice(0, 3), ideasThinking: false, ideaNote: list.length ? '' : 'The agent didn’t return ideas. Try again.' });
+        });
+      }).catch(function (err) {
+        self.setState({ ideasThinking: false, ideaNote: (err && err.code === 'rate_limited') ? 'The agent is busy. Please wait a moment and try again.' : 'The agent couldn’t answer this time. Please try again.' });
+      });
+    }
+    function sendChat() {
+      var text = (s.chatDraft || '').trim();
+      if (!text || s.chatBusy) return;
+      var history = chat.concat([{ role: 'user', text: text }]);
+      self.setState({ chat: history.concat([{ role: 'agent', text: '…' }]), chatDraft: '', chatBusy: true });
+      var idea = (focus !== undefined && ideas[focus]) ? ideas[focus] : null;
+      getSample().then(function (sample) {
+        if (!sample) {
+          self.setState({ chat: history.concat([{ role: 'agent', text: previewReply(text, idea) }]), chatBusy: false });
+          return;
+        }
+        var transcript = history.map(function (m) { return (m.role === 'user' ? 'Partner: ' : 'Agent: ') + m.text; }).join('\n');
+        var prompt = 'You are the Scientific Excellence Agent, an expert in Horizon Europe proposals and the Excellence criterion (objectives, ambition, state of the art, methodology, open science, interdisciplinarity, gender dimension). Be concrete, constructive and brief (max 150 words).\n' +
+          contextText() + (idea ? '\nIdea under discussion: ' + idea.title + ' — ' + idea.summary : '') + '\n\nConversation:\n' + transcript + '\nAgent:';
+        return sample(prompt, { cache: false, onText: function (p) { self.setState({ chat: history.concat([{ role: 'agent', text: p.text }]) }); } }).then(function (res) {
+          self.setState({ chat: history.concat([{ role: 'agent', text: res.text }]), chatBusy: false });
+        });
+      }).catch(function (err) {
+        self.setState({ chat: history.concat([{ role: 'agent', text: (err && err.text) ? err.text : 'Sorry, I couldn’t answer this time. Please try again.' }]), chatBusy: false });
+      });
+    }
+    // ---------- best partners: agents (TRL comes from Best Idea tab)
+    var trlStart = +(s.trlStart || 3);
+    var trlTarget = +(s.trlTarget || 5);
+    function role(title, org, expertise, skills) { return { role: title, org: org, why: expertise, skills: skills }; }
+    var BANDS = {
+      low: { name: 'Fundamental research', min: 3, max: 6, skill: 'Fundamental research',
+        text: 'The project ends at an early TRL, so strong scientific partners and complementary disciplines matter most. Industry mainly steers future use.',
+        coord: role('Coordinator and scientific lead', 'University or research organisation', 'leads the research vision and runs the project', ['Scientific leadership', 'Project management']),
+        essential: null,
+        extras: [role('Social sciences and ethics', 'University', 'covers societal, ethical and gender aspects', ['Responsible research', 'Gender dimension']), role('Early-adopter company', 'SME', 'gives an industry view on future use', ['Market insight', 'Exploitation']), role('Open science and communication', 'Research organisation or NGO', 'runs open science and outreach', ['Open science', 'Dissemination'])] },
+      mid: { name: 'Validation and demonstration', min: 4, max: 9, skill: 'Prototyping and validation',
+        text: 'The project takes results from the lab to a relevant environment, so you need technology developers, testers and real users.',
+        coord: role('Coordinator and technical lead', 'Research organisation', 'owns the technical architecture and runs the project', ['Project management', 'System architecture']),
+        essential: role('Validation and testing', 'University or research organisation', 'needed to prove performance at your targeted TRL', ['Test protocols', 'Performance metrics']),
+        extras: [role('Standards and regulation', 'Association or research organisation', 'checks regulatory fit and standards', ['Standardisation', 'Regulation']), role('Exploitation and business', 'SME or consultancy', 'builds business models and the exploitation plan', ['Business modelling', 'IP management']), role('Communication and dissemination', 'Communication SME or NGO', 'reaches target groups', ['Communication', 'Stakeholder events']), role('Second pilot site', 'Company or public body', 'shows replication in another country', ['Replication', 'Field testing'])] },
+      high: { name: 'Deployment and market', min: 5, max: 12, skill: 'Industrialisation and deployment',
+        text: 'The project ends close to market, so industry and real operators lead, with several pilots to prove replication.',
+        coord: role('Coordinator and industrial integrator', 'Large company', 'integrates the full system and leads the project', ['System integration', 'Industrial project management']),
+        essential: role('Market and exploitation', 'SME or consultancy', 'needed to bring results to market at your targeted TRL', ['Go-to-market', 'Business planning']),
+        extras: [role('Certification and standards', 'Certification body or association', 'prepares certification', ['Certification', 'Compliance']), role('Public authority', 'Public body', 'supports policy fit and public uptake', ['Policy', 'Public procurement']), role('End-user association', 'Association', 'drives adoption beyond the consortium', ['User networks', 'Training']), role('Third replication site', 'Company or public body', 'adds a further market', ['Replication', 'Deployment']), role('Training and skills', 'Training centre or university', 'trains operators and users', ['Training', 'Curricula']), role('Communication and dissemination', 'Communication SME', 'runs communication and events', ['Communication', 'Events'])] }
+    };
+    var band = trlTarget <= 3 ? BANDS.low : trlTarget <= 6 ? BANDS.mid : BANDS.high;
+    function need(title, org, why, skills, core) { return { role: title, org: org, why: why, skills: skills, core: core }; }
+    var SCOPES = {
+      c1: { text: 'Develop and pilot AI methods that forecast and manage flexibility in electricity grids with high shares of renewables. Proposals should involve grid operators, demonstrate results in at least two regions, protect consumer data and engage consumers.',
+        needs: [need('AI and data science', 'University or research organisation', 'the scope asks for AI forecasting and flexibility methods', ['Machine learning', 'Time-series forecasting'], true), need('Grid operator, pilot region 1', 'Public body or company', 'the scope requires grid operators', ['Grid operation', 'Pilot hosting'], true), need('Grid operator, pilot region 2', 'Public body or company', 'results must be shown in at least two regions', ['Grid operation', 'Replication'], true), need('Privacy and cybersecurity', 'SME or research organisation', 'consumer data must be protected', ['Data protection', 'Cybersecurity'], false), need('Consumer engagement', 'University (social sciences)', 'the scope asks to engage consumers', ['Behavioural science', 'Co-creation'], false)] },
+      c2: { text: 'Create digital twins that help manufacturers design and run circular production lines, demonstrated at industrial sites, with measured savings in materials and energy.',
+        needs: [need('Manufacturing company, demo site', 'Large company or SME', 'demonstration at industrial sites is required', ['Production engineering', 'Demo hosting'], true), need('Digital twin developer', 'SME', 'the scope centres on digital twins', ['Simulation', 'Industrial IoT'], true), need('Circular economy and life-cycle assessment', 'Research organisation', 'savings in materials and energy must be measured', ['Life-cycle assessment', 'Circular design'], true), need('Recycling or remanufacturing partner', 'SME', 'closes the material loop', ['Remanufacturing', 'Recycling'], false)] },
+      c3: { text: 'Use multimodal data (imaging, digital biomarkers, clinical records) to detect neurodegenerative diseases early. Clinical partners and robust ethics and data protection are required.',
+        needs: [need('Clinical partner', 'Public body (hospital)', 'the call requires clinical partners', ['Clinical studies', 'Patient cohorts'], true), need('Multimodal AI', 'University', 'the scope combines imaging, biomarkers and records', ['Medical imaging AI', 'Data fusion'], true), need('Neuroscience and biomarkers', 'Research organisation', 'early detection needs biomarker science', ['Neuroscience', 'Biomarker validation'], true), need('Ethics and data protection', 'University or SME', 'robust ethics and data protection are required', ['Medical ethics', 'GDPR'], false), need('Patient organisation', 'NGO', 'brings the patient perspective', ['Patient engagement', 'Dissemination'], false)] },
+      c4: { text: 'Test climate-resilient soil and water practices on real farms in different climate zones, with water authorities and advisory services involved.',
+        needs: [need('Soil and agronomy science', 'Research organisation', 'the practices need scientific design and monitoring', ['Soil science', 'Agronomy'], true), need('Farm test site, climate zone 1', 'SME or farmers’ cooperative', 'tests must run on real farms', ['Field trials', 'Farm management'], true), need('Farm test site, climate zone 2', 'SME or farmers’ cooperative', 'different climate zones are required', ['Field trials', 'Replication'], true), need('Water management authority', 'Public body', 'water authorities must be involved', ['Water policy', 'Hydrology'], true), need('Remote sensing', 'SME', 'helps monitor soils at scale', ['Earth observation', 'GIS'], false)] },
+      c5: { text: 'Build a European network that shares good practice on inclusive digital public services and supports their uptake by public administrations.',
+        needs: [need('Network coordinator', 'Association or public body', 'the action is about building a network', ['Network management', 'Event organisation'], true), need('Digital inclusion experts', 'NGO', 'inclusion is the core of the scope', ['Accessibility', 'Digital skills'], true), need('Public administrations', 'Public body', 'uptake by administrations is expected', ['Public services', 'Policy'], false)] },
+      c6: { text: 'Develop tools that help civil protection authorities communicate clearly during crises, tested with first responders. Participation is limited to EU Member States.',
+        needs: [need('Civil protection authority', 'Public body', 'tools must be tested with authorities and first responders', ['Crisis management', 'Exercises'], true), need('Crisis communication research', 'University', 'the scope centres on clear crisis communication', ['Risk communication', 'Social research'], true), need('Technology developer', 'SME', 'tools have to be built', ['Software development', 'Alerting systems'], true), need('Misinformation experts', 'Research organisation', 'crises bring false information', ['Disinformation analysis', 'Social media'], false)] },
+      c7: { text: 'Set up facilities where companies can test and validate edge AI solutions before deploying them, open to SMEs across Europe.',
+        needs: [need('Testing facility operator', 'Research organisation', 'the scope asks for testing and experimentation facilities', ['Test infrastructure', 'Validation'], true), need('Edge AI technology company', 'Company', 'edge AI hardware and software are needed', ['Embedded AI', 'Edge hardware'], true), need('SME outreach', 'Innovation hub or association', 'the facilities must be open to SMEs', ['SME support', 'Outreach'], false)] },
+      c8: { text: 'Build cross-border smart grid infrastructure that links the electricity networks of at least two Member States.',
+        needs: [need('Grid operator, Member State A', 'Company or public body', 'the project must link at least two Member States', ['Transmission', 'Infrastructure works'], true), need('Grid operator, Member State B', 'Company or public body', 'a second Member State is required', ['Transmission', 'Infrastructure works'], true), need('Engineering contractor', 'Company', 'delivers the works', ['Construction', 'Engineering'], false), need('Environmental assessment', 'Consultancy', 'large infrastructure needs impact studies', ['Environmental impact', 'Permitting'], false)] }
+    };
+    var scope = call && !call.rules.closed ? SCOPES[call.id] : null;
+    var ruleMin = tgt.rules && tgt.rules.minPartners ? tgt.rules.minPartners : 1;
+    var core = [band.coord].concat(scope ? scope.needs.filter(function (n) { return n.core; }) : []);
+    (tgt.rules.require || []).forEach(function (rq) { var has = core.some(function (c) { return rq.types.some(function (t) { return (c.org || '').toLowerCase().indexOf(t === 'PUB' ? 'public' : t === 'SME' ? 'sme' : 'company') !== -1; }); }); if (!has) core.push(need('Required by the call', rq.label, 'the call text requires ' + rq.label, ['Call requirement'], true)); });
+    if (band.essential && !core.some(function (c) { return c.role === band.essential.role; })) core.push(band.essential);
+    var pool = (scope ? scope.needs.filter(function (n) { return !n.core; }) : []).concat(band.extras);
+    while (core.length < Math.max(ruleMin, scope ? 0 : band.min) && pool.length) { var x = pool.shift(); core.push(Object.assign({}, x, { why: x.why + ' (also needed to reach the call’s minimum)' })); }
+    var pMin = core.length;
+    var pMax = Math.max(pMin, Math.min(band.max, pMin + pool.length, pMin + 5));
+    var opt = pool.slice(0, pMax - pMin);
+    var coreRoles = core.map(function (r, i) { return { num: i + 1, role: r.role, org: r.org, why: r.why.charAt(0).toUpperCase() + r.why.slice(1) + '.', skills: [band.skill].concat(r.skills).map(function (k) { return { t: k }; }) }; });
+    var optRoles = opt.map(function (r, i) { return { num: pMin + i + 1, role: r.role, org: r.org, why: r.why }; });
+    var pmNotes = [
+      { t: 'Partner 1 coordinates. Give every core partner the lead of at least one work package.' },
+      { t: 'Spread partners over at least ' + (tgt.rules.minCountries || 1) + ' ' + (tgt.rules.msOnly ? 'EU Member States' : 'EU or associated countries') + ', as the call requires.' },
+      { t: 'Start with the ' + pMin + ' core partners. Add optional ones only if they bring something evaluators will reward.' },
+      { t: pMax >= 9 ? 'With ' + pMax + ' partners, set up a steering committee and a small executive board.' : 'With up to ' + pMax + ' partners, one steering committee is enough.' }
+    ];
+    var legalRule = tgt.rules && tgt.rules.text ? tgt.rules.text[0] : '';
+    var trlSteps = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return { n: n, color: n < trlStart ? '#9ca3af' : n <= trlTarget ? '#7c3aed' : '#ede9fe', weight: (n === trlStart || n === trlTarget) ? '700' : '400' }; });
+    var trlSummary = trlTarget < trlStart ? 'The targeted TRL is lower than the initial one. Please check.' : trlTarget === trlStart ? 'Your project stays at TRL ' + trlStart + '.' : 'Your project moves from TRL ' + trlStart + ' to TRL ' + trlTarget + '. RIAs usually stay at lower TRLs; IAs aim higher.';
+
+    // generic agent chat
+    function agentChat(key, persona, listKey, busyKey) {
+      listKey = listKey || key + 'Chat'; busyKey = busyKey || key + 'Busy';
+      var list = s[listKey] || [];
+      function send() {
+        var text = (s[key + 'Draft'] || '').trim();
+        if (!text || s[busyKey]) return;
+        var history = list.concat([{ role: 'user', text: text }]);
+        var up = {}; up[listKey] = history.concat([{ role: 'agent', text: '…' }]); up[key + 'Draft'] = ''; up[busyKey] = true; self.setState(up);
+        function done(t) { var u = {}; u[listKey] = history.concat([{ role: 'agent', text: t }]); u[busyKey] = false; self.setState(u); }
+        getSample().then(function (sample) {
+          if (!sample) { done(previewReply(text)); return; }
+          var transcript = history.map(function (m) { return (m.role === 'user' ? 'Partner: ' : 'Agent: ') + m.text; }).join('\n');
+          var prompt = persona + ' Be concrete and brief (max 150 words). Never name real organisations; refer to partners as Partner 1, Partner 2 and so on.\n' + contextText() +
+            '\nCall scope: ' + (scope ? scope.text : 'no specific call selected') + '\nTRL: from ' + trlStart + ' to ' + trlTarget + '.\nProposed core partners: ' + coreRoles.map(function (r) { return 'Partner ' + r.num + ' ' + r.role; }).join('; ') +
+            '\nOptional partners: ' + (optRoles.map(function (r) { return 'Partner ' + r.num + ' ' + r.role; }).join('; ') || 'none') + '\n\nConversation:\n' + transcript + '\nAgent:';
+          return sample(prompt, { cache: false, onText: function (p) { var u = {}; u[listKey] = history.concat([{ role: 'agent', text: p.text }]); self.setState(u); } }).then(function (res) { done(res.text); });
+        }).catch(function (err) { done((err && err.text) ? err.text : 'Sorry, I couldn’t answer this time. Please try again.'); });
+      }
+      return { list: list.map(function (m) { return { text: m.text, isUser: m.role === 'user', isAgent: m.role !== 'user' }; }), empty: list.length === 0, draft: s[key + 'Draft'] || '',
+        onDraft: function (e) { var u = {}; u[key + 'Draft'] = e.target.value; self.setState(u); }, send: send };
+    }
+    var seaC = agentChat('seaP', 'You are the Scientific Excellence Agent, an expert in Horizon Europe consortium building and the Excellence criterion. You read the call scope and make sure every needed discipline, skill and expertise is covered by the minimum optimum number of partners.', 'chat', 'chatBusy');
+    var pmC = agentChat('pmA', 'You are the Project Manager Agent, an expert in managing EU research and innovation projects: consortium size, roles, work package leadership, governance, budget split, risks and country balance.');
+    // ---------- Pager-Proposal and Four Page Proposal
+    var callName = call ? call.title : 'your project (no call selected yet)';
+    var countriesList = (function () { var o = {}; partners.forEach(function (p) { var c = (p.country || '').trim(); if (c) o[c] = 1; }); return Object.keys(o); })();
+    var mainIdea = (s.focusIdea !== undefined && ideas[s.focusIdea]) ? ideas[s.focusIdea] : ideas[0];
+    var docInputs = [call ? 'call and scope' : 'no call yet', mainIdea ? 'idea “' + mainIdea.title + '”' : 'no idea generated yet', 'TRL ' + trlStart + ' → ' + trlTarget, partners.length + ' partners', wps.length + ' work packages', 'budget ' + euro(totEu) + ' EU contribution', projects.length + ' fed projects'].join(' · ');
+    function wpLines() { return wps.map(function (w) { return '• ' + w.code + ' ' + w.name + ' (M' + w.start + '–M' + w.end + ', led by ' + w.leadName + ')'; }).join('\n'); }
+    function roleLines() { return coreRoles.map(function (r) { return '• Partner ' + r.num + ': ' + r.role + ' (' + r.org + ')'; }).join('\n'); }
+    function templateDoc(kind) {
+      var title = mainIdea ? mainIdea.title : (call ? 'A new project for ' + call.title : 'Your project');
+      var challenge = scope ? scope.text : 'Describe the challenge your call addresses. Select a call to fill this in from its scope.';
+      var ideaTxt = mainIdea ? mainIdea.summary + ' It builds on ' + mainIdea.buildsOn + '.' : 'Generate ideas in 💡 Scientific Excellence/Best Idea to fill this in.';
+      var beyond = mainIdea ? mainIdea.beyond : 'Explain what goes beyond the current state of the art.';
+      var objectives = ['• Advance the solution from TRL ' + trlStart + ' to TRL ' + trlTarget + ' within ' + duration + ' months.', '• ' + (mainIdea ? mainIdea.excellence : 'Set clear, measurable scientific objectives.'), '• Validate results with the partners and users in ' + (countriesList.join(', ') || 'your partner countries') + '.'].join('\n');
+      var consortium = partners.length + ' partners from ' + (countriesList.join(', ') || 'your partner countries') + '. Key roles proposed by the Scientific Excellence Agent:\n' + roleLines();
+      var budget = 'Duration: ' + duration + ' months. Total costs: ' + euro(totCost) + '. Requested EU contribution: ' + euro(totEu) + (call ? ' (call budget per project: ' + call.budget + ').' : '.');
+      var pubsTxt = mainIdea && mainIdea.publications && mainIdea.publications.length ? 'Planned publications include: ' + mainIdea.publications.join('; ') + '.' : 'Plan open-access publications and open data from the start.';
+      if (kind === 'pager') return { title: title, sections: [
+        { by: 'sea', heading: 'The challenge', paras: [challenge] },
+        { by: 'sea', heading: 'Our idea', paras: [ideaTxt, 'Beyond the state of the art: ' + beyond] },
+        { by: 'sea', heading: 'Objectives', paras: [objectives] },
+        { by: 'pm', heading: 'Approach and work plan', paras: ['The project runs for ' + duration + ' months in ' + wps.length + ' work packages:\n' + wpLines()] },
+        { by: 'sea', heading: 'Expected impact', paras: ['The results contribute directly to the expected outcomes of “' + callName + '”, with users in several countries ready to take them up. ' + pubsTxt] },
+        { by: 'pm', heading: 'Consortium', paras: [consortium] },
+        { by: 'pm', heading: 'Budget', paras: [budget] }
+      ] };
+      return { title: title, sections: [
+        { by: 'sea', heading: '1. Excellence', paras: ['1.1 Objectives and ambition\n' + objectives, '1.2 Beyond the state of the art\n' + beyond + ' ' + ideaTxt, '1.3 Methodology\nThe work combines ' + (extra || 'the partners’ complementary expertise') + ', moving step by step from TRL ' + trlStart + ' to TRL ' + trlTarget + '. It follows open science practices, including open-access publications and FAIR data, and considers the gender dimension where relevant.'] },
+        { by: 'sea', heading: '2. Impact', paras: ['2.1 Expected outcomes and impacts\nThe project contributes to the expected outcomes of “' + callName + '”: ' + challenge, '2.2 Pathways to impact\nResults are validated with users during the project, then taken up by partners and early adopters, and scaled through replication in further countries.', '2.3 Dissemination, exploitation and communication\n' + pubsTxt + ' An exploitation plan defines how each partner uses the results, and communication reaches policymakers, industry and citizens.'] },
+        { by: 'pm', heading: '3. Quality and efficiency of the implementation', paras: ['3.1 Work plan\n' + wpLines(), '3.2 Consortium\n' + consortium, '3.3 Resources\n' + budget, '3.4 Main risks and mitigation\n• Delays at pilot sites: back-up sites and early agreements.\n• Technical results below target: stage gates with fallback options.\n• Partner drop-out: clear roles and a consortium agreement with replacement rules.'] }
+      ] };
+    }
+    function genDoc(key) {
+      var forTitle = callName, forTarget = target;
+      function save(doc, note) { var u = {}; u[key + 'Doc'] = { title: doc.title, sections: doc.sections, forTitle: forTitle, target: forTarget }; u[key + 'Busy'] = false; u[key + 'Note'] = note || ''; self.setState(u); }
+      var u0 = {}; u0[key + 'Busy'] = true; u0[key + 'Note'] = ''; self.setState(u0);
+      getSample().then(function (sample) {
+        if (!sample) { save(templateDoc(key), 'Draft built from your inputs with a template, because the live agents aren’t connected in this preview. On the live site, the Scientific Excellence Agent and the Project Manager Agent write it together.'); return; }
+        var spec = key === 'pager'
+          ? 'Write a Pager-Proposal (about 600 words) with these sections: The challenge; Our idea; Objectives; Approach and work plan; Expected impact; Consortium; Budget.'
+          : 'Write a Four Page Proposal (about 1800 words) structured by the Horizon Europe criteria: 1. Excellence (objectives and ambition, beyond the state of the art, methodology); 2. Impact (expected outcomes and impacts, pathways, dissemination, exploitation and communication); 3. Quality and efficiency of the implementation (work plan, consortium, resources, risks).';
+        var prompt = 'Two agents write this EU proposal draft together. The Scientific Excellence Agent writes the challenge, idea, objectives, state of the art, methodology and impact sections; the Project Manager Agent writes the work plan, consortium, resources, budget and risk sections. Mark each section with "by": "sea" or "pm". ' + spec + ' Never name real organisations; refer to partners as Partner 1, Partner 2 and so on, with their country.\n' + contextText() +
+          '\nCall scope: ' + (scope ? scope.text : 'not given') + '\nMain idea: ' + (mainIdea ? mainIdea.title + ' — ' + mainIdea.summary + ' Beyond the state of the art: ' + mainIdea.beyond : 'not given') +
+          '\nConsortium: ' + partners.map(plabel).join(', ') + '. Proposed roles: ' + coreRoles.map(function (r) { return 'Partner ' + r.num + ' ' + r.role; }).join('; ') +
+          '\nWork packages: ' + wps.map(function (w) { return w.code + ' ' + w.name + ' M' + w.start + '-M' + w.end + ' led by ' + w.leadName; }).join('; ') + '\nDuration: ' + duration + ' months. EU contribution: ' + euro(totEu) + '.' +
+          '\nReturn ONLY JSON: {"title":"project title","sections":[{"by":"sea or pm","heading":"...","paras":["paragraph", "..."]}]}';
+        return sample.json(prompt, { modelTier: 'default' }).then(function (res) {
+          if (!res || !res.sections) throw { code: 'empty' };
+          save({ title: res.title || templateDoc(key).title, sections: res.sections.map(function (x) { return { by: x.by === 'pm' ? 'pm' : 'sea', heading: x.heading, paras: x.paras || [] }; }) });
+        });
+      }).catch(function (err) { var u = {}; u[key + 'Busy'] = false; u[key + 'Note'] = (err && err.code === 'rate_limited') ? 'The agents are busy. Please try again in a moment.' : 'The draft couldn’t be written this time. Please try again.'; self.setState(u); });
+    }
+    function docVals(key) {
+      var d = s[key + 'Doc']; var o = {};
+      o[key + 'Gen'] = function () { genDoc(key); };
+      o[key + 'Busy'] = !!s[key + 'Busy']; o[key + 'Note'] = s[key + 'Note'] || '';
+      o[key + 'Has'] = !!d; o[key + 'Stale'] = !!d && d.target !== target;
+      o[key + 'Title'] = d ? d.title : ''; o[key + 'For'] = d ? d.forTitle : '';
+      o[key + 'Sections'] = d ? d.sections.map(function (x) { return { heading: x.heading, bySea: x.by !== 'pm', byPm: x.by === 'pm', paras: x.paras.map(function (t) { return { t: t }; }) }; }) : [];
+      return o;
+    }
+    // ---------- five key questions
+    var KQ = [
+      { key: 'why', q: 'Why bother?', hint: 'What problem are you trying to solve?' },
+      { key: 'eu', q: 'Is it a European priority?', hint: 'Could it be solved at national level?' },
+      { key: 'avail', q: 'Is the solution already available?', hint: 'Product, service, technology transfer' },
+      { key: 'now', q: 'Why now?', hint: 'What would happen if this research was not completed now?', killer: true },
+      { key: 'you', q: 'Why you?', hint: 'Do you have the best consortium to do this work?' }
+    ];
+    var kqVals = s.kq || {};
+    var kqAns = s.kqAns || {};
+    var kqBusy = s.kqBusy || {};
+    function kqText() {
+      var lines = KQ.filter(function (x) { return (kqVals[x.key] || '').trim(); }).map(function (x) { return x.q + ' ' + kqVals[x.key].trim(); });
+      return lines.length ? 'Partners’ answers to the key questions: ' + lines.join(' | ') + '\n' : '';
+    }
+    function kqTemplate(key) {
+      var k = seaKnowledge();
+      var cs = (function () { var o = {}; partners.forEach(function (p) { if ((p.country || '').trim()) o[p.country.trim()] = 1; }); return Object.keys(o); })();
+      var own = (kqVals[key] || '').trim();
+      var idea = (s.focusIdea !== undefined && ideas[s.focusIdea]) ? ideas[s.focusIdea] : ideas[0];
+      var base = {
+        why: (scope ? 'The call describes the problem: ' + scope.text : 'Select a call so I can link your project to the problem it addresses.') + (idea ? ' Your idea “' + idea.title + '” tackles it directly.' : ''),
+        eu: 'Yes, if you show it needs cross-border work: your consortium spans ' + (cs.join(', ') || 'several countries') + ', and the problem, data and users go beyond one country. Argue that no single national programme could fund this scale or mix of expertise.',
+        avail: 'Not yet at the level you target: today’s state is around TRL ' + k.trl.split(' → ')[0] + ', and your project aims for TRL ' + k.trl.split(' → ')[1] + '. ' + (idea ? 'What is new: ' + idea.beyond : 'Describe what exists and what is still missing.'),
+        now: 'Make the cost of waiting concrete: if this work doesn’t happen now, Europe falls behind competitors, the policy targets in the call are missed, and the results of your earlier projects (' + (k.projects.join(', ') || 'your previous work') + ') lose their momentum.' + (call && call.deadline ? ' The call itself closes on ' + call.deadline + '.' : ''),
+        you: 'Your ' + partners.length + ' partners from ' + (cs.join(', ') || 'several countries') + ' cover the core roles the scope demands: ' + coreRoles.map(function (r) { return 'Partner ' + r.num + ' (' + r.role + ')'; }).join(', ') + '.' + (k.projects.length ? ' You already have results from ' + k.projects.join(', ') + '.' : '')
+      }[key];
+      return (own ? 'Building on your answer: ' : '') + base;
+    }
+    function kqAsk(keys) {
+      var b = Object.assign({}, kqBusy); keys.forEach(function (k) { b[k] = true; }); self.setState({ kqBusy: b, kqNote: '' });
+      getSample().then(function (sample) {
+        if (!sample) {
+          var a = Object.assign({}, s.kqAns || {}); keys.forEach(function (k) { a[k] = kqTemplate(k); });
+          var nb = Object.assign({}, s.kqBusy || {}); keys.forEach(function (k) { nb[k] = false; });
+          self.setState({ kqAns: a, kqBusy: nb, kqNote: 'Preview mode: these answers are built from what the agent was fed, with a template. On the live site, the Scientific Excellence Agent writes them.' });
+          return;
+        }
+        var qs = KQ.filter(function (x) { return keys.indexOf(x.key) !== -1; });
+        var prompt = 'You are the Scientific Excellence Agent. Answer these key questions for an EU proposal, each in 60 to 100 words, concrete and persuasive, building on the partners’ own answers where given. Never name real organisations.\n' + contextText() +
+          '\nCall scope: ' + (scope ? scope.text : 'not given') + '\nConsortium: ' + partners.map(plabel).join(', ') +
+          '\nQuestions:\n' + qs.map(function (x) { return x.key + ': ' + x.q + ' (' + x.hint + ')' + ((kqVals[x.key] || '').trim() ? ' Partners say: ' + kqVals[x.key].trim() : ''); }).join('\n') +
+          '\nReturn ONLY JSON: {"answers":{"<key>":"answer"}}';
+        return sample.json(prompt, { modelTier: 'default' }).then(function (res) {
+          var a = Object.assign({}, s.kqAns || {}); keys.forEach(function (k) { if (res && res.answers && res.answers[k]) a[k] = res.answers[k]; });
+          var nb = Object.assign({}, s.kqBusy || {}); keys.forEach(function (k) { nb[k] = false; });
+          self.setState({ kqAns: a, kqBusy: nb });
+        });
+      }).catch(function () { var nb = Object.assign({}, s.kqBusy || {}); keys.forEach(function (k) { nb[k] = false; }); self.setState({ kqBusy: nb, kqNote: 'The agent couldn’t answer this time. Please try again.' }); });
+    }
+    var kqs = KQ.map(function (x, i) {
+      return { num: i + 1, q: x.q, hint: x.hint, killer: !!x.killer, value: kqVals[x.key] || '',
+        onChange: function (e) { var v = Object.assign({}, s.kq || {}); v[x.key] = e.target.value; self.setState({ kq: v }); },
+        ans: kqAns[x.key] || '', hasAns: !!kqAns[x.key] && !kqBusy[x.key], busy: !!kqBusy[x.key],
+        askLabel: kqAns[x.key] ? 'Ask again' : 'Ask the agent', ask: function () { kqAsk([x.key]); } };
+    });
+    var __dp = docVals('pager'), __df = docVals('four');
+    return Object.assign(__dp, __df, {
+      isSearch: screen === 'search', isElig: screen === 'elig', isPlan: screen === 'plan',
+      notSearch: screen !== 'search', notElig: screen !== 'elig', notPlan: screen !== 'plan',
+      isPager: screen === 'pager', notPager: screen !== 'pager', isFour: screen === 'four', notFour: screen !== 'four',
+      goPager: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ screen: 'pager' }); },
+      goFour: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ screen: 'four' }); },
+      callName: callName, docInputs: docInputs,
+      kqs: kqs, kqNote: s.kqNote || '', kqAskAll: function () { kqAsk(KQ.map(function (x) { return x.key; })); },
+      tabPlanning: planTab === 'planning', notTabPlanning: planTab !== 'planning',
+      tabPreparation: planTab === 'preparation', notTabPreparation: planTab !== 'preparation',
+      tabFunding: planTab === 'funding', notTabFunding: planTab !== 'funding',
+      tabPartners: planTab === 'partners', notTabPartners: planTab !== 'partners',
+      goPartners: function () { self.setState({ planTab: 'partners' }); },
+      tabOpp: planTab === 'opp', notTabOpp: planTab !== 'opp',
+      goOpp: function () { self.setState({ planTab: 'opp' }); },
+      tabImpact: planTab === 'impact', notTabImpact: planTab !== 'impact',
+      goImpact: function () { self.setState({ planTab: 'impact' }); },
+      trlStart: String(trlStart), trlTarget: String(trlTarget),
+      onTrlStart: function (e) { self.setState({ trlStart: e.target.value }); },
+      onTrlTarget: function (e) { self.setState({ trlTarget: e.target.value }); },
+      trlSteps: trlSteps, trlSummary: trlSummary,
+      pMin: pMin, pMax: pMax, bandName: band.name, bandText: band.text, legalRule: legalRule,
+      coreRoles: coreRoles, optRoles: optRoles, pmNotes: pmNotes,
+      agNoCall: !scope, agHasCall: !!scope, scopeText: scope ? scope.text : '',
+      scopeNeeds: scope ? scope.needs.map(function (n) { return { t: n.role }; }) : [],
+      seaList: seaC.list, seaEmpty: seaC.empty, seaDraft: seaC.draft, seaOnDraft: seaC.onDraft, seaSend: seaC.send,
+      pmList: pmC.list, pmEmpty: pmC.empty, pmDraft: pmC.draft, pmOnDraft: pmC.onDraft, pmSend: pmC.send,
+      projects: projects.map(function (p) { return { name: p.name, result: p.result || 'No details yet', remove: function () { self.setState({ projects: projects.filter(function (x) { return x.id !== p.id; }) }); } }; }),
+      newProjName: s.newProjName || '', newProjResult: s.newProjResult || '',
+      onNewProjName: function (e) { self.setState({ newProjName: e.target.value }); },
+      onNewProjResult: function (e) { self.setState({ newProjResult: e.target.value }); },
+      addProject: function () { var n = (s.newProjName || '').trim(); if (!n) return; var r = (s.newProjResult || '').trim(); self.setState({ projects: projects.concat([{ id: nextProj, name: n, result: r }]), nextProj: nextProj + 1, newProjName: '', newProjResult: '', chat: chat.concat([{ role: 'agent', text: '📥 Fed: project “' + n + '”' + (r ? ' (' + r + ')' : '') + '. I’ll build on it in ideas and answers.' }]) }); },
+      pubs: pubs, onPubs: function (e) { self.setState({ pubs: e.target.value }); },
+      genIdeas: genIdeas, ideasThinking: !!s.ideasThinking, ideaNote: s.ideaNote || '',
+      ideas: ideas.map(function (d, i) { return { num: i + 1, title: d.title, summary: d.summary, buildsOn: d.buildsOn, beyond: d.beyond, excellence: d.excellence, pubList: (d.publications || []).map(function (t) { return { t: t }; }),
+        discuss: function () { self.setState({ focusIdea: i, chat: chat.concat([{ role: 'agent', text: 'Let’s work on “' + d.title + '”. What would you like to sharpen first: the objectives, the methodology, or how it goes beyond the state of the art?' }]) }); var el = document.getElementById('sea-chat'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }; }),
+      chat: chat.map(function (m) { return { text: m.text, isUser: m.role === 'user', isAgent: m.role !== 'user' }; }),
+      chatEmpty: chat.length === 0,
+      chatContext: (focus !== undefined && ideas[focus]) ? 'Discussing: ' + ideas[focus].title : 'Ask a question or share an idea anytime, or pick “Discuss this idea”.',
+      seaKnows: knowsLine(),
+      chatDraft: s.chatDraft || '', onChatDraft: function (e) { self.setState({ chatDraft: e.target.value }); },
+      sendChat: sendChat,
+      goPlanning: function () { self.setState({ planTab: 'planning' }); },
+      goPreparation: function () { self.setState({ planTab: 'preparation' }); },
+      goFunding: function () { self.setState({ planTab: 'funding' }); },
+      tabFin: planTab === 'fin', notTabFin: planTab !== 'fin',
+      goFin: function () { self.setState({ planTab: 'fin' }); },
+      duration: duration,
+      onDuration: function (e) { self.setState({ duration: parseInt(e.target.value, 10) || 36 }); },
+      wps: wps, gantt: wps, monthTicks: monthTicks, planTips: planTips,
+      addWp: function () { self.setState({ wps: wpsState.concat([{ id: nextWp, name: 'New work package', start: 1, end: Math.min(12, duration), lead: partners.length ? partners[0].id : 0 }]), nextWp: nextWp + 1 }); },
+      deadlineIso: deadlineIso,
+      onDeadline: function (e) { self.setState({ deadlineIso: e.target.value, deadlineFor: target }); },
+      daysLeftLabel: daysLeft === null ? 'No deadline yet' : (daysLeft > 1 ? daysLeft + ' days left' : daysLeft === 1 ? '1 day left' : daysLeft === 0 ? 'Deadline today' : 'Deadline passed'),
+      deadlineNote: call ? (call.rules.closed ? 'This call is closed.' : 'From the call: ' + call.deadline + '. You can change the date.') : 'Pick a call above or enter your deadline.',
+      steps: steps, prepDone: doneCount, prepTotal: steps.length, prepPct: Math.round(doneCount / steps.length * 100),
+      prepHint: nextStep ? 'Next: ' + nextStep.title + ' (' + (nextStep.when.charAt(0).toLowerCase() + nextStep.when.slice(1)) + ').' : 'Every step is done. Good luck with your proposal! 🍀',
+      goPlan: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ screen: 'plan' }); },
+      fr: fr, planClosed: !!fr.closed, planOpen: !fr.closed, budgetRows: budgetRows,
+      totalCostsFmt: euro(totCost), totalEuFmt: euro(totEu), ownShareFmt: euro(totCost - totEu),
+      budgetOk: !over, budgetOver: over, budgetMsg: budgetMsg,
+      goSearch: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ screen: 'search' }); },
+      goElig: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ screen: 'elig' }); },
+      // search
+      query: query, extra: extra, cluster: cluster,
+      onQuery: function (e) { self.setState({ query: e.target.value }); },
+      onExtra: function (e) { self.setState({ extra: e.target.value }); },
+      onCluster: function (e) { self.setState({ cluster: e.target.value }); },
+      programmes: PROGS.map(function (p) { var on = !!progs[p.code]; return { name: p.name, on: on, off: !on, toggle: function () { var n = Object.assign({}, progs); n[p.code] = !on; self.setState({ progs: n }); } }; }),
+      typePills: ['RIA', 'IA', 'CSA'].map(function (t) { return { label: t, full: FULL[t], on: !!types[t], off: !types[t], toggle: function () { var n = Object.assign({}, types); n[t] = !types[t]; self.setState({ types: n }); } }; }),
+      onlyEligible: onlyEligible,
+      onOnlyEligible: function (e) { self.setState({ onlyEligible: e.target.checked }); },
+      consortiumSummary: partners.length + (partners.length === 1 ? ' partner' : ' partners') + (cn.length ? ' from ' + cn.join(', ') : '') + '.',
+      results: list, empty: list.length === 0,
+      countLabel: list.length === 1 ? '1 call matches' : list.length + ' calls match',
+      reset: function () { self.setState({ query: '', extra: '', progs: {}, cluster: 'all', onlyEligible: false, types: { RIA: true, IA: true, CSA: true } }); },
+      // eligibility
+      target: target,
+      onTarget: function (e) { self.setState({ target: e.target.value }); },
+      targetTitle: tgt.title, targetMeta: tgt.meta,
+      conditions: tgt.rules.text.map(function (t) { return { text: t }; }),
+      partners: rows,
+      addPartner: function () { self.setState({ partners: partners.concat([{ id: nextId, country: '', status: 'MS', type: 'SME', gep: false }]), nextId: nextId + 1 }); },
+      checks: ev.checks,
+      allPass: ev.ok, notPass: !ev.ok && !ev.closed, targetClosed: ev.closed
+    });
+  }
+}
+var comp = new Component();
+var __start = (location.hash || '').replace('#', '');
+if (['search', 'elig', 'plan', 'pager', 'four'].indexOf(__start) !== -1) comp.state.screen = __start;
+window.addEventListener('hashchange', function () { var h = location.hash.replace('#', ''); if (['search', 'elig', 'plan', 'pager', 'four'].indexOf(h) !== -1) comp.setState({ screen: h }); });
+var tpl = document.getElementById('dc-tpl');
+var root = document.getElementById('dc-root');
+function look(scope, path){
+  path = path.trim();
+  if (path === 'true') return true; if (path === 'false') return false;
+  return path.split('.').reduce(function(o,k){ return o == null ? undefined : o[k]; }, scope);
+}
+function interp(str, scope){ return str.replace(/\{\{([^}]+)\}\}/g, function(_, p){ var v = look(scope, p); return v == null ? '' : String(v); }); }
+function build(node, scope){
+  if (node.nodeType === 3) return [document.createTextNode(interp(node.nodeValue, scope))];
+  if (node.nodeType !== 1) return [];
+  var tag = node.localName;
+  if (tag === 'sc-for'){
+    var list = look(scope, node.getAttribute('list').replace(/[{}]/g,'')) || [], as = node.getAttribute('as'), out = [];
+    list.forEach(function(item, i){ var s = Object.assign({}, scope); s[as] = item; s.$index = i;
+      node.childNodes.forEach(function(ch){ out = out.concat(build(ch, s)); }); });
+    return out;
+  }
+  if (tag === 'sc-if'){
+    if (!look(scope, node.getAttribute('value').replace(/[{}]/g,''))) return [];
+    var o = []; node.childNodes.forEach(function(ch){ o = o.concat(build(ch, scope)); }); return o;
+  }
+  var el = node.cloneNode(false), val;
+  Array.prototype.slice.call(node.attributes).forEach(function(a){
+    if (a.value.indexOf('{{') === -1) return;
+    var whole = a.value.match(/^\{\{([^}]+)\}\}$/);
+    if (/^on/i.test(a.name)){
+      el.removeAttribute(a.name);
+      var fn = look(scope, whole[1]); var ev = a.name.slice(2).toLowerCase();
+      if (ev === 'change' && (tag === 'input' || tag === 'textarea')) ev = 'input';
+      if (fn) el.addEventListener(ev, fn);
+    } else if (a.name === 'value'){ el.removeAttribute('value'); val = look(scope, whole ? whole[1] : ''); }
+    else el.setAttribute(a.name, interp(a.value, scope));
+  });
+  node.childNodes.forEach(function(ch){ build(ch, scope).forEach(function(c){ el.appendChild(c); }); });
+  if (val !== undefined) el._val = val;
+  return [el];
+}
+function render(){
+  var a = document.activeElement, id = a && a.id, s0, s1;
+  try { s0 = a.selectionStart; s1 = a.selectionEnd; } catch(e) {}
+  root.replaceChildren();
+  var vals = comp.renderVals();
+  tpl.content.childNodes.forEach(function(ch){ build(ch, vals).forEach(function(n){ root.appendChild(n); }); });
+  root.querySelectorAll('*').forEach(function(el){ if (el._val !== undefined) el.value = el._val; });
+  if (id){ var n = document.getElementById(id); if (n){ n.focus(); try { if (s0 != null) n.setSelectionRange(s0, s1); } catch(e) {} } }
+}
+render();
+</script>
+</body>
+</html>

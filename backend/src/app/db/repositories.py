@@ -1,0 +1,185 @@
+"""Small SQL helpers: workspaces, API cache, calls, call rules, usage."""
+
+import hashlib
+import json
+import uuid
+from datetime import timedelta
+from typing import Any
+
+from psycopg.types.json import Jsonb
+
+from app.db.database import get_pool
+from app.domain.calls import Call, Rules
+from app.domain.workspace import Workspace
+
+
+def content_hash(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+# --- workspaces -------------------------------------------------------------
+
+
+async def create_workspace() -> Workspace:
+    ws = Workspace(id=uuid.uuid4().hex[:12])
+    await save_workspace(ws)
+    return ws
+
+
+async def get_workspace(workspace_id: str) -> Workspace | None:
+    async with get_pool().connection() as conn:
+        cur = await conn.execute("SELECT data FROM workspaces WHERE id = %s", (workspace_id,))
+        row = await cur.fetchone()
+    return Workspace.model_validate(row[0]) if row else None
+
+
+async def save_workspace(ws: Workspace) -> None:
+    async with get_pool().connection() as conn:
+        await conn.execute(
+            """INSERT INTO workspaces (id, data) VALUES (%s, %s)
+               ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = now()""",
+            (ws.id, Jsonb(ws.model_dump(mode="json"))),
+        )
+
+
+# --- API cache ---------------------------------------------------------------
+
+
+async def cache_get(key: str, max_age: timedelta) -> Any | None:
+    async with get_pool().connection() as conn:
+        cur = await conn.execute(
+            "SELECT body FROM api_cache WHERE key = %s AND fetched_at > now() - %s",
+            (key, max_age),
+        )
+        row = await cur.fetchone()
+    return row[0] if row else None
+
+
+async def cache_put(key: str, source: str, body: Any) -> None:
+    async with get_pool().connection() as conn:
+        await conn.execute(
+            """INSERT INTO api_cache (key, source, body) VALUES (%s, %s, %s)
+               ON CONFLICT (key) DO UPDATE SET body = EXCLUDED.body, fetched_at = now()""",
+            (key, source, Jsonb(body)),
+        )
+
+
+def cache_key(method: str, url: str, payload: Any = None) -> str:
+    raw = method + " " + url + " " + json.dumps(payload, sort_keys=True, default=str)
+    return content_hash(raw)
+
+
+# --- calls ----------------------------------------------------------------------
+
+
+async def upsert_calls(calls: list[Call]) -> None:
+    async with get_pool().connection() as conn:
+        for call in calls:
+            await conn.execute(
+                """INSERT INTO calls (id, data, content_hash) VALUES (%s, %s, %s)
+                   ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data,
+                     embedding = CASE WHEN calls.content_hash = EXCLUDED.content_hash
+                                      THEN calls.embedding ELSE NULL END,
+                     content_hash = EXCLUDED.content_hash, fetched_at = now()""",
+                (
+                    call.id,
+                    Jsonb(call.model_dump(mode="json")),
+                    content_hash(call.text_for_matching()),
+                ),
+            )
+
+
+async def calls_without_embedding(ids: list[str]) -> list[Call]:
+    async with get_pool().connection() as conn:
+        cur = await conn.execute(
+            "SELECT data FROM calls WHERE id = ANY(%s) AND embedding IS NULL", (ids,)
+        )
+        rows = await cur.fetchall()
+    return [Call.model_validate(r[0]) for r in rows]
+
+
+async def set_call_embeddings(pairs: list[tuple[str, list[float]]]) -> None:
+    import numpy as np
+
+    async with get_pool().connection() as conn:
+        for call_id, vector in pairs:
+            await conn.execute(
+                "UPDATE calls SET embedding = %s WHERE id = %s", (np.array(vector), call_id)
+            )
+
+
+async def call_similarities(ids: list[str], query_vector: list[float]) -> dict[str, float]:
+    import numpy as np
+
+    async with get_pool().connection() as conn:
+        cur = await conn.execute(
+            """SELECT id, 1 - (embedding <=> %s) FROM calls
+               WHERE id = ANY(%s) AND embedding IS NOT NULL""",
+            (np.array(query_vector), ids),
+        )
+        rows = await cur.fetchall()
+    return {r[0]: float(r[1]) for r in rows}
+
+
+async def get_call(call_id: str) -> Call | None:
+    async with get_pool().connection() as conn:
+        cur = await conn.execute("SELECT data FROM calls WHERE id = %s", (call_id,))
+        row = await cur.fetchone()
+    return Call.model_validate(row[0]) if row else None
+
+
+# --- call rules --------------------------------------------------------------------
+
+
+async def get_call_rules(call_id: str) -> Rules | None:
+    async with get_pool().connection() as conn:
+        cur = await conn.execute("SELECT data FROM call_rules WHERE call_id = %s", (call_id,))
+        row = await cur.fetchone()
+    return Rules.model_validate(row[0]) if row else None
+
+
+async def save_call_rules(call_id: str, rules: Rules) -> None:
+    async with get_pool().connection() as conn:
+        await conn.execute(
+            """INSERT INTO call_rules (call_id, data) VALUES (%s, %s)
+               ON CONFLICT (call_id) DO UPDATE SET data = EXCLUDED.data, created_at = now()""",
+            (call_id, Jsonb(rules.model_dump(mode="json"))),
+        )
+
+
+# --- usage (tokens and cost) -----------------------------------------------------------
+
+
+async def log_usage(
+    workspace_id: str | None, action: str, model: str, tokens_in: int, tokens_out: int, cost: float
+) -> None:
+    async with get_pool().connection() as conn:
+        await conn.execute(
+            """INSERT INTO usage_log (workspace_id, action, model, input_tokens, output_tokens,
+               cost_usd) VALUES (%s, %s, %s, %s, %s, %s)""",
+            (workspace_id, action, model, tokens_in, tokens_out, cost),
+        )
+
+
+async def usage_summary(workspace_id: str) -> dict[str, float]:
+    async with get_pool().connection() as conn:
+        cur = await conn.execute(
+            """SELECT COALESCE(SUM(input_tokens),0), COALESCE(SUM(output_tokens),0),
+                      COALESCE(SUM(cost_usd),0), COUNT(*)
+               FROM usage_log WHERE workspace_id = %s""",
+            (workspace_id,),
+        )
+        row = await cur.fetchone()
+    return {"input_tokens": row[0], "output_tokens": row[1], "cost_usd": row[2], "actions": row[3]}
+
+
+async def actions_last_hour(workspace_id: str) -> int:
+    async with get_pool().connection() as conn:
+        cur = await conn.execute(
+            """SELECT COUNT(*) FROM usage_log
+               WHERE workspace_id = %s AND created_at > now() - interval '1 hour'
+               AND action NOT IN ('guard', 'search', 'eligibility_rules')""",
+            (workspace_id,),
+        )
+        row = await cur.fetchone()
+    return int(row[0])

@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:cea50622873a8cb5053f6966b58640a518be14c2c392b7cc723365f4c317e900",
+  "claims": [
+    {
+      "id": "claim_48c2f6f1a1694f10a4fb326b7b6766c9",
+      "statement": "The backend pytest configuration discovers tests under `tests`, runs async tests in automatic mode, and uses session-scoped asyncio fixture and test loops; shared fixtures clear model/tracing keys, start temporary embedded PostgreSQL/pgvector, and truncate workspaces, API cache, calls, call rules, usage logs, and documents for tests requesting a clean database.",
+      "evidence": [
+        {
+          "resource": "repo://backend/pyproject.toml#L39-L56",
+          "version": "repo-lines-v1:sha256:55d18087043820554d7f2814960c0f339e76baccec1b3cf14c3a5a7acf0ecb9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3M2JmNzE4ZjE5N2M3ZDM5N2NkZWUzZjE2ZWVmNjEzYzM4YzNkNWU3YjMxZDJhMjBmN2M2YjkxZWU5YWNhMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkYTgwZTk0ODQxNmM3NjRlOTYxZjFlYjY2ZmVhOWY3MmE5YWQ3NTA4NjAxYzIyYzdlYzI4ZmUyZmNiYTZkMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3MDIxNWEzNzg5OGE2M2EyNTlmYWUwNTQ2OTYyMzA5ODA1NWJhNjYzOTE5MzQ4NmMzZjc2ODc0YTEyMmQyMWMifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/db/database.py#L63-L104",
+          "version": "repo-lines-v1:sha256:702585bd954a7d034d9be9570fe21d0a9133a1d306239a8f4a8cbd5663a2706f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5YWIxNGUxZTdhNGYzODExNDY0NDIxMjRhZmFiY2FkY2M1MDUwNTg5N2Y1NTZhNDk2MWU0MDNhMWFjMzQ4YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1MjM2ZjA5NGFhNDk3NDQxYTcyOTEwNTEyYmI1NTBhNWY4ODRjZWViZDg1ZGE1ODVmNzM1Y2MwNmExNDI4MjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmMDViMzliNTMxZDZhNDcxMTU5Y2M1MThlNzE1NDAyNmE5ZjI5NTMxYWU0YTI2NDBiYmYyZTEwZTAzN2E5MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3ZGEwNmZjMTNkN2Q0NzVmMjQ5Y2E1MTE5ZmEzMDEzZjEzNGRlYWM3OWQyMTllOGNmYmM3YTc0OWQwZDc1NjgifQ"
+        },
+        {
+          "resource": "repo://backend/tests/conftest.py#L15-L66",
+          "version": "repo-lines-v1:sha256:066996d1e9d4b7692da0fc3f333224aa87360673effabb7ed715d9e5dd6da475:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlZGQ4NTZiMGQyMjYzODEzMWQ2NDQzN2Y0ZmM1YWIxNGM5ZjNlNmY4MzRkNGY3NzU3NDQ0M2Y5YzQ4YjY4NzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxZTU1M2Y0ZmMzMjUwNTYzYmFhYTQzMmJkMDhjNTM3MTE2NTVkMTNhM2E4NGNmNWI4ZTQxNTU3NGE3N2EzMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1MDc5YTc4ZWQyZWIwMGI5MDFhMjQxZmI3Y2VkZjJhNjNhODQ1ZTdhODRjNmQyNWYwMzcyOWRjZmRmNDU4MzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ef861fb4fe1f435cbbb1baa2e847cfa0",
+      "statement": "Backend tests validate eligibility as a deterministic evaluator, while search/rule tests cover keyword scoring and filters, preview and Portal-failure fallback, condition merging, and cached model-dependent behavior using monkeypatched embeddings, similarity lookup, and structured outputs.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/test_eligibility.py#L1-L75",
+          "version": "repo-lines-v1:sha256:3a19c21743d5e75a61c692c6921853c1e235509bf63a91a125347f1c5afae7c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0OWJmMzczNGY0Mzg1MjMzYzY1MTkyMmJmYWMyZWM3OTFjZGUyODJiOThiMGYxMWY0OThmODkxNTIyMjI2YzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMGM1OTViZTY1ODkxMGVhMTBjY2M4ZTM0NzM1ZmVkNzVjMTA2NGEzZmNlZjhiNDNlMDJjMDg2MTMyN2E0MzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_search_and_rules.py#L1-L186",
+          "version": "repo-lines-v1:sha256:345667c0b6345ad88aa8db3a7afdcc44bfdb3979ec4a149b6a13fd2a1a34a401:eyJzZWxlY3RlZExpbmVDb3VudCI6MTg2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxM2MyZjE3MmJkNTI4NDc0NDZhYWRiMDIyZDIyNWQxZDhjNmRhNDNjYWQ4Njg5NGU1ZmM0NWQ5YmRlZmZiZmJkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlYzQzMDI3YTc4ZmU4MmY5YTI1MTQ5ZGQ4NGIwYjVhYzI3MzE5YTVhOWYzY2M3YzI3ZjgyOTE2YTYzM2IyMmVlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9bc0d7cc990434193879bf16606f7fe",
+      "statement": "The Portal tests use a checked-in response fixture and HTTP interception to verify parsing, pagination and database cache reuse, and handling of an upstream failure without requiring a live Portal request.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/fixtures/portal_search.json",
+          "version": "repo-file-v1:sha256:d609214139c6d9b141715ba57289aa7304d4ebc3119c2aee92e95f5d6da6901b"
+        },
+        {
+          "resource": "repo://backend/tests/test_portal.py#L1-L77",
+          "version": "repo-lines-v1:sha256:b902364d54c359153d90a13f4ea9f84d9860f4be69e089b51f92466d71100cbf:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzYzJmMTcyYmQ1Mjg0NzQ0NmFhZGIwMjJkMjI1ZDFkOGM2ZGE0M2NhZDg2ODk0ZTVmYzQ1ZDliZGVmZmJmYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjYmU2YWZkY2FmM2NkM2YxMTkxZjc5OGZkZTE3ZWEzNWZlNTk3MDY0MWVkNmQ4NGVmZDRmNGI5MzdhZjBiZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d39db080986b4987a073058bff5a42fe",
+      "statement": "The API test client uses HTTPX ASGITransport to call the FastAPI application in-process, and its tested contract includes workspace creation and patching, eligibility after changes, target options, model metadata, and validation errors.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/api/main.py#L71-L178",
+          "version": "repo-lines-v1:sha256:b4f104a226b62df65e7238bab6e02362ef1b908c32e761e28a853d7725336cfd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzYjM4N2EyMjUzNmNhNDAyMjg4MzM2NTI0MDg5Y2QyZWMxNDA5MTgwMjczNGM3YjJiNWZhMzNhYzJiMzQwZTg4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4NjZiYTcyZWJjNGNjNzQxMjY1MmFiZmM4NTkwZTA1YmE5ZDMzMGY5MTNlMzJjMDA0OTEwNzhhOThjMDM4NWZjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1YTg1YzhmMGM1ODI5NjkyYTM1MzllMGM4MWM2MGQ1OTIzYzI2YmVhOGFhZjY4ODIxMDM3NWRiZjE4YWQ1MWQ1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkNTYwNzMyYjY1Yjk0OTRkMmIwZTFhMjZhMTMxYWFmZGI4Mjk3ZTA2ZmFlZTkwMDY3YTc2ZDg2YWI3MmRjNWVjIn0"
+        },
+        {
+          "resource": "repo://backend/tests/test_api.py#L1-L55",
+          "version": "repo-lines-v1:sha256:f686bcb6a2c2ecae423e132be249629c38772a6da75955370a93f3d1bebd4485:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkMWM1MDBlMzFiNjg2YmY3Y2I3Mzk4Nzg1YWU3N2JlM2I1ZjE5ZjkyZmQ1N2FhYzU4YTI3MWUyZTljMWFjMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3M2JiOGY0ODc4ZGYxNjkyNmY1MTE0NzVjMmFkNjRhMTkyMDNkZDlkNTk0MDEzMDEzZTEzYzcwZDIwMzVlZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_35c01728ccc848c8a37e2a25625e3019",
+      "statement": "The Playwright suite exercises the overview model selector, the search-to-eligibility journey, and an eligibility result changing after a partner is removed; the browser configuration sets a base URL and failure artifacts but does not start the backend or frontend server for the test run.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/e2e/v01.spec.ts#L1-L33",
+          "version": "repo-lines-v1:sha256:4e5d222a1207280a2575bfd32b8edd9e87ffc85e1469654515851b2b35ca35e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NzA4OTE3YTlmMzg4YWMxZTkzZTRhMjBlNDY1Y2I5NWM0NjdlMTg3YzhlMWRhN2JlOWY3NGFiYWM1ZWFiYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://frontend/playwright.config.ts#L1-L14",
+          "version": "repo-lines-v1:sha256:e7ca1a0f3b0563415324b1feb6cb2d80ab35a6e2e64ca5155610e2fdd4460fcb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyMTI1YWI1ZWI3N2JiZjk0ZjljZGRkZDMwYTRmMDMyYjAyMmMyNWYwOGZjNmExNWNiNGZiOTYxZDI3N2E0MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_be887aa960534c62b3398a5d6b1537c0",
+      "statement": "Python test and lint tooling is provided through pytest and Ruff dev dependencies, with pytest and Ruff behavior configured in `backend/pyproject.toml`; frontend scripts define lint and production build but no Playwright test script.",
+      "evidence": [
+        {
+          "resource": "repo://backend/pyproject.toml#L25-L62",
+          "version": "repo-lines-v1:sha256:60ba17f34e742b0f7c21396ded312441ea5c2618dbaf140cf5a8f47d4de14bd7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NTY5OTQ2YWM5YmJlN2NiMmNkZWMzZjhiZWNmMzQzNzUwYzU4YjliMzIxZWMyMTk1YmZiYWFiMmFhOGM0YmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ODY2YjUxMDJjMWE2Yjc5N2ZiOGM5NGI3ZGNlYzZhMTYxZDdjNzMzODkxYzgwZDQxYWM1Mjg2MWE4NDg2NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlYWQ0MzJkYjQxNzIyMGU0YjdmZGNhZmEwMjAyZDM5ZDYyNDNmN2RhOWJiOTM3MjAwOTg2YTNjNjNhNTZlYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://frontend/package.json#L1-L26",
+          "version": "repo-lines-v1:sha256:0d4b843bd3578d5856218ef452fbbe0d6d3bc0e37c533e896dae4143ccc5fde2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fdcfc4f24d694bd198ebe5305849eda1",
+      "statement": "The browser tests use `E2E_BASE_URL` or `http://localhost:3000` and use a 120-second timeout; the backend module entrypoint serves the API on `127.0.0.1:8000`, so running the browser journeys requires app services started separately.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/__main__.py#L1-L23",
+          "version": "repo-lines-v1:sha256:2b4632d3a8add50c99bf6a9b173d9adff1f7eadcab47a14b607f12e12de10764:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwZjA5OGQ5Njk1NzUzNTEyYWFmNGJkOTBlODRkN2M4M2ZmNDJjMTA3OTg0ZGJiZTIxZWJlZjBlZmM1MWEzYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ZTk5MjMyY2QzYTMwOWY1MGNiZDZmNjYyMTI3ZWVhYWZjZTFmNzM2MjkyZGVmYjExM2Q5ODFhMjBjN2Q4NTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://frontend/playwright.config.ts#L1-L14",
+          "version": "repo-lines-v1:sha256:e7ca1a0f3b0563415324b1feb6cb2d80ab35a6e2e64ca5155610e2fdd4460fcb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyMTI1YWI1ZWI3N2JiZjk0ZjljZGRkZDMwYTRmMDMyYjAyMmMyNWYwOGZjNmExNWNiNGZiOTYxZDI3N2E0MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e4f5e4d9a0b4c20a47b0f6f1ca7d299",
+      "statement": "The v02, v03, and v10 backend test modules protect application contracts beyond the core search/API suite: planning and budget rules, RAG and agent-tool flow, drafting/scoring and guard/rate limits, and work-plan and impact validation.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/test_v02_backend.py#L1-L256",
+          "version": "repo-lines-v1:sha256:411f703a372d70667ea71167629fc1ee844aecc4aeabf928634b87a459066d8d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjU2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxM2MyZjE3MmJkNTI4NDc0NDZhYWRiMDIyZDIyNWQxZDhjNmRhNDNjYWQ4Njg5NGU1ZmM0NWQ5YmRlZmZiZmJkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMDExNTNlMmY3MzhiZDBmMjI5NzdhNzk5NDI5MGYzZGI0Zjg4ZjJjYzcxNzk0MTY5MTFkYjM0ZjBiYTVkNGExIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://backend/tests/test_v03_backend.py#L1-L86",
+          "version": "repo-lines-v1:sha256:c6d506131438f7bb825798d226c34d9189f4ee81ecbcf38d5a28a18e952eb8a7:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxZTMyNDZkM2VlMzAyOGI5ZGMyYjE5ZjEyZTEyOTE0ZDAyYjIwNzk5YzEzYzEyMzFjZDNhMTdjYTZlMTUwMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2ODA4ZjdjYmFlMTM4ZGJjOGQ2NjEyZGVmZWRiNGRiMDM0NjUwOTEyYzkwNzc4MzZhNTI2NjkwNzUyZjNmMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_v10_backend.py#L1-L77",
+          "version": "repo-lines-v1:sha256:bf745d242f0cc9c832a04cdbbf876958c072e45aaab70ef47dc4472ae0d0c251:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMjRkZTIwMzY5ZWQ2NDM3YWM4NWZkMzY0YWY3ZDdlOGExOGU0NDQ1MjIyNWE4Y2MzZmU3YWRjYTVlOGQwZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2Yjk3YzI1OTI2Mzg3MzJkNDYwNjQyMGYzNWUyMDhlMjU4NzZiYmUyZDU3NTMzMzU2MjNkNjA0MDQwYjEyNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b88ee04ec2b4c21b3dc0787c4571169",
+      "statement": "The later Playwright specs include live-dependent journeys for planning agent generation, work-plan and impact drafting, and the Pager evaluator/acceptance loop, alongside a chat-guard refusal check.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/e2e/v02.spec.ts#L1-L35",
+          "version": "repo-lines-v1:sha256:fae05c23cdf06ef49ca2ee93231ff59cf781346815c8ad020f72c3380312fb57:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NzA4OTE3YTlmMzg4YWMxZTkzZTRhMjBlNDY1Y2I5NWM0NjdlMTg3YzhlMWRhN2JlOWY3NGFiYWM1ZWFiYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://frontend/e2e/v03.spec.ts#L1-L20",
+          "version": "repo-lines-v1:sha256:ec58ab9fc6148397ed2462df7cb97c835093ad189f781cd1c9f700bc5f649269:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NzA4OTE3YTlmMzg4YWMxZTkzZTRhMjBlNDY1Y2I5NWM0NjdlMTg3YzhlMWRhN2JlOWY3NGFiYWM1ZWFiYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ea6bb63366d442cb29f6e6952e5c00a",
+      "statement": "The optional evaluation runner requires OpenRouter access; a full run also requires two named calls already cached in the database, indexes them for RAG, evaluates ten reference-answer questions with Ragas, tests tool selection and argument extraction in eleven scenarios, and reports recorded workspace evaluator rounds. It writes a Markdown report and raw JSON results; `--tools-only` reuses RAG results from the previous JSON file and reruns tool scenarios.",
+      "evidence": [
+        {
+          "resource": "repo://backend/eval/run.py#L1-L19",
+          "version": "repo-lines-v1:sha256:2eff9142ce0b9ca5f604827816eb93578fba301b25e26ddb637ab856bba6f49d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMzJlOTUwNDg0YzZkOTdkZGI1MGI1MTk1MDAwZTE5YTIwYzg5ZjliYjBiYzMyM2UwZTUyOGZjMzQ5YTMwMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzNzY2OTU3MDM1MmRkZjY3YWVhNTkwNWZmNDQ0N2IxY2NlOTI5YTU5NzBhNTYyOGQ3MDU2ZDQzZTJmY2E2NTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmMTBmNjU0ODU1M2MwYjg1MmJhNjdjYWFjNzk3NDQ4N2Q0OWM5MWRkNGEwMDhjNjkwYzBjMGU0NTZjNjA2MWIifQ"
+        },
+        {
+          "resource": "repo://backend/eval/run.py#L241-L258",
+          "version": "repo-lines-v1:sha256:b0517a7025711cc988c3f6d2dc0adec619b3faf18f5d7ebe5d66f156bd6c33be:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjMWEwNjZiMDc3NzI5YTcxNGZlMzZjMmRiYjVjMjQ3Yzc4MzhhZmUzOTk0YTVhZWQ4OWI5ZjY4YzQzYThmNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwODBhZTM4MTY5MjI1ODJkYzVmZWZlYjExNWU1ODE4OThiMTBjMjlmM2E5YWVhMGMwMWE2NmU3OTY5MDZmMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwY2E0MGNjMDdhYzY3YTFkY2Q1YTFhMzY0YTJiMDhiNzAwODY0MTE3MDdiNjA0ZjU4MWU0MDZhOTg1NzQ5Y2QifQ"
+        },
+        {
+          "resource": "repo://backend/eval/run.py#L355-L423",
+          "version": "repo-lines-v1:sha256:13aefa8dd531ab1f91299d2a2fcc53eee1a584c628cd5985b1a440c4c81930ee:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYTk4NmRiNjk0ZTk5NWYyOTc1ZDhjNGFmN2Q4Yzc1NDZiZjQ0OTNjNzU4MWE4MzNlMGJhNDgxZmYxYTZhZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlMjE1MWM3YzA4NjI0NzM4ZDgwODhhNjlkMTBiMWIwMWI1MTQ2OTkzZDY4YWU2ODMyYjc4ZjhkMDE2NGRlOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0NDU2ZDU5NWYxZTI4MDg2YWRhZjQzOTdjNTExMmI3NTNlNWI3OWU3ZTkwMWFiYjFmYWVhMTM3NzJjNTNjZmIifQ"
+        },
+        {
+          "resource": "repo://backend/eval/run.py#L78-L163",
+          "version": "repo-lines-v1:sha256:39e40cf420bdd9e13717e1e9b70839e79bda7072b3bf3ede613cec34068c9d9c:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTNmYTI5ODE3M2Y2NjNiYmU5ZjNjNWY5MmE3ZDJiYTdkY2VlOTFkNTUyZGMzOGM4MGYzNGM0MzE5ZjhkYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjYWYwYWQ4ZGQzNDkwYzc3NjFjMWJjZGU3N2FkOWFmN2M0MTAxYTBmMzY3ZjdmMmNkNDY1YzM2NTNhZTEwMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4NDc1YjAxZDIwZWQ2ZWRlODc1YmM5MTNjNTYxMDYwZGUzMDk4Nzc2NDgyNjA4YmVmMDg1MDA3OTU1YWNjZjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e9bd539bcd04229b8b918db31e8fdd5",
+      "statement": "When the backend has no configured LLM key, action execution routes through a preview path that emits a preview notice and returns deterministic template-based results; `test_preview.py` covers ideas, chat, a Pager draft, and key-question answers with model credentials disabled.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L338-L351",
+          "version": "repo-lines-v1:sha256:f211f5213ea560b9835e3515791ee2e41b37192831b3c8fdc75b8e03464de077:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmODFjYmQxYjk1MmIwNzk0OGRjOGRlY2MwNTAyYzY0MWZkZDk5NGUzYTVjMzJhOGU0MzAyMmNjMDAwZGIzZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwNmIzMDMwNTM2NjcwNzM4YTBjZmNhYzMyMGFlY2Y5MzZmZjhmMTI2ZmM5NmIyODllNDc5ZDI1ZDEwM2I3OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwNjY3Y2UxOWU5NjQ5Nzk5N2MyNWVjYjgzYTA3Nzg4MDQzNjVhNzg0NDJmNDIzOWZlODgxOThlNGNhNmU0YjAifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L430-L455",
+          "version": "repo-lines-v1:sha256:71fba58d4c2262699a2fdc8a4ab92e0031ea9fedc8655cc38ac36692503aaa52:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyYzUwNWNiZmVkZjFlZWRkZGU3ZjlkMDM5NGRmYjE0NmI1NDJhMjRjZGUwZWY4NDQyOGRjMDZiM2YxOTUwZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyM2ZlZTRkNTg1NjRmNDgxMTc5NTMzNWU3M2U2OWNlZDgzNTUzMGExOTgwMTVmMDEyMTMxYWU4NDY0ZWIwNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYzVlY2NiNDhiMTFkOTU2ZjAyZmIxZmU3NjM2MTk5NjM1ZjhiMzdlMGE5NjQ0YThiOWExYzMwZDBlMzhiMWUifQ"
+        },
+        {
+          "resource": "repo://backend/tests/conftest.py#L28-L35",
+          "version": "repo-lines-v1:sha256:12a430713e9f0315c2e5b230e0a23f0d18643c8a7139851e302c2478f14a3d3c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGJhZGFhOGFiOGE5NGU3NDFjZDc5NTZhNzhkY2ExNTc5ZmRlYTRjYmU5YmFmMzJhY2EwMjg4NmIyNjU3ZDNiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzM5NmM0NjI2MTI4ZTkyYzlkMWQzYzcwMzVjZjk2ZWU3ZmFmMmU5ODU3NThlODhkNGNmYjZiMTViY2FkMDJkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTQ0MjE3ZWZmOTI2NTE5ZGMwNWRlNGQyYWFhMGI1MGZlZjIzMDdiYWRmMTg3MDY0N2I3OTMyYzEzNmU1MThjMCJ9"
+        },
+        {
+          "resource": "repo://backend/tests/test_preview.py#L9-L30",
+          "version": "repo-lines-v1:sha256:f8ec8addee6683dee5635aade7c4a4bf9af8736128ddd2c79bfcac7a26fefa3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmZDZhZGJhZjJlOGUyNjE5NDE2MzQzYzI5ZTUxMTMwNzMxNmRkOGNmM2IxZTUwZTBjY2NhZDJjZDQwZjdhZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMTA1ZGI5NmJmOTFmZDAwZTEzNmI2ZTdkZjIyMjRmM2E4YjE4MDJiOTc1YWQ5NDY0OThlODhiNjIwMTkzNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1N2MyZGQxNTYwNWNmMjY1NzI5OTg3MDkxOTk5MDk2ZWMxODhkNmM1MmUwNDgzZWIwZjEwYTEwMzE4YmQwOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0862964e648149b3a1724eb8f1379b07",
+      "statement": "The v11 Playwright journey checks workspace sharing through clipboard access and confirms the impact-chat UI is available; it does not submit a message or validate a generated reply.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/e2e/v11.spec.ts#L3-L12",
+          "version": "repo-lines-v1:sha256:6e57c4ad6a93fd007ce3ce1afeb9132c411f1ca341412ee2a7848484d44d2cd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZDQzZGE1NDVmNzFkNzM2ZThiNjAzNzEyOTM1NDg2NGYyYmFiMWYwNzhlYzQwNGJmYzZhYmM1ZGNiMjBmMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjZDQ0YThkYTk1YTU1YTI1MGQ2MGY2N2JjMjVkZmI3NjQzZTkyNjQ3NGE3MjM5YjdlOWVkMTFmYmE1MDY3YTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_317bb549fc1b43afb90012f5c57037c4",
+      "statement": "The call-scope backend tests protect per-call state isolation: switching calls shelves and restores call-specific agent results, answers, and work packages, while chat threads and memories are scoped by call and knowledge search excludes other calls' documents. The module tests both helper behavior and API target-switch behavior.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/test_call_scope.py#L1-L120",
+          "version": "repo-lines-v1:sha256:2f9636bf6d0efec0a7ba3830b21845e52da80fa07822ed2497c3abd8a01c0b83:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhYzZkNjdmOGM3MDJlY2U3MmRhOGNlZGJhNGE1MjQ1YjVkZDQ3ODlmMDUwYzVjOTc3NjRkZTRlNzc2NWY5YzU1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlZDQ3MDhhNTFjNWI5ZjExZGM3ZmFmMTBmOWUxNGZlZmExYjg4MTZmMWUyM2U2Y2U3NzNkYjgwMjVhMjFmMDYzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmNjI0OWJmNjYwNmViMzBiZDcxNmZiZTI3NDIxNjVlYTUwN2JiOGM4MjAyZTMzM2Q3ZDA4NGY1NTIzMmUyN2IxIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_f64d99567c1f4214a5effba4d8d24a31",
+      "statement": "The v1.5 backend tests cover call-brief parsing/caching and named-regulation retention, call-section and project-list tools, project-list call scoping and reindexing, a bounded self-check retry, idea-assessment behavior, and preview-mode API behavior using supplied fake outputs or model doubles where applicable.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/test_v15_backend.py#L1-L248",
+          "version": "repo-lines-v1:sha256:15dc4f15b357816f2238fc4196c91e3b2772f2696e42d89254aae0398b7d4b34:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQ4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2NTI2NzQ5NGFmYWJkZGFkYTU3YzQzODg0YjcwYjg0YzAwNGRiOWRiZmRkNjVmMjZiY2RjN2I0ODJjODljYmM5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwNjQzNDRlNDdkZThkODZlZDVkMTdiNGZlNDQ4YzkyYmJjNWE5MDE5MGJkMTQ4ZTFkOTQ5MjU1Y2M4M2M3MDQ4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_00e87bf36eec49b39199ccc926e9af70",
+      "statement": "The v1.5 Playwright spec checks project-list add/remove in the selected call and a live idea-assessment journey, which requires the running app and configured agent/model path for the generated assessment.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/e2e/v15.spec.ts#L1-L29",
+          "version": "repo-lines-v1:sha256:02654c1c3ce2d833e7ed14fb940223f9bf6c2899eb0e58cf4bf6a6a6d4ba4b3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NzA4OTE3YTlmMzg4YWMxZTkzZTRhMjBlNDY1Y2I5NWM0NjdlMTg3YzhlMWRhN2JlOWY3NGFiYWM1ZWFiYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://frontend/playwright.config.ts#L1-L14",
+          "version": "repo-lines-v1:sha256:e7ca1a0f3b0563415324b1feb6cb2d80ab35a6e2e64ca5155610e2fdd4460fcb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyMTI1YWI1ZWI3N2JiZjk0ZjljZGRkZDMwYTRmMDMyYjAyMmMyNWYwOGZjNmExNWNiNGZiOTYxZDI3N2E0MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-18T21:41:54.008Z"
+  }
+}

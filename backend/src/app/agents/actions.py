@@ -1,0 +1,512 @@
+"""Actions of the Scientific Excellence ⚛️🤖 and Project Manager 🧭🤖 agents.
+
+One compiled graph per Action (ADR 0001). An Action is a pipeline of stages; Best Partners is
+SEA → PM. Events are streamed (progress, token, interrupt, result, error); a paused stage
+(arXiv consent) resumes with `resume_action`.
+"""
+
+import logging
+import re
+import uuid
+from collections.abc import AsyncIterator
+from dataclasses import dataclass, field
+from typing import Any
+
+from langchain_core.messages import AIMessage, HumanMessage
+from langgraph.types import Command
+
+from app.agents import preview
+from app.agents import project_list as plist
+from app.agents.call_brief import brief_text, get_call_brief
+from app.agents.call_rules import resolve_target
+from app.agents.context import (
+    KEY_QUESTIONS,
+    AgentContext,
+    arxiv_gate,
+    build_context,
+    query_text,
+    set_ctx,
+)
+from app.agents.drafting import build_draft_graph, impact_method
+from app.agents.guard import check_message, check_rate_limit
+from app.agents.schemas import (
+    IdeaAssessment,
+    Ideas,
+    ImpactPlan,
+    KeyAnswers,
+    PartnerNeeds,
+    PartnerPlan,
+    WorkPlan,
+)
+from app.clients.openalex import OpenAlexClient
+from app.config import get_settings
+from app.db import repositories as repo
+from app.domain.trl import effective_trl
+from app.domain.workspace import (
+    WorkPackage,
+    Workspace,
+    active_call,
+    partner_label,
+    switch_call,
+)
+from app.errors import AppError, ExternalAPIError, LLMOutputError, UserInputError
+from app.graphs.react import build_agent_graph
+from app.llm import Usage
+from app.prompts import render
+from app.tools import agent_tools as T
+
+log = logging.getLogger(__name__)
+
+BANDS = {
+    "low": ("Fundamental research", 3, 6),
+    "mid": ("Validation and demonstration", 4, 9),
+    "high": ("Deployment and market", 5, 12),
+}
+
+
+def band_for(trl_target: int) -> tuple[str, int, int]:
+    return BANDS["low"] if trl_target <= 3 else BANDS["mid"] if trl_target <= 6 else BANDS["high"]
+
+
+@dataclass
+class Stage:
+    key: str
+    agent: str  # sea | pm | draft
+    graph: Any
+    chat: bool = False
+
+
+@dataclass
+class Graphs:
+    stages: dict[str, Stage] = field(default_factory=dict)
+
+
+_graphs: Graphs | None = None
+
+
+def graphs() -> Graphs:
+    """Compile the Action graphs once (after the LangGraph runtime is ready)."""
+    global _graphs
+    if _graphs is None:
+        sea, pm = render("scientific_excellence"), render("project_manager")
+        sea_all = T.SEA_TOOLS + T.ARXIV_TOOLS
+        g = Graphs()
+        g.stages = {
+            "sea_partners": Stage(
+                "sea_partners", "sea", build_agent_graph("sea_partners", sea, sea_all, PartnerNeeds)
+            ),  # noqa: E501
+            "pm_partners": Stage(
+                "pm_partners", "pm", build_agent_graph("pm_partners", pm, T.PM_TOOLS, PartnerPlan)
+            ),  # noqa: E501
+            "ideas": Stage(
+                "ideas", "sea", build_agent_graph("sea_ideas", sea, sea_all, Ideas, check=True)
+            ),
+            "assess_idea": Stage(
+                "assess_idea",
+                "sea",
+                build_agent_graph("sea_assess_idea", sea, sea_all, IdeaAssessment, check=True),
+            ),
+            "key_questions": Stage(
+                "key_questions",
+                "sea",
+                build_agent_graph("sea_key_questions", sea, sea_all, KeyAnswers),
+            ),  # noqa: E501
+            "chat_sea": Stage(
+                "chat_sea",
+                "sea",
+                build_agent_graph(
+                    "sea_chat", sea + "\n\n" + render("chat_sea", focus=""), sea_all, chat=True
+                ),
+                chat=True,
+            ),  # noqa: E501
+            "chat_pm": Stage(
+                "chat_pm",
+                "pm",
+                build_agent_graph(
+                    "pm_chat", pm + "\n\n" + render("chat_pm"), T.PM_TOOLS, chat=True
+                ),
+                chat=True,
+            ),  # noqa: E501
+        }
+        g.stages["impact"] = Stage(
+            "impact",
+            "sea",
+            build_agent_graph("sea_impact", sea, sea_all, ImpactPlan, check=True),
+        )
+        g.stages["work_plan"] = Stage(
+            "work_plan", "pm", build_agent_graph("pm_work_plan", pm, T.PM_TOOLS, WorkPlan)
+        )
+        drafting = build_draft_graph()
+        g.stages["pager"] = Stage("pager", "draft", drafting)
+        g.stages["four"] = Stage("four", "draft", drafting)
+        _graphs = g
+    return _graphs
+
+
+AGENT_LABEL = {
+    "sea": "⚛️🤖 Scientific Excellence Agent is working…",
+    "pm": "🧭🤖 Project Manager Agent is working…",
+    "draft": "⚛️🤖 and 🧭🤖 are writing; then the 🧑‍⚖️ Evaluator scores the draft…",
+}
+DRAFT_STAGES = {"pager", "four"}
+
+PIPELINES = {
+    "best_partners": ["sea_partners", "pm_partners"],
+    "ideas": ["ideas"],
+    "key_questions": ["key_questions"],
+    "chat_sea": ["chat_sea"],
+    "chat_pm": ["chat_pm"],
+    "pager": ["pager"],
+    "four": ["four"],
+    "impact": ["impact"],
+    "work_plan": ["work_plan"],
+    "assess_idea": ["assess_idea"],
+}
+
+
+async def make_context(ws: Workspace, model: str | None) -> AgentContext:
+    target, _ = await resolve_target(ws.target, model)
+    memories = [m["fact"] for m in await T.memories_for(ws.id, ws.target)]
+    topic_field = ""
+    if target.call and target.call.cluster not in {"4", "5"} and target.call.programme == "HORIZON":
+        try:
+            topic = await OpenAlexClient().resolve_topic(target.title)
+            topic_field = topic.field if topic else ""
+        except ExternalAPIError:
+            topic_field = ""
+    context_text = build_context(ws, target, memories)
+    if target.call:
+        brief, _ = await get_call_brief(target.call, model)
+        lines = brief_text(brief)
+        if lines:
+            context_text += "\nCall brief (Excellence and Impact must follow it):\n" + lines
+    items = await plist.list_items(ws.id, ws.target)
+    if items:
+        context_text += "\nProject list (take it into account): " + plist.items_text(items)
+    return AgentContext(
+        workspace_id=ws.id,
+        model=model,
+        target=target,
+        context_text=context_text,
+        query_text=query_text(ws, target),
+        use_arxiv=arxiv_gate(target.call, topic_field),
+        partner_countries=[p.country for p in ws.partners if p.country],
+    )
+
+
+def chat_message(params: dict) -> str:
+    message = str(params.get("message") or "").strip()
+    if not message:
+        raise UserInputError("Type a message first.", field="message")
+    if len(message) > 2000:
+        raise UserInputError("Please keep messages under 2,000 characters.", field="message")
+    focus = params.get("focus")
+    if focus:
+        message = f"(We are discussing the idea: {focus})\n{message}"
+    return message
+
+
+def task_message(stage: str, ws: Workspace, ctx: AgentContext | None, params: dict) -> str:
+    if stage in ("chat_sea", "chat_pm") or ctx is None:
+        return chat_message(params)
+    rules = ctx.target.rules
+    trl = effective_trl(ws, ctx.target.call)
+    name, lo, hi = band_for(trl.target) if trl.target else BANDS["mid"]
+    if stage == "sea_partners":
+        required = ", ".join(r.label for r in rules.require) or "none"
+        return render(
+            "task_sea_partners",
+            legal_rule=rules.text[0] if rules.text else "none",
+            required=required,
+            trl_target=f"TRL {trl.target}" if trl.target else "not stated by the call",
+            band=name,
+        )
+    if stage == "pm_partners":
+        return render(
+            "task_pm_partners",
+            sea_result=str(ws.agent_data.get("sea_partners", {})),
+            band_range=f"{lo}–{hi} partners",
+        )
+    if stage == "ideas":
+        return render("task_ideas")
+    if stage == "assess_idea":
+        return render("task_assess_idea", idea=chat_message(params))
+    if stage == "key_questions":
+        keys = params.get("keys") or [k for k, _, _ in KEY_QUESTIONS]
+        qs = "\n".join(
+            f"{k}: {q} ({hint})"
+            + (f" Partners say: {ws.key_answers[k]}" if ws.key_answers.get(k, "").strip() else "")
+            for k, q, hint in KEY_QUESTIONS
+            if k in keys
+        )
+        return render("task_key_questions", questions=qs)
+    if stage == "impact":
+        method = impact_method()
+        return render("task_impact") + (f"\n\n{method}" if method else "")
+    if stage == "work_plan":
+        partners = ", ".join(
+            f"Partner number {i + 1} = {partner_label(ws.partners, p)}"
+            for i, p in enumerate(ws.partners)
+        )
+        wps = "; ".join(f"WP{i + 1} {w.name} M{w.start}-M{w.end}" for i, w in enumerate(ws.wps))
+        return render("task_work_plan", duration=ws.duration, partners=partners, wps=wps)
+    return chat_message(params)
+
+
+def apply_result(ws: Workspace, stage: str, result: dict | None, params: dict) -> None:
+    if result is None:
+        return
+    required = {"ideas": "ideas", "impact": "outcomes"}  # an empty answer is a failed answer
+    if stage in required and not result.get(required[stage]):
+        raise LLMOutputError(detail=f"{stage}: empty '{required[stage]}'")
+    data = ws.agent_data
+    if stage == "sea_partners":
+        data["sea_partners"] = result
+        data.pop("pm_partners", None)
+        data["partners_for"] = ws.target
+    elif stage == "pm_partners":
+        data["pm_partners"] = result
+    elif stage == "ideas":
+        data["ideas"] = result.get("ideas", [])[:3]
+        data.pop("focus_idea", None)
+    elif stage in DRAFT_STAGES:
+        data[stage] = {**result, "for_target": ws.target}
+    elif stage == "assess_idea":
+        data["idea_assessment"] = result
+        answers = dict(data.get("kq_answers") or {})
+        for item in result.get("key_answers", []):
+            answers[item["key"]] = item["answer"]
+        data["kq_answers"] = answers
+    elif stage == "impact":
+        data["impact_plan"] = result
+    elif stage == "work_plan":
+        apply_work_plan(ws, result)
+    elif stage == "key_questions":
+        answers = dict(data.get("kq_answers") or {})
+        for item in result.get("answers", []):
+            answers[item["key"]] = item["answer"]
+        data["kq_answers"] = answers
+
+
+def apply_work_plan(ws: Workspace, result: dict) -> None:
+    """PM's work plan replaces the work packages (editable) and keeps the details by WP code."""
+    ids = [p.id for p in ws.partners]
+    wps, details = [], {}
+    for i, wp in enumerate(result.get("work_packages", [])):
+        lead_index = int(wp.get("lead_partner", 1)) - 1
+        lead = ids[lead_index] if 0 <= lead_index < len(ids) else (ids[0] if ids else None)
+        start = max(1, min(int(wp.get("start", 1)), ws.duration))
+        end = max(start, min(int(wp.get("end", start)), ws.duration))
+        name = re.sub(r"^\s*WP\s*\d+\s*[—:–.-]*\s*", "", wp.get("name", ""))
+        wps.append(WorkPackage(id=i + 1, name=name, start=start, end=end, lead=lead))
+        details[f"WP{i + 1}"] = {
+            "objectives": wp.get("objectives", []),
+            "deliverables": wp.get("deliverables", []),
+            "milestones": wp.get("milestones", []),
+            "effort": wp.get("effort", {}),
+        }
+    if wps:
+        ws.wps = wps
+    ws.agent_data["work_plan"] = {
+        "details": details,
+        "risks": result.get("risks", []),
+        "governance": result.get("governance", ""),
+    }
+
+
+def thread_for(ws: Workspace, stage: str) -> str:
+    if stage in ("chat_sea", "chat_pm"):  # one conversation per call (stale-call fix)
+        return f"{ws.id}:chat:{stage[5:]}:{ws.target}"
+    return f"{ws.id}:{stage}:{uuid.uuid4().hex[:8]}"
+
+
+async def _stream_stage(stage: Stage, payload: Any, config: dict) -> AsyncIterator[dict]:
+    async for mode, data in stage.graph.astream(
+        payload, config, stream_mode=["custom", "messages", "updates"]
+    ):
+        if mode == "custom":
+            yield data
+        elif mode == "messages" and stage.chat:
+            chunk, meta = data
+            if (
+                meta.get("langgraph_node") == "agent"
+                and isinstance(chunk.content, str)
+                and chunk.content
+                and not getattr(chunk, "tool_call_chunks", None)
+            ):
+                yield {"type": "token", "text": chunk.content}
+        elif mode == "updates" and "__interrupt__" in data:
+            yield {"type": "interrupt", "value": data["__interrupt__"][0].value}
+
+
+async def run_action(
+    ws: Workspace, action: str, model: str | None, params: dict, *, start: int = 0,
+    resume: tuple[str, Any] | None = None,
+) -> AsyncIterator[dict]:  # fmt: skip
+    """Run (or resume) an Action pipeline, yielding events for the SSE stream."""
+    if action not in PIPELINES:
+        raise UserInputError(f"Unknown action '{action}'.", field="action")
+    if active_call(ws) != ws.target:  # results on the top level must belong to this call
+        switch_call(ws, ws.target)
+    ws.agent_data["active_call"] = ws.target
+    if not get_settings().llm_available:
+        async for event in run_preview(ws, action, params):
+            yield event
+        return
+    stages = PIPELINES[action]
+    usage = Usage()
+    if resume is None:
+        await check_rate_limit(ws.id)
+        if action in ("chat_sea", "chat_pm", "assess_idea"):
+            task_message(action, ws, None, params)  # length checks first (no LLM cost)
+            guard_usage = await check_message(str(params.get("message", "")), model)
+            await repo.log_usage(ws.id, "guard", model or "gpt-6-luna", guard_usage.input_tokens,
+                                 guard_usage.output_tokens, guard_usage.cost_usd)  # fmt: skip
+    ctx = await make_context(ws, model)
+    for index in range(start, len(stages)):
+        stage = graphs().stages[stages[index]]
+        if resume and index == start:
+            thread_id, value = resume
+            payload: Any = Command(resume=value)
+        elif stage.key in DRAFT_STAGES:
+            thread_id = thread_for(ws, stage.key)
+            payload = {"kind": stage.key, "parts": {}, "evaluations": [], "feedback": [],
+                       "revisions": 0, "result": None}  # fmt: skip
+        else:
+            thread_id = thread_for(ws, stage.key)
+            text = task_message(stage.key, ws, ctx, params)
+            payload = {"messages": [HumanMessage(text)], "tool_calls": 0, "result": None}
+        set_ctx(thread_id, ctx)
+        config = {"configurable": {"thread_id": thread_id}, "recursion_limit": 60}
+        yield {"type": "progress", "text": AGENT_LABEL[stage.agent]}
+        paused = False
+        async for event in _stream_stage(stage, payload, config):
+            if event["type"] == "interrupt":
+                paused = True
+                ws.agent_data.setdefault("pending", {})[thread_id] = {
+                    "action": action, "stage": index, "model": model, "params": params,
+                    "target": ws.target,
+                }  # fmt: skip
+                value = event["value"]
+                if isinstance(value, dict) and value.get("type") == "draft_review":
+                    ws.agent_data[stage.key] = {
+                        **value["draft"], "status": "in_review", "thread_id": thread_id,
+                        "for_target": ws.target, "can_revise": value["can_revise"],
+                        "options": value["options"],
+                    }  # fmt: skip
+                await repo.save_workspace(ws)
+                yield {**event, "thread_id": thread_id}
+            else:
+                yield event
+        if paused:
+            return
+        state = await stage.graph.aget_state(config)
+        values = state.values
+        stage_usage = Usage(**{k: values.get("usage", {}).get(k, 0) for k in Usage.model_fields})
+        usage.add(stage_usage)
+        await repo.log_usage(
+            ws.id,
+            stage.key,
+            model or "gpt-6-luna",
+            stage_usage.input_tokens,
+            stage_usage.output_tokens,
+            stage_usage.cost_usd,
+        )  # noqa: E501
+        ws.agent_data.get("pending", {}).pop(thread_id, None)
+        if stage.chat:
+            last = values["messages"][-1]
+            yield {"type": "message", "text": last.content if isinstance(last, AIMessage) else ""}
+        else:
+            apply_result(ws, stage.key, values.get("result"), params)
+        await repo.save_workspace(ws)
+        # later stages read earlier results (e.g. PM reads SEA's partners)
+        ctx = await make_context(ws, model)
+    yield {
+        "type": "result",
+        "action": action,
+        "agent_data": public_agent_data(ws),
+        "usage": usage.model_dump(),
+    }  # noqa: E501
+
+
+async def run_preview(ws: Workspace, action: str, params: dict) -> AsyncIterator[dict]:
+    """Template answers built from the user's inputs (no AI connection)."""
+    target, _ = await resolve_target(ws.target, None)
+    yield {"type": "preview", "text": preview.NOTE}
+    if action in ("chat_sea", "chat_pm"):
+        yield {"type": "message", "text": preview.chat_reply(ws, target, chat_message(params))}
+    elif action == "ideas":
+        apply_result(ws, "ideas", preview.ideas(ws, target), params)
+    elif action == "assess_idea":
+        idea = chat_message(params)
+        apply_result(ws, "assess_idea", preview.assess_idea(ws, target, idea), params)
+    elif action == "key_questions":
+        apply_result(
+            ws, "key_questions", preview.key_answers(ws, target, params.get("keys") or []), params
+        )  # noqa: E501
+    elif action == "impact":
+        apply_result(ws, "impact", preview.impact_plan(ws, target), params)
+    elif action == "work_plan":
+        apply_result(ws, "work_plan", preview.work_plan(ws), params)
+    elif action in DRAFT_STAGES:
+        ws.agent_data[action] = {**preview.draft(action, ws, target), "for_target": ws.target}
+    # best_partners: the page already shows the TRL band's default roles in preview mode
+    await repo.save_workspace(ws)
+    yield {"type": "result", "action": action, "agent_data": public_agent_data(ws),
+           "usage": Usage().model_dump(), "preview": True}  # fmt: skip
+
+
+async def resume_action(ws: Workspace, thread_id: str, value: Any) -> AsyncIterator[dict]:
+    pending = (ws.agent_data.get("pending") or {}).get(thread_id)
+    if not pending:
+        raise UserInputError("This paused run no longer exists. Please start it again.")
+    if pending.get("target", ws.target) != ws.target:
+        raise UserInputError(
+            "This paused run belongs to another call. Select that call again to continue it."
+        )
+    async for event in run_action(
+        ws, pending["action"], pending["model"], pending["params"],
+        start=pending["stage"], resume=(thread_id, value),
+    ):  # fmt: skip
+        yield event
+
+
+def public_agent_data(ws: Workspace) -> dict:
+    return {k: v for k, v in ws.agent_data.items() if k not in {"pending"}}
+
+
+async def chat_history(ws: Workspace, agent: str) -> list[dict]:
+    stage = graphs().stages["chat_sea" if agent == "sea" else "chat_pm"]
+    config = {"configurable": {"thread_id": thread_for(ws, f"chat_{agent}")}}
+    state = await stage.graph.aget_state(config)
+    out = []
+    for m in (state.values or {}).get("messages", []):
+        if m.type == "human":
+            out.append(
+                {
+                    "role": "user",
+                    "text": str(m.content).split("\n", 1)[-1]
+                    if str(m.content).startswith("(We are discussing")
+                    else str(m.content),
+                }
+            )  # noqa: E501
+        elif m.type == "ai" and isinstance(m.content, str) and m.content.strip():
+            out.append({"role": "agent", "text": m.content})
+    return out
+
+
+async def safe_stream(gen: AsyncIterator[dict]) -> AsyncIterator[dict]:
+    """Turn typed errors into an 'error' event with the user's message."""
+    try:
+        async for event in gen:
+            yield event
+    except AppError as exc:
+        log.warning("Action failed: %s", exc.detail or exc.user_message)
+        yield {"type": "error", "code": exc.code, "message": exc.user_message}
+    except Exception:  # noqa: BLE001 - last resort: never leak a stack trace to the UI
+        log.exception("Action crashed")
+        yield {
+            "type": "error",
+            "code": "app_error",
+            "message": "Something went wrong, please try again.",
+        }  # noqa: E501

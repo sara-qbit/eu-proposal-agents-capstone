@@ -1,0 +1,31 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Mockup archive (extracted copy lives in docs/mockup/)
+eu-funding-agents-site.zip
+
+# Local embedded PostgreSQL (pgserver)
+.pgdata*/
+
+# Private, local-only content (never committed)
+backend/private/

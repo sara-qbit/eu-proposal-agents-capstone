@@ -1,0 +1,246 @@
+"""Pydantic outputs of the Scientific Excellence and Project Manager agents (structured output)."""
+
+from pydantic import BaseModel, Field
+
+
+class ExpertiseNeed(BaseModel):
+    skill: str = Field(description="Discipline or expertise the call scope demands")
+    why: str = Field(description="Why the scope needs it, citing the scope or Expected Outcome")
+    core: bool = Field(description="True if essential (must be in the minimum consortium)")
+
+
+class RolePlan(BaseModel):
+    role: str
+    org_type: str = Field(description="e.g. University, Research organisation, SME, Public body")
+    why: str
+    skills: list[str]
+
+
+class PartnerNeeds(BaseModel):
+    """SEA: expertise the call demands and the minimum optimum consortium."""
+
+    scope_summary: str = Field(description="Two sentences: what the call scope asks for")
+    expertise: list[ExpertiseNeed]
+    core_partners: list[RolePlan]
+    minimum_optimum: int
+
+
+class OrgSuggestion(BaseModel):
+    name: str
+    country: str
+    type: str
+    evidence: str = Field(description="e.g. '12 CORDIS projects, 340 papers on the topic'")
+
+
+class RoleSuggestion(BaseModel):
+    role: str
+    organisations: list[OrgSuggestion]
+
+
+class OptionalRole(BaseModel):
+    role: str
+    org_type: str
+    reason: str
+
+
+class PartnerPlan(BaseModel):
+    """PM: manageable maximum, optional partners, real organisation suggestions, notes."""
+
+    manageable_maximum: int
+    optional_partners: list[OptionalRole]
+    suggestions: list[RoleSuggestion]
+    notes: list[str] = Field(description="Management notes: coordination, WP leads, governance")
+
+
+class Idea(BaseModel):
+    title: str
+    summary: str = Field(description="Two sentences")
+    builds_on: str = Field(description="Which Funded Projects, results or publications it reuses")
+    beyond: str = Field(description="What goes beyond the state of the art")
+    excellence: str = Field(description="Why evaluators would score Excellence high")
+    publications: list[str] = Field(description="2 or 3 possible paper titles")
+    citations: list[str] = Field(
+        description="State-of-the-art sources used (author, year, title, DOI)"
+    )  # noqa: E501
+
+
+class Ideas(BaseModel):
+    ideas: list[Idea]
+
+
+class KeyAnswer(BaseModel):
+    key: str = Field(description="One of: why, eu, avail, now, you")
+    answer: str = Field(description="60 to 100 words, concrete and persuasive")
+
+
+class KeyAnswers(BaseModel):
+    answers: list[KeyAnswer]
+
+
+# --- 🌍 Impact (SEA) -------------------------------------------------------------------------
+
+
+class OutcomeLink(BaseModel):
+    outcome: str = Field(
+        description="One Expected Outcome of the call, quoted or closely summarised"
+    )
+    result: str = Field(description="The project result that serves it")
+    how: str = Field(description="How the result contributes, concretely")
+
+
+class LeadUser(BaseModel):
+    group: str = Field(description="Lead User or target group (organisation types, not people)")
+    use: str = Field(description="How they use the results")
+    involvement: str = Field(description="How they are involved during the project")
+
+
+class PathwayStep(BaseModel):
+    stage: str = Field(description="output, outcome (short/medium term) or impact (long term)")
+    description: str
+    kpi: str = Field(description="Measurable indicator")
+    target: str = Field(description="Target value with a number")
+    year: str = Field(description="Target year, e.g. 2029")
+
+
+class DecMeasure(BaseModel):
+    type: str = Field(description="dissemination, exploitation or communication")
+    measure: str
+    audience: str
+    channel: str
+    kpi: str = Field(description="Measurable indicator with a target number")
+
+
+class ImpactPlan(BaseModel):
+    outcomes: list[OutcomeLink]
+    lead_users: list[LeadUser]
+    pathway: list[PathwayStep]
+    dec: list[DecMeasure]
+
+
+# --- 🗓️ Management and Implementation (PM) ---------------------------------------------------
+
+
+class Deliverable(BaseModel):
+    code: str = Field(description="e.g. D1.1")
+    title: str
+    month: int
+    type: str = Field(description="Report, Software, Data, Demonstrator, Other")
+
+
+class Milestone(BaseModel):
+    code: str = Field(description="e.g. MS1")
+    title: str
+    month: int
+    verification: str = Field(description="Means of verification")
+
+
+class WorkPackagePlan(BaseModel):
+    name: str
+    start: int
+    end: int
+    lead_partner: int = Field(description="Partner number (1, 2, 3, ...) leading the work package")
+    objectives: list[str]
+    deliverables: list[Deliverable]
+    milestones: list[Milestone]
+    effort: dict[str, float] = Field(
+        description="Person-months per partner number, e.g. {'1': 24, '2': 12}"
+    )
+
+
+class Risk(BaseModel):
+    risk: str
+    likelihood: str = Field(description="low, medium or high")
+    impact: str = Field(description="low, medium or high")
+    work_package: str = Field(description="e.g. WP3")
+    mitigation: str
+
+
+class WorkPlan(BaseModel):
+    work_packages: list[WorkPackagePlan]
+    risks: list[Risk]
+    governance: str = Field(
+        description="Coordinator, steering committee, executive board if 9+ partners, "
+        "WP leaders, decision-making"
+    )
+
+
+# --- v1.5: the call brief, the idea assessment and the self-check ------------------------------
+
+
+class LinkedItem(BaseModel):
+    name: str = Field(description="Project, partnership, initiative, platform or programme named")
+    kind: str = Field(description="One of: project, partnership, initiative, platform, other")
+    how_to_relate: str = Field(
+        description="What the call asks: build on it, link to it, contribute"
+    )
+
+
+class Regulation(BaseModel):
+    name: str = Field(description="Regulation, act, directive or standard, e.g. the AI Act")
+    why: str = Field(description="Why it matters for projects under this call (one sentence)")
+
+
+class CallBrief(BaseModel):
+    """What the selected call asks for, extracted once from its full text."""
+
+    expected_outcomes: list[str] = Field(description="Each Expected Outcome as one short line")
+    scope_items: list[str] = Field(description="Each distinct point of the Scope as one line")
+    required_activities: list[str] = Field(
+        description="Activities the call requires or expects: pilots, validation, TRL, data, "
+        "clustering with other projects, open science, etc."
+    )
+    linked_items: list[LinkedItem] = Field(
+        description="Projects, partnerships, initiatives or platforms the call names"
+    )
+    regulations: list[Regulation] = Field(
+        description="Regulations, acts or policies the call names or clearly implies"
+    )
+    cross_cutting: list[str] = Field(
+        description="Cross-cutting expectations: social sciences and humanities, gender, ethics, "
+        "international cooperation, standardisation"
+    )
+
+
+class SimilarWork(BaseModel):
+    title: str
+    source: str = Field(description="paper, cordis or arxiv")
+    year: str = ""
+    overlap: str = Field(description="What it already does that the idea also proposes")
+    difference: str = Field(description="How the idea differs or goes further")
+
+
+class Coverage(BaseModel):
+    item: str = Field(description="The Expected Outcome or Scope item, short")
+    status: str = Field(description="covered, partly or missing")
+    how: str = Field(description="How the idea covers it, or what to add to cover it")
+
+
+class RegulationNote(BaseModel):
+    name: str
+    implication: str = Field(description="What the project must do because of it")
+
+
+class IdeaAssessment(BaseModel):
+    """⚛️🤖 SEA's assessment of the user's own idea against the selected call."""
+
+    restated: str = Field(description="The user's idea restated in two sentences")
+    exists: str = Field(description="new, partly or exists: does this idea already exist?")
+    similar_work: list[SimilarWork] = Field(description="Closest papers and EU projects found")
+    outcome_coverage: list[Coverage] = Field(description="One row per Expected Outcome")
+    scope_coverage: list[Coverage] = Field(description="One row per Scope item")
+    extensions: list[str] = Field(
+        description="Concrete changes that extend the idea to meet the Scope and Expected Outcomes"
+    )
+    european_added_value: str = Field(
+        description="Why it needs EU level and how it meets European expectations and policies"
+    )
+    regulations: list[RegulationNote] = Field(description="Regulations to respect, with effects")
+    key_answers: list[KeyAnswer] = Field(description="The five key questions for this idea")
+    improved_idea: Idea = Field(description="The idea extended and improved, ready to choose")
+
+
+class SelfCheck(BaseModel):
+    ok: bool = Field(
+        description="true if the answer follows the call's Scope and Expected Outcomes"
+    )
+    issues: list[str] = Field(description="What contradicts or ignores the call; empty when ok")

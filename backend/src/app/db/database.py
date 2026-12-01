@@ -1,0 +1,121 @@
+"""PostgreSQL + pgvector. Uses DATABASE_URL, or a local embedded server (pgserver) when empty."""
+
+from pathlib import Path
+
+from pgvector.psycopg import register_vector_async
+from psycopg import AsyncConnection
+from psycopg_pool import AsyncConnectionPool
+
+from app.config import EMBEDDING_DIMS, get_settings
+
+SCHEMA = f"""
+CREATE EXTENSION IF NOT EXISTS vector;
+
+CREATE TABLE IF NOT EXISTS workspaces (
+    id TEXT PRIMARY KEY,
+    data JSONB NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS api_cache (
+    key TEXT PRIMARY KEY,
+    source TEXT NOT NULL,
+    body JSONB NOT NULL,
+    fetched_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS calls (
+    id TEXT PRIMARY KEY,
+    data JSONB NOT NULL,
+    content_hash TEXT NOT NULL,
+    embedding vector({EMBEDDING_DIMS}),
+    fetched_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS call_rules (
+    call_id TEXT PRIMARY KEY,
+    data JSONB NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS documents (
+    id BIGSERIAL PRIMARY KEY,
+    content_hash TEXT NOT NULL,
+    workspace_id TEXT NOT NULL DEFAULT '',
+    source TEXT NOT NULL,
+    ref TEXT NOT NULL,
+    title TEXT NOT NULL,
+    citation TEXT NOT NULL DEFAULT '',
+    url TEXT NOT NULL DEFAULT '',
+    chunk TEXT NOT NULL,
+    embedding vector({EMBEDDING_DIMS}),
+    tsv tsvector GENERATED ALWAYS AS (to_tsvector('english', title || ' ' || chunk)) STORED,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (content_hash, workspace_id)
+);
+CREATE INDEX IF NOT EXISTS documents_tsv_idx ON documents USING GIN (tsv);
+CREATE INDEX IF NOT EXISTS documents_embedding_idx ON documents
+    USING hnsw (embedding vector_cosine_ops);
+
+CREATE TABLE IF NOT EXISTS usage_log (
+    id BIGSERIAL PRIMARY KEY,
+    workspace_id TEXT,
+    action TEXT NOT NULL,
+    model TEXT NOT NULL,
+    input_tokens INT NOT NULL DEFAULT 0,
+    output_tokens INT NOT NULL DEFAULT 0,
+    cost_usd DOUBLE PRECISION NOT NULL DEFAULT 0,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+"""
+
+_server = None
+_pool: AsyncConnectionPool | None = None
+
+
+def resolve_database_url(pgdata_dir: Path | None = None) -> str:
+    """Return DATABASE_URL, or start the embedded pgserver and return its URI."""
+    global _server
+    settings = get_settings()
+    if settings.database_url:
+        return settings.database_url
+    import pgserver  # local import: only needed without DATABASE_URL
+
+    if _server is None:
+        data_dir = pgdata_dir or settings.pgdata_dir
+        data_dir.mkdir(parents=True, exist_ok=True)
+        _server = pgserver.get_server(str(data_dir), cleanup_mode="stop")
+    return _server.get_uri()
+
+
+async def _configure(conn: AsyncConnection) -> None:
+    await register_vector_async(conn)
+
+
+async def init_db(url: str | None = None) -> AsyncConnectionPool:
+    """Create the schema and open the connection pool (idempotent)."""
+    global _pool
+    if _pool is not None:
+        return _pool
+    url = url or resolve_database_url()
+    async with await AsyncConnection.connect(url, autocommit=True) as conn:
+        await conn.execute("CREATE EXTENSION IF NOT EXISTS vector;")
+        await conn.execute(SCHEMA)
+    _pool = AsyncConnectionPool(
+        url, configure=_configure, open=False, kwargs={"autocommit": True}, min_size=1, max_size=8
+    )
+    await _pool.open()
+    return _pool
+
+
+def get_pool() -> AsyncConnectionPool:
+    if _pool is None:
+        raise RuntimeError("Database not initialised; call init_db() first.")
+    return _pool
+
+
+async def close_db() -> None:
+    global _pool
+    if _pool is not None:
+        await _pool.close()
+        _pool = None

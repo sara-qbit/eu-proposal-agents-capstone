@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/agent-runtime.md": {
+      "pageVersion": "sha256:8afb490620477ba9f33336d3f84a76ed88686fff95f1c0649f4d06e29f8ef1fc",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "f1ac8122-e963-4f6f-a304-a757cd024edd",
+      "gitHead": "02abcdf30eb354db23f652aaa0c045d19dcdcd8c",
+      "sourceFingerprint": "sha256:082c1482308dcd8343e772fd389190efd800566cc29e41927add65ee8c592fcf"
+    },
+    "/openwiki/architecture/system-boundaries.md": {
+      "pageVersion": "sha256:dc1b842e52a611c93520bc43072abd724fb7aacaa59a238aa204082b3c4e5237",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "f1ac8122-e963-4f6f-a304-a757cd024edd",
+      "gitHead": "02abcdf30eb354db23f652aaa0c045d19dcdcd8c",
+      "sourceFingerprint": "sha256:082c1482308dcd8343e772fd389190efd800566cc29e41927add65ee8c592fcf"
+    },
+    "/openwiki/concepts/workspace-and-persistence.md": {
+      "pageVersion": "sha256:25731961a9847658d72e2825a5ed90297f5c9576cf38bdfe49bf332c81736866",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "f1ac8122-e963-4f6f-a304-a757cd024edd",
+      "gitHead": "02abcdf30eb354db23f652aaa0c045d19dcdcd8c",
+      "sourceFingerprint": "sha256:082c1482308dcd8343e772fd389190efd800566cc29e41927add65ee8c592fcf"
+    },
+    "/openwiki/integrations/external-data-sources.md": {
+      "pageVersion": "sha256:af24991dc79930329ee6c490e7f16319255ca5b617911a52ab5caa2d88e845d2",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "f1ac8122-e963-4f6f-a304-a757cd024edd",
+      "gitHead": "02abcdf30eb354db23f652aaa0c045d19dcdcd8c",
+      "sourceFingerprint": "sha256:082c1482308dcd8343e772fd389190efd800566cc29e41927add65ee8c592fcf"
+    },
+    "/openwiki/operations/configuration-and-runtime.md": {
+      "pageVersion": "sha256:05a60106f7fb9baad7afa4f2609e1e655141567807226aedd24e76a3ba63c167",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "f1ac8122-e963-4f6f-a304-a757cd024edd",
+      "gitHead": "02abcdf30eb354db23f652aaa0c045d19dcdcd8c",
+      "sourceFingerprint": "sha256:082c1482308dcd8343e772fd389190efd800566cc29e41927add65ee8c592fcf"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:738c94ab38f1bfde359498612bda198cebef920512790abf0ccede0d93c9f663",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "f1ac8122-e963-4f6f-a304-a757cd024edd",
+      "gitHead": "02abcdf30eb354db23f652aaa0c045d19dcdcd8c",
+      "sourceFingerprint": "sha256:082c1482308dcd8343e772fd389190efd800566cc29e41927add65ee8c592fcf"
+    },
+    "/openwiki/testing/validation-strategy.md": {
+      "pageVersion": "sha256:cea50622873a8cb5053f6966b58640a518be14c2c392b7cc723365f4c317e900",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "f1ac8122-e963-4f6f-a304-a757cd024edd",
+      "gitHead": "02abcdf30eb354db23f652aaa0c045d19dcdcd8c",
+      "sourceFingerprint": "sha256:082c1482308dcd8343e772fd389190efd800566cc29e41927add65ee8c592fcf"
+    },
+    "/openwiki/workflows/agent-actions-and-proposal-drafting.md": {
+      "pageVersion": "sha256:ad9d75daad311bce1795b3a436a50e85eab5acdbed7ef0cb97495b8eb56c4851",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "f1ac8122-e963-4f6f-a304-a757cd024edd",
+      "gitHead": "02abcdf30eb354db23f652aaa0c045d19dcdcd8c",
+      "sourceFingerprint": "sha256:082c1482308dcd8343e772fd389190efd800566cc29e41927add65ee8c592fcf"
+    },
+    "/openwiki/workflows/call-search-and-eligibility.md": {
+      "pageVersion": "sha256:80eebe6b01875974586b2a422f3c2580cc3eca7b87cb5e37733c81489fb4b7d7",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "f1ac8122-e963-4f6f-a304-a757cd024edd",
+      "gitHead": "02abcdf30eb354db23f652aaa0c045d19dcdcd8c",
+      "sourceFingerprint": "sha256:082c1482308dcd8343e772fd389190efd800566cc29e41927add65ee8c592fcf"
+    }
+  }
+}

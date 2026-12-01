@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:738c94ab38f1bfde359498612bda198cebef920512790abf0ccede0d93c9f663",
+  "claims": [
+    {
+      "id": "claim_41d5fc4176fc41218508695b84a5f38d",
+      "statement": "The backend is started with `uv run python -m app` and serves the FastAPI application on `127.0.0.1:8000`; the entrypoint runs Uvicorn and uses a Windows selector event loop for psycopg compatibility.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/__main__.py#L1-L23",
+          "version": "repo-lines-v1:sha256:2b4632d3a8add50c99bf6a9b173d9adff1f7eadcab47a14b607f12e12de10764:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwZjA5OGQ5Njk1NzUzNTEyYWFmNGJkOTBlODRkN2M4M2ZmNDJjMTA3OTg0ZGJiZTIxZWJlZjBlZmM1MWEzYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ZTk5MjMyY2QzYTMwOWY1MGNiZDZmNjYyMTI3ZWVhYWZjZTFmNzM2MjkyZGVmYjExM2Q5ODFhMjBjN2Q4NTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a6f1af26c14c46e0ae122291f2ec4f4c",
+      "statement": "Backend startup loads settings from `backend/.env`, initializes the database before serving, and closes its connection pool during shutdown; with an empty `DATABASE_URL`, it starts a local pgserver using `backend/.pgdata` by default, while a supplied URL is used directly.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/api/main.py#L36-L47",
+          "version": "repo-lines-v1:sha256:24b4f35994dcb4313afeeb33a1a8d83c11bc0d7baebe8a4619cb3e49aa149c49:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMjE5ODNkNTZkZDJjNWI1MDYwYjBmZmUwMmYxZmViOGYyNTM5MTEyMGYzMTc0NWRmMWI5NDZkYmM1MGVjN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2YTY5OWIzNjg2Njk5ZDMxOGY2NGUxNDcwZDc5MTZiMWM0NWM4YmZjYjVkZmUyYmE1Yjk5ZWFmOTQ5YzM4NmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllNDgzZWRhODRlN2E0NWNlNTkxOWY5NTkyMmQ3NmJlMzQ4NGEwNDJkNmVjM2EyYTZmZDc5OGQ0YTU4ZjhjYzkifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/config.py#L1-L12",
+          "version": "repo-lines-v1:sha256:16a9095b8a94baa507fe112894dbc5daa589ef30cdf74fc61504e019d5e3fa32:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyNWVmZjYyYmVkMGI4MmY4ZDU1NzYxODcwNzY1NzBmMjYzOGRhYTI1OWIzODY0NWUzNDBlNmQzMmUyY2NlMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyYzc2MzBmZDkxMjgzNjE4OTVjODY0ZjIwNTVmZTNlNTMwNTQ4NDY4OWYzMThkZjY4YTUyN2FjMTBiZmMwYjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2M2Q5MTdmMWRmZDlhNGU0N2M3OGQwMDhhOTRkMmJmNGEwZjNkNTBiMDE1OTQ2Y2IxMmUzZjBmNGIyZjM4NzUifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/config.py#L52-L84",
+          "version": "repo-lines-v1:sha256:d52dd609cce67fa629bfecde91731048f1fb84de98a0d492a98d287f66f83456:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NmI3YTg2MWU4NGE4MmNhNmJmMmQxOTg5MzFlZDgwNDIzZWZiMmU1YTZkZTYzMzZkN2QzZGQyNDk2ZTY3YjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2MGY2YmE1YWM2NjYwNDU3Nzg0YTk4ZjU0OGU3ZTUyYzViYWU2Y2Y4ZDk1MjVlNGNkOGEyNThjNWUyOGViYWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkOTAyYTdjNTZkNmEzMmJkMjA1NDMyYjVlZjYwYTVkMTI0YzBjOTZhM2M0NWJkMTJhYWFlN2JjOTNiMGFkMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5NTg5YzY1NWVmYzQxY2E3MjNhMjg5MGJlNDZhNDkwMzU2NTczYmFiNjUwNzZiYTg0YTI3OWI4NzdmNzk3YzQifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/db/database.py#L58-L113",
+          "version": "repo-lines-v1:sha256:b0eb0c37f222796cacebfd56ad9e69c8d9931bdb2ea51c01e6c5008da4f66289:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5NjE1ZDUzZmY0NDE5YzUwMDk1NDg2ZjU4YmNmYTg2NmNlYmIyNmFhNzVmMjBjMjg4MTE5YzFmZTIxYmVkOWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYTZiMjdmODYzNTgxOTFiY2VjNDA1NTdiOTBlZjUxZGRjYjdhN2M5YmFmMTk5NjNiMDVhZjU5Nzc4NWYzNDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzZGIzY2M2NjIwNmVjZGM3YTYwNGJlMThhOGVmNGMzNmQ1NjY1Mzk2OWI1YjQ5Yjg3NWEyYmZkNWRjMDFjNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1Y2U1Y2VkZWQ2NmJhNjEzMDNhZmJlYjFkM2E1MDBjNTU0NWRjMTc4ZTU2N2MwYjhmMjY1OGE4NjUzYzQwZGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f56043a2053d49849faf7cff53de81e2",
+      "statement": "The `/api/health` response reports `ok` and whether an OpenRouter key is configured for LLM functionality; LangSmith tracing is configured only when tracing is enabled and a key is present.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/api/main.py#L27-L30",
+          "version": "repo-lines-v1:sha256:f143723125203b15684aa5036f8fabf6f5df931964dec9e6011a008716f62a34:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGZiN2JjMTJhZGNjN2YyZDhmYjM4Y2YwMmI1ZWQ4NTZhYWY2MzM1ODExM2U0M2ZhYWFjMjg2OWZjZDI4MDZlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTUxMmFjYTU5ODc0NzBkY2JlMmY3MmU3ZjM4OWRkYmJkM2VkMDEyYjBlN2I2Mjc0MDc4Zjc5MGZkMTI5MTg0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTBlYWJmNzFjMTdkYzQ5OTY5NGI2YjhiY2ZmMmFmZmI0OTA1OGE0ODhkMmRjNWQyZDg2MDAyYjBkMDc3OTUyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDA0NGMyN2ZhMWU5ZTNkYWRmOWJhMDU1YTE3YTQxYWE3MzBkYWUzZmY5ZGZmNDFmYTczOGE0ODgzODNhOWNhOSJ9"
+        },
+        {
+          "resource": "repo://backend/src/app/api/main.py#L81-L82",
+          "version": "repo-lines-v1:sha256:efeb20aff41b8131449e9e4d4b89cbc96e6d7a6b57af890f4dcc347d0a40e2ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTBiYWJlNzg5ZTk3YjhhMDIxM2ZmZTYxMGRiYTVlOWNkNGM4MjExMzdkZmNiZGQzYTUxMjRhZTgwYjRhNmI0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc0ZTk4MDZmMzA2YjQ2MzcxM2FkMjNhZGFmYTQ4NjE1OTE0MTdmMmQ0YTBlZjIxNzUyYWQ4OGVhNzlkNjU2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWU1ZGE3YjkxNTVkYjBhNmI5MjkxMmIyNTY4ZGJhNjg0Y2NiNDk4Nzg2ZmE5Njk4MzRhZjgyNDViNWYxYWQ2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2JhNjExMjcyNTViY2M2NDQ5ODE3NGIxMWNkNGRmMDc1OTE2NzA1NzE2NjNkODVlY2JlNzE4NWU3MGEwN2YyYyJ9"
+        },
+        {
+          "resource": "repo://backend/src/app/config.py#L61-L84",
+          "version": "repo-lines-v1:sha256:cb178009b804c053daea5786e13463d4bd7c366186be2567852d6a5c9414d459:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2MGY2YmE1YWM2NjYwNDU3Nzg0YTk4ZjU0OGU3ZTUyYzViYWU2Y2Y4ZDk1MjVlNGNkOGEyNThjNWUyOGViYWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhYTRmMGI3YTMxM2FiYWFjOGUzNTY4ODgxM2YzNmQ5MzVmOGJiNzBmMTlmOTlhMDM1ZjYxMjRjZTE0NmE3ZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5NTg5YzY1NWVmYzQxY2E3MjNhMjg5MGJlNDZhNDkwMzU2NTczYmFiNjUwNzZiYTg0YTI3OWI4NzdmNzk3YzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2fc5f145f9de4b8e886764f9b184d802",
+      "statement": "The browser client defaults API requests to `http://127.0.0.1:8000` and can be redirected with `NEXT_PUBLIC_API_URL`; backend CORS allows `http://localhost:3000` by default and uses configured `cors_origins`.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/api/main.py#L53-L59",
+          "version": "repo-lines-v1:sha256:684afaf31d265a35924e34137460adac19d067a5ad13b7b71d1f37609e741538:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmYwOTNkMDk3ZThhNGQ1MzI1MzQ2MzA1NDU5YmZjYWViZmI4NWVlOWIyNzVmMDU5ZTRkZjc4MWNiMzE4MzAwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzJmOTA3ZGVjNmZiMjUxZmU5N2RhYjhhNWViYmIyYmViMjc5N2FmNDAxNmVmOGY1NWU0NDQ2MmRkYjg2YjE0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGJlYjlhZDEyMTE5ODhlMTFhOWNkZGQ4NmRlMWY5ZDQ4OTliMGY2ZjU5NmMyNDQyY2UzNjRlNDA1MWQ2MjIyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWFjOWZkYjM4YWNkZGJlZmU3OTlkMTU2NGYyMTFmNmQ2OTRjY2YyMDJiZWFkODM5YWFiNWUxNjc5OWM4NDA0MCJ9"
+        },
+        {
+          "resource": "repo://backend/src/app/config.py#L73-L81",
+          "version": "repo-lines-v1:sha256:b30e5cb08ca60adb2a2df656f29a4f9fb13b832c5fb4126c036bbfe34c25e1d0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNjYjk1ZWE5Y2M2NjA1N2M2MzVjMzgwN2UyM2JjNGE0Y2I4OWY2MWNhMjY2ZjVjN2ZmMTEyZThkZjY4YTU1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTZhODY0ZTVmNDZmYzA4NGYwYTRiNjIzYzY3ZmMwODRiMmRiYzUxNzVjZWI4MWUwNTYwZDdmNDA5MzlkYzk1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTkxOWQwY2ZlOTQ1ZjdmNTRhYzMyMDc3NzgzNjc5MjQ4YWE2ZWExNDdiYzA3Y2YyYzE3OTc4Yjg1NzNkYjNlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTkyMTkxYjk4YmU4YzU5YWYyNzM3YWI5YzA4ODlhZTYwNGJmNTY4ODBkZDFhNmQyODYzZDY4OTQ1MWE3YWMyOCJ9"
+        },
+        {
+          "resource": "repo://frontend/src/lib/api.ts#L1-L2",
+          "version": "repo-lines-v1:sha256:3dc16212caa158513ae62a4101750d993d3b5c5bbd5bc2098cc9e463f24db825:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmEyMzBlYmVhZWVjMDNhMzNhNDRjYWYyNmJlNjNkZWMyMmUwYmRhMjc3NzU4NjM5MjRlMTQwZDA4OWZjNjYwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzhhYjBhMjZlYTE4ZWZiYzdiNWIxY2E0NjU1YzM0MTFhZWM0MTVmYTIyZDQ1NGNiZTczNmRlY2I1MDljNTU1MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd1e3678816045b0b7e67453271aa1ad",
+      "statement": "Backend tests configure offline settings, disable OpenRouter and LangSmith keys, use an isolated temporary database, and clean relevant tables between tests; the frontend Playwright configuration supports an alternate base URL and its end-to-end cases cover overview/model selection, search-to-eligibility, and consortium-dependent eligibility.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/conftest.py#L26-L67",
+          "version": "repo-lines-v1:sha256:083fcc1c8951cb12c43f1e6776e7673792c2557be4a05a85682f72a8ea49d0d7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZmRmNzJjNjc4OTJmNzgzODZiMGViYmE3N2Y0MjI2MmJlZTk4ZjU2NjBmODk1NGJhN2JhOTRlMzFhODlkYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNzM1NzE5MjdiYTU0YjEyMTgxM2JhOWE3OWU2ZjBkMzdiYmQ3MmY3MTVmMTdlMDIzZmI5MGEwNDdkZGRhM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5YmQ3YTUwMDU3OTAwNGNlOGJjZGQzZTMyYjExYmRjZmZjZjc1YzllNTQyZTViMThiZGUxMzhiNDQzZjA2YmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmNmUzYmQzZjQxYmNlOTY3YTBjNWU2Yjk4ZmQ2ZDI2ODFkYjRjODdmNjUzMWIzYTU4ZTAxMWY3ZjE2ODBmMDcifQ"
+        },
+        {
+          "resource": "repo://frontend/e2e/v01.spec.ts#L1-L33",
+          "version": "repo-lines-v1:sha256:4e5d222a1207280a2575bfd32b8edd9e87ffc85e1469654515851b2b35ca35e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NzA4OTE3YTlmMzg4YWMxZTkzZTRhMjBlNDY1Y2I5NWM0NjdlMTg3YzhlMWRhN2JlOWY3NGFiYWM1ZWFiYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://frontend/playwright.config.ts#L1-L14",
+          "version": "repo-lines-v1:sha256:e7ca1a0f3b0563415324b1feb6cb2d80ab35a6e2e64ca5155610e2fdd4460fcb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyMTI1YWI1ZWI3N2JiZjk0ZjljZGRkZDMwYTRmMDMyYjAyMmMyNWYwOGZjNmExNWNiNGZiOTYxZDI3N2E0MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0249bb21a2c14c88bae892f3b2149585",
+      "statement": "The repository's backend development dependencies include pytest, pytest-asyncio, respx, and Ruff; frontend scripts expose Next.js development/build/start and ESLint linting, while Playwright is a frontend development dependency.",
+      "evidence": [
+        {
+          "resource": "repo://backend/pyproject.toml#L1-L62",
+          "version": "repo-lines-v1:sha256:bfacf75f4b2247991238b2f79cfe5d89616777dd16fca541573a4dd6736f9c48:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMmE4MWMzODM2ZWRlZjJkMGJhMTFkMjM1M2ZiNmRhYmM3NzcxNTBhN2NhODNlYTBkOWU5YTcwMzEzZmVhYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ODY2YjUxMDJjMWE2Yjc5N2ZiOGM5NGI3ZGNlYzZhMTYxZDdjNzMzODkxYzgwZDQxYWM1Mjg2MWE4NDg2NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://frontend/package.json#L1-L26",
+          "version": "repo-lines-v1:sha256:0d4b843bd3578d5856218ef452fbbe0d6d3bc0e37c533e896dae4143ccc5fde2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c4e6d211778141248a8b8ef3a71b4b0e",
+      "statement": "The backend schema setup requires PostgreSQL's `vector` extension, creates it during initialization, and uses persistent `backend/.pgdata` storage for the embedded server when no external `DATABASE_URL` is configured.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/config.py#L68-L71",
+          "version": "repo-lines-v1:sha256:fc2867e635b048b2f9a1ee5bf532dd1a166b0f40a48789c0cdb3d0ad9fea546a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTIxNjMzNWQ4NWE4NGNkYjVmMzEzZWI0NjFlYjc3MmZjNWVhYmNlNTkzZjI2ZDA2ZjE3MTI5ZGNiMzE4MzE3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjgxYTNlY2M3ZjdiNGVlYjVmYWYyNzc4MTYwMTE0MDI4NmM2N2M4M2NjYmQ4MWNhMjY5NmE3NzEyMTU5NjQyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWZiMGYyM2JmNjQ4MjY5ODFiZjE2ZjJiOTRkMzc0MDY3MzVmZGQ0NWE3OTZlMGZjNjc0YTJlYTljNDdkM2FiNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjg0NmVhNTljNjcxNTFmMTM2Mzc0YmIxNDMyNmIxNGY4NmIyODliMDBhZmNjNDhhNzg5OGJiODEwOGYxZWM5MSJ9"
+        },
+        {
+          "resource": "repo://backend/src/app/db/database.py#L10-L54",
+          "version": "repo-lines-v1:sha256:73b7a0afdc01e55254dffd7ef672d8598974a2ae7f4fd5ca024803788641074f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1YzUzY2JjYjk4NTA3ZGIwMWUzNDgwYjI3MjNjZmQ3NWQ2MzE2ZWQyZDExNDc2MGQ2YzM3ZjI3OThmYzg5NDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxYTU3ZDgwNmI1YWM0NjBlNDQ0ODJmMzdjZjI3MjJhMTU3ZDI2YTE1ODJhODY4MTJkYWY0NjE2ZWNjMmEzN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzZGIzY2M2NjIwNmVjZGM3YTYwNGJlMThhOGVmNGMzNmQ1NjY1Mzk2OWI1YjQ5Yjg3NWEyYmZkNWRjMDFjNjgifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/db/database.py#L58-L95",
+          "version": "repo-lines-v1:sha256:4c2d2b2e2408ac083cfb9cddf59126eced2c9d76a0ae6b74c82244c1c0f8d285:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5NjE1ZDUzZmY0NDE5YzUwMDk1NDg2ZjU4YmNmYTg2NmNlYmIyNmFhNzVmMjBjMjg4MTE5YzFmZTIxYmVkOWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyZWRjZTU2MjExYTRkODNjNWRmMWZiZTA1YmM2Nzg3MWE0ZTRjZjk2MzczZDRhMzc0YTI3Y2ZkN2FhMTM5MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzZGIzY2M2NjIwNmVjZGM3YTYwNGJlMThhOGVmNGMzNmQ1NjY1Mzk2OWI1YjQ5Yjg3NWEyYmZkNWRjMDFjNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4ZTI2MTJhZTEwNGYxOTNkMzhkOGU5OWRhZTU0YzM5NGY1NDVjYWQ2NjgzN2EyMjVjNWY4OWZhMzBkNjc1MWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eab35d4f99ed4094a393e8ace47fd84d",
+      "statement": "The `/api/health` endpoint returns `ok` and LLM-key availability but does not check database connectivity, so a successful health response alone is not evidence that persistence is ready.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/api/main.py#L32-L39",
+          "version": "repo-lines-v1:sha256:3a9c0637669674cc32735d159dfbcca2eedaa2230d458587954b2a0dc3416310:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVhODFiOGQ2MDg3NmM1YjdhOWE1MGUwZmQ1NjVhOWYyYzkzNjk4MTRmMDdiMDQ1ZjUyZTI5YmVhNzY5ZTIyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzA3ZGE0ZmQ3NTIzMzJhNmZlNTI4ODMyZmM4YmQxMTg0NzY4N2Y1ODU2YjUzOTBhNjc0YWI1NTJjMjdmYWVhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODE3M2U1YWU3MWQ0M2VkN2FkM2E0YWFiZTk2MDUyZWQ3YzEzOTMwZGE1MWU3YjkyYWMxZWQ2ZWIxMTI5MzUwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2FjYjkzOWUwOWVhODUwYmFhMjJiNTA0ODk0ZjQxYzczM2IxMWRhYjM4MDg1MmE5NzEyMWQzODZmZDZjMGUyZiJ9"
+        },
+        {
+          "resource": "repo://backend/src/app/api/main.py#L81-L82",
+          "version": "repo-lines-v1:sha256:efeb20aff41b8131449e9e4d4b89cbc96e6d7a6b57af890f4dcc347d0a40e2ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTBiYWJlNzg5ZTk3YjhhMDIxM2ZmZTYxMGRiYTVlOWNkNGM4MjExMzdkZmNiZGQzYTUxMjRhZTgwYjRhNmI0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc0ZTk4MDZmMzA2YjQ2MzcxM2FkMjNhZGFmYTQ4NjE1OTE0MTdmMmQ0YTBlZjIxNzUyYWQ4OGVhNzlkNjU2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWU1ZGE3YjkxNTVkYjBhNmI5MjkxMmIyNTY4ZGJhNjg0Y2NiNDk4Nzg2ZmE5Njk4MzRhZjgyNDViNWYxYWQ2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2JhNjExMjcyNTViY2M2NDQ5ODE3NGIxMWNkNGRmMDc1OTE2NzA1NzE2NjNkODVlY2JlNzE4NWU3MGEwN2YyYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_42a8ac84c8524bae97660b7261799871",
+      "statement": "The repository calls for Python 3.12 or newer and Node.js 20 or newer to run the backend and frontend development setup.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L128-L132",
+          "version": "repo-lines-v1:sha256:343c6bc39507d41c978e9f49f030281f6c2ecdeba9f8bfce88c7d5a106450a06:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQ2YTRhYWMwZDIwYzBhZGRkOGEyMzJiOGJjOTc4NTg5ODk4MTcxMGI0YTk2NmY1MmFhNWM5ZTE5ZmRlYWU5NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ViNzAyNTc1OTNkYTA2ZjY4MmEzZGRkYTU0YTlkMjYwZDRmYzUxNGY2NDUyMzdmNWNhNzRiMDhmOGRhNjFhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTIxMTc2NTc3YmVmYjhjMjU0MjViMDRiMDM1NDAwMzdjYWMzMmJlYTFjYjg3Y2EyZjQ2MDdiMWIzN2I2YTYwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTAwYjVmYjk1ZjhmZTkxMGQ0NzA1ZjIzNmUyN2VjY2I3YzU5YTNkZjI1ZTVmN2UzNTYyMDZkNDFmNDE4MDhlMyJ9"
+        },
+        {
+          "resource": "repo://backend/pyproject.toml#L1-L8",
+          "version": "repo-lines-v1:sha256:a3be8f0534fde2b57dea5d5a6de7e4677a4f2d23b523b25fc26a3ce8bc42e2c0:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAyYTgxYzM4MzZlZGVmMmQwYmExMWQyMzUzZmI2ZGFiYzc3NzE1MGE3Y2E4M2VhMGQ5ZTlhNzAzMTNmZWFiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMThhMzc3ODVlNzI2ZmY1NjBlNzAwMGFhNzAwYTRlOTJmYjk1OGRmOTNhM2RlNDQ1YzUxMTRhMmQ5NTc3MzBlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzRmYTA4ZDE4MWUwYWEwMGVkMWJmYzFhNWI0YjdiM2I5MGFlYWNjMzdiZmFkZDgyMzdmZjhhYWUxZjgzZThhNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_11071528450b40d2be8e49561b5b499b",
+      "statement": "The frontend Playwright suite includes a planning journey for deterministic planner/preparation/funding rules, live idea and impact/work-plan generation, live Pager evaluation and acceptance, a security-guard chat case, and a workspace-share/impact-chat availability check; these browser tests require a running app and some exercise live model behavior.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/e2e/v02.spec.ts",
+          "version": "repo-file-v1:sha256:fae05c23cdf06ef49ca2ee93231ff59cf781346815c8ad020f72c3380312fb57"
+        },
+        {
+          "resource": "repo://frontend/e2e/v03.spec.ts",
+          "version": "repo-file-v1:sha256:ec58ab9fc6148397ed2462df7cb97c835093ad189f781cd1c9f700bc5f649269"
+        },
+        {
+          "resource": "repo://frontend/e2e/v11.spec.ts",
+          "version": "repo-file-v1:sha256:547f6fd00fe9b816427b5588842a8ab57958a977c665d4879670b930354a6a0e"
+        },
+        {
+          "resource": "repo://frontend/playwright.config.ts",
+          "version": "repo-file-v1:sha256:e7ca1a0f3b0563415324b1feb6cb2d80ab35a6e2e64ca5155610e2fdd4460fcb"
+        }
+      ]
+    },
+    {
+      "id": "claim_811e32b84bc845adabf1efc23832a647",
+      "statement": "Playwright uses E2E_BASE_URL or defaults to http://localhost:3000 and does not launch the frontend or backend servers, so contributors must start the application services separately before running browser tests.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/playwright.config.ts",
+          "version": "repo-file-v1:sha256:e7ca1a0f3b0563415324b1feb6cb2d80ab35a6e2e64ca5155610e2fdd4460fcb"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c9d187404154ea28c593db7794e844c",
+      "statement": "When the OpenRouter key is absent, the backend can run certain workflows in preview mode, including keyword-oriented search and template Action responses rather than model-backed generation.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py",
+          "version": "repo-file-v1:sha256:8ac00d5fad4c894a4c014a51fed59e77321965d4456095c3f2a494533531a279"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/preview.py",
+          "version": "repo-file-v1:sha256:69df1484c97150109594f68aea4c957a079e0a7d5492bec85486d7fd84fb4957"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/search.py",
+          "version": "repo-file-v1:sha256:ea5bfdd6f0e1df4c5bc95b3a5842c99d4690a5785972e31a85a83df2317ac482"
+        },
+        {
+          "resource": "repo://backend/src/app/config.py",
+          "version": "repo-file-v1:sha256:8c5a8b578c8e9b21fdae69faad80fa644e6ac2ff64a5929f5f2d8c6f8415ea29"
+        },
+        {
+          "resource": "repo://backend/tests/test_preview.py",
+          "version": "repo-file-v1:sha256:e442688196f12f55a2cd5d588d972a5e707fbe5dfa44040817eda824d0c23d1f"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-18T21:41:54.008Z"
+  }
+}

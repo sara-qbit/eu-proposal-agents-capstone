@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:80eebe6b01875974586b2a422f3c2580cc3eca7b87cb5e37733c81489fb4b7d7",
+  "claims": [
+    {
+      "id": "claim_e2e0da546c5c484fa584a82bf14f8d05",
+      "statement": "The search UI persists the current search inputs and partners before calling the workspace search endpoint; the API records returned cards in `agent_data.last_search`, making those results available as eligibility targets.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/api/main.py",
+          "version": "repo-file-v1:sha256:c76f9960d7036add5807ceca2a3f3995c18a7ea12812c87870d04c4fc6b4e124"
+        },
+        {
+          "resource": "repo://backend/src/app/domain/workspace.py",
+          "version": "repo-file-v1:sha256:948c86b5972dff8ba999550d16c1dc0bb1049344548e4edc6a3541ab62d9619d"
+        },
+        {
+          "resource": "repo://frontend/src/app/search/page.tsx",
+          "version": "repo-file-v1:sha256:73f2c37b26cd57a5dd67a5e7ab03872c94d979e6ccc86b7770cbc8b0841285b2"
+        }
+      ]
+    },
+    {
+      "id": "claim_4625caaae0804241a71ff04a0290f3ca",
+      "statement": "Live search retrieves open and forthcoming Horizon Europe, Digital Europe, and CEF topics, paginating up to eight pages of 100 records, and discards records only when both expected-outcome and scope text are empty; Portal response bodies are cached for 24 hours.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/clients/funding_tenders.py#L154-L198",
+          "version": "repo-lines-v1:sha256:7e2f3fe61c4f6d01eed0a07ca89faeb56e621d96c3dfba0ad65f85ff8e7efbee:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YTVmZmEzZTA5NWRmMDViNmIzMzMzODcxYWJhMWMxYjNlMjVhYjNkYmYxZDQ5MmYxNTRjMmNjMmIxMjJmNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwMjVkZjI4MmI2NTk1ZjE5ZmRiMjg1MzE3OGM2NjkzNDNhZWU5ZDY4MjMyYzk3NzBkNjgzNGU1ZjU5M2RhMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjZjRmYTZkYzBkNzQxNGVlYzk2YmVhZmU3ODc0YmRiNjliZTI3MjY4ZWJiYmQwMzU1NWFjMGZiODNmY2IwMTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_73cdcb4fbc4c4a908252488ba02a8906",
+      "statement": "When H2020 is selected, search additionally fetches up to 30 closed H2020 calls using up to eight query words; an `ExternalAPIError` in Portal retrieval switches the whole search to copied example calls and a user-facing fallback notice instead of storing live results.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/search.py",
+          "version": "repo-file-v1:sha256:ea5bfdd6f0e1df4c5bc95b3a5842c99d4690a5785972e31a85a83df2317ac482"
+        },
+        {
+          "resource": "repo://backend/src/app/clients/funding_tenders.py",
+          "version": "repo-file-v1:sha256:a757f1a1f46955246b81569ad8f045863a00da357dc551978d7ea7b45080a725"
+        }
+      ]
+    },
+    {
+      "id": "claim_fbd5f484d81143dc9992732f4b15c91e",
+      "statement": "Successfully fetched calls are upserted before workspace filters are applied, and call embeddings are retained only when the matching-text content hash is unchanged; changed matching text invalidates the stored embedding.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/search.py",
+          "version": "repo-file-v1:sha256:ea5bfdd6f0e1df4c5bc95b3a5842c99d4690a5785972e31a85a83df2317ac482"
+        },
+        {
+          "resource": "repo://backend/src/app/db/repositories.py",
+          "version": "repo-file-v1:sha256:5f712202edddd7bca51f5756c337c6176cdc7dfdfde6bf8c96ecd97136aa21b3"
+        }
+      ]
+    },
+    {
+      "id": "claim_39b554f5f70a4744a0385d4f02d0e226",
+      "statement": "Search filters apply enabled programme choices only when any are selected, exclude disabled RIA/IA/CSA types, and require an exact cluster match when the cluster is not `all`; filtering precedes scoring.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/search.py",
+          "version": "repo-file-v1:sha256:ea5bfdd6f0e1df4c5bc95b3a5842c99d4690a5785972e31a85a83df2317ac482"
+        },
+        {
+          "resource": "repo://backend/src/app/domain/workspace.py",
+          "version": "repo-file-v1:sha256:948c86b5972dff8ba999550d16c1dc0bb1049344548e4edc6a3541ab62d9619d"
+        }
+      ]
+    },
+    {
+      "id": "claim_80cb87d36db349db85831e90e0091098",
+      "statement": "For a nonempty live-search idea with LLM access, scores combine normalized semantic similarity at 70% and keyword overlap at 30%; embedding/scoring `AppError` falls back to keyword-only ranking, and no-LLM live mode is keyword-only with a preview notice.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/search.py",
+          "version": "repo-file-v1:sha256:ea5bfdd6f0e1df4c5bc95b3a5842c99d4690a5785972e31a85a83df2317ac482"
+        },
+        {
+          "resource": "repo://backend/src/app/config.py",
+          "version": "repo-file-v1:sha256:8c5a8b578c8e9b21fdae69faad80fa644e6ac2ff64a5929f5f2d8c6f8415ea29"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0264ee47a8844e59c5252479584d3f5",
+      "statement": "Fallback example results use fixed example scores and, when query words exist, omit calls without keyword overlap; live results without an idea have no score, and ordering differs between idea-based score ranking and no-idea deadline ranking.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/search.py",
+          "version": "repo-file-v1:sha256:ea5bfdd6f0e1df4c5bc95b3a5842c99d4690a5785972e31a85a83df2317ac482"
+        },
+        {
+          "resource": "repo://backend/src/app/domain/rules_table.py",
+          "version": "repo-file-v1:sha256:35c0dbabb3d79da13f2025f49ca14d9dd397ad49a629f18a0412b65baa5daee2"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4671555c6b64dd190bf79440365d662",
+      "statement": "Each search card's eligibility badge is evaluated without calling the LLM: embedded example rules take precedence, then cached call rules, then programme/action defaults; `only_eligible` filters on that quick evaluation's `ok` value.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/call_rules.py",
+          "version": "repo-file-v1:sha256:d0c68eeabd89df25a000ba564dd200dd1dfaded37d0de9a4753c4f18ca882d82"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/search.py",
+          "version": "repo-file-v1:sha256:ea5bfdd6f0e1df4c5bc95b3a5842c99d4690a5785972e31a85a83df2317ac482"
+        },
+        {
+          "resource": "repo://backend/src/app/domain/rules_table.py",
+          "version": "repo-file-v1:sha256:35c0dbabb3d79da13f2025f49ca14d9dd397ad49a629f18a0412b65baa5daee2"
+        }
+      ]
+    },
+    {
+      "id": "claim_14efbcb15a4e4065afd6c54265f0f78a",
+      "statement": "Search counts cards after filters and optional eligibility filtering but before truncating the response to 20; generated explanations are requested only for up to the first 10 ranked cards, and explanation errors do not discard cards.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/search.py",
+          "version": "repo-file-v1:sha256:ea5bfdd6f0e1df4c5bc95b3a5842c99d4690a5785972e31a85a83df2317ac482"
+        }
+      ]
+    },
+    {
+      "id": "claim_d9065dc418cd464888666efc35c66ba2",
+      "statement": "Eligibility target options include built-in general targets, calls recorded in the workspace's `last_search`, and the current target when it is not already listed and resolves to a stored Portal call or built-in example; selecting a search card sets its ID as the workspace target before opening the eligibility view.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/api/main.py#L143-L173",
+          "version": "repo-lines-v1:sha256:bc6c0d306dd41ff275a864f0f6d4e03718589b4464e62058a17e600793e9984e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1ZTYxYmE3ZjQ5ZTdiMDIwNjE0NGQxZWFkYzE1MWVhZjYxYWYwZTJiMGZkOGQ0NGY1NzBlNWEwMmEyNjg2MTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwOWI4YTUwYzZlN2FlYjRiMzE1MWE5YTk4MDAwOWUzODU4OWQ3MjM0ZWZmMzAzMzUzY2YxNmZjYmI4ZWI5MTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5ZTBiNGQ1MjNjYWU2NDcwMDNkNzAwMzA4ZDVkZjZiNDM4Njk2MDZiYjk1Nzk4YzUyOTU0MzBiODZmMDM3NjIifQ"
+        },
+        {
+          "resource": "repo://frontend/src/app/search/page.tsx#L103-L110",
+          "version": "repo-lines-v1:sha256:9695ee80b51325d03b120d8de932786b5fc77d6e9ff038ed8fdccb2f5fe11344:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFiZDRlYTYwODUzZTYwNmE5ZTgwMjI5YzhmMjA4ZGY1ZDE0OThiMDFkMTE4MjAyN2U1ODIyZmUxY2ExYjMxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGFjYTM0MTA3MDVkM2FiYThhZWE4YmMyNTkzNmVlYTk0MDg3NjNlYmQ3MzQ3MzM3ZmMwMzQ4MDdjMGUwZGNiZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTJjNzU2NWExNzZiZTEyMTQzM2VlZmRjOWJjYjdhYjU5OTNkZDZmZDQ4ZDZiOGEwZDc3ZGUzOTFmZDYxZDAxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQwODNlNDc2YjBkYmNhYWY5MGZmYTU5NGQwOTA4MTU2YzM1ZjQwODYxYzBkZjM2Y2YxYjg3YTViMzI5MTYyNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a7b3a532f73c4a1c8dceb559ff37083d",
+      "statement": "Call-specific eligibility resolves general targets from built-in rules, example targets from embedded rules, and Portal targets from stored calls; Portal call rules are reused when cached, otherwise programme/action defaults are optionally augmented by structured extraction of at most 8,000 characters of call conditions and then cached.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/call_rules.py",
+          "version": "repo-file-v1:sha256:d0c68eeabd89df25a000ba564dd200dd1dfaded37d0de9a4753c4f18ca882d82"
+        },
+        {
+          "resource": "repo://backend/src/app/db/repositories.py",
+          "version": "repo-file-v1:sha256:5f712202edddd7bca51f5756c337c6176cdc7dfdfde6bf8c96ecd97136aa21b3"
+        },
+        {
+          "resource": "repo://backend/src/app/domain/rules_table.py",
+          "version": "repo-file-v1:sha256:35c0dbabb3d79da13f2025f49ca14d9dd397ad49a629f18a0412b65baa5daee2"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b23c0b14f13427f9a99d32406278549",
+      "statement": "Confident supported extracted conditions strengthen the base rules, uncertain conditions become user-facing quoted warnings, and confident unsupported conditions are retained as text explicitly marked as unchecked.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/call_rules.py",
+          "version": "repo-file-v1:sha256:d0c68eeabd89df25a000ba564dd200dd1dfaded37d0de9a4753c4f18ca882d82"
+        },
+        {
+          "resource": "repo://backend/src/app/domain/calls.py",
+          "version": "repo-file-v1:sha256:641cf023947697a25106a2505bba769fd4b67f39dfb2c76879ac12c2bbd702cc"
+        }
+      ]
+    },
+    {
+      "id": "claim_ebdb7a880ba349d9953e5ced12359608",
+      "statement": "If call-rule extraction raises `AppError`, the eligibility resolver continues with general rules marked unchecked rather than failing; evaluation reports a warning, while an unknown call ID resolves to general RIA rules.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/call_rules.py",
+          "version": "repo-file-v1:sha256:d0c68eeabd89df25a000ba564dd200dd1dfaded37d0de9a4753c4f18ca882d82"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/eligibility.py",
+          "version": "repo-file-v1:sha256:6d0f112b66ec981e8ee806dac84e13de1d53724d5330fa359b35050e2875ede8"
+        }
+      ]
+    },
+    {
+      "id": "claim_1828aed40ee24c43a5819de048107945",
+      "statement": "The eligibility evaluator checks eligible consortium counts and countries, Member-State minimums/restrictions, other-country participation, required partner types, GEP coverage, uncertain conditions, and missing country values; warnings alone do not fail `ok`, while any failed check does.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/eligibility.py",
+          "version": "repo-file-v1:sha256:6d0f112b66ec981e8ee806dac84e13de1d53724d5330fa359b35050e2875ede8"
+        },
+        {
+          "resource": "repo://backend/src/app/domain/calls.py",
+          "version": "repo-file-v1:sha256:641cf023947697a25106a2505bba769fd4b67f39dfb2c76879ac12c2bbd702cc"
+        }
+      ]
+    },
+    {
+      "id": "claim_43f9cef67ad94028aacfef61beee4fa0",
+      "statement": "Closed-call rules immediately produce a closed, non-eligible result with no checks; for open calls the evaluator preserves all checks while reporting the first failure as the short `issue` used by search badges.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/eligibility.py",
+          "version": "repo-file-v1:sha256:6d0f112b66ec981e8ee806dac84e13de1d53724d5330fa359b35050e2875ede8"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/search.py",
+          "version": "repo-file-v1:sha256:ea5bfdd6f0e1df4c5bc95b3a5842c99d4690a5785972e31a85a83df2317ac482"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5c2346e97f64d0ca4c8523284f9c37b",
+      "statement": "Focused tests cover semantic and preview search ranking, fallback behavior and filters, condition merging and caching, no-LLM rule checks, evaluator pass/fail/warning cases, and API workspace and target behavior.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/test_api.py",
+          "version": "repo-file-v1:sha256:f686bcb6a2c2ecae423e132be249629c38772a6da75955370a93f3d1bebd4485"
+        },
+        {
+          "resource": "repo://backend/tests/test_eligibility.py",
+          "version": "repo-file-v1:sha256:3a19c21743d5e75a61c692c6921853c1e235509bf63a91a125347f1c5afae7c6"
+        },
+        {
+          "resource": "repo://backend/tests/test_search_and_rules.py",
+          "version": "repo-file-v1:sha256:345667c0b6345ad88aa8db3a7afdcc44bfdb3979ec4a149b6a13fd2a1a34a401"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea84f3c5bab3417d8f3d926ed108604d",
+      "statement": "For live, non-fallback search with LLM ranking still enabled after scoring, the agent indexes the top 20 returned calls' expected outcome and scope plus up to 6,000 characters of conditions as call documents for retrieval.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/search.py#L138-L158",
+          "version": "repo-lines-v1:sha256:45a41d4fdd36a5030d2b28688bf0fb9db820765f23326833c4776c5d4fd049fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkNjcyYmNjMWI2ZWMyNTNiNWFmYmE5NzhhZDEzNjA5NDUxMTZiYjU2MjNkMGQ4M2JkNGMyN2JiYWY0MGY1ZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmZDNlNjYyOTQ4NjFlYjM0MDY5YmY3YTc1MmY5MjExM2IwNTJiY2ZjMDk3Y2ExNGVhNmMyODI0ZDhkYTM0ZmQifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/search.py#L219-L242",
+          "version": "repo-lines-v1:sha256:d8ba41e6fe4d883502a6b4460173c246fe6af7014cde1cc67f69195c32672d9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NTEwN2RlYjBkOGNlN2M4MDg3NGFkZTNkYmEzYjI1ZmFmZGI0ZmI3YmEwN2NmOWMzMzBmOWQ4YzVkMWZhM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlNjBhZTk2ZmM3MTUzMTIxY2MyMDJjMzIxODFmMzRhNDYyZGQ5ODI3OWQ4ZDZhMDcyODM5MGM4NjMwZjgxNmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxMWE4MWYyZjk2MTBmNDYxZjlmZWZhYTZjNDVhYTVhMDNkMGExNDk0YmIyNTI1YWUwOTJkMGNmMjE4NzdiNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmOWJlMjgyMDY0OGM2NTBmOTJlMTIxYTEyZWIwMDdlMjdjZWI0NWQxYTdmOTc5YTg2OTNjNDc5ZjJjNGRhZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a7ef8b0314e4b5cbb7bb0b9c1c0ff9c",
+      "statement": "A call-specific extraction failure returns general programme rules marked as unchecked but does not cache that fallback, so later eligibility requests may retry; successfully merged extracted rules are saved by call ID and reused.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/call_rules.py#L82-L109",
+          "version": "repo-lines-v1:sha256:ceeac49570c0207bf91a11974e91d3162bde451a94f2405368311046ba7a4a6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZWRlMzI2MjkxMmM1NGM4OTlhODMwMTJjZDdhZjUzYjQ3MWJlNTNiYjZmMmRhODI2NDk0NDM4ZDA0MGU0OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMjUyNGQ0YWE1YzI3ODFlZTM1YzBhMjlkY2E2NzhmODE3MDNmMWU2MDdjOTUwMTQ4NDE0MGUwYmJhMjdiMTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkYmQxODIyNTRkZDA2ZjFmZTYzZDM5Yzc3YmE3Yzk5ZTNmY2Q1NDQ4MDIwYWIyNDY5NWVhZmZlZTJiMThlNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhNmExMjQ0MmEzMzcxMTVmNGVhNDU3ZTljNWJjMmMzZjcyZDIzMmNlZjYzMzY3ZGU2MTc4ZDliZmZlMTMzMzEifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/db/repositories.py#L137-L148",
+          "version": "repo-lines-v1:sha256:a59d9248f23eefdf53db57e9fd353c9a69656dc4693a35cf29f06152e3c90eb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwNjliNjlmYzc4NTliNzdiZDhkZTZlMzBhN2IwYzA0MGViOGRiYmIyZjQ0NmE0YjM5OGQyMGIyNjI4ZGNmY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwMGQ1ZTA0MDg4NzlmNTE1NzVjMzM5OTc3NWQ0OWY2NmI1ZTJmNzlmMmQyYzNhNjhjZGZmMDEwZTFiYjhiYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjOTdhNjI1ZGI4ODBmODUwY2FmZGExNTEzMjI5NjgyNjU5NDdmN2JkNjBhOGRjYjE3ZWI4NzU2NDYzN2U2ZDkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-18T21:41:54.008Z"
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:8afb490620477ba9f33336d3f84a76ed88686fff95f1c0649f4d06e29f8ef1fc",
+  "claims": [
+    {
+      "id": "claim_f64faf0a6dff4154892994938a02ebc5",
+      "statement": "The Action runner uses an explicit mapping from user-selected Action keys to compiled graph stages rather than an LLM supervisor; Best Partners is the sequential SEA partner-needs then PM partner-plan pipeline, while chat, typed agent outputs, and draft Actions select their own registered stages.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py",
+          "version": "repo-file-v1:sha256:8ac00d5fad4c894a4c014a51fed59e77321965d4456095c3f2a494533531a279"
+        },
+        {
+          "resource": "repo://docs/adr/0001-one-graph-per-action.md",
+          "version": "repo-file-v1:sha256:8843e00178299d40e01fe1bbcf43f7468eeae1c9dac529674d1385b97a339a20"
+        },
+        {
+          "resource": "repo://frontend/src/lib/actions.ts",
+          "version": "repo-file-v1:sha256:2274e12a21d83a5d9f9cee7d033e3dd4c316c48035e3ced8658befc0afc870e1"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3c932d7f87849c3982fb2ddd6fbdaf7",
+      "statement": "For each stage, the runner builds an AgentContext from the current Workspace and resolved funding target, including project/call context, prior results, memories, model choice, search query, and deterministic arXiv eligibility; tools access that context by graph thread ID, and resume rebuilds it from current Workspace data.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py",
+          "version": "repo-file-v1:sha256:8ac00d5fad4c894a4c014a51fed59e77321965d4456095c3f2a494533531a279"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/context.py",
+          "version": "repo-file-v1:sha256:290c36687d3b41bbfbd9bc64cae49c5a060cbf7b805430d60bdb20b009983259"
+        },
+        {
+          "resource": "repo://backend/src/app/tools/agent_tools.py",
+          "version": "repo-file-v1:sha256:3168a975af30d9e2428d6157d211a4e880b1bb01005de79a701acb3a641b4334"
+        }
+      ]
+    },
+    {
+      "id": "claim_18c079bccb4a46cfbbb390d9b1fecf96",
+      "statement": "SEA and PM agent graphs use a ReAct tool loop capped at eight tool calls per run; after reaching the cap, the model is invoked without tools and instructed to answer with available evidence. Structured stages finalize to their Pydantic schema with up to two attempts, then raise LLMOutputError if parsing still fails; chat returns unstructured text and trims older history into a summary while retaining recent messages.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/graphs/react.py",
+          "version": "repo-file-v1:sha256:d7347e9c05edded751837fe552ac4d45a3f31f0f0f3032bfdc0c5a44b1e311c1"
+        },
+        {
+          "resource": "repo://backend/tests/test_v02_backend.py",
+          "version": "repo-file-v1:sha256:411f703a372d70667ea71167629fc1ee844aecc4aeabf928634b87a459066d8d"
+        }
+      ]
+    },
+    {
+      "id": "claim_22035aae3d5247de9c9a32ee04738ba7",
+      "statement": "Agent Action endpoints stream typed SSE events for progress, chat tokens and completed messages, interrupts, final result with public agent data and usage, preview mode, and errors; tokens are streamed only from the chat agent node, and resumable interrupts carry a thread ID.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py",
+          "version": "repo-file-v1:sha256:8ac00d5fad4c894a4c014a51fed59e77321965d4456095c3f2a494533531a279"
+        },
+        {
+          "resource": "repo://backend/src/app/api/main.py",
+          "version": "repo-file-v1:sha256:c76f9960d7036add5807ceca2a3f3995c18a7ea12812c87870d04c4fc6b4e124"
+        },
+        {
+          "resource": "repo://frontend/src/lib/actions.ts",
+          "version": "repo-file-v1:sha256:2274e12a21d83a5d9f9cee7d033e3dd4c316c48035e3ced8658befc0afc870e1"
+        },
+        {
+          "resource": "repo://frontend/src/lib/useAgent.tsx",
+          "version": "repo-file-v1:sha256:c7f0ee5717bba3507e2d86b58c17a2058f29cc50f6adf269ff98d4ab8031ded0"
+        }
+      ]
+    },
+    {
+      "id": "claim_a7af22c0ca6c483092412558d133d926",
+      "statement": "LangGraph checkpoints are persisted through the PostgreSQL checkpointer; when a stage pauses, the runner saves the Action key, stage index, model, parameters, and selected target in Workspace agent_data pending metadata before sending the interrupt. Resume requires that metadata and matching target, rebuilds context from the current Workspace, and resumes the checkpoint with Command; a missing pending record or changed target is rejected. Resume re-enters the LLM-availability branch, so it may take preview rather than resume the checkpoint if LLM availability has been lost.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L340-L360",
+          "version": "repo-lines-v1:sha256:d0e4e328c2f8f8ab22f617dffe27a55b56af52ccf93924240a8dc8c63b80ea1d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMGZkMTJjMGVlZGU1MjhkZjhhODJmYWQ5YTI3M2E2MmY2NjE0NjA4NzU5Mjg0ZTE1YzhiNjJjNzc2NzU4ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjYzY4YjJkM2FmNjM3MmEyNTg0YTc1YWFmM2FmNGFhZDExODM5ZjhmZjA1OThhMDJkNjhlYTRkY2YyZjg5ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1MTFmNGUwMjg1ZDAyZjBhOTZlOTdkNDdlMWYwYzNiNDhmM2FhMjBjZDUzOWMxNGQ1MWVlODJjZjNhOTQ1NTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5ODBmM2FkYzgwOTE4OGQxZTJhMGE0ZGNhM2JmM2Q3OWYxNGYyZDgzYmExMTliZjRjYzM1NjAxZjc5NTQ3ODcifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L451-L469",
+          "version": "repo-lines-v1:sha256:49a9703258147aa7b51e478b79546cd7d26506bf4320b192501a12d84f19a280:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlZjBiMTgyZWE4ZTUzMmFjZjMwYTQ1ZjE3MzFiYjgwMGFmOWFiMDU3NDYzMDVhY2RjYTZiYmYzMTllNzFiOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ZDc2OTBhYjRhYWU4YjZkODQwYWE5M2ZkNmY2NTlhMDBmNzY5ZTBmNGQwZWU4ZjNiYzMwYWM4ODJjZTE1OWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0NTQ5NDFkODdhZDRmZTJjY2UzNTk3Mzk5ZmQ4MzJiMTRhMGI0OGE3MjRmYWJiMGY2MjliNmRiNmQ2MjQ3NzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3MmFmMDdjNTlhZjI4YzA4MzEwMDA4NDM3Mzg0NTE4ZTRmZTY1NmVhOWNjZTQyNDg2ZWExODczYmYwOWMxZjQifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/graphs/runtime.py#L14-L47",
+          "version": "repo-lines-v1:sha256:c3a48b1f5a7cc8b387e968c9e5ab9d636816ec238a3965d47986ea9ca83979e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZDljYzQyNWZlYmJlN2MyNjZhMGQ3YzM4NjBiMWViNGFjNDZiNzI4ZDk5NjQzNDI3ODBmNTI2ZTQ2MjEwNzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3NGVmYzU3NzQzMWM5MDVjYjVkM2FmMGQzNDRmNzYzNWY5NjMzNTQ1MzM2YmEzZTI5OTA0ZDViZGM2OWRiMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0YWIzYWVjN2E3MzgxNWYxNGY2ZWRlMDA3MDU3YjY2NGIzMzYxZWNlYTQ0MzE4ZDMxNGVhMjllMjg4N2I2NGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_74be40c830fa4bfc90560efadf67de24",
+      "statement": "Completed stages log their accumulated usage, clear pending state, apply their stage-specific result to Workspace agent_data or chat state, save the Workspace, and refresh context before subsequent pipeline stages; the Action-level result is emitted only after the pipeline finishes. Completed earlier stages are persisted even if a later stage fails.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py",
+          "version": "repo-file-v1:sha256:8ac00d5fad4c894a4c014a51fed59e77321965d4456095c3f2a494533531a279"
+        },
+        {
+          "resource": "repo://backend/src/app/db/repositories.py",
+          "version": "repo-file-v1:sha256:5f712202edddd7bca51f5756c337c6176cdc7dfdfde6bf8c96ecd97136aa21b3"
+        }
+      ]
+    },
+    {
+      "id": "claim_e4f7f40ab57145bba615886a7bc97550",
+      "statement": "New live Actions are rate-limited per Workspace, while preview and resumed runs bypass the new-run rate check; chat and idea-assessment input is limited to 2,000 characters, and these inputs are checked by the structured relevance and prompt-injection guard. The guard refuses disallowed text and fails open if it raises an AppError; prompts treat user and fetched material as untrusted data.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L340-L364",
+          "version": "repo-lines-v1:sha256:fdc70aee4436af186cf253f02f38025dfb5339cdd6ea8ffc3cf3b43aa28fbc28:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMGZkMTJjMGVlZGU1MjhkZjhhODJmYWQ5YTI3M2E2MmY2NjE0NjA4NzU5Mjg0ZTE1YzhiNjJjNzc2NzU4ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyNzQ3MjAyNGYzYzk5YzE5ZWRjNTUzY2JhNWE2MTRlZDg4NDdiZWU3OTM4ZDJjZDQwMGM3M2IwNWEwZDA2MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1MTFmNGUwMjg1ZDAyZjBhOTZlOTdkNDdlMWYwYzNiNDhmM2FhMjBjZDUzOWMxNGQ1MWVlODJjZjNhOTQ1NTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmN2NjMDgxNzI2MGVkMGQyZjQ4YTI2ZjQ5NTQzODc2NmE3ZmI5YTdkZWNlMzM2ZmExODQ4YWM2ZGYwNGY1NGIifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/guard.py#L26-L47",
+          "version": "repo-lines-v1:sha256:468eba1893e4a7a8970d1edeaa04904e57543b6848c221f90136624aca417df4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlOGZjMmQ2YzE2NmIyNDVmZTk2MjE0OGI5MGExNTQ5NGUyNzUxMmMyMzU5MDA4ZDIwNDZmZGIyZDk2MGY1MzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/config.py#L88-L89",
+          "version": "repo-lines-v1:sha256:5a61928dea64f5f73166b17db264d6d3577b14a00e3b85550f8e23c521aa58ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRkMWQ5MGQyMTNkOTM2MWY0N2U2ZjI2ODBhOTU5Nzk4ZDVkODEzZjFkNWRjNjI3NTE0YmY3Y2JhYzEyYmI2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODZkNjM0YzY3NGYwMjhiZWJmNmZjOGMyMWIyMTE1YWZlM2Q1ZWYzMDk3ZTRmNzRiYjg5MDdlNWY5OWFjZTA3OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDk1ODljNjU1ZWZjNDFjYTcyM2EyODkwYmU0NmE0OTAzNTY1NzNiYWI2NTA3NmJhODRhMjc5Yjg3N2Y3OTdjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGVhNDE5ODYxYzA3ZTAwZWFmMjI0MjVjYWY2Y2EwYWQ3OWMyMDhmM2EzNTQ3YzZmZGFhMDNiYTczZTIyMjkxYSJ9"
+        },
+        {
+          "resource": "repo://backend/src/app/graphs/react.py#L70-L73",
+          "version": "repo-lines-v1:sha256:8a98198acd0c4d452bdc9c6d6ab791100979052514c03a8e333f9308e2e92abd:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2RkYjg4ODFhNmY5OThhMzU2ZWYwMTg1MmMwN2U5NWE2M2FlOWU5MzVhMzYxOWIwOWExNzhhNzU1YmEyMjQ3NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjZmY4MTE4NTE5ZWI1MGU3OGI0ZmVlMTFjNmJjMDA3YTBiNjg3OWQxOWFjMTdkOTc1ZjdmZDE5MmU0MDBiOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjMxODI3Zjk5YjYyNTMyYmQ4OTM3MGJmZTMzMWQ2YTY3YjQ3MmMxY2ZhOGIyMjIwMDU1Y2Y4OTJlNTcwMzZkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmQxNDliMTIxYjY1ZTg5NmU0YWQ1MmY1YmYxZmY0NDU0YjQ0OTc4ZjM3OTIwYjkxZmNiNGE5ZDhiMWE2Zjk2ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f858e68f9e94d6fb10877d4977eb739",
+      "statement": "SSE-stream failures are converted to safe typed error events by safe_stream, while unexpected exceptions receive a generic user message and are logged server-side; failures before the SSE stream are handled as HTTP JSON errors, and external-source errors may be returned to the agent as tool results so it can continue.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py",
+          "version": "repo-file-v1:sha256:8ac00d5fad4c894a4c014a51fed59e77321965d4456095c3f2a494533531a279"
+        },
+        {
+          "resource": "repo://backend/src/app/api/main.py",
+          "version": "repo-file-v1:sha256:c76f9960d7036add5807ceca2a3f3995c18a7ea12812c87870d04c4fc6b4e124"
+        },
+        {
+          "resource": "repo://backend/src/app/errors.py",
+          "version": "repo-file-v1:sha256:a81de07fefcb64a4fd0efe1d2a1264d2e83e2006f9e7426752a5b906426d71ad"
+        },
+        {
+          "resource": "repo://backend/src/app/tools/agent_tools.py",
+          "version": "repo-file-v1:sha256:3168a975af30d9e2428d6157d211a4e880b1bb01005de79a701acb3a641b4334"
+        }
+      ]
+    },
+    {
+      "id": "claim_bf586aec5e794a42ab10d9889fff0517",
+      "statement": "Drafting Actions run a shared graph in separate run threads through automatic data-derived parts, SEA and PM writing stages, evaluator scoring, and a human review interrupt; revisions are limited to three, with available decisions differing between Pager and Four Page drafts.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py",
+          "version": "repo-file-v1:sha256:8ac00d5fad4c894a4c014a51fed59e77321965d4456095c3f2a494533531a279"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/drafting.py",
+          "version": "repo-file-v1:sha256:100c6a7980ad146d17660e8195f9bc15598a73085f91cd096c34dd72f921e9a6"
+        },
+        {
+          "resource": "repo://backend/tests/test_v03_backend.py",
+          "version": "repo-file-v1:sha256:c6d506131438f7bb825798d226c34d9189f4ee81ecbcf38d5a28a18e952eb8a7"
+        },
+        {
+          "resource": "repo://frontend/e2e/v03.spec.ts",
+          "version": "repo-file-v1:sha256:ec58ab9fc6148397ed2462df7cb97c835093ad189f781cd1c9f700bc5f649269"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae1b7a377c804b1ab1a5ef6186afc35d",
+      "statement": "FastAPI startup initializes database and LangGraph PostgreSQL checkpointer/store resources before serving, then closes them on shutdown; the checkpointer stores graph checkpoints, while the store backs long-term workspace memories.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/api/main.py",
+          "version": "repo-file-v1:sha256:c76f9960d7036add5807ceca2a3f3995c18a7ea12812c87870d04c4fc6b4e124"
+        },
+        {
+          "resource": "repo://backend/src/app/graphs/runtime.py",
+          "version": "repo-file-v1:sha256:9b107fb7e604e14e1a5111923cc9acbaace89529ff053296d9ce6deb422d774f"
+        },
+        {
+          "resource": "repo://backend/src/app/tools/agent_tools.py",
+          "version": "repo-file-v1:sha256:3168a975af30d9e2428d6157d211a4e880b1bb01005de79a701acb3a641b4334"
+        }
+      ]
+    },
+    {
+      "id": "claim_e219828603eb4db8b098af649bc8db24",
+      "statement": "When LLM availability is absent, Action dispatch bypasses live graphs and emits template-based preview results with zero usage; chat may include a template message, drafts do not run evaluator or review, and Best Partners leaves generated agent data unchanged. Because resume re-enters this availability branch, losing LLM configuration while paused can yield a preview result instead of resuming the checkpointed run.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py",
+          "version": "repo-file-v1:sha256:8ac00d5fad4c894a4c014a51fed59e77321965d4456095c3f2a494533531a279"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/preview.py",
+          "version": "repo-file-v1:sha256:69df1484c97150109594f68aea4c957a079e0a7d5492bec85486d7fd84fb4957"
+        },
+        {
+          "resource": "repo://backend/src/app/config.py",
+          "version": "repo-file-v1:sha256:8c5a8b578c8e9b21fdae69faad80fa644e6ac2ff64a5929f5f2d8c6f8415ea29"
+        },
+        {
+          "resource": "repo://backend/tests/test_preview.py",
+          "version": "repo-file-v1:sha256:e442688196f12f55a2cd5d588d972a5e707fbe5dfa44040817eda824d0c23d1f"
+        }
+      ]
+    },
+    {
+      "id": "claim_f8945c0e2e9f48f6adbd9c78fff44998",
+      "statement": "The frontend consumes SSE payload JSON by event type: the useAgent hook routes progress, chat tokens/messages, preview, interrupt, result, and streamed error events to UI state and callbacks, while the SSE reader converts network failures and non-OK HTTP responses into client-side error callbacks. arXiv consent pauses preserve busy state for resume; draft review uses a separate refresh-and-decision path.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/components/DraftPage.tsx",
+          "version": "repo-file-v1:sha256:261f189767c92bb8353b1fab794944bd09ab4be495289aed708dc9d930750ec8"
+        },
+        {
+          "resource": "repo://frontend/src/lib/actions.ts",
+          "version": "repo-file-v1:sha256:2274e12a21d83a5d9f9cee7d033e3dd4c316c48035e3ced8658befc0afc870e1"
+        },
+        {
+          "resource": "repo://frontend/src/lib/useAgent.tsx",
+          "version": "repo-file-v1:sha256:c7f0ee5717bba3507e2d86b58c17a2058f29cc50f6adf269ff98d4ab8031ded0"
+        }
+      ]
+    },
+    {
+      "id": "claim_f3f193df784045ba8f7a9fba9fb99d65",
+      "statement": "Chat graph thread IDs are stable per Workspace, agent, and funding target, preserving the conversation for that call while separating it from other call contexts; non-chat stage runs use fresh thread IDs.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L308-L312",
+          "version": "repo-lines-v1:sha256:ed0fd9a013e9a6072915821c7da591e057666c389ebddb394cf079f14a8aa57a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2VhZGFiZjQ5MWZiNzdjZmJlOTBlZmI0MGZiYjM3NjQ5ZjE5YzE0N2Q4ZGQzOTIxYTQ1MWFlY2VhYWI0NDM4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmJhODE1NmZhMjcxZTM2OWRjMjMxOGQyNGFkNTU1MzkwMWQwYjk0NGExMjdmNTI3ODY4MGFiYTZmYjQ4Nzk1MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTZlMzUwMjk5OTlkNzkxZGM5OTBmZmUwMTFjNWM1MThkYjUzYjcwZmNhZjBhMmI5OTY2NGY0ZDliYjAwZGJhNSJ9"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L425-L433",
+          "version": "repo-lines-v1:sha256:4847aa3048d4df197983b49819fe526e0c73739ff1b8ec693fba0c884072e5fb:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDM3MWMyODk3NzEyZGM1NGI5MGY5NzU4OWYxOWJiMTA4NDNiZDMzNzU3MzU5YTMwYTk2NTA3YjUzMzE2ZjM3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjZiZWE5NGMwNjMwZDc4NjdmMjA0YmE3MGIzYWUwYmQzNWNjZjNhYTIxNjA2OGQ4M2YzMGJiZjk4ZDFiZTBhYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzI5NTMxOTVlOTk3MTc5ODZjNGZkY2ZlZGEyMGM4YjUyMGM1ZTU4ZGY2NjY0Y2U2ZTIyYWQxMDJlMDFhMmM2MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDcwNDM4MmM2MzA5YzA4MjMyZjY1N2JkMjk2MDVkMDNiMTdkOTYyMmU1YzE0NzNkZDI0ZTg1YmExZTBjNWQ4NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_015f5aab92324adc80554c7599136151",
+      "statement": "The arXiv full-text tool deduplicates and caps requested IDs at ten, interrupts for consent before fetching uncached papers, and filters the user's approved IDs to that bounded request set; skipping returns an abstracts-only tool result.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/tools/agent_tools.py#L115-L164",
+          "version": "repo-lines-v1:sha256:8a32a7599f7eeb7c5f063441c2983c0a99225c12276b9ae1181f69548442f5fa:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4YjlkNjAxZWZlZjNiMGU1MTcwNTg1YjMyYWU0ZjBjNTVjN2ExMDkyYzQ0YjU1NGVlNGQ0OGQ5YzMyMzQ1NjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhNzE1NmU3NTcxNDQ5NWRhYmNlNDM1MDkxMDJjMGI1MGVkOWVjOWI4ZTI2YjE2NTBiNTM4OTFjYjFiMWY3MjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhZTQ2N2I3ZDU4NjM0ZDUzZjJlOWM2OTdhMzNmODA3MmI4YTQ4YmMwYTU5Yjg5ZDA4OTVkOWEyOThlZDVjZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0Yjc2MTMwZTMyNjgzMzRiY2I4ZTM4ZjI5ZThkMjExMmU3NTJjMWU2OGRhOWRlM2ZlMTNlMmZkNTc4Yzg5NzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5575ab02643a4f5395bd634271ed25db",
+      "statement": "Completed pipeline stages are persisted independently to the Workspace and their usage is logged when the stage completes; if a later stage fails, an earlier completed stage remains saved, and the final Action result is emitted only when the pipeline completes. On resume, usage aggregation covers stages completed in that resumed invocation, while prior completed stages have already been logged.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L398-L444",
+          "version": "repo-lines-v1:sha256:46d6cb6b18e5a55e8354b29c0a57ceb988bac12c87c83325d707432dddad7345:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNzcxNmJkMDNjZjRkYTU0MjI5MzFlN2QzN2Y2MjhlNzM2ZDU0Y2JmYzJjZTA5MWUzZWQ5Yjk1YTVhMDgwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4YmY4ZWY2M2E4ODlhNzRmNDE0ZmEyNTA5ZTRmNDE3N2U5YjFlN2Y0ZjJlYTU5ODRkNTA2NDU4YTllNjNkODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4ZDhlZTc2NGFlOTlhYjQyY2M1ODhlZTE2ZWVlNWE1NGZiZTgzYzg4OTc4NWIwNDMzOTNkYmZkNGMyMGE3YmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhMzg2MjZmMjUxODRjOTk0NjA3ZDNjMjI2YmE2MDMyNzkwOGRiYzc2YTY3MGRlY2MzOTgxNGE0MGEzMjI1M2UifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-18T21:41:54.008Z"
+  }
+}

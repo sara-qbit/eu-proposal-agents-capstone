@@ -1,0 +1,62 @@
+[project]
+name = "eu-proposal-agents"
+version = "0.1.0"
+description = "Multi-agent backend for EU Proposal Funding Agents Supporters"
+authors = [
+    { name = "SARA EL GAILY", email = "62353126+sara-qbit@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.163.1",
+    "httpx>=0.28.1",
+    "langchain-core>=1.8.1",
+    "langchain-openai>=1.8.0",
+    "langgraph>=1.2.22",
+    "langgraph-checkpoint-postgres>=3.2.1",
+    "numpy>=2.5.5",
+    "pgserver>=0.1.4",
+    "pgvector>=0.5.1",
+    "psycopg[binary,pool]>=3.3.9",
+    "pydantic-settings>=2.16.3",
+    "sse-starlette>=3.7.0",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.18,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.5",
+]
+eval = [
+    "ragas>=0.4.4",
+]
+
+[tool.uv.build-backend]
+module-name = "app"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# mockup texts are copied word for word
+"src/app/domain/rules_table.py" = ["E501"]
+"src/app/agents/planner.py" = ["E501"]
+"src/app/agents/drafting.py" = ["E501"]
+"src/app/agents/preview.py" = ["E501"]
+"eval/run.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"

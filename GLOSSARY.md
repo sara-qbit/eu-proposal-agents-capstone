@@ -1,0 +1,56 @@
+# EU Proposal Funding Agents Supporters
+
+A consortium prepares an EU funding proposal for a real call; specialised agents help it search,
+check eligibility, plan and draft.
+
+## Language
+
+**New Proposed Project**:
+The EU project the consortium is preparing a proposal for.
+_Avoid_: Project (alone), proposal idea
+
+**Funded Project**:
+A past project the user feeds in (any funder) whose results the New Proposed Project builds on.
+_Avoid_: Past project, previous project
+
+**CORDIS Project**:
+An EU-funded project found by an agent in CORDIS; the state of the art to go beyond and a source of partner suggestions.
+_Avoid_: EU project, award
+
+**Workspace**:
+All shared data for one New Proposed Project: call, consortium, idea, TRL, fed knowledge, planning and chats.
+_Avoid_: Project, session, shared state
+
+**Pager-Proposal**:
+The short first proposal in 8 parts, from the call topic to costs and duration.
+_Avoid_: One-pager, One Page Proposal (in the UI)
+
+**Four Page Proposal**:
+Four parts of about one page each: Abstract, B1 Excellence, B2 Impact and B3 Implementation.
+_Avoid_: 4-pager, short proposal
+
+**Expected Outcome**:
+A result the call says funded projects must contribute to, quoted from the call text.
+_Avoid_: Objective, goal
+
+**Scope item**:
+One distinct point of what the call says proposals should do, numbered S1, S2… in the Call brief.
+_Avoid_: Requirement, task
+
+**Call brief**:
+What the selected call asks for, read once from its text: numbered Expected Outcomes and Scope items,
+required activities, the projects and initiatives it names, and the regulations it names.
+_Avoid_: Call summary, call profile
+
+**Project list**:
+Everything the consortium must take into account for one call: its Funded Projects, related CORDIS
+Projects, other projects or initiatives, and regulations or acts such as the AI Act.
+_Avoid_: References, bibliography
+
+**Lead User**:
+An organisation or group that will take up and use the New Proposed Project's results.
+_Avoid_: Customer, stakeholder (alone)
+
+**Action**:
+One user-triggered run of an agent graph, such as "Search", "Generate ideas" or "Generate Pager".
+_Avoid_: Job, task, request

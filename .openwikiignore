@@ -1,0 +1,17 @@
+# Secrets and local data
+.env
+.env.*
+!.env.example
+backend/.pgdata*/
+# Generated / vendored
+**/node_modules/
+frontend/.next/
+frontend/e2e-report/
+frontend/test-results/
+**/uv.lock
+**/package-lock.json
+# Large mockup design exports (the mockup HTML and SPEC.md stay readable)
+docs/mockup/eu-funding-agents-site/design-source/
+
+# Private local guidance (never documented)
+backend/private/

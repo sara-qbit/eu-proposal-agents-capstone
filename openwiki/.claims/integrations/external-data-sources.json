@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:af24991dc79930329ee6c490e7f16319255ca5b617911a52ab5caa2d88e845d2",
+  "claims": [
+    {
+      "id": "claim_aabe6f846f914b90828027e37d724a3a",
+      "statement": "The workspace Search API calls `run_search` and retrieves funding calls from the Funding & Tenders Portal. SSE agent Actions instead run SEA/PM stages whose tools can retrieve OpenAlex papers, CORDIS award records, and RAG content; SEA graphs bind arXiv tools, which check `AgentContext.use_arxiv` before making source requests. These research tools are not direct Search API endpoints.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L80-L124",
+          "version": "repo-lines-v1:sha256:ad41997e1c5d3fafee16cff19d3e5af01ed76a666d17f9e0498955090fc5ab93:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZjEwMjVjODQzZWI0MTUxMjVhM2E2MGFhMDdlMzYwZGZhZjgzNzExYTBmOWZhNjJlYzViZTRkZDRhMTU2NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1NjNmZGE3Y2VhYWE2ODczNDBhODJlY2E5YTg1ZTlhMDU1ZGIxY2NlM2Y0YjIyY2M3OTA4MmQ2NWY1OTFhODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyZDcyZGNhNjA2YTIyYzk5ZTQxYmIzY2Y4Mjk3Yzc4NGJlNWQwMjU3ZDRhYTM0YjRlNDRkYTZlYjk3NThhZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiN2JhOTBhNTliOTAzNmQ0NGM2ZDA3YzhiNjY1MmRmMGQ5Y2FkNjNhMmQ3MjE4OWZhOTM5NjA5Yzg4MDVkOTkifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/search.py#L151-L177",
+          "version": "repo-lines-v1:sha256:a4834c48cc0e850aa728150fdd026923926341a2fef10478ccf7058e2b5de9f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzYWJkNTUzMjU0MGVkMzdiNGI3OGVhOTYwNjgwZjNhMGY4NjkwMTRmOTJiZDBhNTExOWMyM2UxZmVmYzcyMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhZjg3NGM3YmFlZWJkNzUyZDQ0NTJmZTAyZmM3OTUyZjZiOWQzMDE5ZDI1Yjc5ODg2NjUxMzI1YWM1NzQ3ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyZDMyZjcwMGIyZDNlNGZkNzlmOWNlYWVhODlhMGZjYTI5ZjdhMmM0ZTBjY2NmNzA5MzEyYmQxNWE4NjFkMWMifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/api/main.py#L131-L140",
+          "version": "repo-lines-v1:sha256:9425c2d981bbdcaf457308db4c4dcd7c8adcd9e0c96a4451f2a2f17fced04f80:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0ZDE5NDMxMjc3NDdjNWI5NDhiYzNjYWNkZTU0N2Q0NWU0MTYwOTM4YzVkMDI4NmVjYmQwYmY1YjkyNTQ5YzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkYmRjOTQxMWM4YzkzZDE2MzA1ZDRkMDI3NzRmYjU5MThhNzY0ZTNkZDMxNzJjYTBkYTNiZTZhYTY1OTJiMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1MWJiOGI5OGE5M2Q5NjUxM2QyZWUyOGQ4MDY2ZjAzZGRkMGYxMDIyZmE4YjNmZTA4MTJhNDcyMzQ4YTBiNTUifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/tools/agent_tools.py#L81-L96",
+          "version": "repo-lines-v1:sha256:91d2566ff688c2866e23e2fd900995cd277cf393f979135f7b9cc86700adee92:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NDEzM2IwY2EyYjI3YmE1NGFiZTNmM2QxYjA1YmYzNDJkMjY1MDAzN2JjMzcyMjdmMGQwNTM4NzljNmQ4NTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZGEzZTcwNWJhMWY2N2Q1ZGE2N2NiNzZiYzFmNTI4MmYyMDBlYjE3M2Q3ODY5YzA0MzliZTBjZGZiNTc3NjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxYjFhNjUzMDFjMTIyY2FjNGI1NjY0MDFmYTA1M2FjZGMzMDUxZjVlMjE2ZTU5OWEyYzJmMTc1NjZjZDJjOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0OGEzNTJiZjE3ZjQ0OGNjMDUwNTVhOTFjZjAyNDYyNGEwODQ5MGIzNGQ1ZTI0NDQ0M2I1YTRiNmYzMzQ1MGYifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/tools/agent_tools.py#L102-L114",
+          "version": "repo-lines-v1:sha256:57682311016c82c8cef65d8d6d96e7c9983bcfa83cd778a5cc6252cff350130a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNWYwYzA4ZTFhOTI0ZTBjZjEzNzk3N2FjNzg3MDlmYTFkOWY2ZjNjYmFiOGY0MDI1ZjczZjM3MmIzN2Q5NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhNzc3N2Q0NDlkODJkYTI1OTc3NTJkZjM5NWFmM2ExZDEwYjIzZGQzNDI0NzRhZDM2MzRkZjYwMzQyMjRkZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5NjFjNWRmMWE5NThkNzczOGVmZjI0NmRhZjE3YzdhMmQyNDdlZmVhOTdmOTZjZmZmMzI2YTIxMjAzMzEzY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYjc0NjUwMzVjZmI0NzA1MGU5NzM2ZDlmNmNmYTc2YWUyMzIzNjY1NTcxNmFlN2IxOWVmZGU1YmU1ZGMyNWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_92026fd2914e46bebf6d0ae42b7e35d8",
+      "statement": "Portal search requests are parsed into domain `Call` records from indexed metadata, with status derived from opening and deadline dates; malformed, unrecognized, or description-incomplete results may be omitted.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/clients/funding_tenders.py#L161-L217",
+          "version": "repo-lines-v1:sha256:76ddf6629ec6cb116128db155bbc828bb0e5360c02af1ea6b0210ca31bf767e8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwZDQxZDc0MTlmZTg4ZDVhOGViM2NlYzNmMGU4NmU5ZTE0YTQwYjE5NDE2MzcwZTEyZGI0NjIxYjQ3M2FiNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmZjk3ZGI5OTQ2ZTI5ZTZkYTk4YjY4NjU4MGRmMmNhMjA5NzdlYTQ1OWQyNWM3NjE0N2Y3NzY1YjIwNzRhYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjNDRmZWI4Njk5MjAyMzg1ZWQzMTFjZTNiMWU2ZWI1ZjY5NTU4NzkzZGQ4YzU4ZjAyZDRhNTk0NDBmNzdmNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlZGU1NjNkOGFhMzRjMzg4MWExYzRiZDQ1NmU4NzM5YTk0NDhmNWQ3NDQzODYwYjExNmQ5ODUwOWE2YTg2NmEifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/clients/funding_tenders.py#L82-L137",
+          "version": "repo-lines-v1:sha256:b578ad711d8dcfaa5b1842c5110e0dc3e188af10ab9b59afbcf1d05f15b0fd4d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NmY4MjRjOTM2Nzk3YTkzMmM5MGNlZTI5ZDQxNzZjZTA2YmEyOGQ4ODE3ODkwMjZjZWZiYzEyY2JmNjFmNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzZTIzYWM3ZWYwZDEwYjM1MDk0YzkwZTM3MzQ2NzRjMmRkMTVhMjIyYjNkN2I3NDhhZDViODVjMjJhMzlkZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyMGQ2MjExMmY3NDcxNDczN2VkOWIwYzAzZjQ0ODI3YWI4ZjRjMzM4NGE2YjA0NWZlZjg1NDZlY2E5OThkNjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ecc74c25bc1148d28234d8e3056bae8d",
+      "statement": "The Portal client searches English results in pages of 100, caps the scan at eight pages, caches search responses for 24 hours, and sends the configured SEDIA API key in the request parameters; its H2020 query uses the same 24-hour cache path.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/clients/funding_tenders.py#L139-L183",
+          "version": "repo-lines-v1:sha256:9de0f613ca9a2e3437e756b5805782845cbeb7507b6227d41f78209126d3ec7b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1NDQzYjlhYWMxMjVhN2FhYWM0NGZjMGI1MzlhY2RiNjcyOTgxYWY4YWJlNzJiODBhNDczMjZjN2NhZTMyZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1YzkxOGQ4MmZjNjFjM2ViNmI1NmUyNDEyY2EyNjU1N2MxMzkxOWZiOTNiOGE5MjhmZjhkYjcxZTAzZTEzMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4MDFhNzIzNmY2NWY2YmYwOWI4YThiNGJhZjRmMDMyNzAzNTRiYTVkZjI0NzFlMGQzMzg5Mjg0Nzg5NmE3YTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2ZGQ1NDAxYmI2NjEwNjFlY2ZhMjU0MGM1OTkwZWRkMDM2NjMyNzMwZDEyNjFlY2UyNDMxMDQ1ZWM4OWEwYjIifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/clients/funding_tenders.py#L185-L220",
+          "version": "repo-lines-v1:sha256:2ec46f4569c2ff5bdfa9ecb8c815a89a12fd62f2cadb6afbb35cd447f38f125d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZTY0ZTE0NTIyNDcxZTJlZjU3ZDNlMDhkNjVhODg2OGFkYmE1Y2ZkNGU2ODZiMWUwYTgzNWFjZDAxM2EwNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwZTVlNjZhYzljZmM3YTE3YzU3MmQxMWY3OGU5ODQ2MWYxMmUwODY4YTU2Y2I0MWY2NzVmZjJjMzE0MTMxY2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1ZjI4OTI1OGVhNjAyOTIwNWZmNTJiOTVkYzM2M2VjNWU2MmQ5NzM4N2JlZjM5OTY2ZTM2MDFiNDJiYTRjNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/clients/funding_tenders.py#L25-L27",
+          "version": "repo-lines-v1:sha256:875e9c6dbf56aa30fa1c6856dafc6d7c97575c51b02e44967a18e5deb84e94f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFiMTQ0ZTUxZTgyMDA2Njc4OTYxYWY3ZTYwY2M0ZWMwNDBhZDVjNTRmMjk4ZTM2MjEyYTVkM2U3YmI4YTU1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGI1OTZmY2I4YjZiODg2Y2NmZDdiZGQ0ZWY5NmI4YmE0NWMzZjU5NDRhNzg4YjM2NTJiNzk3MTBhYzk1OTgwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTdiODZlMDE5MjY1ODBiYjY5ZmU2ZmM0YmEyYjAyMTZmYzQwYTJmOWQ3NGE4YjE1YmIxMzQwNzIzOThhOTgxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjc3OWU3Yjc3MDM5NWY1ZTczMjJmZTEwZWViMmM0MTM3ZTMzMWNjZmU3ZGVhM2QwNTJjZWEwZDNhODFjZWRkYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ffbd816f75c40d09497bded80c3fe24",
+      "statement": "The OpenAlex client implements topic resolution, paper and CORDIS-provenance award searches, and organisation ranking based on grouped award and paper counts; its JSON responses are cached for 30 days through `cached_get`.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/clients/http_cache.py",
+          "version": "repo-file-v1:sha256:ac26000e747a089b0652abd50651d5167c064a974eacf7f098ebd0aa24da0f0f"
+        },
+        {
+          "resource": "repo://backend/src/app/clients/openalex.py",
+          "version": "repo-file-v1:sha256:efc2aa57f844ad4eefbb6aa854706d8cdf1bcdef906c9e15f7fabbe9189c820b"
+        }
+      ]
+    },
+    {
+      "id": "claim_b141351745ce4449a771bc98e15b0f54",
+      "statement": "OpenAlex API credentials are sent as secret request parameters when configured, and `cached_get` excludes those secret parameters from cache-key construction.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/clients/http_cache.py",
+          "version": "repo-file-v1:sha256:ac26000e747a089b0652abd50651d5167c064a974eacf7f098ebd0aa24da0f0f"
+        },
+        {
+          "resource": "repo://backend/src/app/clients/openalex.py",
+          "version": "repo-file-v1:sha256:efc2aa57f844ad4eefbb6aa854706d8cdf1bcdef906c9e15f7fabbe9189c820b"
+        },
+        {
+          "resource": "repo://backend/src/app/config.py",
+          "version": "repo-file-v1:sha256:8c5a8b578c8e9b21fdae69faad80fa644e6ac2ff64a5929f5f2d8c6f8415ea29"
+        }
+      ]
+    },
+    {
+      "id": "claim_8936201fb9de424dbb3cd7524abdc23b",
+      "statement": "The arXiv client caches Atom search responses for seven days and extracted full text for 90 days; cache misses are serialized by a process-local async lock and spaced at least three seconds apart, including after request failures.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/clients/arxiv.py#L19-L26",
+          "version": "repo-lines-v1:sha256:c96d8b2f929ba74d6cce33824d4dc25e283b81334d11a7d1cea5e11fcaf4abcd:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzMTExOTFhYWUwM2MzNTAxOTU5MWEzOWFhMDA2YzM4MzNhYWJhMDc0YThhMzZkOGZjZTlmZWNlNThjMTU3MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmQ2MTZiN2JkYjBkOTNhZDBiODE2Zjk5NzcyYzAwZTE4M2U3MDI3ODI0OWE4NzA3N2U3OTRkYzQ2YmRhYTI4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzkwNzY3MGY2ZGM0YTUyYjEwNjEzZTFjMWI5ZjNhNDk0OTQzNDg0ZTAzOTRjY2ExMWRkMTI1MDAwOWJmYTdjYiJ9"
+        },
+        {
+          "resource": "repo://backend/src/app/clients/arxiv.py#L39-L57",
+          "version": "repo-lines-v1:sha256:cb8215662782b2b28de4c75a2d16e8ce4c77e06889ae521f3a66e65d514887a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ZDlmY2I1N2MxYzkyZTRkNDkwOTczMzRiNjMzZmVmMGUzYTJlNjMwOWE3OWUzMzU3ODVkYzI4ODU1NmQyZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjMTJmYTQ0MWExNzNkNzdiNWJkNmMzZDAzY2MwYzhjZGJmZGY4OTBhY2MyMGZhZGIyNTUwNDYxY2Y3MmY5ZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyNTczZjMyMzFlNGVjMDMyMzA5YmE0NTM3YTdhYjZmY2I4YjgwNmVkYjYwNTM1YTVjMTlhMjI2ZTE0NDg0ZDIifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/clients/arxiv.py#L76-L110",
+          "version": "repo-lines-v1:sha256:84c1af8c5ed4d5851acfc997ed64948684277d70e5963c3ccec2f2b13cf8b785:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNjE1NDg0YzdiYzE1MTQ4OGRmNTZhNzI2MjUxODY5MGVlMjVhZTkwMDM0MDE3Y2M4MjI3MTQyNWFjZDdkMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiZTE1ODQwYzMwODcxMjQ5ZWJkYWExOTQzMjZkMjZiMDg5ZGJjM2ZkYTIxMDViMDg2NWU1ODQwM2QzM2NkODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiNDY4YWQwYWJkNWRmODYyMGJiOTRiZGZmZTg1ZjQyMTEwZWNkYThhZjc2NGE0ZDVjM2JhMDZiYWE1Zjc3M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzMmNhZGU3MDgwYjc5OTExZjljYzVkZmRiN2MxZDU1M2NlNDQ4OWEwNGUyOGQwMjI2ZjVlMDUxZmNjOGUzMWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ceb5ad9d2e414f08bc520a8b9045fb08",
+      "statement": "External API cache entries are stored in PostgreSQL by a digest of HTTP method, URL, and serialized payload; cache reads enforce a caller-provided maximum age, and writes refresh the cached body and timestamp.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/db/database.py",
+          "version": "repo-file-v1:sha256:adc2787e8d5957ee42f755bad4ca8567b3f1688a8b95be5ee39e37c64820ae0b"
+        },
+        {
+          "resource": "repo://backend/src/app/db/repositories.py",
+          "version": "repo-file-v1:sha256:5f712202edddd7bca51f5756c337c6176cdc7dfdfde6bf8c96ecd97136aa21b3"
+        }
+      ]
+    },
+    {
+      "id": "claim_84bd86b34f1c4ba191581fb0c64d5094",
+      "statement": "When the Portal raises `ExternalAPIError` during Search, the workflow returns example calls with a fallback marker and notice instead of propagating the upstream error; fallback search avoids live-call persistence and semantic scoring.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/search.py",
+          "version": "repo-file-v1:sha256:ea5bfdd6f0e1df4c5bc95b3a5842c99d4690a5785972e31a85a83df2317ac482"
+        },
+        {
+          "resource": "repo://backend/src/app/domain/rules_table.py",
+          "version": "repo-file-v1:sha256:35c0dbabb3d79da13f2025f49ca14d9dd397ad49a629f18a0412b65baa5daee2"
+        }
+      ]
+    },
+    {
+      "id": "claim_a80e09621289463c98abb1a01c9a3646",
+      "statement": "`ExternalAPIError` is an application error with status 502, source and user-safe message; the API error handler returns the code and message and logs diagnostic detail.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/api/main.py#L64-L71",
+          "version": "repo-lines-v1:sha256:997fbcd71972b2cd562a2a63f9737db8759099debe6201d6fd91f4434d3a5a10:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2IzODdhMjI1MzZjYTQwMjI4ODMzNjUyNDA4OWNkMmVjMTQwOTE4MDI3MzRjN2IyYjVmYTMzYWMyYjM0MGU4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWQyMjc3ZmQzM2FhMzBhNWJlNDU0M2M0NzJiMzE1ODAzYWZjMjkxZTAxZDc5NzA2MmZhYTI0MzRiZTU5ZmE0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmU3MzEwYzdkYmEzNDcwZDk4YzQ2NzMxNzRhNTJlYTY1M2E2YTFkNmE4ZTk0ZDdiOTM2MDBmMTNlOTkxMTZjNSJ9"
+        },
+        {
+          "resource": "repo://backend/src/app/errors.py#L4-L26",
+          "version": "repo-lines-v1:sha256:3ec641a1b7ba863a97dd4dce560e862bce25ec1e62b72bb6c7f25f5a736b367a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhOTVmNDM5NWVlNmNhOGZiMDU2NDBlNDExZDQwNjQzYzdkYjRjYjRhZTAwMmJiNDNhNmU5OTA4NTg4YWVmMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmOGNmMWVlNWYwMzQ5ZTI0ZTdmYWJkYjgzYWFiOWJkZTMwMWFlYmRkYzYxZWI3YTI1MmQ1YTg2NjE4M2I3YzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwMmZlNDVmODZmNmE1MjZiNTViNDZkOTgyMTM4MzIzMzY4MDNjZWExM2JiNTk2MzFlYjViMDkwNDhkY2U4MDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d9a6f76be2a5463abbdda24096cb5ebb",
+      "statement": "Portal search has focused tests for parsing, date-derived status, cached pagination, and outage errors, while search tests cover the example-call fallback and keyword-only preview behavior.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/test_portal.py",
+          "version": "repo-file-v1:sha256:b902364d54c359153d90a13f4ea9f84d9860f4be69e089b51f92466d71100cbf"
+        },
+        {
+          "resource": "repo://backend/tests/test_search_and_rules.py#L104-L126",
+          "version": "repo-lines-v1:sha256:ab7e7a80ec0fca765704571ced42eb7e01bac887f63ceaceba325b94bf2d35e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYjU5MjAwNWE1NTU0NmFmMGFjMmZjYjU3M2M1MDdjOWJlM2UzMTE4MGU4YzgxZTUxOTBiNTRmMDVjMzJlMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NmJkYzNhNjM1NjY5YzlmZjA4YmQxNjM4NjVjMTU5MzJmZmNmMmMyOGMxZTI3YzZmZTc2NDJiZTgwOWRlOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0ODNkNGE0MWRlNzk2ZmZmZGU5NDcwNDQzNmM3NmE2ODZlOGMxNzk3MzdkZjZjZjIwMWVlMjJhOTg5M2ZlNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0Nzc4MGZiZWI0NmNmYzk5YzRkYTAwNDJjNWQ5MDI5NjkwMzgwMWZkOWZiYzgxMzk4NTdjZTU2MzNkMGQ4ODYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e8cbeb1f162643ed82b834700ee3c1c9",
+      "statement": "The RAG module chunks and deduplicates documents, embeds new chunks when OpenRouter is available, and combines PostgreSQL full-text and pgvector results; agent tools index OpenAlex papers, CORDIS projects, arXiv summaries/full texts, and Search indexes selected live calls, with global and workspace-scoped document visibility.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/search.py",
+          "version": "repo-file-v1:sha256:ea5bfdd6f0e1df4c5bc95b3a5842c99d4690a5785972e31a85a83df2317ac482"
+        },
+        {
+          "resource": "repo://backend/src/app/db/database.py",
+          "version": "repo-file-v1:sha256:adc2787e8d5957ee42f755bad4ca8567b3f1688a8b95be5ee39e37c64820ae0b"
+        },
+        {
+          "resource": "repo://backend/src/app/rag.py",
+          "version": "repo-file-v1:sha256:cf7d2222a7f4ccf12cd51695c0d43635701fe5a88e618b44d41b795e00208395"
+        },
+        {
+          "resource": "repo://backend/src/app/tools/agent_tools.py",
+          "version": "repo-file-v1:sha256:3168a975af30d9e2428d6157d211a4e880b1bb01005de79a701acb3a641b4334"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b154297f2a04e8fb7a67f1e84a09e78",
+      "statement": "Backend settings load from `backend/.env` with environment overrides and define the Portal search URL and SEDIA key plus an optional OpenAlex key; the API model endpoint returns model metadata and LLM availability rather than external-service credentials.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/api/main.py#L85-L96",
+          "version": "repo-lines-v1:sha256:a53e497418ed83e6471fe149c304147d3932d2fdef304ddd85f3b5d2382e5e14:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiN2YwMDY0MmViOGJmMmNkN2M4NTUxZDIwMGMzZmQ4MWQwODAyODdhNTJmZjJmMTMyZjAzYTg5Y2U0YjVhY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5Mjg4ZTU1MTc5NDI1NjhlNjEwNTZkODQ5Y2RjZTJjODM2YjFiZmRlNmJiYmUwMzAxNmM5ZjZhNjM3NWRiMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1OWY4Y2E3YzMxYjZlNDEwNTI0MTkxYzE5MmIzMzg2MzU0NzcyYWIxNTc1NjE3Nzc5ZWEwYjU5MmQzMTAyY2EifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/config.py#L53-L83",
+          "version": "repo-lines-v1:sha256:ada54b716e54ac84125d07c1ce525200fa7beb6130850637f68c5775b6909c82:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NjFhMzQ3M2EzYjQ4NGUyMTg2YWE3YjZmNTgzNzZiMjVmOWNjMDZiNmQxNjA3NjBiYzc0ZTNhYmQzYzhlNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjNmZkODdjNjRkMDkyYWFjMmZhZjIzZjI3OWQ1MDAxYzUwY2EyYjEyMWI1MDhmODFhMWE5NWNkMmMwOGIzYWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkMjJlNTU5OWY5ZjhhM2YzOWI4MDQ2MzA5YzlhNTgwMzE2MzgyZWJhYmNiMzgyYzkwZmU4OGFmMGZkZDJmNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhZmRhMzI1YTgwMmFkM2RlNzI4ZTQxZDRlNzRkNjEwYjFlYWFkY2RlZmFiMzA0MTYzNTE5NTY4YjM3YmNmODUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_29124a58675547f0a5f01e5a5c5b086c",
+      "statement": "Agent Actions build context that determines arXiv eligibility from call programme/cluster or a resolved OpenAlex technical field; SEA's bound arXiv tools check this flag before source access. Full-text retrieval deduplicates and caps a request at ten IDs, interrupts for user approval if any requested full text is uncached, processes only approved requested IDs, and indexes successfully fetched texts.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L152-L169",
+          "version": "repo-lines-v1:sha256:ac3ddc7a6c7c11ae3d5404070eb8a7fefcd2a7f518ade58748d0350c730163c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNjJmNDZhYzMxNDc4ZGY1ZWIwZTUwMzJkYWJjYTllMzUyYjAzOWViZTcyOTI4MDhlMDc3OTgxZTI0NDY2ZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNWNlM2E5YjViYWQ3ZmUzNTBkNDk4ZTZkYTYxMTYwZmIyODZkY2ZmMTY0MWNiOWQ4OTdmNDgyMDIyNTNhOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxMDFkMjI3YjljZjAzMTc3YThjMWVkM2MxZGVmZmI3ZGRiMTVkNmY0YTY2OGEyNmMzYzhlNjE5YjJkM2Y0MWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjM2IyNDJkMDlkM2QyM2QxMmYzN2IxMmUzYzBmNDg5NzA3YWFiMmU2MzY0NzczN2FjN2E0MGI1MmQwYWQ1YWQifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/context.py#L42-L56",
+          "version": "repo-lines-v1:sha256:b02133954556332a676711028e4de3158bd78cb7a1094c8aba626691d4feccca:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyYTIxMTBkOWRhNzgyYmJmYmYxNjE5ZTlkMWI4Y2E2MjBjNjE0M2Y5YzY1YmQ5Njk3YzkxNjU1ZjI5ODYzM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxMWIzYmMwMGRhMzU1N2E2MTI1NTY4NTcwNGRlNzE5M2FjYjljZTYzZDljZGQ0ZmNlM2EyODJiMzAyNzk4ZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyODNhZDVkNDc1MWZjZmJhMWQwM2UxZmRkZjg5ZGU5YzViMTYxNWM4Njg3N2MyZTc2OGY3NmM2YTc5ZmI5YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyNjZhNDE3YmE0NTcxNjU4YmI1NmZiNzViMTRiYWIwYzdhNDczMTg4ZDg0MjFjY2M2NDRhZDk3MGM5NGVkM2UifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/tools/agent_tools.py#L102-L159",
+          "version": "repo-lines-v1:sha256:de0647ea8906061d8b2047291e4a76b454e5465b21c5039a50ff674284ee951d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNWYwYzA4ZTFhOTI0ZTBjZjEzNzk3N2FjNzg3MDlmYTFkOWY2ZjNjYmFiOGY0MDI1ZjczZjM3MmIzN2Q5NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1MWE5YWQwZGVhNzU0M2UxZTIyMzYzYTg4NTZlMDE0ZmMyMzE4ZTVhYzBhY2JjM2VhNTBkNDk1YjljNGUzNTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5NjFjNWRmMWE5NThkNzczOGVmZjI0NmRhZjE3YzdhMmQyNDdlZmVhOTdmOTZjZmZmMzI2YTIxMjAzMzEzY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyNWNhMjE4ZWU1ZTNkM2NlODlmOTYyNTM3NDM3YTFlNmY0NDllYTBmMzgwZjM3MGRkOTMyZTFhNDQxZjZjOWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_45d56a27434a4418b65314d393c78767",
+      "statement": "OpenRouter is the backend's OpenAI-compatible chat and embedding boundary: configured model keys map to provider IDs, and the OpenRouter API key controls LLM availability. Model and embedding failures become application errors, but caller behavior differs: Search can degrade to keyword ranking or omit explanations, RAG skips failed embeddings/vector search, and uncaught live Action model failures become streamed errors rather than template preview.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L345-L351",
+          "version": "repo-lines-v1:sha256:927837888b444f4f77ca8c5aea241484b2a5685e3c61a72a1b6b9b63161478bd:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTRiYzYxNDNkM2Y1YTQzNjBjZDU0NjYxYzkxMGNmOTk2MTc2YjRhM2E3ZWExY2VjMjQ1NTdkNTZjNmIzMDQ5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY4MWNiZDFiOTUyYjA3OTQ4ZGM4ZGVjYzA1MDJjNjQxZmRkOTk0ZTNhNWMzMmE4ZTQzMDIyY2MwMDBkYjNmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTVjYjg2MDNhYzdhZTc5YmVkOGE1NGVjZGQzMzRhZjY2ZGFlZDVlMzE5MWM2NGNjMWNlYWIxMGEwMzA3MTIyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDA2NjdjZTE5ZTk2NDk3OTk3YzI1ZWNiODNhMDc3ODgwNDM2NWE3ODQ0MmY0MjM5ZmU4ODE5OGU0Y2E2ZTRiMCJ9"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L495-L510",
+          "version": "repo-lines-v1:sha256:d165790fa15789b51ee026ffd1cb6f02b96af44fba3f8b679ee2ce6d36c48c03:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwNmMzNTdiZjQ1Zjk1YjFlZTJiODUxYThjOWUxMmIyMWJlZTc0ZGMwY2I5MjQ0Mzk0YTZlNGZkZTQwMzU1MGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmOTdiY2U1Y2M2ZmU4NzIzMjI1OGMwZmE4ZjZlZDQwYzkxYjBjZWRmOTY2NTYxNmYzOWQ3MDc4M2ZiMDA1NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/search.py#L206-L267",
+          "version": "repo-lines-v1:sha256:8bc7e622cc8301ff21272f0c3d4a2c95d92fe63de6de57b528fb232d95469a97:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhNjAwYzRkNzAyOGQzNzgzYmM5YTg1Y2I0Y2RjZWQzY2IyMzJlYjRhNmVjZjMzNTU0MjExZTMzNzUyNTBjYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxODRkMGM5MDAzZDY4MWVkZTEwMWU2YmUzZDgyN2NhYjkxZWNjMzY3ZjBhMWY5ZmI2NDYwYThlNTA0YmJlMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzNTkyN2JlOWFkMTBlZWMxOThmZmE0Y2U4NmM5NzhlYmE5NzYzM2NjODY5ZGU4YWJkYTE1NDU4MDAwNGI0YWYifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/config.py#L20-L83",
+          "version": "repo-lines-v1:sha256:1e7089b59664f0df378a1f70e57df8a66364dd7da2574fb160e9486d7c17389a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ODVhZjFjNzVlMWVmYzg4MGRmYzlmYTBiNzVlOTUyZjMyMmU3NmZjZTU1Y2I3YmU4NGZhNDM3NjI3ZGVkYjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjNmZkODdjNjRkMDkyYWFjMmZhZjIzZjI3OWQ1MDAxYzUwY2EyYjEyMWI1MDhmODFhMWE5NWNkMmMwOGIzYWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwZWE5ZDQ1ODAyNmViZDNlOWFhMjlmNDNmNGRlZWZjOGYxZDk3MzNkNThkYzMyYmNhN2U2YTRiZjkyOTIzZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhZmRhMzI1YTgwMmFkM2RlNzI4ZTQxZDRlNzRkNjEwYjFlYWFkY2RlZmFiMzA0MTYzNTE5NTY4YjM3YmNmODUifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/llm.py#L25-L44",
+          "version": "repo-lines-v1:sha256:a456d349c56a6cedad925abb0dece9341d114d350298a8dc3226fa221f9e521e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNGEwM2ViYzVlZTgxY2I3NGMwMTk0YjNmYWVhZWU0NzM2MWNkMGZjMWY2MWViMjMyNzFlNWRhMDNlZTNiYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzNTA4MGEyNWU0Yjk1OWIxMDc5MGJiOGNhODYwOWNjY2I0YThmNTkwNzA3YzNkZmE1NzI3NzkyYmI4MTFlOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxZTc5M2Q0ZGI0MDUxNTI0NTc2NmYxMWI0OTcyZjkwZmE3YjdjYzExYmNkMDg0Mjc0ODQ3NDk0NjY1MzAyNzkifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/llm.py#L62-L109",
+          "version": "repo-lines-v1:sha256:42b6f123d7b06f94ec621791b6b4e3bd8216a202221e45c6b2019674d98e24da:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMzc5NGY2MjY1ZDNhNWYzMGJlNjUzNDU1MGUwYTdkODAwMmVjZTA3ZDU2ZTgxZjAwY2FjM2Q0OWY2YmI0MTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhMzkxN2ZmODE3NWY5NDBhZWQ1MDY4MjQyOTA3NmE4YWYxNjE5YTU4ZTJmNTU1NjY2MjUxZDIwOTAyMzkzMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2OTYzMGYzMDJhOGM1NjRmOGNmZmNhMjBlYWNlNTBhZDY3NmMxN2I2ZGQzMjNkZDllYmUxYmZhYjliMDBmZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0NzRjNTcxMzg2OWJmNzAxOTRiZGFiNDY0NDdhOGRhYjM2N2QxYTM3MDA2YjZlN2M2ZGMxNTAwMDgyMWU3MDAifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/rag.py#L122-L154",
+          "version": "repo-lines-v1:sha256:efb5305d3a950bb2b4a6dd16115bfece2a8cc0be1df2b613e4e549ac18633e3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4OGIyNjQzYzE3MWYzMDJkMjIyMzI1OGZjODM3ZTI4YmFmNDZlYzgyMjI2MGYwZTFkNjYyN2E0YTMyMGE3NjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzMzYxZDRjNjFjZDdlOGY2MTE3ZGMwMTQwYjdiNWNiNTU2MDczN2I1ZGVjMWU1MGUxMGQyYjkwNDhhZjY1NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4YWM3MDI2YTM3Yzg4OWI1MGM5Njg3ZTgzMmFlZjE1YmNjNzdhZDE2ZWU2NWQxZmNhZDhkNGMyYTc4MzUwMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2MGVjZmI2MDdkMDFmM2NjODJiYzgxMGMzOTgyMDNmYWNiMGU2NmYxOGIwNzdhNTI3ZjEyYTVhZTU0M2VhYTEifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/rag.py#L58-L84",
+          "version": "repo-lines-v1:sha256:15f5609a8e220fb27b22b044c0b93d31275494b9527d9b002f23cf5a578cbc15:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2ZmU2MmFjOWFjMzhhOGI1ZDM1ZWZjZjc4YjBmYmNlYWQwOWI2ZTdlYWFlODI4MTA2ZjlkNTU2OTA1NmM0YWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYjBjMWE5Y2YzMTZlMTcxYzI1NGZiMTgxMzQxMmJlOWU1MzE4ZGQ0NTcxMzY0YWU0MmM4ZDQ4NWYzZTdiYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwNDJmNjAwOWEzZWRjYWRmZjkzNGJjYjgxZTE2MzQ5ZmYyYzk4OWRiN2ZhNTE3YmRiMGFmM2E4MTJhMDgwNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhOGZlOTA4NGEyMzQxZGMwZWVmY2QzZTNhNDJkZjNlM2I0YWJjNTRjOWRjYmI2ZGFmMjJkNDcyY2ZjNWJjMDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aaf17ad52d5c477ba4f1913bcf8015a1",
+      "statement": "OpenAlex paper and CORDIS agent tools index retrieved records into RAG, while organisation recommendations are returned without indexing; SEA and PM tools can search the resulting knowledge base.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/rag.py",
+          "version": "repo-file-v1:sha256:cf7d2222a7f4ccf12cd51695c0d43635701fe5a88e618b44d41b795e00208395"
+        },
+        {
+          "resource": "repo://backend/src/app/tools/agent_tools.py",
+          "version": "repo-file-v1:sha256:3168a975af30d9e2428d6157d211a4e880b1bb01005de79a701acb3a641b4334"
+        }
+      ]
+    },
+    {
+      "id": "claim_22a00ad680c44b098aab9b3443722c53",
+      "statement": "When Portal retrieval fails, Search returns filtered example calls marked as fallback and does not persist them as live calls, run semantic ranking, or index them; when Portal succeeds but OpenRouter is unavailable, Search uses keyword ranking instead. These are Search-specific degradations and are separate from agent Action preview.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/search.py#L151-L177",
+          "version": "repo-lines-v1:sha256:a4834c48cc0e850aa728150fdd026923926341a2fef10478ccf7058e2b5de9f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzYWJkNTUzMjU0MGVkMzdiNGI3OGVhOTYwNjgwZjNhMGY4NjkwMTRmOTJiZDBhNTExOWMyM2UxZmVmYzcyMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhZjg3NGM3YmFlZWJkNzUyZDQ0NTJmZTAyZmM3OTUyZjZiOWQzMDE5ZDI1Yjc5ODg2NjUxMzI1YWM1NzQ3ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyZDMyZjcwMGIyZDNlNGZkNzlmOWNlYWVhODlhMGZjYTI5ZjdhMmM0ZTBjY2NmNzA5MzEyYmQxNWE4NjFkMWMifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/search.py#L195-L267",
+          "version": "repo-lines-v1:sha256:f6b9b08ff9d4d86bfa2e99442222c2a41ebd49d12bd86ace1213ea07d64dbb7e:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhNjAwYzRkNzAyOGQzNzgzYmM5YTg1Y2I0Y2RjZWQzY2IyMzJlYjRhNmVjZjMzNTU0MjExZTMzNzUyNTBjYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhY2I2OThhNjIzMzcwZDk5NTZiM2JiZTM5YWRjMzAwZGZmMzU0YjAyNThlM2ZhZjRmNzRhOThmMGRlN2ZlNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzNTkyN2JlOWFkMTBlZWMxOThmZmE0Y2U4NmM5NzhlYmE5NzYzM2NjODY5ZGU4YWJkYTE1NDU4MDAwNGI0YWYifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_search_and_rules.py#L104-L126",
+          "version": "repo-lines-v1:sha256:ab7e7a80ec0fca765704571ced42eb7e01bac887f63ceaceba325b94bf2d35e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYjU5MjAwNWE1NTU0NmFmMGFjMmZjYjU3M2M1MDdjOWJlM2UzMTE4MGU4YzgxZTUxOTBiNTRmMDVjMzJlMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NmJkYzNhNjM1NjY5YzlmZjA4YmQxNjM4NjVjMTU5MzJmZmNmMmMyOGMxZTI3YzZmZTc2NDJiZTgwOWRlOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0ODNkNGE0MWRlNzk2ZmZmZGU5NDcwNDQzNmM3NmE2ODZlOGMxNzk3MzdkZjZjZjIwMWVlMjJhOTg5M2ZlNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0Nzc4MGZiZWI0NmNmYzk5YzRkYTAwNDJjNWQ5MDI5NjkwMzgwMWZkOWZiYzgxMzk4NTdjZTU2MzNkMGQ4ODYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a5ea1466a484e0592c3f14e6e6ef4f0",
+      "statement": "When `llm_available` is false, `run_action` routes the entire requested Action to template-based preview, saves the generated Workspace data, and returns a preview-marked result without executing live agent stages or research tools; this is distinct from a source tool returning an error during a live Action.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L345-L351",
+          "version": "repo-lines-v1:sha256:927837888b444f4f77ca8c5aea241484b2a5685e3c61a72a1b6b9b63161478bd:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTRiYzYxNDNkM2Y1YTQzNjBjZDU0NjYxYzkxMGNmOTk2MTc2YjRhM2E3ZWExY2VjMjQ1NTdkNTZjNmIzMDQ5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY4MWNiZDFiOTUyYjA3OTQ4ZGM4ZGVjYzA1MDJjNjQxZmRkOTk0ZTNhNWMzMmE4ZTQzMDIyY2MwMDBkYjNmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTVjYjg2MDNhYzdhZTc5YmVkOGE1NGVjZGQzMzRhZjY2ZGFlZDVlMzE5MWM2NGNjMWNlYWIxMGEwMzA3MTIyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDA2NjdjZTE5ZTk2NDk3OTk3YzI1ZWNiODNhMDc3ODgwNDM2NWE3ODQ0MmY0MjM5ZmU4ODE5OGU0Y2E2ZTRiMCJ9"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L411-L432",
+          "version": "repo-lines-v1:sha256:07164aa2f51e80f8e601014d480d11f6b91dc58b042f9e37b20fe2727574d9ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiOTExNGU2YjQ5OGYyYmI3ZjhlNTIxODJiM2I1ZDM3ZGZkMmI3MWY4ZjAzNzQ0YzhkYjNkY2E4NzBiY2ZhNTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ZDU0YmJjYjY5YTFmMWI0N2E0MThiMzc3OGY1ZjdhY2UzMzNhMTMxMTU1ZDFiYjUwY2Y1NWEwOWE0ZGM0MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ZTIzYWQ4MDgzYTU1M2Y3MjEyMmU5MGUyMTA1NTc1ZDkwYmI2Mzg3MjI0NGMwNzU1ZDFhMzU1ZjdmMDdmYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkMGRmZGM5YzNjZjQ4ZDgyOGY3NWIxNjAxOGFmYmU1ZDJjNDMyNDU0OTEwNDE0MGIxYjU4MzQxMzNmYzg1NmYifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/preview.py#L1-L10",
+          "version": "repo-lines-v1:sha256:ad674860049ddaa574dc0095e00c8562574bd1eac97744af462f68208ef0067a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmMTIyNjk2YTM3NDkyYjAxNTE2N2EzYTczZjU3NmVmM2NkNWE4Y2Q0OWI4NjdkOTEzNzMzZTUyMzhlMWE4NzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiMGU0MWJlZGJkZjZhYjk1YjdlYTYwYjA1MDQ5MDFkOWQwNDY2Zjc4M2Y5MzU1ODIxZGQ2ODgyY2ZjMGRhYTMifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_preview.py#L9-L30",
+          "version": "repo-lines-v1:sha256:f8ec8addee6683dee5635aade7c4a4bf9af8736128ddd2c79bfcac7a26fefa3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmZDZhZGJhZjJlOGUyNjE5NDE2MzQzYzI5ZTUxMTMwNzMxNmRkOGNmM2IxZTUwZTBjY2NhZDJjZDQwZjdhZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMTA1ZGI5NmJmOTFmZDAwZTEzNmI2ZTdkZjIyMjRmM2E4YjE4MDJiOTc1YWQ5NDY0OThlODhiNjIwMTkzNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1N2MyZGQxNTYwNWNmMjY1NzI5OTg3MDkxOTk5MDk2ZWMxODhkNmM1MmUwNDgzZWIwZjEwYTEwMzE4YmQwOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3dc810040a7c4181b3615cd22b72d779",
+      "statement": "Research tools return fetched material as tool content to the agent; the paper, CORDIS, and arXiv retrieval paths also index retrieved text into RAG, but organisation suggestions are not indexed. These source records are distinct from structured Workspace `agent_data`, which is updated from completed Action-stage results and exposed separately from cached responses and RAG documents.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L382-L420",
+          "version": "repo-lines-v1:sha256:4f361ea48938d200c7b45d03168777b8b91c993f555f1c74381da5b08355aa3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwY2ViMmEyM2U1OGE0N2JlMzRjYTk2MWU5MmQ5YmY3ZDE1NDMwNzhjMjY2YWY2NWU1OWFmMWI1MDQ0NGMyNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlOWMxZGQzMWNlOTNmNDM4NDZkMDZhODZkNGM5OGJjMWY3M2I4MjRhYTMwOWIwNTdlNzI3MjBjMTFmM2RjODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzZmJhMmM5MTU2NDNkMjYxNTY0YWUyMzUyM2QzMzgwMjdjZDIyMjcxMzg2N2U2YzVlOTQ4M2Y1YTc1NGI5NGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4OGYxYWJmNzE0Y2Q5OTcwYmM2MWY3YmJhMDViYmQ0ZmM3Yzg2MzRkNmZhZDFjMGJjMzQ1ZmYwN2FmMzI5MjkifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/tools/agent_tools.py",
+          "version": "repo-file-v1:sha256:3168a975af30d9e2428d6157d211a4e880b1bb01005de79a701acb3a641b4334"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-18T21:41:54.008Z"
+  }
+}
