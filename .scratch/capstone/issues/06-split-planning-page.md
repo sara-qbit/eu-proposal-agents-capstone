@@ -1,0 +1,13 @@
+# 06: Split the planning page
+
+**Spec:** `.scratch/capstone/spec.md`
+
+**What to build:** Prefactor. The planning page becomes one component per tab plus hooks for data loading, autosave and Actions, with no change in behaviour or texts.
+
+**Blocked by:** 05: Visible errors and retry in the frontend
+
+**Status:** ready-for-agent
+
+- [ ] Every planning tab looks and behaves as before (existing Playwright journeys green)
+- [ ] No single planning component is longer than about 200 lines
+- [ ] Autosave and error handling from 05 are shared through hooks
