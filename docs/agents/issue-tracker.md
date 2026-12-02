@@ -1,6 +1,12 @@
-# Issue tracker: GitHub
+# Issue tracker: local files during the capstone, GitHub afterwards
 
-Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all operations.
+**Capstone (until the project is finished): local files.** The spec is `.scratch/capstone/spec.md` and
+the tickets are one file per ticket under `.scratch/capstone/issues/<NN>-<slug>.md`, numbered in
+dependency order, each with "Blocked by" and "Status". Do not create GitHub issues, labels or comments
+during the capstone. When the project is finished, the user publishes the spec and the tickets to
+GitHub Issues (conventions below).
+
+**After the capstone:** issues and specs live as GitHub issues. Use the `gh` CLI for all operations.
 
 ## Conventions
 
