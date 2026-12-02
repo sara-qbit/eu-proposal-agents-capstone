@@ -3,8 +3,9 @@
 // Search Horizon Projects: port of the mockup's search values (renderVals) onto the Search Agent API.
 
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { api, formatUsage, type SearchResponse, type Workspace } from "@/lib/api";
+import { ERROR_KEYS } from "@/lib/errorKeys";
 import { useErrors } from "@/lib/errors";
 import { saveNow, useWorkspace } from "@/lib/workspace";
 import SearchView from "@/views/SearchView";
@@ -37,6 +38,8 @@ export default function SearchPage() {
   const [error, setError] = useState("");
   const started = useRef(false);
   const requestId = useRef(0);
+  // Retry runs the latest search (set after render, below)
+  const runRef = useRef<(current: Workspace) => Promise<void>>(async () => undefined);
 
   const run = useCallback(
     async (current: Workspace) => {
@@ -51,12 +54,12 @@ export default function SearchPage() {
         });
         if (id === requestId.current) {
           setResult(r);
-          dismiss("search");
+          dismiss(ERROR_KEYS.search);
         }
       } catch (e) {
         if (id === requestId.current) {
           setError(e instanceof Error ? e.message : String(e));
-          report("search", "The search did not finish", e, () => runRef.current(current));
+          report(ERROR_KEYS.search, "The search did not finish", e, () => runRef.current(current));
         }
       } finally {
         if (id === requestId.current) setLoading(false);
@@ -64,8 +67,9 @@ export default function SearchPage() {
     },
     [model, report, dismiss],
   );
-  const runRef = useRef(run);
-  runRef.current = run;
+  useLayoutEffect(() => {
+    runRef.current = run;
+  });
 
   useEffect(() => {
     if (ws && !started.current) {

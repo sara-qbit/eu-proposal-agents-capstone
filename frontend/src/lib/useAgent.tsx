@@ -3,9 +3,10 @@
 // Runs agent Actions, shows progress, pauses for the arXiv consent dialog and resumes.
 // v2.3: a failed Action is reported with its typed message and a Retry that runs it again.
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import ConsentDialog from "@/components/ConsentDialog";
 import { doneStatus, resumeAction, runAction, type AgentEvent, type ConsentRequest } from "./actions";
+import { actionKey } from "./errorKeys";
 import { useErrors } from "./errors";
 
 type Handlers = {
@@ -53,14 +54,14 @@ export function useAgent(wsId: string | undefined, model: string) {
           h.onReview?.();
         }
       } else if (e.type === "result") {
-        dismiss(`action:${action}`);
+        dismiss(actionKey(action));
         h.onResult?.(e.agent_data, e.model_notice || "");
         if (!e.preview) setStatus(doneStatus(e));
         setBusy("");
       } else if (e.type === "error") {
         // refused input (e.g. the guard's refusal in a chat) shown in place needs no toast:
         // retrying it cannot help
-        if (!(h.onError && e.code === "user_input_error")) report(`action:${action}`, AGENT_ERROR_TITLE, e, retry);  // prettier-ignore
+        if (!(h.onError && e.code === "user_input_error")) report(actionKey(action), AGENT_ERROR_TITLE, e, retry);  // prettier-ignore
         h.onError?.(e.message);
         setStatus(e.message);
         setBusy("");
@@ -75,7 +76,7 @@ export function useAgent(wsId: string | undefined, model: string) {
       if (!wsId || busy) return;
       const retry = (): unknown =>
         latest.current.busy
-          ? report(`action:${action}`, BUSY_TITLE, { code: "busy", message: "Retry when it has finished." }, retry)  // prettier-ignore
+          ? report(actionKey(action), BUSY_TITLE, { code: "busy", message: "Retry when it has finished." }, retry)  // prettier-ignore
           : latest.current.run?.(action, body, h, save);
       setBusy(action);
       setStatus("Starting…");
@@ -84,7 +85,7 @@ export function useAgent(wsId: string | undefined, model: string) {
         try {
           await save();
         } catch (e) {
-          report(`action:${action}`, "Your changes could not be saved before the agents start", e, retry);  // prettier-ignore
+          report(actionKey(action), "Your changes could not be saved before the agents start", e, retry);  // prettier-ignore
           setStatus("");
           setBusy("");
           return;
@@ -109,7 +110,7 @@ export function useAgent(wsId: string | undefined, model: string) {
       let paused = false;
       const retry = (): unknown =>
         latest.current.busy
-          ? report(`action:${action}`, BUSY_TITLE, { code: "busy", message: "Retry when it has finished." }, retry)  // prettier-ignore
+          ? report(actionKey(action), BUSY_TITLE, { code: "busy", message: "Retry when it has finished." }, retry)  // prettier-ignore
           : latest.current.resume?.(action, thread, value, h);
       const inner = handle(action, h, retry);
       await resumeAction(wsId, thread, value, (e) => {
@@ -120,7 +121,11 @@ export function useAgent(wsId: string | undefined, model: string) {
     },
     [wsId, handle, report],
   );
-  latest.current = { run, resume, busy };
+
+  // updated after render, never during it
+  useLayoutEffect(() => {
+    latest.current = { run, resume, busy };
+  });
 
   const decide = useCallback(
     async (value: { action: "approve" | "skip"; ids?: string[] }) => {

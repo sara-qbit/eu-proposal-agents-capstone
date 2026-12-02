@@ -3,9 +3,9 @@
 // Eligibility Criteria: the Eligibility-Checker Agent ✅ (rule-based) via the backend.
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
 import { api, type EligibilityResponse, type Partner } from "@/lib/api";
-import { useErrors } from "@/lib/errors";
+import { ERROR_KEYS } from "@/lib/errorKeys";
+import { useReportedLoad } from "@/lib/useReportedLoad";
 import { partnerLabel, saveNow, useWorkspace } from "@/lib/workspace";
 import EligView from "@/views/EligView";
 
@@ -13,49 +13,27 @@ const GEP_TYPES = new Set(["HE", "RES", "PUB"]);
 
 export default function EligibilityPage() {
   const { ws, update, model } = useWorkspace();
-  const { report, dismiss } = useErrors();
   const router = useRouter();
-  const [reload, setReload] = useState(0); // Retry of a failed check reruns the effect
-  const [data, setData] = useState<EligibilityResponse | null>(null);
-  const [options, setOptions] = useState<{ id: string; label: string }[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
 
   const key = ws ? JSON.stringify([ws.target, ws.partners]) : "";
-  useEffect(() => {
-    if (!ws) return;
-    let cancelled = false;
-    const t = setTimeout(async () => {
-      setLoading(true);
-      try {
-        await saveNow(ws, { target: ws.target, partners: ws.partners });
-        const [elig, opts] = await Promise.all([
-          api<EligibilityResponse>(
-            `/api/workspaces/${ws.id}/eligibility?model=${encodeURIComponent(model)}`,
-          ),
-          api<{ id: string; label: string }[]>(`/api/workspaces/${ws.id}/targets`),
-        ]);
-        if (!cancelled) {
-          setData(elig);
-          setOptions(opts);
-          setError("");
-          dismiss("eligibility");
-        }
-      } catch (e) {
-        if (!cancelled) {
-          setError(e instanceof Error ? e.message : String(e));
-          report("eligibility", "The eligibility check did not finish", e, () => setReload((n) => n + 1));  // prettier-ignore
-        }
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    }, 350);
-    return () => {
-      cancelled = true;
-      clearTimeout(t);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, model, reload]);
+  const check = useReportedLoad(
+    ERROR_KEYS.eligibility,
+    "The eligibility check did not finish",
+    async () => {
+      const w = ws!;
+      await saveNow(w, { target: w.target, partners: w.partners });
+      const [elig, opts] = await Promise.all([
+        api<EligibilityResponse>(`/api/workspaces/${w.id}/eligibility?model=${encodeURIComponent(model)}`),  // prettier-ignore
+        api<{ id: string; label: string }[]>(`/api/workspaces/${w.id}/targets`),
+      ]);
+      return { elig, opts };
+    },
+    [key, model],
+    { delay: 350, enabled: !!ws },
+  );
+  const data = check.data?.elig ?? null;
+  const options = check.data?.opts ?? [];
+  const { loading, error } = check;
 
   if (!ws) return <main style={{ flex: 1, padding: "40px 32px" }}>Loading…</main>;
 

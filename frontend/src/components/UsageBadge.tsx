@@ -2,32 +2,24 @@
 
 // Token usage and cost of this workspace (optional task Medium 1).
 
-import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
-import { useErrors } from "@/lib/errors";
+import { ERROR_KEYS } from "@/lib/errorKeys";
+import { useReportedLoad } from "@/lib/useReportedLoad";
 import { useWorkspace } from "@/lib/workspace";
 
 type Usage = { input_tokens: number; output_tokens: number; cost_usd: number; actions: number };
 
 export default function UsageBadge() {
   const { ws } = useWorkspace();
-  const { report, dismiss } = useErrors();
-  const [u, setU] = useState<Usage | null>(null);
   const id = ws?.id;
-  useEffect(() => {
-    if (!id) return;
-    // polled: a failure shows once and clears itself when the backend answers again
-    const load = () =>
-      api<Usage>(`/api/workspaces/${id}/usage`)
-        .then((usage) => {
-          setU(usage);
-          dismiss("usage");
-        })
-        .catch((e) => report("usage", "The token usage could not be loaded", e, load));
-    load();
-    const t = setInterval(load, 10000);
-    return () => clearInterval(t);
-  }, [id, report, dismiss]);
+  // polled: a failure shows once and clears itself when the backend answers again
+  const { data: u } = useReportedLoad(
+    ERROR_KEYS.usage,
+    "The token usage could not be loaded",
+    () => api<Usage>(`/api/workspaces/${id}/usage`),
+    [id],
+    { poll: 10000, enabled: !!id },
+  );
   if (!u || !u.actions) return null;
   const tokens = (u.input_tokens + u.output_tokens).toLocaleString("en-US");
   return (

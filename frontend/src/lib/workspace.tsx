@@ -6,7 +6,9 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { api, ApiError, type Workspace } from "./api";
+import { ERROR_KEYS, type ErrorKey } from "./errorKeys";
 import { describeError, useErrors } from "./errors";
+import { useLatest } from "./useReportedLoad";
 
 const WS_KEY = "eu-agents.workspace";
 const MODEL_KEY = "eu-agents.model";
@@ -72,7 +74,7 @@ function omit(patch: Patch, keys: Iterable<string>): Patch {
  * because the backend refuses the whole patch and would refuse every later edit with them.
  */
 function useSaver(
-  errorKey: string,
+  errorKey: ErrorKey,
   title: string,
   send: (id: string, patch: Patch) => Promise<unknown>,
   onChange: () => void,
@@ -179,13 +181,12 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       setWs(await api<Workspace>(`/api/workspaces/${id}`));
     }
   }, []);
-  const wsSaver = useSaver("autosave", "Your changes are not saved yet", sendWs, keepUnsaved);
-  const agentSaver = useSaver("agent-data", "Your edit of the agents' results is not saved", sendAgentData, keepUnsaved);  // prettier-ignore
+  const wsSaver = useSaver(ERROR_KEYS.autosave, "Your changes are not saved yet", sendWs, keepUnsaved);
+  const agentSaver = useSaver(ERROR_KEYS.agentData, "Your edit of the agents' results is not saved", sendAgentData, keepUnsaved);  // prettier-ignore
   savers.current = { ws: wsSaver, agent: agentSaver };
   const { queue: queueWs } = wsSaver;
   const { queue: queueAgent, forget: forgetAgent } = agentSaver;
-  const latestWs = useRef(ws);
-  latestWs.current = ws;
+  const latestWs = useLatest(ws);
 
   useEffect(() => {
     const stored = readStorage(MODEL_KEY);
@@ -200,7 +201,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
               writeStorage(MODEL_KEY, DEFAULT_MODEL);
             }
           })
-          .catch((e) => report("saved-model", "Your chosen model could not be checked", e, check));
+          .catch((e) => report(ERROR_KEYS.savedModel, "Your chosen model could not be checked", e, check));
       check();
     }
     const fromUrl = new URLSearchParams(window.location.search).get("ws");
@@ -242,7 +243,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       setWs((w) => w && { ...w, ...patch });
       queueWs(cur.id, patch, callChanged.current ? 0 : 500);
     },
-    [queueWs],
+    [queueWs, latestWs],
   );
 
   const saveAgentData = useCallback(

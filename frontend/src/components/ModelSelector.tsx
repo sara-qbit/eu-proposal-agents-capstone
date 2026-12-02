@@ -2,9 +2,10 @@
 
 // ⚙️ Model selector (decision 1): top-left of the Overview page only; applies to all agents.
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { api } from "@/lib/api";
-import { useErrors } from "@/lib/errors";
+import { ERROR_KEYS } from "@/lib/errorKeys";
+import { useReportedLoad } from "@/lib/useReportedLoad";
 import { useWorkspace } from "@/lib/workspace";
 
 type Models = {
@@ -15,23 +16,15 @@ type Models = {
 
 export default function ModelSelector() {
   const { model, setModel } = useWorkspace();
-  const { report, dismiss } = useErrors();
   const [open, setOpen] = useState(false);
-  const [data, setData] = useState<Models | null>(null);
-
-  useEffect(() => {
-    const load = () =>
-      api<Models>("/api/models")
-        .then((m) => {
-          setData(m);
-          dismiss("models");
-        })
-        .catch((e) => {
-          setData(null);
-          report("models", "The list of models could not be loaded", e, load);
-        });
-    load();
-  }, [report, dismiss]);
+  const models = useReportedLoad(
+    ERROR_KEYS.models,
+    "The list of models could not be loaded",
+    () => api<Models>("/api/models"),
+    [],
+  );
+  // a failed load shows no stale list
+  const data = models.error ? null : models.data;
 
   const label = data?.models.find((m) => m.key === model)?.label || model;
   return (

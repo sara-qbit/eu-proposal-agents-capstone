@@ -5,6 +5,7 @@
 
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { ApiError } from "./api";
+import type { ErrorKey } from "./errorKeys";
 
 type Retry = () => unknown;
 
@@ -19,9 +20,9 @@ type Problem = {
 
 type Ctx = {
   /** Show (or replace) the error of `key`; `retry` repeats the failed step. */
-  report: (key: string, title: string, err: unknown, retry?: Retry) => void;
+  report: (key: ErrorKey, title: string, err: unknown, retry?: Retry) => void;
   /** The step of `key` succeeded: remove its error. */
-  dismiss: (key: string) => void;
+  dismiss: (key: ErrorKey) => void;
 };
 
 const NETWORK = "network";
@@ -53,7 +54,7 @@ const ErrorContext = createContext<Ctx | null>(null);
 export function ErrorProvider({ children }: { children: React.ReactNode }) {
   const [problems, setProblems] = useState<Problem[]>([]);
 
-  const report = useCallback((key: string, title: string, err: unknown, retry?: Retry) => {
+  const report = useCallback((key: ErrorKey, title: string, err: unknown, retry?: Retry) => {
     const { code, message } = describeError(err);
     const id = code === NETWORK ? NETWORK : key;
     setProblems((list) => {
@@ -69,7 +70,7 @@ export function ErrorProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  const dismiss = useCallback((key: string) => {
+  const dismiss = useCallback((key: ErrorKey) => {
     setProblems((list) => {
       if (!list.some((p) => key in p.retries)) return list;
       return list

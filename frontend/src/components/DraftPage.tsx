@@ -3,12 +3,14 @@
 // Shared logic for the Pager-Proposal and Four Page Proposal pages: generate, show the draft,
 // let the Evaluator score it and the partners decide (human in the loop).
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import ReviewPanel, { type Evaluation, type Weakness } from "@/components/ReviewPanel";
 import { doneStatus, resumeAction, type AgentEvent } from "@/lib/actions";
 import { api, type EligibilityResponse } from "@/lib/api";
+import { decideKey, ERROR_KEYS } from "@/lib/errorKeys";
 import { useErrors } from "@/lib/errors";
 import { AGENT_ERROR_TITLE, useAgent } from "@/lib/useAgent";
+import { useReportedLoad, useReportedStep } from "@/lib/useReportedLoad";
 import { saveNow, useWorkspace } from "@/lib/workspace";
 
 type Draft = {
@@ -33,33 +35,28 @@ export function useDraftValues(kind: "pager" | "four") {
   const { ws, update, setLocal, applyAgentResult, model } = useWorkspace();
   const agent = useAgent(ws?.id, model);
   const { report, dismiss } = useErrors();
-  const [reload, setReload] = useState(0); // Retry of a failed load reruns the effect
-  const [elig, setElig] = useState<EligibilityResponse | null>(null);
-  const [options, setOptions] = useState<{ id: string; label: string }[]>([]);
-  const [budget, setBudget] = useState<number | null>(null);
+  const attempt = useReportedStep();
   const [resuming, setResuming] = useState("");
 
-  useEffect(() => {
-    if (!ws) return;
-    const t = setTimeout(async () => {
-      try {
-        await saveNow(ws, { target: ws.target });
-        const [e, o, p] = await Promise.all([
-          api<EligibilityResponse>(`/api/workspaces/${ws.id}/eligibility?model=${encodeURIComponent(model)}`),  // prettier-ignore
-          api<{ id: string; label: string }[]>(`/api/workspaces/${ws.id}/targets`),
-          api<{ total_eu: number }>(`/api/workspaces/${ws.id}/planner`),
-        ]);
-        setElig(e);
-        setOptions(o);
-        setBudget(p.total_eu);
-        dismiss("draft-inputs");
-      } catch (e) {
-        report("draft-inputs", "The call and plan for this draft could not be loaded", e, () => setReload((n) => n + 1));  // prettier-ignore
-      }
-    }, 300);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ws?.id, ws?.target, reload]);
+  const inputs = useReportedLoad(
+    ERROR_KEYS.draftInputs,
+    "The call and plan for this draft could not be loaded",
+    async () => {
+      const w = ws!;
+      await saveNow(w, { target: w.target });
+      const [elig, options, plan] = await Promise.all([
+        api<EligibilityResponse>(`/api/workspaces/${w.id}/eligibility?model=${encodeURIComponent(model)}`),  // prettier-ignore
+        api<{ id: string; label: string }[]>(`/api/workspaces/${w.id}/targets`),
+        api<{ total_eu: number }>(`/api/workspaces/${w.id}/planner`),
+      ]);
+      return { elig, options, budget: plan.total_eu };
+    },
+    [ws?.id, ws?.target],
+    { delay: 300, enabled: !!ws },
+  );
+  const elig = inputs.data?.elig ?? null;
+  const options = inputs.data?.options ?? [];
+  const budget = inputs.data?.budget ?? null;
 
   if (!ws) return null;
   const data = ws.agent_data as Record<string, unknown>;
@@ -82,15 +79,11 @@ export function useDraftValues(kind: "pager" | "four") {
 
   const applyResult = applyAgentResult;
 
-  const refresh = async () => {
-    try {
+  const refresh = () =>
+    attempt(ERROR_KEYS.draftRefresh, "The latest draft could not be loaded", async () => {
       const fresh = await api<Record<string, unknown>>(`/api/workspaces/${ws.id}/agent-data`);
       setLocal((cur) => cur && { ...cur, agent_data: fresh });
-      dismiss("draft-refresh");
-    } catch (e) {
-      report("draft-refresh", "The latest draft could not be loaded", e, refresh);
-    }
-  };
+    });
 
   // agent.run reports its own errors (with Retry)
   const generate = () =>
@@ -105,11 +98,11 @@ export function useDraftValues(kind: "pager" | "four") {
       if (e.type === "notice") agent.setStatus(`⚠️ ${e.text}`);
       if (e.type === "error") {
         agent.setStatus(e.message);
-        report(`decide:${kind}`, AGENT_ERROR_TITLE, e, () => onDecide(decision, weaknesses));
+        report(decideKey(kind), AGENT_ERROR_TITLE, e, () => onDecide(decision, weaknesses));
       }
       if (e.type === "result") {
         agent.setStatus(doneStatus(e));
-        dismiss(`decide:${kind}`);
+        dismiss(decideKey(kind));
       }
     });
     await refresh();

@@ -5,9 +5,10 @@
 // initiatives it names, regulations. Plus the consortium's own list: funded projects, CORDIS
 // projects, other projects and regulations or acts related to the call. Agents read all of it.
 
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import { api } from "@/lib/api";
-import { useErrors } from "@/lib/errors";
+import { ERROR_KEYS } from "@/lib/errorKeys";
+import { useReportedLoad, useReportedStep } from "@/lib/useReportedLoad";
 
 type Kind = "funded" | "cordis" | "project" | "regulation";
 type Item = { id: string; kind: Kind; name: string; note: string; added_by: "user" | "agent" };
@@ -58,57 +59,41 @@ export default function ProjectListPanel({
   model: string;
   funded: { name: string; results: string }[];
 }) {
-  const { report, dismiss } = useErrors();
-  const [items, setItems] = useState<Item[]>([]);
-  const [briefReload, setBriefReload] = useState(0); // Retry of a failed brief reruns the effect
-  const [brief, setBrief] = useState<Brief | null>(null);
-  const [briefNotice, setBriefNotice] = useState("");
-  const [briefState, setBriefState] = useState<"idle" | "loading" | "error">("idle");
+  const attempt = useReportedStep();
   const [form, setForm] = useState<{ kind: Kind; name: string; note: string }>({ kind: "regulation", name: "", note: "" });  // prettier-ignore
   const base = `/api/workspaces/${wsId}/project-list`;
 
-  const loadItems = useCallback(() => {
-    api<Item[]>(base)
-      .then((list) => {
-        setItems(list);
-        dismiss("project-list");
-      })
-      .catch((e) => report("project-list", "The project list could not be loaded", e, loadItems));
-  }, [base, report, dismiss]);
+  const list = useReportedLoad(
+    ERROR_KEYS.projectList,
+    "The project list could not be loaded",
+    () => api<Item[]>(base),
+    [base, target, isCall, model],
+  );
+  const items = list.data ?? [];
+  const callBrief = useReportedLoad(
+    ERROR_KEYS.callBrief,
+    "The call could not be read",
+    () => api<{ brief: Brief | null; model_notice?: string }>(`/api/workspaces/${wsId}/call-brief?model=${encodeURIComponent(model)}`),  // prettier-ignore
+    [wsId, target, model],
+    { enabled: isCall },
+  );
+  // while (re)reading, or after a failure, no older brief is shown
+  const shown = isCall && !callBrief.loading && !callBrief.error ? callBrief.data : null;
+  const brief = shown?.brief ?? null;
+  const briefNotice = shown?.model_notice || "";
+  const briefState = callBrief.loading ? "loading" : callBrief.error ? "error" : "idle";
 
-  useEffect(() => {
-    loadItems();
-    setBrief(null);
-    setBriefNotice("");
-    if (!isCall) return;
-    setBriefState("loading");
-    api<{ brief: Brief | null; model_notice?: string }>(`/api/workspaces/${wsId}/call-brief?model=${encodeURIComponent(model)}`)  // prettier-ignore
-      .then((r) => {
-        setBrief(r.brief);
-        setBriefNotice(r.model_notice || "");
-        setBriefState("idle");
-        dismiss("call-brief");
-      })
-      .catch((e) => {
-        setBriefState("error");
-        report("call-brief", "The call could not be read", e, () => setBriefReload((n) => n + 1));
-      });
-  }, [wsId, target, isCall, model, loadItems, briefReload, report, dismiss]);
-
-  const change = async (path: string, init: RequestInit, retry: () => unknown) => {
-    try {
-      setItems(await api<Item[]>(path, init));
-      dismiss("project-list-edit");
-    } catch (e) {
-      report("project-list-edit", "Your project list change is not saved", e, retry);
-    }
-  };
+  const change = (path: string, init: RequestInit) =>
+    attempt(ERROR_KEYS.projectListEdit, "Your project list change is not saved", async () =>
+      list.setData(await api<Item[]>(path, init)),
+    );
   const add = async (kind: Kind, name: string, note: string): Promise<void> => {
     if (!name.trim()) return;
-    await change(base, { method: "POST", body: JSON.stringify({ kind, name: name.trim(), note: note.trim() }) }, () => add(kind, name, note));  // prettier-ignore
+    await change(base, { method: "POST", body: JSON.stringify({ kind, name: name.trim(), note: note.trim() }) });  // prettier-ignore
   };
-  const remove = async (id: string): Promise<void> =>
-    change(`${base}/${id}`, { method: "DELETE" }, () => remove(id));
+  const remove = async (id: string): Promise<void> => {
+    await change(`${base}/${id}`, { method: "DELETE" });
+  };
   const listed = new Set(items.map((i) => i.name.toLowerCase()));
 
   return (

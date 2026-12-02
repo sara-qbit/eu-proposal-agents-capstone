@@ -23,6 +23,11 @@ const eslintConfig = [
             "CallExpression[callee.property.name='catch'] > :function[body.type='BlockStatement'][body.body.length=0]",
           message: "Do not swallow errors: report them with useErrors().report(...) so the user sees them.",
         },
+        {
+          // `no-empty` lets `catch { /* ignore */ }` through: a comment is not a statement
+          selector: "CatchClause > BlockStatement.body[body.length=0]",
+          message: "Do not swallow errors: handle or report them (a comment alone is not handling).",
+        },
       ],
     },
   },

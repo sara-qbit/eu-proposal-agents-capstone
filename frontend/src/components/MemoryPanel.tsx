@@ -2,41 +2,31 @@
 
 // 🧠 Long-term memory: facts and preferences the agents saved with `remember`.
 
-import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
-import { useErrors } from "@/lib/errors";
+import { ERROR_KEYS } from "@/lib/errorKeys";
+import { useReportedLoad, useReportedStep } from "@/lib/useReportedLoad";
 import { useWorkspace } from "@/lib/workspace";
 
 type Memory = { id: string; fact: string };
 
 export default function MemoryPanel() {
   const { ws } = useWorkspace();
-  const { report, dismiss } = useErrors();
-  const [items, setItems] = useState<Memory[]>([]);
   const id = ws?.id;
+  const attempt = useReportedStep();
+  // polled: a failure shows once and clears itself when the backend answers again
+  const memories = useReportedLoad(
+    ERROR_KEYS.memories,
+    "The memory could not be loaded",
+    () => api<Memory[]>(`/api/workspaces/${id}/memories`),
+    [id],
+    { poll: 15000, enabled: !!id },
+  );
+  const items = memories.data ?? [];
 
-  useEffect(() => {
-    if (!id) return;
-    // polled: a failure shows once and clears itself when the backend answers again
-    const load = () =>
-      api<Memory[]>(`/api/workspaces/${id}/memories`)
-        .then((list) => {
-          setItems(list);
-          dismiss("memories");
-        })
-        .catch((e) => report("memories", "The memory could not be loaded", e, load));
-    load();
-    const t = setInterval(load, 15000);
-    return () => clearInterval(t);
-  }, [id, report, dismiss]);
-
-  const forget = (m: Memory): Promise<void> =>
-    api<Memory[]>(`/api/workspaces/${id}/memories/${m.id}`, { method: "DELETE" })
-      .then((list) => {
-        setItems(list);
-        dismiss("forget");
-      })
-      .catch((e) => report("forget", "The memory was not forgotten", e, () => forget(m)));
+  const forget = (m: Memory) =>
+    attempt(ERROR_KEYS.forget, "The memory was not forgotten", async () =>
+      memories.setData(await api<Memory[]>(`/api/workspaces/${id}/memories/${m.id}`, { method: "DELETE" })),  // prettier-ignore
+    );
 
   if (!id) return null;
   return (
