@@ -10,6 +10,7 @@ from typing import Any
 
 import openai
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
+from langchain_core.outputs import ChatGenerationChunk
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from pydantic import BaseModel, ValidationError
 
@@ -194,7 +195,26 @@ async def with_fallback[T](
     raise AssertionError("unreachable")
 
 
-def get_chat_model(model_key: str | None = None, *, temperature: float = 0.3) -> ChatOpenAI:
+class OpenRouterChat(ChatOpenAI):
+    """ChatOpenAI that keeps the cost OpenRouter sends in the last piece of a streamed answer
+    (`usage.cost`); LangChain drops it. No extra request to OpenRouter."""
+
+    def _convert_chunk_to_generation_chunk(
+        self, chunk: dict, default_chunk_class: type, base_generation_info: dict | None
+    ) -> ChatGenerationChunk | None:
+        piece = super()._convert_chunk_to_generation_chunk(
+            chunk, default_chunk_class, base_generation_info
+        )
+        cost = (chunk.get("usage") or {}).get("cost")
+        if piece is not None and isinstance(cost, int | float):
+            piece.message.response_metadata["token_usage"] = {"cost": float(cost)}
+        return piece
+
+
+def get_chat_model(
+    model_key: str | None = None, *, temperature: float = 0.3, **client: Any
+) -> ChatOpenAI:
+    """`client`: extra ChatOpenAI arguments (tests pass a fake `http_async_client`)."""
     settings = get_settings()
     option = MODELS[resolve_model(model_key)]
     kwargs = {}
@@ -205,7 +225,7 @@ def get_chat_model(model_key: str | None = None, *, temperature: float = 0.3) ->
         provider["require_parameters"] = True
     if option.provider_sort:
         provider["sort"] = option.provider_sort  # e.g. "price": the cheapest provider first
-    return ChatOpenAI(
+    return OpenRouterChat(
         model=option.openrouter_id,
         api_key=settings.openrouter_api_key or "missing",
         base_url=settings.openrouter_base_url,
@@ -215,6 +235,7 @@ def get_chat_model(model_key: str | None = None, *, temperature: float = 0.3) ->
         extra_body={"provider": provider, "usage": {"include": True}},
         stream_usage=True,
         **kwargs,
+        **client,
     )
 
 

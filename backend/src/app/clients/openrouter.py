@@ -1,6 +1,6 @@
 """OpenRouter's public model lists (chat and embeddings: IDs and prices), cached in PostgreSQL.
 
-The cache lives a little shorter than the model check's re-check interval, so each hourly
+The cache lives a little shorter than the model check's re-check interval, so each daily
 check reads OpenRouter again."""
 
 from datetime import timedelta
@@ -11,7 +11,7 @@ from pydantic import BaseModel
 from app.clients.http_cache import cached_get
 from app.config import get_settings
 
-TTL = timedelta(minutes=55)
+TTL = timedelta(hours=23)
 DOWN = "OpenRouter's model list is not available."
 
 

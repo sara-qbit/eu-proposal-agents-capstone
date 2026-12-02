@@ -650,3 +650,31 @@ async def test_call_brief_names_the_fallback_model(client, llm_on, models):
 
     assert body["brief"]["expected_outcomes"] == ["Flexible grids"]
     assert body["model_notice"] == FALLBACK_NOTICE
+
+
+def sse(*chunks: dict) -> bytes:
+    lines = [f"data: {json.dumps(c)}\n\n" for c in chunks] + ["data: [DONE]\n\n"]
+    return "".join(lines).encode()
+
+
+async def test_a_streamed_answer_is_counted_at_the_cost_openrouter_sends(llm_on):
+    """OpenRouter puts the cost in the last piece of a streamed answer (usage.cost)."""
+    base = {"id": "gen-1", "object": "chat.completion.chunk", "created": 1, "model": "x"}
+    body = sse(
+        {**base, "choices": [{"index": 0, "delta": {"role": "assistant", "content": "Hi"}}]},
+        {**base, "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]},
+        {**base, "choices": [], "usage": {"prompt_tokens": 5, "completion_tokens": 1,
+                                          "total_tokens": 6, "cost": 0.0000123}},
+    )  # fmt: skip
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, content=body, headers={"content-type": "text/event-stream"})
+
+    chat = llm.get_chat_model(LUNA, http_async_client=httpx.AsyncClient(
+        transport=httpx.MockTransport(handler)))  # fmt: skip
+    final = None
+    async for piece in chat.astream("Say hi"):
+        final = piece if final is None else final + piece
+
+    assert final.content == "Hi"
+    assert llm.usage_from_message(final, LUNA).cost_usd == pytest.approx(0.0000123)

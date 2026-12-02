@@ -1,7 +1,7 @@
 """Check of every configured OpenRouter model ID and price (chat models, the fallback and the
 embedding model) against OpenRouter's model lists.
 
-It runs in the background from startup (never delaying or stopping it): again every hour, and
+It runs in the background from startup (never delaying or stopping it): again once a day, and
 every few minutes while OpenRouter cannot be read. Problems are logged and reported by the
 health endpoint; a wrong chat model is covered by the fallback model at run time."""
 
@@ -20,7 +20,7 @@ from app.errors import ExternalAPIError
 log = logging.getLogger(__name__)
 
 PRICE_TOLERANCE = 0.01  # relative: below this a difference is rounding
-RECHECK_AFTER = 3600.0  # seconds between checks while OpenRouter answers
+RECHECK_AFTER = 24 * 3600.0  # once a day (the user's choice) while OpenRouter answers
 RETRY_AFTER = 300.0  # seconds between checks while it does not
 EMBEDDINGS = "embeddings"  # the `model` of an embedding-model problem
 
