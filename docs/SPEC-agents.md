@@ -268,8 +268,10 @@ Also: Easy 3, Medium 1 (tokens and cost per Action), Medium 4 part (PostgreSQL +
 Medium 8 (security guard), Hard 5. Then: Hard 3 evaluation report (#20), Playwright end-to-end test,
 LLM critique in the README.
 
-**Security guard**: input length limits + an on-topic / prompt-injection check (polite refusal); fetched
-text is data, never instructions (stated in every prompt); 30 LLM Actions per hour per Workspace; the
+**Security guard**: input length limits on every free-text field + an on-topic / prompt-injection check (polite
+refusal) that fails closed (guard down: chats get a tool-less answer from Workspace data, an idea assessment is
+refused). The security boundary is in code: each graph's tool allowlist and an 8-call tool budget per run
+(`graphs/react.py`). Fetched text is still data, never instructions (stated in every prompt); 30 LLM Actions per hour per Workspace; the
 model selector only on Overview.
 
 ## 12. Errors (#21)

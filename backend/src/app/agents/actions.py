@@ -39,8 +39,9 @@ from app.agents.schemas import (
     WorkPlan,
 )
 from app.clients.openalex import OpenAlexClient
-from app.config import get_settings
+from app.config import DEFAULT_MODEL, get_settings
 from app.db import repositories as repo
+from app.domain.limits import FOCUS_MAX, MESSAGE_MAX, check_text
 from app.domain.trl import effective_trl
 from app.domain.workspace import (
     WorkPackage,
@@ -150,6 +151,19 @@ AGENT_LABEL = {
 }
 DRAFT_STAGES = {"pager", "four"}
 
+# Free-text Actions pass the guard first. When the guard is down (fails closed), chats get a
+# restricted answer with no tools; an idea assessment (which writes key answers) is refused.
+GUARDED = {"chat_sea", "chat_pm", "assess_idea"}
+RESTRICTED_OK = {"chat_sea", "chat_pm"}
+GUARD_DOWN_NOTE = (
+    "⚠️ The safety check is unavailable right now, so this answer uses only your Workspace "
+    "data, without tools."
+)
+GUARD_DOWN_REFUSAL = (
+    "The safety check for messages is unavailable right now, so this request was not run. "
+    "Please try again in a few minutes."
+)
+
 PIPELINES = {
     "best_partners": ["sea_partners", "pm_partners"],
     "ideas": ["ideas"],
@@ -198,9 +212,11 @@ def chat_message(params: dict) -> str:
     message = str(params.get("message") or "").strip()
     if not message:
         raise UserInputError("Type a message first.", field="message")
-    if len(message) > 2000:
-        raise UserInputError("Please keep messages under 2,000 characters.", field="message")
-    focus = params.get("focus")
+    if len(message) > MESSAGE_MAX:
+        raise UserInputError(f"Please keep messages under {MESSAGE_MAX:,} characters.",
+                             field="message")  # fmt: skip
+    focus = str(params.get("focus") or "")
+    check_text(focus, "The idea in focus", FOCUS_MAX, "focus")
     if focus:
         message = f"(We are discussing the idea: {focus})\n{message}"
     return message
@@ -359,14 +375,26 @@ async def run_action(
         return
     stages = PIPELINES[action]
     usage = Usage()
+    restricted = False  # the guard could not check the message: no tools in this run
     if resume is None:
         await check_rate_limit(ws.id)
-        if action in ("chat_sea", "chat_pm", "assess_idea"):
-            task_message(action, ws, None, params)  # length checks first (no LLM cost)
-            guard_usage = await check_message(str(params.get("message", "")), model)
-            await repo.log_usage(ws.id, "guard", model or "gpt-6-luna", guard_usage.input_tokens,
-                                 guard_usage.output_tokens, guard_usage.cost_usd)  # fmt: skip
-    ctx = await make_context(ws, model)
+        if action in GUARDED:
+            text = task_message(action, ws, None, params)  # length checks first (no LLM cost)
+            check = await check_message(text, model)  # the message and the idea in focus
+            if check.checked:
+                await repo.log_usage(ws.id, "guard", model or DEFAULT_MODEL,
+                                     check.usage.input_tokens, check.usage.output_tokens,
+                                     check.usage.cost_usd)  # fmt: skip
+            elif action in RESTRICTED_OK:
+                restricted = True
+                yield {"type": "progress", "text": GUARD_DOWN_NOTE}
+            else:
+                raise ExternalAPIError("guard", GUARD_DOWN_REFUSAL)
+
+    async def run_context() -> AgentContext:
+        return (await make_context(ws, model)).model_copy(update={"restricted": restricted})
+
+    ctx = await run_context()
     for index in range(start, len(stages)):
         stage = graphs().stages[stages[index]]
         if resume and index == start:
@@ -418,12 +446,16 @@ async def run_action(
         ws.agent_data.get("pending", {}).pop(thread_id, None)
         if stage.chat:
             last = values["messages"][-1]
-            yield {"type": "message", "text": last.content if isinstance(last, AIMessage) else ""}
+            text = last.content if isinstance(last, AIMessage) else ""
+            yield {
+                "type": "message",
+                "text": f"{GUARD_DOWN_NOTE}\n\n{text}" if restricted else text,
+            }
         else:
             apply_result(ws, stage.key, values.get("result"), params)
         await repo.save_workspace(ws)
         # later stages read earlier results (e.g. PM reads SEA's partners)
-        ctx = await make_context(ws, model)
+        ctx = await run_context()
     yield {
         "type": "result",
         "action": action,

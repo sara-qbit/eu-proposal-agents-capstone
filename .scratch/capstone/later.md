@@ -17,3 +17,33 @@ handler on disconnect so the reset always runs in its own context. Add a test th
 mid-stream (`aclose()`) and checks that no context remains.
 
 **Status:** later
+
+## L2: Restricted runs and the tools node rely on implicit assumptions
+
+**Found in:** 02: Guard fails closed, tool allowlist and tool budget (code review)
+
+**Problem:** `restricted` is not stored with a paused run, so a resumed run is never restricted. This is
+safe today only because a restricted run has no tools and therefore cannot pause. Also, `run_tools` in
+`backend/src/app/graphs/react.py` maps each tool reply back by `tool_call_id`. A future tool that returns a
+`Command`, or a reply without that id, would raise a `KeyError`.
+
+**Possible fix:** save `restricted` in `agent_data["pending"]` and restore it on resume. Give `run_tools`
+a fallback error reply for any call that got no reply.
+
+**Status:** later
+
+## L3: Safeguard policy is spread over name sets and a path table
+
+**Found in:** 02: Guard fails closed, tool allowlist and tool budget (code review)
+
+**Problem:** the guard policy is kept as action-name sets (`GUARDED`, `RESTRICTED_OK`) in `actions.py`,
+next to `PIPELINES` and `DRAFT_STAGES`. The Workspace text caps are a path table (`WORKSPACE_TEXT` in
+`domain/limits.py`) walked by string paths, so renaming a field silently skips its check. Some tests also
+assert on what the fake model received (`model.bound`, `model.turns`), not only on API responses.
+
+**Possible fix:** put the guard policy on the `Stage` or pipeline definition. Move the caps to
+`Field(max_length=…)` on the Workspace models once loading old, longer data is handled, for example
+by validating on PATCH only. Keep the fake-model assertions only where no API output shows the same
+fact.
+
+**Status:** later

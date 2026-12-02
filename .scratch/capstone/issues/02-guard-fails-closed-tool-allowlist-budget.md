@@ -6,10 +6,10 @@
 
 **Blocked by:** 01: Request-scoped agent context
 
-**Status:** ready-for-agent
+**Status:** done (tests in `backend/tests/test_safeguards.py`)
 
-- [ ] Test: guard raises + injection-style message -> refused or tool-less answer, and no tool is called
-- [ ] Test: a model response asking for a tool outside the allowlist is rejected and reported
-- [ ] Test: a run that tries a 9th tool call is stopped and finalises with what it has
-- [ ] Test: over-length input returns UserInputError with a clear message
-- [ ] These limits hold while the guard is down
+- [x] Test: guard raises + injection-style message -> refused or tool-less answer, and no tool is called
+- [x] Test: a model response asking for a tool outside the allowlist is rejected and reported
+- [x] Test: a run that tries a 9th tool call is stopped and finalises with what it has
+- [x] Test: over-length input returns UserInputError with a clear message
+- [x] These limits hold while the guard is down

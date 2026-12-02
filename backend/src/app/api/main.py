@@ -22,6 +22,13 @@ from app.config import DEFAULT_MODEL, MODELS, get_settings
 from app.db import repositories as repo
 from app.db.database import close_db, init_db, resolve_database_url
 from app.domain.calls import Call
+from app.domain.limits import (
+    AGENT_DATA_MAX,
+    KEYS_MAX,
+    RESUME_MAX,
+    check_json_size,
+    check_workspace_text,
+)
 from app.domain.rules_table import EXAMPLE_CALLS, GENERAL
 from app.domain.workspace import Workspace, active_call, switch_call
 from app.errors import AppError, UserInputError
@@ -129,6 +136,7 @@ async def patch_workspace(workspace_id: str, patch: dict[str, Any]) -> Workspace
         updated = Workspace.model_validate(data)
     except ValueError as exc:
         raise UserInputError("Some values are not valid.", detail=str(exc)) from exc
+    check_workspace_text(updated, set(patch))
     await repo.save_workspace(updated)
     if {"projects", "pubs", "target"} & patch.keys():
         await plist.reindex(updated)  # the knowledge base follows the consortium's own work
@@ -263,6 +271,7 @@ async def run_agent_action(workspace_id: str, action: str, body: AgentActionRequ
     from sse_starlette.sse import EventSourceResponse
 
     ws = await load_workspace(workspace_id)
+    check_json_size(body.keys, "The list of key questions", KEYS_MAX, "keys")
     params = {"message": body.message, "focus": body.focus, "keys": body.keys}
     return EventSourceResponse(_sse(agent_actions.run_action(ws, action, body.model, params)))
 
@@ -275,6 +284,7 @@ class ResumeRequest(BaseModel):
 async def resume_agent_action(workspace_id: str, thread_id: str, body: ResumeRequest):
     from sse_starlette.sse import EventSourceResponse
 
+    check_json_size(body.value, "Your answer", RESUME_MAX, "value")
     ws = await load_workspace(workspace_id)
     return EventSourceResponse(_sse(agent_actions.resume_action(ws, thread_id, body.value)))
 
@@ -301,6 +311,7 @@ async def patch_agent_data(workspace_id: str, patch: dict[str, Any]) -> dict:
     for key, value in patch.items():
         if key not in allowed:
             raise UserInputError(f"'{key}' cannot be edited here.", field=key)
+        check_json_size(value, "This edit", AGENT_DATA_MAX, key)
         ws.agent_data[key] = value
     await repo.save_workspace(ws)
     return agent_actions.public_agent_data(ws)

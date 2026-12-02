@@ -1,6 +1,10 @@
 """A tool-calling agent graph (ReAct loop) with a tool-call limit and a structured final answer.
 
 agent ──tool calls──▶ tools ──▶ agent … ──done──▶ finalize (Pydantic, json_schema) ──▶ END
+Safeguards enforced here, in code (not by prompt): each graph's tool allowlist is the list of
+tools it was built with (none in a restricted run), the tools node rejects any other tool, and
+each run may make at most MAX_TOOL_CALLS tool calls, counted in graph state. Once the budget is
+spent the agent answers without tools and any further tool call is dropped.
 With check=True: finalize ──▶ self_check (follows the call?) ──issues, once──▶ agent … ──▶ END
 Chat graphs end at the agent's streamed text. Long chat threads are trimmed: the last 20
 messages stay, older ones are folded into a running summary.
@@ -8,6 +12,7 @@ messages stay, older ones are folded into a running summary.
 
 import contextlib
 import json
+import logging
 from typing import Annotated, Any, TypedDict
 
 from langchain_core.messages import (
@@ -16,6 +21,7 @@ from langchain_core.messages import (
     HumanMessage,
     RemoveMessage,
     SystemMessage,
+    ToolMessage,
 )
 from langchain_core.runnables import RunnableConfig
 from langgraph.config import get_stream_writer
@@ -31,8 +37,22 @@ from app.graphs import runtime
 from app.llm import Usage, get_chat_model, structured_call, usage_from_message
 from app.prompts import UNTRUSTED, data_block, render
 
+log = logging.getLogger(__name__)
+
 MAX_TOOL_CALLS = 8
 KEEP_MESSAGES = 20
+NO_ANSWER = "I could not finish this answer within the tool limit. Please ask a narrower question."
+
+
+def _progress(text: str) -> None:
+    with contextlib.suppress(Exception):  # no stream writer outside a streamed run
+        get_stream_writer()({"type": "progress", "text": text})
+
+
+def _without_tool_calls(response: AIMessage) -> AIMessage:
+    """The same answer with its tool calls dropped (they are never run)."""
+    content = response.content or NO_ANSWER
+    return AIMessage(content=content, id=response.id, usage_metadata=response.usage_metadata)
 
 
 def merge_usage(a: dict | None, b: dict | None) -> dict:
@@ -64,11 +84,20 @@ def build_agent_graph(
     chat: bool = False,
     check: bool = False,
 ):
-    """Compile a tool-calling agent. The run's AgentContext comes from current_ctx()."""
+    """Compile a tool-calling agent. The run's AgentContext comes from current_ctx().
+
+    `tools` is the graph's allowlist: no other tool is ever run, whatever the model asks for.
+    """
+    executor = ToolNode(tools) if tools else None
+
+    def allowed_tools() -> list:
+        return [] if current_ctx().restricted else tools
 
     def system_for(state: AgentState) -> SystemMessage:
         ctx = current_ctx()
         text = f"{system_prompt}\n\n{UNTRUSTED}\n\n## What you are always fed\n{ctx.context_text}"
+        if ctx.restricted:
+            text += "\n\n" + render("restricted_run")
         if state.get("summary"):
             text += f"\n\n## Earlier conversation (summary)\n{state['summary']}"
         return SystemMessage(text)
@@ -78,19 +107,58 @@ def build_agent_graph(
         llm = get_chat_model(ctx.model)
         used = state.get("tool_calls", 0)
         messages = [system_for(state), *state["messages"]]
-        if used >= MAX_TOOL_CALLS or not tools:
-            if used >= MAX_TOOL_CALLS:
-                messages.append(
-                    HumanMessage("Tool limit reached: answer now with what you have, and say so.")
-                )
-            response = await llm.ainvoke(messages, config)
+        offered = allowed_tools() if used < MAX_TOOL_CALLS else []
+        if offered:
+            response = await llm.bind_tools(offered).ainvoke(messages, config)
         else:
-            response = await llm.bind_tools(tools).ainvoke(messages, config)
-        calls = len(getattr(response, "tool_calls", []) or [])
+            if allowed_tools():  # tools exist but the budget is spent
+                messages.append(HumanMessage(render("tool_budget_spent")))
+            response = await llm.ainvoke(messages, config)
+            if getattr(response, "tool_calls", None):  # no tools on offer: never run any
+                log.warning("%s: dropped %d tool calls with no tools on offer (used %d)",
+                            name, len(response.tool_calls), used)  # fmt: skip
+                response = _without_tool_calls(response)
         return {
             "messages": [response],
-            "tool_calls": used + calls,
             "usage": _usage_dict(usage_from_message(response, ctx.model)),
+        }
+
+    async def run_tools(state: AgentState, config: RunnableConfig) -> dict:
+        """Run the requested tool calls that are on the allowlist and within the budget.
+
+        Every call gets a reply (the model API requires one): rejected and over-budget calls
+        get a ToolMessage saying why. Run and rejected calls count against the budget; calls
+        past the budget are not run and not counted.
+        """
+        last = state["messages"][-1]
+        allowlist = {t.name for t in allowed_tools()}
+        used = state.get("tool_calls", 0)
+        replies: dict[str, ToolMessage] = {}
+        to_run = []
+        for call in last.tool_calls:
+            if used >= MAX_TOOL_CALLS:
+                text = f"Not run: the tool budget of {MAX_TOOL_CALLS} calls for this run is spent."
+                replies[call["id"]] = ToolMessage(text, tool_call_id=call["id"], name=call["name"])
+                continue
+            used += 1
+            if call["name"] not in allowlist:
+                log.warning("%s: rejected tool '%s' (not on the allowlist)", name, call["name"])
+                _progress(f"⛔ Blocked a tool this agent may not use: {call['name']}")
+                text = f"Rejected: '{call['name']}' is not one of your tools."
+                replies[call["id"]] = ToolMessage(
+                    text, tool_call_id=call["id"], name=call["name"], status="error"
+                )
+            else:
+                to_run.append(call)
+        if to_run and executor is not None:
+            out = await executor.ainvoke(
+                {"messages": [AIMessage("", tool_calls=to_run, id=last.id)]}, config
+            )
+            for message in out["messages"]:
+                replies[message.tool_call_id] = message
+        return {
+            "messages": [replies[c["id"]] for c in last.tool_calls],
+            "tool_calls": used,
         }
 
     def route(state: AgentState) -> str:
@@ -176,7 +244,7 @@ def build_agent_graph(
 
     graph = StateGraph(AgentState)
     graph.add_node("agent", agent)
-    graph.add_node("tools", ToolNode(tools) if tools else (lambda s: {}))
+    graph.add_node("tools", run_tools)
     if chat:
         graph.add_node("trim", trim)
         graph.add_edge(START, "trim")

@@ -38,6 +38,8 @@ class AgentContext(BaseModel):
     query_text: str  # short text for literature / project searches
     use_arxiv: bool = False
     partner_countries: list[str] = []
+    # The guard could not check the user's message: the run gets no tools at all.
+    restricted: bool = False
 
 
 # The run's context belongs to one request: graph nodes and tools run in tasks that copy

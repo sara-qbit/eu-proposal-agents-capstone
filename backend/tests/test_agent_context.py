@@ -10,6 +10,7 @@ from langchain_core.messages import AIMessage
 
 from app.agents import actions
 from app.agents.context import current_ctx
+from app.agents.guard import GuardCheck
 from app.api.main import app
 from app.db import repositories as repo
 from app.graphs import runtime
@@ -46,7 +47,7 @@ async def agents_on(clean_db, llm_on, monkeypatch):
     await runtime.init_runtime(resolve_database_url())
 
     async def allowed(text, model):
-        return Usage()
+        return GuardCheck(checked=True)
 
     monkeypatch.setattr(actions, "check_message", allowed)
     model = ContextEchoModel()

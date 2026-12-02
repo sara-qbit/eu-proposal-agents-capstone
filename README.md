@@ -153,7 +153,7 @@ flowchart LR
 | | **Long-term**: `AsyncPostgresStore` + `remember` tool, per call or for all calls (🧠 Memory panel) | `tools/agent_tools.py` |
 | | **Checkpoints**: paused runs resume exactly where they stopped | `graphs/runtime.py` |
 | **PostgreSQL** | One database for workspaces, API cache, vectors, checkpoints, memory and costs (embedded locally, no setup) | `db/` |
-| **Security** | Input checks, LLM guard (off-topic and prompt injection), rate limit 30 Actions/hour, tool cap, keys only in the backend | `agents/guard.py`, `config.py` |
+| **Security** | Input length caps, LLM guard (off-topic and prompt injection) that fails closed, tool allowlist and 8-call tool budget enforced in code, rate limit 30 Actions/hour, keys only in the backend | `agents/guard.py`, `graphs/react.py`, `domain/limits.py` |
 | | Typed errors: `ExternalAPIError`, `LLMOutputError`, `UserInputError`, each with its own message | `errors.py` |
 | **Evaluation** | **Agentic RAG evaluation (Ragas)**: faithfulness 0.95, answer relevancy 0.75, context precision 0.99, context recall 1.00 | `backend/eval/run.py`, [report](docs/evaluation-report.md) |
 | | **Tool-calling evaluation**: 11 scenarios, right tool 100%, right arguments 100% | `backend/eval/run.py` |
@@ -481,7 +481,7 @@ a larger reference set reviewed by partners, and a second judge model to reduce 
 | Medium 2 | Short- and long-term memory | Chat threads + `remember` / 🧠 Memory panel |
 | Medium 3 | External API tools | Portal, OpenAlex, arXiv |
 | Medium 4 | PostgreSQL, context hashing, end-to-end tests | `documents` content hashes; Playwright tests |
-| Medium 8 | Security guard | Length limits, on-topic / prompt-injection check, untrusted-data wrapping, 30 Actions/hour |
+| Medium 8 | Security guard | Length limits, on-topic / prompt-injection check (fails closed), tool allowlist and budget in code, untrusted-data wrapping, 30 Actions/hour |
 | Hard 1 | Agentic RAG | `search_knowledge` tool, hybrid search |
 | Hard 2 | LangSmith | Tracing of all graphs and LLM calls |
 | Hard 3 | Evaluation report (Ragas: faithfulness 0.95, answer relevancy 0.75, context precision 0.99, recall 1.00; tool selection and parameters 100%) | [`docs/evaluation-report.md`](docs/evaluation-report.md) |
