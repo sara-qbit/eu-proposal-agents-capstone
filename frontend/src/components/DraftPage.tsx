@@ -5,8 +5,8 @@
 
 import { useEffect, useState } from "react";
 import ReviewPanel, { type Evaluation, type Weakness } from "@/components/ReviewPanel";
-import { resumeAction, type AgentEvent } from "@/lib/actions";
-import { api, formatUsage, type EligibilityResponse } from "@/lib/api";
+import { doneStatus, resumeAction, type AgentEvent } from "@/lib/actions";
+import { api, type EligibilityResponse } from "@/lib/api";
 import { useAgent } from "@/lib/useAgent";
 import { saveNow, useWorkspace } from "@/lib/workspace";
 
@@ -84,8 +84,9 @@ export function useDraftValues(kind: "pager" | "four") {
     agent.setStatus(decision === "revise" ? "⚛️🤖 and 🧭🤖 are revising the flagged parts; then the 🧑‍⚖️ Evaluator scores again…" : "Saving your decision…");  // prettier-ignore
     await resumeAction(ws.id, draft.thread_id, { decision, weaknesses }, (e: AgentEvent) => {
       if (e.type === "progress") agent.setStatus(e.text);
+      if (e.type === "notice") agent.setStatus(`⚠️ ${e.text}`);
       if (e.type === "error") agent.setStatus(e.message);
-      if (e.type === "result") agent.setStatus(`Done · ${formatUsage(e.usage)}`);
+      if (e.type === "result") agent.setStatus(doneStatus(e));
     });
     await refresh();
     setResuming("");

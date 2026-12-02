@@ -39,7 +39,7 @@ from app.agents.schemas import (
     WorkPlan,
 )
 from app.clients.openalex import OpenAlexClient
-from app.config import DEFAULT_MODEL, get_settings
+from app.config import get_settings
 from app.db import repositories as repo
 from app.domain.limits import FOCUS_MAX, MESSAGE_MAX, check_text
 from app.domain.trl import effective_trl
@@ -52,7 +52,7 @@ from app.domain.workspace import (
 )
 from app.errors import AppError, ExternalAPIError, LLMOutputError, UserInputError
 from app.graphs.react import build_agent_graph
-from app.llm import Usage
+from app.llm import Usage, answered_by, fallback_notice, track_fallbacks
 from app.prompts import render
 from app.tools import agent_tools as T
 
@@ -363,7 +363,27 @@ async def run_action(
     ws: Workspace, action: str, model: str | None, params: dict, *, start: int = 0,
     resume: tuple[str, Any] | None = None,
 ) -> AsyncIterator[dict]:  # fmt: skip
-    """Run (or resume) an Action pipeline, yielding events for the SSE stream."""
+    """Run (or resume) an Action pipeline, yielding events for the SSE stream.
+
+    When the fallback model answered for the chosen one, a 'notice' event says so as soon as
+    it happens, and the result event carries the same text as `model_notice`.
+    """
+    with track_fallbacks() as fallbacks:
+        shown = ""
+        async for event in _run_action(ws, action, model, params, start=start, resume=resume):
+            notice = fallback_notice(fallbacks)
+            if notice != shown:
+                shown = notice
+                yield {"type": "notice", "text": notice}
+            if event["type"] == "result":
+                event = {**event, "model_notice": notice}
+            yield event
+
+
+async def _run_action(
+    ws: Workspace, action: str, model: str | None, params: dict, *, start: int,
+    resume: tuple[str, Any] | None,
+) -> AsyncIterator[dict]:  # fmt: skip
     if action not in PIPELINES:
         raise UserInputError(f"Unknown action '{action}'.", field="action")
     if active_call(ws) != ws.target:  # results on the top level must belong to this call
@@ -382,7 +402,7 @@ async def run_action(
             text = task_message(action, ws, None, params)  # length checks first (no LLM cost)
             check = await check_message(text, model)  # the message and the idea in focus
             if check.checked:
-                await repo.log_usage(ws.id, "guard", model or DEFAULT_MODEL,
+                await repo.log_usage(ws.id, "guard", answered_by(model),
                                      check.usage.input_tokens, check.usage.output_tokens,
                                      check.usage.cost_usd)  # fmt: skip
             elif action in RESTRICTED_OK:
@@ -438,7 +458,7 @@ async def run_action(
         await repo.log_usage(
             ws.id,
             stage.key,
-            model or "gpt-6-luna",
+            answered_by(model),  # the fallback model when it answered
             stage_usage.input_tokens,
             stage_usage.output_tokens,
             stage_usage.cost_usd,

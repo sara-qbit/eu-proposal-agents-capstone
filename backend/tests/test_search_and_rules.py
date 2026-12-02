@@ -184,3 +184,40 @@ async def test_call_rules_without_llm_use_general_rules(clean_db):
 
 def test_fixture_is_valid_json():
     assert load_fixture("portal_search.json")["totalResults"] == 387
+
+
+async def test_search_names_the_fallback_model(clean_db, llm_on, monkeypatch):
+    """Ticket 03: the chosen model is not found, the fallback writes 'why it fits'."""
+    import openai
+    from langchain_core.messages import AIMessage
+
+    class Model:
+        def __init__(self, key):
+            self.key = key
+
+        def with_structured_output(self, schema, **kwargs):
+            return self
+
+        async def ainvoke(self, messages):
+            if self.key == "llama":
+                response = httpx.Response(404, request=httpx.Request("POST", "https://x"))
+                raise openai.NotFoundError("No endpoints found", response=response, body=None)
+            return {"raw": AIMessage(""), "parsed": WhyList(items=[WhyItem(call_id="A",
+                    why="Fits your grid idea.")])}  # fmt: skip
+
+    async def fake_embed(texts):
+        return [[1.0] + [0.0] * 1535 for _ in texts], Usage()
+
+    async def fake_sims(ids, qvec):
+        return {"A": 0.6}
+
+    monkeypatch.setattr("app.llm.get_chat_model", lambda key=None, **k: Model(key))
+    monkeypatch.setattr(search, "embed_texts", fake_embed)
+    monkeypatch.setattr(search.repo, "call_similarities", fake_sims)
+    ws = Workspace(id="w1")
+    ws.search.query = "AI grid flexibility"
+
+    result = await run_search(ws, "llama", FakeClient([make_call("A", "Grid flexibility")]))
+
+    assert result.cards[0].why == "Fits your grid idea."
+    assert result.notice == "Llama was unavailable, so Gemini answered instead."

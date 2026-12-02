@@ -155,6 +155,7 @@ flowchart LR
 | **PostgreSQL** | One database for workspaces, API cache, vectors, checkpoints, memory and costs (embedded locally, no setup) | `db/` |
 | **Security** | Input length caps, LLM guard (off-topic and prompt injection) that fails closed, tool allowlist and 8-call tool budget enforced in code, rate limit 30 Actions/hour, keys only in the backend | `agents/guard.py`, `graphs/react.py`, `domain/limits.py` |
 | | Typed errors: `ExternalAPIError`, `LLMOutputError`, `UserInputError`, each with its own message | `errors.py` |
+| **Reliability** | Model IDs and prices checked at startup against OpenRouter's (cached) model list; a fallback model answers when the chosen one is not found or its providers fail, and the UI says which model answered; `GET /api/health` reports database, LLM provider and model-check status | `model_checks.py`, `llm.py`, `api/main.py` |
 | **Evaluation** | **Agentic RAG evaluation (Ragas)**: faithfulness 0.95, answer relevancy 0.75, context precision 0.99, context recall 1.00 | `backend/eval/run.py`, [report](docs/evaluation-report.md) |
 | | **Tool-calling evaluation**: 11 scenarios, right tool 100%, right arguments 100% | `backend/eval/run.py` |
 | | **LLM-as-a-judge**: the Evaluator scores drafts; up to 3 revision rounds | `agents/drafting.py`, `prompts/evaluator.md` |
@@ -411,6 +412,7 @@ The first start creates a local PostgreSQL with pgvector in `backend/.pgdata` (o
 |---|---|---|
 | `OPENROUTER_API_KEY` | **yes** | All chat models and embeddings. Without it the app runs in preview mode (keyword search, rules, templates) |
 | `OPENROUTER_BASE_URL` | no | Default `https://openrouter.ai/api/v1` |
+| `FALLBACK_MODEL` | no | Model that answers when the chosen one is unavailable (a selector key: `gemini` by default; empty = no fallback) |
 | `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` | no | Tracing of every agent run in LangSmith |
 | `DATABASE_URL` | no | Your own PostgreSQL with the `vector` extension; empty = embedded local server |
 | `SEDIA_API_KEY` | no | The Portal's public key, `SEDIA` by default |
@@ -497,6 +499,8 @@ a larger reference set reviewed by partners, and a second judge model to reduce 
 | Invalid input | A message next to the field |
 | Off-topic or prompt-injection chat message | "I can only help with EU funding proposals…" |
 | No `OPENROUTER_API_KEY` | Preview mode with a yellow note |
+| The chosen model is unavailable (not found, provider error) | The fallback model answers: "⚠️ Opus 5.5 was unavailable, so Gemini answered instead." |
+| A configured model ID or price is wrong | Logged at startup and listed under `models.problems` in `GET /api/health`; the app still starts |
 
 ## Known limits
 

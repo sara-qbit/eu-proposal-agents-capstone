@@ -67,6 +67,9 @@ class Settings(BaseSettings):
 
     openrouter_api_key: str = ""
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
+    # Answers when the chosen model fails with model-not-found or a provider error: a key in
+    # MODELS, best from another provider than the default (empty = no fallback).
+    fallback_model: str = "gemini"
 
     langsmith_tracing: bool = False
     langsmith_api_key: str = ""

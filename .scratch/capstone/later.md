@@ -47,3 +47,37 @@ by validating on PATCH only. Keep the fake-model assertions only where no API ou
 fact.
 
 **Status:** later
+
+## L4: Fallback model gaps (streamed errors, silent paths, retries first)
+
+**Found in:** 03: Model checks at startup, fallback model, health endpoint (code review)
+
+**Problem:** the fallback only fires when the chosen model fails before its first byte. A provider
+error that arrives mid-stream in a chat (HTTP 200, then an SSE error) is an `openai.APIError` that is
+not an `APIStatusError`, so it does not fall back, and tokens already shown stay in front of the
+error. `/call-brief` and the eligibility rule extraction (`call_rules.resolve_target`) do fall back,
+but their responses do not name the model (both are extracted once and cached). `ChatOpenAI`'s
+`max_retries=2` retries 502/503 with backoff before the fallback is tried, which adds latency. In a
+chat the notice arrives after the fallback's streamed tokens. The embedding model and its price are not
+checked at startup (OpenRouter's chat model list does not include embeddings).
+
+**Possible fix:** treat a mid-stream provider error as a model failure and restart the turn on the
+fallback (clearing the streamed tokens in the UI). Add `model_notice` to the call-brief and eligibility
+responses. Lower `max_retries` to 0 for statuses the fallback covers. Emit the notice from
+`with_fallback` through the stream writer when inside a graph. Check the embedding model against
+OpenRouter's embeddings list.
+
+**Status:** later
+
+## L5: Model check runs once and blocks startup up to 20 s
+
+**Found in:** 03: Model checks at startup, fallback model, health endpoint (code review)
+
+**Problem:** the model check runs only in the startup lifespan. When OpenRouter is unreachable the
+report stays "unchecked" until a restart, and the 20 s timeout can hold up startup. `llm.reachable`
+in health reflects the last check of a list cached for a day, not live provider status.
+
+**Possible fix:** run the check as a background task at startup and re-run it when the report is
+"unchecked" and older than a few minutes (e.g. on a health request).
+
+**Status:** later

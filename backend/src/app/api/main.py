@@ -5,11 +5,13 @@ import os
 from contextlib import asynccontextmanager
 from typing import Any
 
+import psycopg
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
+from app import model_checks
 from app.agents import actions as agent_actions
 from app.agents import project_list as plist
 from app.agents.call_brief import get_call_brief
@@ -57,6 +59,7 @@ async def lifespan(_app: FastAPI):
     configure_tracing()
     await init_db()
     await runtime.init_runtime(resolve_database_url())
+    await model_checks.run_model_checks()  # reports problems, never stops the app
     yield
     await runtime.close_runtime()
     await close_db()
@@ -85,8 +88,28 @@ async def app_error_handler(_request: Request, exc: AppError) -> JSONResponse:
 
 
 @app.get("/api/health")
-async def health() -> dict:
-    return {"ok": True, "llm_available": get_settings().llm_available}
+async def health() -> JSONResponse:
+    """Database, LLM provider and model-check status. 503 only when the database is down."""
+    database: dict[str, Any] = {"ok": True}
+    try:
+        await repo.ping()
+    except (psycopg.Error, RuntimeError) as exc:  # pool closed/not opened: RuntimeError
+        log.warning("Health: database check failed: %s", exc)
+        database = {"ok": False, "message": "The database is not reachable."}
+    report = model_checks.latest_report()
+    settings = get_settings()
+    body = {
+        "ok": database["ok"],
+        "database": database,
+        "llm": {
+            "configured": settings.llm_available,
+            # OpenRouter's model list could be read at the last check (None: not run yet)
+            "reachable": None if not report.checked_at else report.status != "unchecked",
+            "fallback_model": settings.fallback_model,
+        },
+        "models": report.model_dump(),
+    }
+    return JSONResponse(status_code=200 if database["ok"] else 503, content=body)
 
 
 @app.get("/api/models")

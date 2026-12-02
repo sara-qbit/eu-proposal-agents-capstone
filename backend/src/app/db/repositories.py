@@ -17,6 +17,12 @@ def content_hash(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+async def ping() -> None:
+    """Raise when the database cannot answer (health endpoint)."""
+    async with get_pool().connection() as conn:
+        await conn.execute("SELECT 1")
+
+
 # --- workspaces -------------------------------------------------------------
 
 

@@ -34,7 +34,7 @@ from app.agents.context import current_ctx
 from app.agents.schemas import SelfCheck
 from app.errors import LLMOutputError
 from app.graphs import runtime
-from app.llm import Usage, get_chat_model, structured_call, usage_from_message
+from app.llm import Usage, get_chat_model, structured_call, usage_from_message, with_fallback
 from app.prompts import UNTRUSTED, data_block, render
 
 log = logging.getLogger(__name__)
@@ -104,23 +104,26 @@ def build_agent_graph(
 
     async def agent(state: AgentState, config: RunnableConfig) -> dict:
         ctx = current_ctx()
-        llm = get_chat_model(ctx.model)
         used = state.get("tool_calls", 0)
         messages = [system_for(state), *state["messages"]]
         offered = allowed_tools() if used < MAX_TOOL_CALLS else []
-        if offered:
-            response = await llm.bind_tools(offered).ainvoke(messages, config)
-        else:
-            if allowed_tools():  # tools exist but the budget is spent
-                messages.append(HumanMessage(render("tool_budget_spent")))
-            response = await llm.ainvoke(messages, config)
-            if getattr(response, "tool_calls", None):  # no tools on offer: never run any
-                log.warning("%s: dropped %d tool calls with no tools on offer (used %d)",
-                            name, len(response.tool_calls), used)  # fmt: skip
-                response = _without_tool_calls(response)
+        if not offered and allowed_tools():  # tools exist but the budget is spent
+            messages.append(HumanMessage(render("tool_budget_spent")))
+
+        async def ask(key: str) -> AIMessage:
+            llm = get_chat_model(key)
+            if offered:
+                return await llm.bind_tools(offered).ainvoke(messages, config)
+            return await llm.ainvoke(messages, config)
+
+        response, model = await with_fallback(ctx.model, ask)
+        if not offered and getattr(response, "tool_calls", None):  # no tools on offer: run none
+            log.warning("%s: dropped %d tool calls with no tools on offer (used %d)",
+                        name, len(response.tool_calls), used)  # fmt: skip
+            response = _without_tool_calls(response)
         return {
             "messages": [response],
-            "usage": _usage_dict(usage_from_message(response, ctx.model)),
+            "usage": _usage_dict(usage_from_message(response, model)),
         }
 
     async def run_tools(state: AgentState, config: RunnableConfig) -> dict:
@@ -169,19 +172,24 @@ def build_agent_graph(
 
     async def finalize(state: AgentState, config: RunnableConfig) -> dict:
         ctx = current_ctx()
-        llm = get_chat_model(ctx.model).with_structured_output(
-            schema, method="json_schema", include_raw=True
-        )
         messages = [
             system_for(state),
             *state["messages"],
             HumanMessage("Now give your final answer in the required structure."),
         ]
+        model = ctx.model
+
+        async def ask(key: str) -> Any:
+            llm = get_chat_model(key).with_structured_output(
+                schema, method="json_schema", include_raw=True
+            )
+            return await llm.ainvoke(messages, config)
+
         usage = Usage()
         error = ""
         for _ in range(2):
-            out: Any = await llm.ainvoke(messages, config)
-            usage.add(usage_from_message(out.get("raw"), ctx.model))
+            out, model = await with_fallback(model, ask)  # a retry stays with the answering model
+            usage.add(usage_from_message(out.get("raw"), model))
             if isinstance(out.get("parsed"), schema):
                 return {"result": out["parsed"].model_dump(), "usage": _usage_dict(usage)}
             error = str(out.get("parsing_error"))
@@ -205,11 +213,13 @@ def build_agent_graph(
             "decisions, facts and open questions.\n"
             f"Previous summary: {state.get('summary', '')}\n{transcript}"
         )
-        reply = await get_chat_model(ctx.model).ainvoke([HumanMessage(prompt)], config)
+        reply, model = await with_fallback(
+            ctx.model, lambda key: get_chat_model(key).ainvoke([HumanMessage(prompt)], config)
+        )
         return {
             "summary": str(reply.content),
             "messages": [RemoveMessage(id=m.id) for m in old if m.id],
-            "usage": _usage_dict(usage_from_message(reply, ctx.model)),
+            "usage": _usage_dict(usage_from_message(reply, model)),
         }
 
     async def self_check(state: AgentState, config: RunnableConfig) -> dict:

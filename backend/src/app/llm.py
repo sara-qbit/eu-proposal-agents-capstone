@@ -1,6 +1,10 @@
 """Chat models and embeddings through OpenRouter, structured output and cost tracking."""
 
 import logging
+from collections.abc import Awaitable, Callable, Iterator
+from contextlib import contextmanager, suppress
+from contextvars import ContextVar
+from typing import Any
 
 import openai
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
@@ -29,6 +33,87 @@ def resolve_model(model_key: str | None) -> str:
     if key not in MODELS:
         raise UserInputError(f"Unknown model '{key}'.", field="model")
     return key
+
+
+# --- fallback model -------------------------------------------------------------------------
+# OpenRouter answers 404 when no provider serves the model, 400 "... is not a valid model ID"
+# for a wrong ID and 502/503 when providers fail. (429 is left out: it can be the account's
+# own rate limit, which the fallback would only double.)
+FALLBACK_STATUSES = {404, 502, 503}
+
+
+class ModelFallback(BaseModel):
+    chosen: str  # model key
+    answered_by: str  # model key
+
+
+# The fallbacks of one request: set by track_fallbacks(); graph nodes and tools run in tasks
+# that copy the context, so they append to the same list.
+_FALLBACKS: ContextVar[list[ModelFallback] | None] = ContextVar("model_fallbacks", default=None)
+
+
+@contextmanager
+def track_fallbacks() -> Iterator[list[ModelFallback]]:
+    """Collect the model fallbacks of the calls made inside the block."""
+    found: list[ModelFallback] = []
+    token = _FALLBACKS.set(found)
+    try:
+        yield found
+    finally:
+        with suppress(ValueError):  # closed from another context (e.g. a GC'd generator)
+            _FALLBACKS.reset(token)
+
+
+def is_model_failure(exc: BaseException) -> bool:
+    """The model itself is unavailable (not found or its providers fail): try another one."""
+    if not isinstance(exc, openai.APIStatusError):
+        return False
+    if exc.status_code in FALLBACK_STATUSES:
+        return True
+    return exc.status_code == 400 and "not a valid model" in str(exc.message).lower()
+
+
+def fallback_for(model_key: str) -> str | None:
+    fallback = get_settings().fallback_model
+    return fallback if fallback in MODELS and fallback != model_key else None
+
+
+async def with_fallback[T](
+    model_key: str | None, call: Callable[[str], Awaitable[T]]
+) -> tuple[T, str]:
+    """`call(key)` with the chosen model; on a model failure once more with the fallback.
+
+    Returns the answer and the key of the model that gave it (for pricing and the notice).
+    """
+    key = resolve_model(model_key)
+    try:
+        return await call(key), key
+    except openai.APIError as exc:
+        fallback = fallback_for(key)
+        if fallback is None or not is_model_failure(exc):
+            raise
+        log.warning("Model %s failed (%s); falling back to %s", key, exc, fallback)
+    result = await call(fallback)
+    found = _FALLBACKS.get()
+    if found is not None:
+        found.append(ModelFallback(chosen=key, answered_by=fallback))
+    return result, fallback
+
+
+def answered_by(model_key: str | None) -> str:
+    """The model that answered for `model_key` in the tracked calls so far (for the cost log)."""
+    key = resolve_model(model_key)
+    found = _FALLBACKS.get() or []
+    return next((f.answered_by for f in reversed(found) if f.chosen == key), key)
+
+
+def fallback_notice(fallbacks: list[ModelFallback]) -> str:
+    """'Opus 5.5 was unavailable, so Gemini answered instead.' (empty without fallbacks)"""
+    pairs = list(dict.fromkeys((f.chosen, f.answered_by) for f in fallbacks))
+    return " ".join(
+        f"{MODELS[chosen].label} was unavailable, so {MODELS[used].label} answered instead."
+        for chosen, used in pairs
+    )
 
 
 def get_chat_model(model_key: str | None = None, *, temperature: float = 0.3) -> ChatOpenAI:
@@ -78,20 +163,25 @@ async def structured_call[T: BaseModel](
     if not get_settings().llm_available:
         raise ExternalAPIError("openrouter", "No AI connection: the agents run in preview mode.")
     model_key = resolve_model(model_key)
-    llm = get_chat_model(model_key).with_structured_output(
-        schema, method="json_schema", include_raw=True
-    )
     messages = [SystemMessage(system), HumanMessage(user)]
+
+    async def ask(key: str) -> Any:
+        llm = get_chat_model(key).with_structured_output(
+            schema, method="json_schema", include_raw=True
+        )
+        return await llm.ainvoke(messages)
+
     usage = Usage()
     last_error = ""
     for _attempt in range(retries + 1):
         try:
-            result = await llm.ainvoke(messages)
+            result, used = await with_fallback(model_key, ask)
         except openai.APIError as exc:
             raise ExternalAPIError(
                 "openrouter", "The AI model is not responding, please try again.", detail=str(exc)
             ) from exc
-        usage.add(usage_from_message(result.get("raw"), model_key))
+        model_key = used  # a retry stays with the model that answered
+        usage.add(usage_from_message(result.get("raw"), used))
         parsed = result.get("parsed")
         if isinstance(parsed, schema):
             return parsed, usage

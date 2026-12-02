@@ -1,17 +1,26 @@
-// Agent Actions over Server-Sent Events: progress, token, interrupt, result, error.
+// Agent Actions over Server-Sent Events: progress, token, notice, interrupt, result, error.
 
-import { API_URL } from "./api";
+import { API_URL, formatUsage } from "./api";
 
 export type AgentEvent =
   | { type: "progress"; text: string }
   | { type: "token"; text: string }
   | { type: "message"; text: string }
   | { type: "preview"; text: string }
+  // the fallback model answered because the chosen model was unavailable
+  | { type: "notice"; text: string }
   | { type: "interrupt"; thread_id: string; value: ConsentRequest | Record<string, unknown> }
-  | { type: "result"; action: string; agent_data: Record<string, unknown>; usage: Usage; preview?: boolean }
+  | { type: "result"; action: string; agent_data: Record<string, unknown>; usage: Usage; preview?: boolean; model_notice?: string }  // prettier-ignore
   | { type: "error"; code: string; message: string };
 
 export type Usage = { input_tokens: number; output_tokens: number; cost_usd: number };
+
+/** "Done · 1,234 tokens · $0.0012", followed by the fallback-model notice when there is one. */
+export function doneStatus(e: { usage: Usage; model_notice?: string }) {
+  const u = formatUsage(e.usage);
+  const done = u ? `Done · ${u}` : "Done";
+  return e.model_notice ? `${done} · ⚠️ ${e.model_notice}` : done;
+}
 
 export type ConsentRequest = {
   type: "arxiv_consent";

@@ -253,7 +253,10 @@ export default function PlanningPage() {
           setList((l) => [...l.slice(0, -1), { role: "agent", text: streamed }]);
         },
         onMessage: (t) => setList((l) => [...l.slice(0, -1), { role: "agent", text: t || streamed }]),
-        onResult: () => loadChats(),
+        onResult: (_data, notice) =>
+          loadChats().then(() => {
+            if (notice) setList((l) => [...l, { role: "agent", text: `⚠️ ${notice}` }]);
+          }),
         onError: (msg) => setList((l) => [...l.slice(0, -1), { role: "agent", text: msg }]),
       },
     );

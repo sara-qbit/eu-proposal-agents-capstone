@@ -6,9 +6,9 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done (tests in `backend/tests/test_model_checks.py` and `test_search_and_rules.py`)
 
-- [ ] Test: a wrong model ID in the configuration is reported by health, and the app still starts
-- [ ] Test: chosen model fails -> fallback answers, and the response names the fallback model
-- [ ] Test: health shows database, provider and models status
-- [ ] The UI shows a notice when the fallback model answered
+- [x] Test: a wrong model ID in the configuration is reported by health, and the app still starts
+- [x] Test: chosen model fails -> fallback answers, and the response names the fallback model
+- [x] Test: health shows database, provider and models status
+- [x] The UI shows a notice when the fallback model answered

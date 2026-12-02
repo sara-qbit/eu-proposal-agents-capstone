@@ -4,13 +4,12 @@
 
 import { useCallback, useState } from "react";
 import ConsentDialog from "@/components/ConsentDialog";
-import { resumeAction, runAction, type AgentEvent, type ConsentRequest } from "./actions";
-import { formatUsage } from "./api";
+import { doneStatus, resumeAction, runAction, type AgentEvent, type ConsentRequest } from "./actions";
 
 type Handlers = {
   onToken?: (text: string) => void;
   onMessage?: (text: string) => void;
-  onResult?: (agentData: Record<string, unknown>) => void;
+  onResult?: (agentData: Record<string, unknown>, modelNotice: string) => void;
   onError?: (message: string) => void;
   onReview?: () => void;
 };
@@ -24,6 +23,7 @@ export function useAgent(wsId: string | undefined, model: string) {
   const handle = useCallback(
     (action: string, h: Handlers) => (e: AgentEvent) => {
       if (e.type === "progress") setStatus(e.text);
+      else if (e.type === "notice") setStatus(`⚠️ ${e.text}`);
       else if (e.type === "token") h.onToken?.(e.text);
       else if (e.type === "message") h.onMessage?.(e.text);
       else if (e.type === "preview") {
@@ -38,9 +38,8 @@ export function useAgent(wsId: string | undefined, model: string) {
           h.onReview?.();
         }
       } else if (e.type === "result") {
-        h.onResult?.(e.agent_data);
-        const u = formatUsage(e.usage);
-        if (!e.preview) setStatus(u ? `Done · ${u}` : "Done");
+        h.onResult?.(e.agent_data, e.model_notice || "");
+        if (!e.preview) setStatus(doneStatus(e));
         setBusy("");
       } else if (e.type === "error") {
         h.onError?.(e.message);
