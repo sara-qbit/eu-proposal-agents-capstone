@@ -6,15 +6,15 @@
 
 **Blocked by:** 05: Visible errors and retry in the frontend
 
-**Status:** ready-for-agent
+**Status:** done (0e463a6)
 
-- [ ] Every planning tab looks and behaves as before (existing Playwright journeys green)
-- [ ] No single planning component is longer than about 200 lines
-- [ ] Autosave and error handling from 05 are shared through hooks
+- [x] Every planning tab looks and behaves as before (existing Playwright journeys green; v14 flaky under live load, see C4/L8)
+- [x] No single planning component is longer than about 200 lines (largest: `views/plan/IdeaView.tsx`, 184)
+- [x] Autosave and error handling from 05 are shared through hooks (autosave: `useWorkspace`/`useSaver`; loads and steps: `useReportedLoad`/`useReportedStep`; Actions: `useAgent` with the context's `saveLatest`)
 
 ## Carried over (see `.scratch/capstone/carry-over.md`)
 
-- [ ] C4: existing Playwright journeys green, including e2e/v14
-- [ ] C7: one hook for "load, report the error with Retry, clear it on success" (repeated in 8 places by 05)
-- [ ] C9: the no-silent-catch lint rule also catches a comment-only `catch` block
-- [ ] C10: refs for Retry updated in an effect, not during render (`useAgent`, Search page)
+- [x] C4: existing Playwright journeys green, including e2e/v14
+- [x] C7: one hook for "load, report the error with Retry, clear it on success" (repeated in 8 places by 05)
+- [x] C9: the no-silent-catch lint rule also catches a comment-only `catch` block
+- [x] C10: refs for Retry updated in an effect, not during render (`useAgent`, Search page)

@@ -117,6 +117,10 @@ passes alone and in later full runs. (2) The live journeys call the real model; 
 failed once because the model returned an Impact plan with no outcomes (`LLMOutputError`, shown correctly).
 Every ticket that runs Playwright (06, 11, 12, 14, …) can hit these.
 
+**Seen again in 06:** v14 failed in 2 of 3 full runs, each time while the live journeys ran. It passed 27/27
+when repeated alongside every non-live journey in parallel. So the trigger is the single backend process
+being busy with live LLM calls; v14's 5 s wait for "other call is saved" is too short then.
+
 **Possible fix:** run the live journeys in their own project with one worker (or tag them and run them
 separately), and give the deterministic journeys recorded backend answers. Retry a live journey once
 before calling it failed.
@@ -134,5 +138,58 @@ they are "kept in this browser".
 
 **Possible fix:** when the copy fails, say so in the toast ("Unsaved edits are lost if you reload this
 page"), and warn before unload while edits are pending.
+
+**Status:** later
+
+## L10: Loading the call (save, eligibility, targets) is written three times
+
+**Found in:** 06: Split the planning page (standards review)
+
+**Problem:** "save the target, then load `/eligibility?model=` and `/targets`" appears in
+`frontend/src/app/eligibility/page.tsx`, `frontend/src/components/DraftPage.tsx` and
+`frontend/src/components/planning/usePlanningData.ts`. The call option type `{ id: string; label: string }[]`
+is written out four times. A change to how a call loads must be made in three places.
+
+**Possible fix:** one `loadCall(ws, model)` helper and a `CallOption` type in `frontend/src/lib/api.ts`.
+
+**Status:** later
+
+## L11: Search page and the saved-model check still report errors by hand
+
+**Found in:** 06: Split the planning page (spec review)
+
+**Problem:** C7 moved the 8 listed places onto `useReportedLoad`/`useReportedStep`. The Search page (its own
+request counter and inline error, see L6) and the saved-model check in `frontend/src/lib/workspace.tsx` still
+call `report`/`dismiss` by hand. They use the typed error keys, so nothing is loose, but the shape is repeated.
+
+**Possible fix:** move them onto the shared hooks when L6 is solved.
+
+**Status:** later
+
+## L12: The planning context is one wide object every tab reads
+
+**Found in:** 06: Split the planning page (standards review)
+
+**Problem:** `usePlanningState` in `frontend/src/components/planning/PlanningContext.tsx` returns about 30
+values that change for different reasons: tab state, the "add a funded project" form, the "always fed" line,
+save presets, plus pass-through values from `useWorkspace`. Tickets 11, 12 and 14 will add more, and each
+change re-renders every tab.
+
+**Possible fix:** keep only shared values in the context (Workspace, agent, call, Planner, chats); move
+tab-only state (the project form, `saveIdeaInputs`) into the tab that uses it; let tabs call `useWorkspace()`
+themselves.
+
+**Status:** later
+
+## L13: The shared frontend hooks are tested only through Playwright
+
+**Found in:** 06: Split the planning page (standards review)
+
+**Problem:** `useReportedLoad`, `useReportedStep` and `useLatest` (`frontend/src/lib/useReportedLoad.ts`) now
+carry the error handling of 8+ components: debounce, polling, Retry, overtaken loads, unmount. The frontend
+has no unit test runner, so only the Playwright journeys (v23 and others) cover them. "Work test-first" names
+pytest; adding a frontend test runner is a scope decision.
+
+**Possible fix:** add Vitest with React Testing Library and test the hook's cases with fake timers.
 
 **Status:** later

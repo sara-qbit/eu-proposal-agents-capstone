@@ -15,13 +15,13 @@ the ticket made them better, worse or no different. Also add any new open proble
 | C1 | Refused agent-data edit is lost without a message | 05 | | solved (d1554c0) |
 | C2 | Old broken work plan can block saves | 11, 12 | | open |
 | C3 | Month typed as text is stored as text | 11 | | open |
-| C4 | Playwright not run after ticket 04 | 06 | | solved for 05 (d1554c0); 06 runs them again |
+| C4 | Playwright not run after ticket 04 | 06 | | solved (0e463a6) |
 | C5 | Results saved for another call are repaired only when that call is reopened | 11 | | open |
 | C6 | `context.py` reads the work plan as raw dicts | 11 | 13 | open |
-| C7 | "Load, report with Retry, clear on success" repeated in 8 places | 06 | | open |
+| C7 | "Load, report with Retry, clear on success" repeated in 8 places | 06 | | solved (0e463a6) |
 | C8 | A refused edit's toast does not name the refused field | 11 | 12 | open |
-| C9 | The no-silent-catch lint rule misses a comment-only `catch` block | 06 | | open |
-| C10 | Refs are updated during render (`useAgent`, Search page) | 06 | | open |
+| C9 | The no-silent-catch lint rule misses a comment-only `catch` block | 06 | | solved (0e463a6) |
+| C10 | Refs are updated during render (`useAgent`, Search page) | 06 | | solved (0e463a6) |
 | L1 | Agent context may stay set when a client disconnects mid-run | after the capstone | 22 | later |
 | L2 | Restricted runs and the tools node rely on implicit assumptions | after the capstone | 13, 17, 22 | later |
 | L3 | Safeguard policy is spread over name sets and a path table | after the capstone | 13, 15, 17 | later |
@@ -30,6 +30,10 @@ the ticket made them better, worse or no different. Also add any new open proble
 | L6 | Search and Eligibility show an error twice (inline and toast) | after the capstone | 06, 21 | later |
 | L7 | Reloading the whole Workspace after a work plan hides unsaved edits | after the capstone | 06, 11 | later |
 | L8 | Playwright journeys can fail for reasons outside the code (parallel load, live model) | after the capstone | 06, 11, 12, 14, 22 | later |
+| L10 | Loading the call (save, eligibility, targets) is written three times | after the capstone | 11, 14, 21 | later |
+| L11 | Search page and the saved-model check still report errors by hand | after the capstone | 21 | later |
+| L12 | The planning context is one wide object every tab reads | after the capstone | 11, 12, 14 | later |
+| L13 | The shared frontend hooks are tested only through Playwright | after the capstone | 22 | later |
 | L9 | In private browser mode a reload loses unsaved edits without a warning | after the capstone | 06 | later |
 
 ## C1: Refused agent-data edit is lost without a message
@@ -87,7 +91,13 @@ through `PATCH /agent-data` and must still pass with the new checks.
 
 **Status:** solved for 05 (d1554c0): all 17 journeys green, v14 included. Note: in the first baseline run
 v14 failed once under parallel load (the target PATCH never reached the log while live LLM tests ran) and
-passed alone; it passed in both later full runs. Still open for 06, which must run them again.
+passed alone; it passed in both later full runs.
+
+Solved for 06 (0e463a6): three full runs. Run 2 was 17/17 green. Runs 1 and 3 were 16/17: v14 failed under
+parallel load while the live LLM journeys ran ("other call is saved" not visible within 5 s). v14 then
+passed alone (1/1, then 5/5 repeated) and 27/27 repeated alongside every non-live journey in parallel. No code
+path of the split touches the call switch v14 checks. The failures belong to L8, which now happens more often
+than in 05 (2 of 3 full runs instead of 1 of 3).
 
 ## C5: Results saved for another call are repaired only when that call is reopened
 
@@ -127,7 +137,11 @@ Error keys are loose strings (two components once shared `"models"`).
 **Solve in 06:** one hook (e.g. `useReportedLoad(key, title, load, deps)`) and one list of error keys, as
 part of "Autosave and error handling from 05 are shared through hooks".
 
-**Status:** open
+**Status:** solved in 0e463a6. `frontend/src/lib/useReportedLoad.ts` has `useReportedLoad` (debounce, polling,
+Retry, drops results of overtaken loads; after an unmount a load still reports or clears its toast and Retry
+still loads) and `useReportedStep` (one-off steps). Used in all 8 places. `frontend/src/lib/errorKeys.ts` lists
+every key; `report`/`dismiss` accept only an `ErrorKey`. The Search page and the saved-model check still
+report by hand (not in the 8 places): L11.
 
 ## C8: A refused edit's toast does not name the refused field
 
@@ -155,7 +169,9 @@ exists today.
 has no statements) while moving the error handling into shared hooks. Keep the intended fallbacks in
 `readStorage`/`writeStorage`, which return a value.
 
-**Status:** open
+**Status:** solved in 0e463a6. New selector `CatchClause > BlockStatement.body[body.length=0]`. Checked with a probe
+file: a comment-only `catch` block and a comment-only `.catch(() => { … })` are refused, while a `catch` that
+returns a fallback passes. The fallbacks in `readStorage`/`writeStorage` still pass.
 
 ## C10: Refs are updated during render (`useAgent`, Search page)
 
@@ -168,4 +184,7 @@ the latest function. It works, but React advises against writing refs during ren
 **Solve in 06:** when the Action hook is extracted, update these refs in an effect (or use an event-callback
 helper), for the Search page too. Behaviour stays the same; the v23 Retry journeys prove it.
 
-**Status:** open
+**Status:** solved in 0e463a6. `useAgent` and the Search page set their refs in `useLayoutEffect`; the v23 Retry
+journeys are green. `latestWs` in the Workspace provider (`workspace.tsx`) and on the planning page now use
+the new `useLatest` helper (also a layout effect), which goes slightly beyond the two places named. Only a
+child's layout effect that calls `update` could read an older Workspace; none exists.
