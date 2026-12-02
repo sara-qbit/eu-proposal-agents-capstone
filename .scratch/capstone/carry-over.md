@@ -1,20 +1,28 @@
-# Carry-over: open problems owned by a later ticket
+# Carry-over: every open problem and when it will be solved
 
-Problems found while doing a ticket that another capstone ticket will solve. Unlike `later.md` (after the
-capstone), each item here has an owner ticket and must be solved there.
+Every open problem found while doing a ticket, in one table:
+- **C items** will be solved by a later capstone ticket (the owner). Details are below.
+- **L items** will be solved after the capstone is finished. Details are in `later.md`. They are listed
+  here so that a ticket touching the same code notices them ("Related tickets").
 
-**Routine:** when a ticket **starts**, list the items whose owner is that ticket and plan them into the
-work. When a ticket **finishes**, check each of those items again: mark it solved (with the commit), or
-move it to the ticket that now owns it and say why. Also add any new open problem the ticket leaves behind.
+**Routine:** when a ticket **starts**, list the items whose owner or related ticket is that ticket, and
+plan the C items into the work. When a ticket **finishes**, check each of those items again: mark it
+solved (with the commit), or move it to the ticket that now owns it and say why. For L items, say whether
+the ticket made them better, worse or no different. Also add any new open problem the ticket leaves.
 
-| # | Problem | Owner | Status |
-|---|---|---|---|
-| C1 | Refused agent-data edit is lost without a message | 05 | open |
-| C2 | Old broken work plan can block saves | 11, 12 | open |
-| C3 | Month typed as text is stored as text | 11 | open |
-| C4 | Playwright not run after ticket 04 | 05, 06 | open |
-| C5 | Results saved for another call are repaired only when that call is reopened | 11 | open |
-| C6 | `context.py` reads the work plan as raw dicts | 11 | open |
+| # | Problem | Owner | Related tickets | Status |
+|---|---|---|---|---|
+| C1 | Refused agent-data edit is lost without a message | 05 | | open |
+| C2 | Old broken work plan can block saves | 11, 12 | | open |
+| C3 | Month typed as text is stored as text | 11 | | open |
+| C4 | Playwright not run after ticket 04 | 05, 06 | | open |
+| C5 | Results saved for another call are repaired only when that call is reopened | 11 | | open |
+| C6 | `context.py` reads the work plan as raw dicts | 11 | 13 | open |
+| L1 | Agent context may stay set when a client disconnects mid-run | after the capstone | 22 | later |
+| L2 | Restricted runs and the tools node rely on implicit assumptions | after the capstone | 13, 17, 22 | later |
+| L3 | Safeguard policy is spread over name sets and a path table | after the capstone | 13, 15, 17 | later |
+| L4 | Fallback model gaps (streamed errors, silent paths, retries first) | 03 | | solved (03 follow-up) |
+| L5 | Model check runs once and blocks startup up to 20 s | 03 | | solved (03 follow-up) |
 
 ## C1: Refused agent-data edit is lost without a message
 
