@@ -98,7 +98,7 @@ Core (ships):
 43. As a startup founder, I want my Startup Profile and my latest matches saved to my account, so that I can come back without typing everything again.
 44. As a privacy-conscious user, I want the page to show no personal contact details of researchers or staff, so that no personal data is scraped or exposed.
 
-Extensions (make it real-user and commercial ready; cut first if time runs short):
+Extensions (make it ready for real users and commercial use; all are built):
 
 45. As a startup founder, I want a pitch email drafted for each PM Organisation from my profile and the matching call, so that my first message is specific and convincing.
 46. As a startup founder, I want a one-page Capability Statement drafted from my profile, which I can copy and send, so that PM Organisations can judge my fit quickly.
@@ -266,7 +266,7 @@ Extensions (make it real-user and commercial ready; cut first if time runs short
 ## Further Notes
 
 - Deadline: Sunday 2026-12-06 at 15:00. The version plan is in the capstone section of the roadmap (v2.0–v2.7), and gains EU Funding for Startups and the Management and Implementation reshaping.
-- Cut order if time runs short (decided): first the EU Funding for Startups extensions (in reverse story order, the Workspace bridge and badge first, the outreach drafts last), then `@ts-nocheck` typing, the bias test, the coverage threshold, and a smaller Budget. The EU Funding for Startups core, the reshaped Management and Implementation, the safeguards, accounts, evals and deployment are not cut.
+- No cut order: everything in this spec is built. If time looks too short, the agent asks the user early to extend the deadline; only the user decides whether anything is cut, and what.
 - Commercial roadmap (beyond this spec, for real users): PM Organisations claim and verify their profile and post "partner wanted" needs, so startups can send intro requests in the app (a two-sided marketplace); a free tier for startups with paid plans for PM Organisations and consultancies (unlimited Workspaces, team seats, priority matching); email alerts for new matching calls; a verified-partner badge; CRM export; multilingual pages. Accounts, roles, the Startup Profile and saved matches built in this spec are the foundation for it.
 - Naming: the user wrote "Startapps"; the page is named "EU Funding for Startups" unless the user says otherwise.
 - Sources of truth: `AE.CAP_afa.md` (capstone brief, reviewer scoring, review topics), the Sprint 3 review suggestions, and the existing SPEC and ADR.
