@@ -46,16 +46,8 @@ MODELS: dict[str, ModelOption] = {
             price_out=2.50,
         ),
         # Fallback-only (the user's chain, 2026-12-02): the cheapest non-Chinese models the
-        # guardrail allows that passed live structured-output and tool-call tests.
-        ModelOption(
-            key="gpt-5-nano",
-            label="GPT-5 Nano",
-            openrouter_id="openai/gpt-5-nano",
-            price_in=0.05,
-            price_out=0.40,
-            supports_temperature=False,
-            selectable=False,
-        ),
+        # guardrail allows that passed live structured-output and tool-call tests. GPT-5 Nano
+        # passed too but was removed: too slow (11 s for a short structured answer).
         ModelOption(
             key="gemini-2.5-flash-lite",
             label="Gemini 2.5 Flash Lite",
@@ -92,7 +84,7 @@ class Settings(BaseSettings):
     # When the chosen model fails with model-not-found or a provider error, these answer in turn
     # (keys in MODELS; empty = no fallback), cheapest first. gpt-6-luna, the default, always
     # comes first when another model was chosen. In .env: a JSON list.
-    fallback_models: list[str] = ["gpt-5-nano", "gemini-2.5-flash-lite", "claude-haiku-5.5"]
+    fallback_models: list[str] = ["gemini-2.5-flash-lite", "claude-haiku-5.5"]
 
     langsmith_tracing: bool = False
     langsmith_api_key: str = ""

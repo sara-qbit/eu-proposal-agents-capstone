@@ -23,10 +23,15 @@ One `OPENROUTER_API_KEY`; every model is called through OpenRouter's OpenAI-comp
 
 | Menu label | OpenRouter model id | Price / 1M (in/out) |
 |---|---|---|
-| gpt-6-luna (default) | `openai/gpt-6-luna` | $0.10 / $0.50 |
-| Opus 5.5 | `anthropic/claude-opus-5.5` (no `temperature`) | $4 / $20 |
+| gpt-6-luna (default) | `openai/gpt-6-luna` (always its cheapest provider) | $0.05–0.10 / $0.25–0.50 |
 | Gemini | `google/gemini-3.5-flash-lite` | $0.30 / $2.50 |
-| Llama | `meta-llama/llama-4-scout` | $0.10 / $0.30 |
+
+Fallback-only models, not in the menu, answer in turn when the chosen model fails (cheapest first):
+
+| Model | OpenRouter model id | Price / 1M (in/out) |
+|---|---|---|
+| Gemini 2.5 Flash Lite | `google/gemini-2.5-flash-lite` | $0.10 / $0.40 |
+| Claude Haiku 5.5 | `anthropic/claude-haiku-5.5` (no `temperature`) | $0.10 / $0.50 |
 
 All structured output uses `with_structured_output(method="json_schema")`. Embeddings are always
 `openai/text-embedding-3-small` (1536 dims) through OpenRouter. Cost per Action comes from a price table in settings.

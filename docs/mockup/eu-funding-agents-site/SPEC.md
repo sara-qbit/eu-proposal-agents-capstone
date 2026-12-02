@@ -70,7 +70,7 @@ Each call has: id, match score, programme, action type, cluster (Horizon Europe 
 ## 5. Pages
 
 ### 5.1 Overview (`index`)
-- **⚙️ Model selector** (decision 1), in the **top-left corner of the Overview page only**: a small button "⚙️ Model: gpt-luna-6" that opens a short list. Options: **gpt-luna-6 (default)**, Opus 5.5, Gemini (free), Llama (free). The choice applies to all agents. Kept on the Overview page so model settings stay apart from the working pages.
+- **⚙️ Model selector** (decision 1), in the **top-left corner of the Overview page only**: a small button "⚙️ Model: gpt-luna-6" that opens a short list. Options: **gpt-luna-6 (default)**, Gemini. The choice applies to all agents. Kept on the Overview page so model settings stay apart from the working pages.
 - Heading "Overview" with an animated robot that holds a pencil, writes on paper (blue lines appear), laughs and bobs.
 - **Hero banner** (deep navy night-to-dawn sky, rising golden sun, twinkling gold stars, three small robots walking along the horizon, the last carrying a golden page). Original illustration, not the EU logo or flag.
   - Eyebrow: "HORIZON EUROPE"

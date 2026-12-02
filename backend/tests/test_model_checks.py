@@ -306,10 +306,10 @@ async def run(client, action: str, ws_id: str | None = None, **body) -> list[dic
     return events
 
 
-FALLBACK_NOTICE = "gpt-6-luna is unavailable, so GPT-5 Nano answers instead."
-NANO_COST = (1000 * 0.05 + 100 * 0.40) / 1e6  # 1000 in / 100 out tokens at GPT-5 Nano's rates
+FALLBACK_NOTICE = "gpt-6-luna is unavailable, so Gemini 2.5 Flash Lite answers instead."
+FLASH_COST = (1000 * 0.10 + 100 * 0.40) / 1e6  # 1000 in / 100 out at Gemini 2.5 Flash Lite's
 # the user's chain (2026-12-02): non-Chinese models Turing's OpenRouter guardrail allows
-CHAIN = ["gpt-5-nano", "gemini-2.5-flash-lite", "claude-haiku-5.5"]
+CHAIN = ["gemini-2.5-flash-lite", "claude-haiku-5.5"]  # Gemini 2.5 Flash Lite removed: too slow
 LUNA = "gpt-6-luna"
 
 
@@ -330,12 +330,14 @@ async def test_chosen_model_fails_and_the_fallback_answers(action_client, models
 
     assert not [e for e in events if e["type"] == "error"]
     message = next(e for e in events if e["type"] == "message")
-    assert message["text"].endswith("answer from gpt-5-nano")  # after the safety-check note
+    assert message["text"].endswith(
+        "answer from gemini-2.5-flash-lite"
+    )  # after the safety-check note
     assert {"type": "notice", "text": FALLBACK_NOTICE} in events
     result = next(e for e in events if e["type"] == "result")
     assert result["model_notice"] == FALLBACK_NOTICE
     # the agent's answer (1000 in / 100 out tokens) is priced at the fallback's rates
-    assert result["usage"]["cost_usd"] == pytest.approx(NANO_COST)
+    assert result["usage"]["cost_usd"] == pytest.approx(FLASH_COST)
 
 
 async def test_a_failed_model_is_not_retried_and_not_asked_again(action_client, models):
@@ -344,8 +346,8 @@ async def test_a_failed_model_is_not_retried_and_not_asked_again(action_client, 
 
     await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
 
-    # the safety check asks only gpt-6-luna; the agent asks it once, then GPT-5 Nano
-    assert models["calls"] == [LUNA, LUNA, "gpt-5-nano"]
+    # the safety check asks only gpt-6-luna; the agent asks it once, then Gemini 2.5 Flash Lite
+    assert models["calls"] == [LUNA, LUNA, "gemini-2.5-flash-lite"]
 
 
 async def test_a_passing_error_is_retried_on_the_same_model(action_client, models):
@@ -356,7 +358,7 @@ async def test_a_passing_error_is_retried_on_the_same_model(action_client, model
 
     assert next(e for e in events if e["type"] == "message")["text"] == "answer from gpt-6-luna"
     assert not [e for e in events if e["type"] == "notice"]
-    assert "gpt-5-nano" not in models["calls"]
+    assert "gemini-2.5-flash-lite" not in models["calls"]
 
 
 async def test_working_model_gives_no_notice(action_client, models):
@@ -368,12 +370,12 @@ async def test_working_model_gives_no_notice(action_client, models):
 
 
 async def test_other_errors_do_not_switch_models(action_client, models):
-    models["failing"] = {LUNA: always, "gpt-5-nano": always}
+    models["failing"] = {LUNA: always, "gemini-2.5-flash-lite": always}
     models["error"] = api_error(401, "Invalid API key")
 
     events = await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
 
-    assert "gpt-5-nano" not in models["calls"]
+    assert "gemini-2.5-flash-lite" not in models["calls"]
     assert [e["type"] for e in events][-1] == "error"
 
 
@@ -387,29 +389,21 @@ async def test_every_model_in_the_chain_failing_is_an_error(action_client, model
 
 
 async def test_the_chain_goes_on_cheapest_first(action_client, models):
-    models["failing"] = {LUNA: always, "gpt-5-nano": always}
+    models["failing"] = {LUNA: always, "gemini-2.5-flash-lite": always}
 
-    events = await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
-
-    assert next(e for e in events if e["type"] == "message")["text"].endswith(
-        "answer from gemini-2.5-flash-lite"
-    )
-    notices = [e["text"] for e in events if e["type"] == "notice"]
-    assert notices == [
-        "gpt-6-luna is unavailable, so GPT-5 Nano answers instead.",
-        "GPT-5 Nano is unavailable, so Gemini 2.5 Flash Lite answers instead.",
-    ]
-    result = next(e for e in events if e["type"] == "result")
-    assert (
-        result["model_notice"]
-        == "gpt-6-luna is unavailable, so Gemini 2.5 Flash Lite answers instead."
-    )
-
-    models["failing"]["gemini-2.5-flash-lite"] = always
     events = await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
 
     assert next(e for e in events if e["type"] == "message")["text"].endswith(
         "answer from claude-haiku-5.5"
+    )
+    notices = [e["text"] for e in events if e["type"] == "notice"]
+    assert notices == [
+        "gpt-6-luna is unavailable, so Gemini 2.5 Flash Lite answers instead.",
+        "Gemini 2.5 Flash Lite is unavailable, so Claude Haiku 5.5 answers instead.",
+    ]
+    result = next(e for e in events if e["type"] == "result")
+    assert (
+        result["model_notice"] == "gpt-6-luna is unavailable, so Claude Haiku 5.5 answers instead."
     )
 
 
@@ -476,7 +470,7 @@ async def test_a_chat_without_safety_check_answers_without_tools(action_client, 
 
 async def test_a_malformed_answer_from_a_fallback_model_goes_to_the_next(client, llm_on, models):
     models["failing"] = {LUNA: always}
-    models["malformed"] = {"gpt-5-nano"}
+    models["malformed"] = {"gemini-2.5-flash-lite"}
     models["answers"]["ExtractedConditions"] = ExtractedConditions()
     ws = await workspace_on_call(client)
 
@@ -484,14 +478,11 @@ async def test_a_malformed_answer_from_a_fallback_model_goes_to_the_next(client,
 
     assert models["calls"] == [
         LUNA,
-        "gpt-5-nano",
-        "gpt-5-nano",
         "gemini-2.5-flash-lite",
+        "gemini-2.5-flash-lite",
+        "claude-haiku-5.5",
     ]  # 1 retry each
-    assert (
-        body["model_notice"]
-        == "gpt-6-luna is unavailable, so Gemini 2.5 Flash Lite answers instead."
-    )
+    assert body["model_notice"] == "gpt-6-luna is unavailable, so Claude Haiku 5.5 answers instead."
 
 
 async def test_a_malformed_answer_from_gpt_6_luna_is_not_passed_on(client, llm_on, models):
@@ -524,17 +515,16 @@ async def test_the_cost_openrouter_reports_is_used(action_client, models):
 
 async def test_a_missing_fallback_model_is_skipped(action_client, models):
     offered = chat_catalogue()
-    offered["data"] = [m for m in offered["data"] if m["id"] != "openai/gpt-5-nano"]
+    offered["data"] = [m for m in offered["data"] if m["id"] != "google/gemini-2.5-flash-lite"]
     await model_checks.run_model_checks(openrouter(offered))
     models["failing"] = {LUNA: lambda n: n >= 1}  # the safety check works, the agent fails
 
     events = await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
 
     assert (
-        next(e for e in events if e["type"] == "message")["text"]
-        == "answer from gemini-2.5-flash-lite"
+        next(e for e in events if e["type"] == "message")["text"] == "answer from claude-haiku-5.5"
     )
-    assert "gpt-5-nano" not in models["calls"]
+    assert "gemini-2.5-flash-lite" not in models["calls"]
 
 
 async def test_costs_are_logged_under_the_model_that_answered(action_client, models):
@@ -544,8 +534,8 @@ async def test_costs_are_logged_under_the_model_that_answered(action_client, mod
     await run(action_client, "chat_sea", ws, model=LUNA, message="Which partners?")
 
     usage = (await action_client.get(f"/api/workspaces/{ws}/usage")).json()
-    assert set(usage["by_model"]) == {LUNA, "gpt-5-nano"}
-    assert usage["by_model"]["gpt-5-nano"] == pytest.approx(NANO_COST)
+    assert set(usage["by_model"]) == {LUNA, "gemini-2.5-flash-lite"}
+    assert usage["by_model"]["gemini-2.5-flash-lite"] == pytest.approx(FLASH_COST)
 
 
 async def test_the_chat_history_keeps_the_notice(action_client, models):
@@ -556,7 +546,7 @@ async def test_the_chat_history_keeps_the_notice(action_client, models):
 
     history = (await action_client.get(f"/api/workspaces/{ws}/chat/sea")).json()
     assert history[-2:] == [
-        {"role": "agent", "text": "answer from gpt-5-nano"},
+        {"role": "agent", "text": "answer from gemini-2.5-flash-lite"},
         {"role": "notice", "text": FALLBACK_NOTICE},
     ]
 
@@ -605,8 +595,11 @@ async def test_a_stream_that_breaks_restarts_on_the_fallback(action_client, mode
     before = "".join(e["text"] for e in events[:notice] if e["type"] == "token")
     after = "".join(e["text"] for e in events[notice:] if e["type"] == "token")
     assert before == "answer from "  # the broken answer, which the UI clears on the notice
-    assert after == "answer from gpt-5-nano"
-    assert next(e for e in events if e["type"] == "message")["text"] == "answer from gpt-5-nano"
+    assert after == "answer from gemini-2.5-flash-lite"
+    assert (
+        next(e for e in events if e["type"] == "message")["text"]
+        == "answer from gemini-2.5-flash-lite"
+    )
 
 
 # --- eligibility and call brief name the fallback -----------------------------------------

@@ -30,7 +30,7 @@ before the deadline; the final call leaves 3 to 4 months to write; the planning 
 projects, state of the art, alignment with the Expected Outcomes) decide the proposal.
 
 ## 2. Overview (1 min)
-- **Model selector** (top left): gpt-6-luna by default, also Opus 5.5, Gemini and Llama, all through OpenRouter.
+- **Model selector** (top left): gpt-6-luna by default, also Gemini, all through OpenRouter.
 - Six agents: 🔭 Search, ✅ Eligibility, ⚛️🤖 Scientific Excellence, 🧭🤖 Project Manager, 🗺️ Planner,
   🧑‍⚖️ Evaluator.
 

@@ -31,7 +31,7 @@ and generate Pager and Four Page proposal drafts.
 - This is a separate copy. Never edit `C:\Turing\eu-proposal-agents` (the Sprint 3 project).
 
 ## Decisions
-1. Model selector in the top-left of the Overview page only. Default **gpt-6-luna**; also Opus 5.5, Gemini, Llama, all through **OpenRouter** (one key; embeddings too).
+1. Model selector in the top-left of the Overview page only. Default **gpt-6-luna**; also Gemini, all through **OpenRouter** (one key; embeddings too). When a model fails, the cheapest fallbacks answer: gpt-6-luna → Gemini 2.5 Flash Lite → Claude Haiku 5.5.
 2. Real organisation names shown, with a "suggestions only, not affiliated" disclaimer. Researchers
    appear only in paper citations. User's partners: optional name, else "Partner N (country)".
 3. Frontend **Next.js**, rebuilt faithfully from the mockup. Backend Python: FastAPI + LangGraph.
