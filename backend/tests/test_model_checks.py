@@ -154,11 +154,12 @@ async def test_a_missing_embedding_model_is_reported(client, llm_on):
 
 
 async def test_unknown_fallback_model_is_reported(client, llm_on):
-    llm_on.fallback_model = "gpt-9"
+    chain = llm_on.fallback_models
+    llm_on.fallback_models = ["gemini", "gpt-9"]
     try:
         await model_checks.run_model_checks(openrouter())
     finally:
-        llm_on.fallback_model = "gemini"
+        llm_on.fallback_models = chain
 
     problems = (await health(client))["models"]["problems"]
     assert problems == [
@@ -292,7 +293,8 @@ async def run(client, action: str, ws_id: str | None = None, **body) -> list[dic
     return events
 
 
-FALLBACK_NOTICE = "Opus 5.5 is unavailable, so Gemini answers instead."
+FALLBACK_NOTICE = "gpt-6-luna is unavailable, so Gemini answers instead."
+LUNA = "gpt-6-luna"
 
 
 @pytest.mark.parametrize(
@@ -305,10 +307,10 @@ FALLBACK_NOTICE = "Opus 5.5 is unavailable, so Gemini answers instead."
     ],
 )
 async def test_chosen_model_fails_and_the_fallback_answers(action_client, models, error):
-    models["failing"] = {"opus-5.5": always}
+    models["failing"] = {LUNA: always}
     models["error"] = error
 
-    events = await run(action_client, "chat_sea", model="opus-5.5", message="Which partners?")
+    events = await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
 
     assert not [e for e in events if e["type"] == "error"]
     message = next(e for e in events if e["type"] == "message")
@@ -321,22 +323,22 @@ async def test_chosen_model_fails_and_the_fallback_answers(action_client, models
 
 
 async def test_a_failed_model_is_not_retried_and_not_asked_again(action_client, models):
-    models["failing"] = {"opus-5.5": always}
+    models["failing"] = {LUNA: always}
     models["error"] = api_error(503, "No available providers")
 
-    await run(action_client, "chat_sea", model="opus-5.5", message="Which partners?")
+    await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
 
-    # the guard asks Opus once, then Gemini; the agent goes straight to Gemini
-    assert models["calls"] == ["opus-5.5", "gemini", "gemini"]
+    # the guard asks gpt-6-luna once, then Gemini; the agent goes straight to Gemini
+    assert models["calls"] == [LUNA, "gemini", "gemini"]
 
 
 async def test_a_passing_error_is_retried_on_the_same_model(action_client, models):
-    models["failing"] = {"opus-5.5": lambda n: n == 0}  # the first call fails once
+    models["failing"] = {LUNA: lambda n: n == 0}  # the first call fails once
     models["error"] = api_error(500, "Internal server error")
 
-    events = await run(action_client, "chat_sea", model="opus-5.5", message="Which partners?")
+    events = await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
 
-    assert next(e for e in events if e["type"] == "message")["text"] == "answer from opus-5.5"
+    assert next(e for e in events if e["type"] == "message")["text"] == "answer from gpt-6-luna"
     assert not [e for e in events if e["type"] == "notice"]
     assert "gemini" not in models["calls"]
 
@@ -350,50 +352,84 @@ async def test_working_model_gives_no_notice(action_client, models):
 
 
 async def test_other_errors_do_not_switch_models(action_client, models):
-    models["failing"] = {"opus-5.5": always, "gemini": always}
+    models["failing"] = {LUNA: always, "gemini": always}
     models["error"] = api_error(401, "Invalid API key")
 
-    events = await run(action_client, "chat_sea", model="opus-5.5", message="Which partners?")
+    events = await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
 
     assert "gemini" not in models["calls"]
     assert [e["type"] for e in events][-1] == "error"
 
 
-async def test_fallback_model_failing_too_is_an_error(action_client, models):
-    models["failing"] = {"opus-5.5": always, "gemini": always}
+async def test_every_model_in_the_chain_failing_is_an_error(action_client, models):
+    models["failing"] = {m: always for m in [LUNA, "gemini", "mistral-nemo", "solar-mini"]}
 
-    events = await run(action_client, "assess_idea", model="opus-5.5", message="A soil sensor")
+    events = await run(action_client, "assess_idea", model=LUNA, message="A soil sensor")
 
     assert [e["type"] for e in events][-1] == "error"
     assert not [e for e in events if e["type"] == "result"]
 
 
-async def test_the_fallback_model_has_its_own_fallback(action_client, models):
-    models["failing"] = {"gemini": always}
+async def test_the_chain_goes_on_to_mistral_nemo_and_solar_mini(action_client, models):
+    models["failing"] = {LUNA: always, "gemini": always}
 
-    events = await run(action_client, "chat_sea", model="gemini", message="Which partners?")
+    events = await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
+
+    assert next(e for e in events if e["type"] == "message")["text"] == "answer from mistral-nemo"
+    notices = [e["text"] for e in events if e["type"] == "notice"]
+    assert notices == [
+        "gpt-6-luna is unavailable, so Gemini answers instead.",
+        "Gemini is unavailable, so Mistral Nemo answers instead.",
+    ]
+    result = next(e for e in events if e["type"] == "result")
+    assert result["model_notice"] == "gpt-6-luna is unavailable, so Mistral Nemo answers instead."
+
+    models["failing"]["mistral-nemo"] = always
+    events = await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
+
+    assert next(e for e in events if e["type"] == "message")["text"] == "answer from solar-mini"
+
+
+async def test_another_chosen_model_falls_back_to_gpt_6_luna_first(action_client, models):
+    models["failing"] = {"opus-5.5": always}
+
+    events = await run(action_client, "chat_sea", model="opus-5.5", message="Which partners?")
 
     assert next(e for e in events if e["type"] == "message")["text"] == "answer from gpt-6-luna"
     result = next(e for e in events if e["type"] == "result")
-    assert result["model_notice"] == "Gemini is unavailable, so gpt-6-luna answers instead."
+    assert result["model_notice"] == "Opus 5.5 is unavailable, so gpt-6-luna answers instead."
+
+
+async def test_fallback_only_models_are_not_in_the_selector(client):
+    body = (await client.get("/api/models")).json()
+
+    assert body["default"] == LUNA
+    assert [m["key"] for m in body["models"]] == [LUNA, "opus-5.5", "gemini", "llama"]
+
+
+def test_every_request_asks_for_providers_that_support_all_parameters(llm_on):
+    chat = llm.get_chat_model("mistral-nemo")
+
+    assert chat.model_name == "mistralai/mistral-nemo"
+    assert chat.extra_body == {"provider": {"require_parameters": True}}
 
 
 async def test_costs_are_logged_under_the_model_that_answered(action_client, models):
-    models["failing"] = {"opus-5.5": lambda n: n >= 1}  # the guard works, the agent fails
+    models["failing"] = {LUNA: lambda n: n >= 1}  # the guard works, the agent fails
     ws = await new_workspace(action_client)
 
-    await run(action_client, "chat_sea", ws, model="opus-5.5", message="Which partners?")
+    await run(action_client, "chat_sea", ws, model=LUNA, message="Which partners?")
 
     usage = (await action_client.get(f"/api/workspaces/{ws}/usage")).json()
-    assert set(usage["by_model"]) == {"opus-5.5", "gemini"}
+    assert set(usage["by_model"]) == {LUNA, "gemini"}
     assert usage["by_model"]["gemini"] == pytest.approx((1000 * 0.30 + 100 * 2.50) / 1e6)
 
 
 async def test_the_chat_history_keeps_the_notice(action_client, models):
-    models["failing"] = {"opus-5.5": always}
+    models["failing"] = {LUNA: always}
     ws = await new_workspace(action_client)
 
-    await run(action_client, "chat_sea", ws, model="opus-5.5", message="Which partners?")
+    await run(action_client, "chat_sea", ws, model=LUNA, message="Which partners?")
 
     history = (await action_client.get(f"/api/workspaces/{ws}/chat/sea")).json()
     assert history[-2:] == [
@@ -433,11 +469,11 @@ class StreamingModel(BaseChatModel):
 
 async def test_a_stream_that_breaks_restarts_on_the_fallback(action_client, models, monkeypatch):
     def factory(model_key=None, **kwargs):
-        return StreamingModel(key=model_key, breaks=model_key == "opus-5.5")
+        return StreamingModel(key=model_key, breaks=model_key == LUNA)
 
     monkeypatch.setattr("app.graphs.react.get_chat_model", factory)
 
-    events = await run(action_client, "chat_sea", model="opus-5.5", message="Which partners?")
+    events = await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
 
     kinds = [e["type"] for e in events]
     assert "error" not in kinds
@@ -473,20 +509,20 @@ async def workspace_on_call(client) -> str:
 
 
 async def test_eligibility_names_the_fallback_model(client, llm_on, models):
-    models["failing"] = {"opus-5.5": always}
+    models["failing"] = {LUNA: always}
     models["answers"]["ExtractedConditions"] = ExtractedConditions(conditions=[
         ExtractedCondition(kind="min_partners", value="3", label="At least 3 partners",
                            quote="At least three independent legal entities", confident=True),
     ])  # fmt: skip
     ws = await workspace_on_call(client)
 
-    body = (await client.get(f"/api/workspaces/{ws}/eligibility?model=opus-5.5")).json()
+    body = (await client.get(f"/api/workspaces/{ws}/eligibility?model=gpt-6-luna")).json()
 
     assert body["model_notice"] == FALLBACK_NOTICE
 
 
 async def test_call_brief_names_the_fallback_model(client, llm_on, models):
-    models["failing"] = {"opus-5.5": always}
+    models["failing"] = {LUNA: always}
     models["answers"]["ExtractedConditions"] = ExtractedConditions()
     models["answers"]["CallBrief"] = CallBrief(
         expected_outcomes=["Flexible grids"], scope_items=["AI for grids"],
@@ -494,7 +530,7 @@ async def test_call_brief_names_the_fallback_model(client, llm_on, models):
     )  # fmt: skip
     ws = await workspace_on_call(client)
 
-    body = (await client.get(f"/api/workspaces/{ws}/call-brief?model=opus-5.5")).json()
+    body = (await client.get(f"/api/workspaces/{ws}/call-brief?model=gpt-6-luna")).json()
 
     assert body["brief"]["expected_outcomes"] == ["Flexible grids"]
     assert body["model_notice"] == FALLBACK_NOTICE

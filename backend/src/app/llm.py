@@ -71,10 +71,12 @@ class FallbackLog:
         pairs = dict.fromkeys((f.chosen, f.answered_by) for f in self.fallbacks)
         return " ".join(fallback_notice(chosen, used) for chosen, used in pairs)
 
+    failed: set[str] = field(default_factory=set)  # models not asked again in this request
+
     def answered_by(self, model_key: str | None) -> str:
-        """The model that now answers for `model_key` (for the cost log)."""
+        """The model that last answered for `model_key` (for the cost log)."""
         key = resolve_model(model_key)
-        return next((f.answered_by for f in self.fallbacks if f.chosen == key), key)
+        return next((f.answered_by for f in reversed(self.fallbacks) if f.chosen == key), key)
 
 
 # Set by track_fallbacks(); graph nodes and tools run in tasks that copy the context, so they
@@ -119,14 +121,11 @@ def is_passing(exc: BaseException) -> bool:
     return isinstance(exc, openai.APIStatusError) and exc.status_code in RETRY_STATUSES
 
 
-def fallback_for(model_key: str) -> str | None:
-    """The configured fallback; the default model stands in when the fallback itself fails."""
-    fallback = get_settings().fallback_model
-    if fallback not in MODELS:
-        return None
-    if fallback == model_key:
-        fallback = DEFAULT_MODEL
-    return fallback if fallback != model_key else None
+def fallback_chain(model_key: str) -> list[str]:
+    """The models that answer in turn when `model_key` fails: the default model first (when
+    another model was chosen), then the configured fallbacks."""
+    chain = [DEFAULT_MODEL, *get_settings().fallback_models]
+    return [m for m in dict.fromkeys(chain) if m in MODELS and m != model_key]
 
 
 async def _with_retries[T](call: Callable[[str], Awaitable[T]], key: str) -> T:
@@ -150,19 +149,23 @@ async def with_fallback[T](
     """
     key = resolve_model(model_key)
     found = _FALLBACKS.get()
-    if found is not None and (used := found.answered_by(key)) != key:
-        return await _with_retries(call, used), used  # it failed earlier in this request
-    try:
-        return await _with_retries(call, key), key
-    except openai.APIError as exc:
-        fallback = fallback_for(key)
-        if fallback is None or not is_model_failure(exc):
-            raise
-        log.warning("Model %s failed (%s); falling back to %s", key, exc, fallback)
-    if found is not None:
-        found.fallbacks.append(ModelFallback(chosen=key, answered_by=fallback))
-        found.unsent.append(fallback_notice(key, fallback))
-    return await _with_retries(call, fallback), fallback
+    failed = found.failed if found is not None else set()
+    order = [m for m in [key, *fallback_chain(key)] if m not in failed] or [key]
+    for i, model in enumerate(order):
+        try:
+            result = await _with_retries(call, model)
+        except openai.APIError as exc:
+            if i == len(order) - 1 or not is_model_failure(exc):
+                raise
+            failed.add(model)
+            log.warning("Model %s failed (%s); falling back to %s", model, exc, order[i + 1])
+            if found is not None:
+                found.unsent.append(fallback_notice(model, order[i + 1]))
+            continue
+        if model != key and found is not None:
+            found.fallbacks.append(ModelFallback(chosen=key, answered_by=model))
+        return result, model
+    raise AssertionError("unreachable")
 
 
 def get_chat_model(model_key: str | None = None, *, temperature: float = 0.3) -> ChatOpenAI:
@@ -177,6 +180,8 @@ def get_chat_model(model_key: str | None = None, *, temperature: float = 0.3) ->
         base_url=settings.openrouter_base_url,
         timeout=90,
         max_retries=0,  # retries and fallback: with_fallback
+        # only providers that support every parameter sent (tools, structured output)
+        extra_body={"provider": {"require_parameters": True}},
         stream_usage=True,
         **kwargs,
     )

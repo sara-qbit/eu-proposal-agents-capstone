@@ -85,11 +85,12 @@ def check_models(
             problem=f"Price differs: configured ${EMBEDDING_PRICE:g}, "
             f"OpenRouter ${embedding.price_in:g} per 1M tokens.",
         ))  # fmt: skip
-    fallback = get_settings().fallback_model
-    if fallback and fallback not in MODELS:
-        problems.append(ModelProblem(
-            model=fallback, problem=f"The fallback model '{fallback}' is not a configured model."
-        ))  # fmt: skip
+    for fallback in get_settings().fallback_models:
+        if fallback not in MODELS:
+            problems.append(ModelProblem(
+                model=fallback,
+                problem=f"The fallback model '{fallback}' is not a configured model.",
+            ))  # fmt: skip
     return problems
 
 

@@ -108,7 +108,7 @@ async def health() -> JSONResponse:
             "configured": settings.llm_available,
             # OpenRouter's model list could be read at the last check (None: not run yet)
             "reachable": None if not report.checked_at else report.status != "unchecked",
-            "fallback_model": settings.fallback_model,
+            "fallback_models": settings.fallback_models,
         },
         "models": report.model_dump(),
     }
@@ -119,7 +119,7 @@ async def health() -> JSONResponse:
 async def models() -> dict:
     return {
         "default": DEFAULT_MODEL,
-        "models": [{"key": m.key, "label": m.label} for m in MODELS.values()],
+        "models": [{"key": m.key, "label": m.label} for m in MODELS.values() if m.selectable],
         "llm_available": get_settings().llm_available,
     }
 

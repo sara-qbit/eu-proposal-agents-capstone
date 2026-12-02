@@ -10,7 +10,7 @@ BACKEND_DIR = Path(__file__).resolve().parents[2]
 
 
 class ModelOption(BaseModel):
-    """One entry of the Overview model selector."""
+    """A chat model: an entry of the Overview model selector, or a fallback-only model."""
 
     key: str
     label: str
@@ -18,6 +18,7 @@ class ModelOption(BaseModel):
     price_in: float  # USD per 1M input tokens
     price_out: float  # USD per 1M output tokens
     supports_temperature: bool = True
+    selectable: bool = True  # False: only answers as a fallback, not in the selector
 
 
 MODELS: dict[str, ModelOption] = {
@@ -52,6 +53,23 @@ MODELS: dict[str, ModelOption] = {
             price_in=0.10,
             price_out=0.30,
         ),
+        # fallback-only: the cheapest models with tool calls and structured output (2026-12)
+        ModelOption(
+            key="mistral-nemo",
+            label="Mistral Nemo",
+            openrouter_id="mistralai/mistral-nemo",
+            price_in=0.029,
+            price_out=0.03,
+            selectable=False,
+        ),
+        ModelOption(
+            key="solar-mini",
+            label="Solar Mini",
+            openrouter_id="upstage/solar-mini-4-5",
+            price_in=0.01,
+            price_out=0.04,
+            selectable=False,
+        ),
     ]
 }
 DEFAULT_MODEL = "gpt-6-luna"
@@ -67,9 +85,10 @@ class Settings(BaseSettings):
 
     openrouter_api_key: str = ""
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
-    # Answers when the chosen model fails with model-not-found or a provider error: a key in
-    # MODELS, best from another provider than the default (empty = no fallback).
-    fallback_model: str = "gemini"
+    # When the chosen model fails with model-not-found or a provider error, these answer in turn
+    # (keys in MODELS; empty = no fallback). gpt-6-luna, the default, always comes first when
+    # another model was chosen. FALLBACK_MODELS in .env is a JSON list.
+    fallback_models: list[str] = ["gemini", "mistral-nemo", "solar-mini"]
 
     langsmith_tracing: bool = False
     langsmith_api_key: str = ""
