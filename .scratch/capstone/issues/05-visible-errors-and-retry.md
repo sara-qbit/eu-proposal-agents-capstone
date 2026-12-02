@@ -6,13 +6,13 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done (d1554c0)
 
-- [ ] Playwright: autosave fails (backend error) -> visible error, the edit is kept, Retry saves it
-- [ ] Playwright: a failing planner or agent call shows its typed message and Retry
-- [ ] No empty catch handlers remain in the frontend
+- [x] Playwright: autosave fails (backend error) -> visible error, the edit is kept, Retry saves it
+- [x] Playwright: a failing planner or agent call shows its typed message and Retry
+- [x] No empty catch handlers remain in the frontend
 
 ## Carried over (see `.scratch/capstone/carry-over.md`)
 
-- [ ] C1: a refused agent-data edit (422 user_input_error) shows its message and tells the user to change the data, not only Retry
-- [ ] C4: existing Playwright journeys green, including e2e/v14 (saves ideas through PATCH /agent-data)
+- [x] C1: a refused agent-data edit (422 user_input_error) shows its message and tells the user to change the data, not only Retry
+- [x] C4: existing Playwright journeys green, including e2e/v14 (saves ideas through PATCH /agent-data)

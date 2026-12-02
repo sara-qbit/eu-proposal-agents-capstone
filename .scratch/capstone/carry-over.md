@@ -12,17 +12,20 @@ the ticket made them better, worse or no different. Also add any new open proble
 
 | # | Problem | Owner | Related tickets | Status |
 |---|---|---|---|---|
-| C1 | Refused agent-data edit is lost without a message | 05 | | open |
+| C1 | Refused agent-data edit is lost without a message | 05 | | solved (d1554c0) |
 | C2 | Old broken work plan can block saves | 11, 12 | | open |
 | C3 | Month typed as text is stored as text | 11 | | open |
-| C4 | Playwright not run after ticket 04 | 05, 06 | | open |
+| C4 | Playwright not run after ticket 04 | 06 | | solved for 05 (d1554c0); 06 runs them again |
 | C5 | Results saved for another call are repaired only when that call is reopened | 11 | | open |
 | C6 | `context.py` reads the work plan as raw dicts | 11 | 13 | open |
+| C7 | "Load, report with Retry, clear on success" repeated in 8 places | 06 | | open |
 | L1 | Agent context may stay set when a client disconnects mid-run | after the capstone | 22 | later |
 | L2 | Restricted runs and the tools node rely on implicit assumptions | after the capstone | 13, 17, 22 | later |
 | L3 | Safeguard policy is spread over name sets and a path table | after the capstone | 13, 15, 17 | later |
 | L4 | Fallback model gaps (streamed errors, silent paths, retries first) | 03 | | solved (03 follow-up) |
 | L5 | Model check runs once and blocks startup up to 20 s | 03 | | solved (03 follow-up) |
+| L6 | Search and Eligibility show an error twice (inline and toast) | after the capstone | 06, 21 | later |
+| L7 | Reloading the whole Workspace after a work plan hides unsaved edits | after the capstone | 06, 11 | later |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -36,7 +39,10 @@ Retry alone cannot fix a refused edit: sending the same data again is refused ag
 **Solve in 05:** a refused edit (422 `user_input_error`) shows the server's message and tells the user to
 change the data; it is not offered only as "Retry".
 
-**Status:** open
+**Status:** solved in d1554c0. The toast shows the server's message and "Change it, then save or ask
+again", without Retry. The refused key is set aside (the backend names it in `field`), so other edits keep
+saving; the toast clears once the user changes it and it is accepted. Tests: e2e/v23 (refused agent-data
+edit; refused edit does not block other edits).
 
 ## C2: Old broken work plan can block saves
 
@@ -74,7 +80,9 @@ through `PATCH /agent-data` and must still pass with the new checks.
 
 **Solve in 05 and 06:** both run the existing Playwright journeys; confirm v14 is green.
 
-**Status:** open
+**Status:** solved for 05 (d1554c0): all 17 journeys green, v14 included. Note: in the first baseline run
+v14 failed once under parallel load (the target PATCH never reached the log while live LLM tests ran) and
+passed alone; it passed in both later full runs. Still open for 06, which must run them again.
 
 ## C5: Results saved for another call are repaired only when that call is reopened
 
@@ -98,5 +106,20 @@ dicts. It skips bad rows, so it does not crash, but there are two ways to read t
 
 **Solve in 11:** when the work plan becomes a typed model, read it through that model in `context.py` too
 (and the Impact plan through `StoredImpactPlan`).
+
+**Status:** open
+
+## C7: "Load, report with Retry, clear on success" repeated in 8 places
+
+**Found in:** 05: Visible errors and retry (standards review)
+
+**Problem:** ticket 05 wired every load to the error toast with the same shape: a `reload` counter state,
+`try { …; dismiss(key) } catch (e) { report(key, title, e, () => setReload(n + 1)) }`, or a polled `load`
+with then-dismiss / catch-report. It repeats in `planning/page.tsx` (call, planner, chats), `DraftPage.tsx`,
+`eligibility/page.tsx`, `ProjectListPanel.tsx`, `MemoryPanel.tsx`, `UsageBadge.tsx` and `ModelSelector.tsx`.
+Error keys are loose strings (two components once shared `"models"`).
+
+**Solve in 06:** one hook (e.g. `useReportedLoad(key, title, load, deps)`) and one list of error keys, as
+part of "Autosave and error handling from 05 are shared through hooks".
 
 **Status:** open

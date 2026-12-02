@@ -81,3 +81,28 @@ in health reflects the last check of a list cached for a day, not live provider 
 "unchecked" and older than a few minutes (e.g. on a health request).
 
 **Status:** fixed in ticket 03 (follow-up, 2026-12-02)
+
+## L6: Search and Eligibility show an error twice (inline and toast)
+
+**Found in:** 05: Visible errors and retry (standards review)
+
+**Problem:** the Search and Eligibility pages keep the mockup's inline error text (`notice`, `targetMeta`)
+and now also show the toast, which adds the Retry. The same message appears twice.
+
+**Possible fix:** keep only the toast, or show the inline text without the message. Check against the
+mockup texts first (they must stay word for word).
+
+**Status:** later
+
+## L7: Reloading the whole Workspace after a work plan hides unsaved edits
+
+**Found in:** 05: Visible errors and retry (review)
+
+**Problem:** after the "Draft work plan" Action, `refreshAll` in `planning/page.tsx` replaces the local
+Workspace with the server's copy. Workspace edits still pending (for example during a backend outage) stay
+queued and are saved later, but the screen shows the older server values until then. This was already the
+behaviour before 05.
+
+**Possible fix:** lay the pending Workspace edits over the reloaded copy (the provider knows them).
+
+**Status:** later

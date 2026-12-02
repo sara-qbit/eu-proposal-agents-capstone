@@ -15,3 +15,4 @@
 ## Carried over (see `.scratch/capstone/carry-over.md`)
 
 - [ ] C4: existing Playwright journeys green, including e2e/v14
+- [ ] C7: one hook for "load, report the error with Retry, clear it on success" (repeated in 8 places by 05)
