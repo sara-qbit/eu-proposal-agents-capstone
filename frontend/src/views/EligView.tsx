@@ -102,6 +102,7 @@ export default function EligView({ v }: { v: any }) {
             <p style={{margin: "0", fontSize: "12px", fontWeight: "700", letterSpacing: "0.08em", textTransform: "uppercase", color: "#fcd34d"}}>Checking against</p>
             <p style={{margin: "6px 0 0", fontSize: "17px", fontWeight: "600", lineHeight: "1.35"}}>{v.targetTitle}</p>
             <p style={{margin: "4px 0 0", fontSize: "13px", color: "#c7d4f5"}}>{v.targetMeta}</p>
+            {v.modelNotice && (<p role="status" style={{margin: "6px 0 0", fontSize: "13px", color: "#fcd34d"}}>⚠️ {v.modelNotice}</p>)}
             <ul style={{margin: "10px 0 0", paddingLeft: "18px", fontSize: "14px", lineHeight: "1.55", color: "#e6ecff"}}>
               {(v.conditions || []).map((r: any, r_i: number) => (<React.Fragment key={r_i}><li>{r.text}</li></React.Fragment>))}
             </ul>

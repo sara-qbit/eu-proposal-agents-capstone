@@ -155,7 +155,9 @@ flowchart LR
 | **PostgreSQL** | One database for workspaces, API cache, vectors, checkpoints, memory and costs (embedded locally, no setup) | `db/` |
 | **Security** | Input length caps, LLM guard (off-topic and prompt injection) that fails closed, tool allowlist and 8-call tool budget enforced in code, rate limit 30 Actions/hour, keys only in the backend | `agents/guard.py`, `graphs/react.py`, `domain/limits.py` |
 | | Typed errors: `ExternalAPIError`, `LLMOutputError`, `UserInputError`, each with its own message | `errors.py` |
-| **Reliability** | Model IDs and prices checked at startup against OpenRouter's (cached) model list; a fallback model answers when the chosen one is not found or its providers fail, and the UI says which model answered; `GET /api/health` reports database, LLM provider and model-check status | `model_checks.py`, `llm.py`, `api/main.py` |
+| **Reliability** | Model IDs and prices (chat models, fallback, embedding model) checked in the background from startup against OpenRouter's model lists, hourly and every 5 minutes while OpenRouter is unreachable | `model_checks.py` |
+| | Fallback model: when the chosen model is not found or its providers fail (also inside a stream), the fallback answers from the start; passing errors (timeouts, 429, 500) are retried first; a failed model is not asked again in the same request; the UI and the chat history say which model answered, and costs are logged under it | `llm.py` |
+| | `GET /api/health`: database, LLM provider and model-check status (503 only when the database is down) | `api/main.py` |
 | **Evaluation** | **Agentic RAG evaluation (Ragas)**: faithfulness 0.95, answer relevancy 0.75, context precision 0.99, context recall 1.00 | `backend/eval/run.py`, [report](docs/evaluation-report.md) |
 | | **Tool-calling evaluation**: 11 scenarios, right tool 100%, right arguments 100% | `backend/eval/run.py` |
 | | **LLM-as-a-judge**: the Evaluator scores drafts; up to 3 revision rounds | `agents/drafting.py`, `prompts/evaluator.md` |
@@ -426,7 +428,7 @@ The model selector is on the Overview page; the choice is stored in your browser
 ```bash
 cd backend
 uv run ruff check && uv run ruff format --check
-uv run pytest                 # 49 tests; LLM and HTTP calls are mocked or recorded
+uv run pytest                 # 138 tests; LLM and HTTP calls are mocked or recorded
 
 cd ../frontend
 npx tsc --noEmit && npx eslint .
@@ -499,8 +501,8 @@ a larger reference set reviewed by partners, and a second judge model to reduce 
 | Invalid input | A message next to the field |
 | Off-topic or prompt-injection chat message | "I can only help with EU funding proposals…" |
 | No `OPENROUTER_API_KEY` | Preview mode with a yellow note |
-| The chosen model is unavailable (not found, provider error) | The fallback model answers: "⚠️ Opus 5.5 was unavailable, so Gemini answered instead." |
-| A configured model ID or price is wrong | Logged at startup and listed under `models.problems` in `GET /api/health`; the app still starts |
+| The chosen model is unavailable (not found, provider error) | The fallback model answers: "⚠️ Opus 5.5 is unavailable, so Gemini answers instead." (Gemini's own fallback is gpt-6-luna) |
+| A configured model ID or price is wrong | Logged and listed under `models.problems` in `GET /api/health`; the app still starts |
 
 ## Known limits
 

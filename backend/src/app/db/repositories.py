@@ -167,7 +167,7 @@ async def log_usage(
         )
 
 
-async def usage_summary(workspace_id: str) -> dict[str, float]:
+async def usage_summary(workspace_id: str) -> dict:
     async with get_pool().connection() as conn:
         cur = await conn.execute(
             """SELECT COALESCE(SUM(input_tokens),0), COALESCE(SUM(output_tokens),0),
@@ -176,7 +176,18 @@ async def usage_summary(workspace_id: str) -> dict[str, float]:
             (workspace_id,),
         )
         row = await cur.fetchone()
-    return {"input_tokens": row[0], "output_tokens": row[1], "cost_usd": row[2], "actions": row[3]}
+        cur = await conn.execute(
+            "SELECT model, SUM(cost_usd) FROM usage_log WHERE workspace_id = %s GROUP BY model",
+            (workspace_id,),
+        )
+        by_model = {model: cost for model, cost in await cur.fetchall()}
+    return {
+        "input_tokens": row[0],
+        "output_tokens": row[1],
+        "cost_usd": row[2],
+        "actions": row[3],
+        "by_model": by_model,  # cost per model that answered
+    }
 
 
 async def actions_last_hour(workspace_id: str) -> int:

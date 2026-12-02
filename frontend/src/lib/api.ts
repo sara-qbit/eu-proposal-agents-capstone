@@ -119,6 +119,7 @@ export type EligibilityResponse = {
   call: Call | null;
   result: { checks: Check[]; ok: boolean; closed: boolean; issue: string };
   usage: Usage;
+  model_notice?: string; // the fallback model read the call's conditions
 };
 
 export function formatUsage(u: Usage | undefined): string {

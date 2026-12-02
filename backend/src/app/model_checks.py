@@ -1,8 +1,11 @@
-"""Startup check of every configured OpenRouter model ID and price against OpenRouter's list.
+"""Check of every configured OpenRouter model ID and price (chat models, the fallback and the
+embedding model) against OpenRouter's model lists.
 
-Problems are logged and reported by the health endpoint; they never stop the app (a wrong
-model is covered by the fallback model at run time)."""
+It runs in the background from startup (never delaying or stopping it): again every hour, and
+every few minutes while OpenRouter cannot be read. Problems are logged and reported by the
+health endpoint; a wrong chat model is covered by the fallback model at run time."""
 
+import asyncio
 import logging
 from datetime import UTC, datetime
 from typing import Literal
@@ -11,23 +14,26 @@ import httpx
 from pydantic import BaseModel
 
 from app.clients.openrouter import OpenRouterModel, fetch_models
-from app.config import MODELS, get_settings
+from app.config import EMBEDDING_MODEL, EMBEDDING_PRICE, MODELS, get_settings
 from app.errors import ExternalAPIError
 
 log = logging.getLogger(__name__)
 
 PRICE_TOLERANCE = 0.01  # relative: below this a difference is rounding
+RECHECK_AFTER = 3600.0  # seconds between checks while OpenRouter answers
+RETRY_AFTER = 300.0  # seconds between checks while it does not
+EMBEDDINGS = "embeddings"  # the `model` of an embedding-model problem
 
 
 class ModelProblem(BaseModel):
-    model: str  # key in MODELS (or the configured fallback key)
+    model: str  # key in MODELS, the configured fallback key, or "embeddings"
     problem: str
 
 
 class ModelCheckReport(BaseModel):
-    # ok: all IDs and prices match; problems: see the list; unchecked: the list was not read
+    # ok: all IDs and prices match; problems: see the list; unchecked: the lists were not read
     status: Literal["ok", "problems", "unchecked"]
-    checked_at: str = ""
+    checked_at: str = ""  # empty: the check has not run yet
     problems: list[ModelProblem] = []
     detail: str = ""
 
@@ -40,22 +46,25 @@ def latest_report() -> ModelCheckReport:
 
 
 def _differs(configured: float, offered: float | None) -> bool:
-    if offered is None:
+    if offered is None:  # missing or variable price: nothing to compare
         return False
     return abs(configured - offered) > PRICE_TOLERANCE * max(configured, offered, 1e-9)
 
 
-def check_models(catalogue: list[OpenRouterModel]) -> list[ModelProblem]:
-    """Problems with the configured models (IDs, prices, fallback) against OpenRouter's list."""
-    offered = {m.id: m for m in catalogue}
+def _missing(model: str, openrouter_id: str) -> ModelProblem:
+    return ModelProblem(model=model, problem=f"OpenRouter has no model '{openrouter_id}'.")
+
+
+def check_models(
+    chat: list[OpenRouterModel], embeddings: list[OpenRouterModel]
+) -> list[ModelProblem]:
+    """Problems with the configured models against OpenRouter's chat and embedding lists."""
+    offered = {m.id: m for m in chat}
     problems = []
     for option in MODELS.values():
         found = offered.get(option.openrouter_id)
         if found is None:
-            problems.append(ModelProblem(
-                model=option.key,
-                problem=f"OpenRouter has no model '{option.openrouter_id}'.",
-            ))  # fmt: skip
+            problems.append(_missing(option.key, option.openrouter_id))
         elif _differs(option.price_in, found.price_in) or _differs(
             option.price_out, found.price_out
         ):
@@ -67,6 +76,15 @@ def check_models(catalogue: list[OpenRouterModel]) -> list[ModelProblem]:
                     "(input / output)."
                 ),
             ))  # fmt: skip
+    embedding = next((m for m in embeddings if m.id == EMBEDDING_MODEL), None)
+    if embedding is None:
+        problems.append(_missing(EMBEDDINGS, EMBEDDING_MODEL))
+    elif _differs(EMBEDDING_PRICE, embedding.price_in):
+        problems.append(ModelProblem(
+            model=EMBEDDINGS,
+            problem=f"Price differs: configured ${EMBEDDING_PRICE:g}, "
+            f"OpenRouter ${embedding.price_in:g} per 1M tokens.",
+        ))  # fmt: skip
     fallback = get_settings().fallback_model
     if fallback and fallback not in MODELS:
         problems.append(ModelProblem(
@@ -76,16 +94,18 @@ def check_models(catalogue: list[OpenRouterModel]) -> list[ModelProblem]:
 
 
 async def run_model_checks(http: httpx.AsyncClient | None = None) -> ModelCheckReport:
-    """Read OpenRouter's model list and check the configuration. Never raises."""
+    """Read OpenRouter's model lists and check the configuration. Never raises."""
     global _report
     now = datetime.now(UTC).isoformat(timespec="seconds")
     try:
-        problems = check_models(await fetch_models(http))
+        chat = await fetch_models(http)
+        embeddings = await fetch_models(http, embeddings=True)
+        problems = check_models(chat, embeddings)
     except ExternalAPIError as exc:
         log.warning("Model check skipped: %s", exc.detail or exc.user_message)
         _report = ModelCheckReport(status="unchecked", checked_at=now, detail=exc.user_message)
         return _report
-    except Exception as exc:  # noqa: BLE001 - the check must never stop the app starting
+    except Exception as exc:  # noqa: BLE001 - the check runs unattended and must keep running
         log.exception("Model check failed")
         _report = ModelCheckReport(status="unchecked", checked_at=now, detail=str(exc))
         return _report
@@ -95,3 +115,15 @@ async def run_model_checks(http: httpx.AsyncClient | None = None) -> ModelCheckR
         status="problems" if problems else "ok", checked_at=now, problems=problems
     )
     return _report
+
+
+async def keep_checking(
+    http: httpx.AsyncClient | None = None,
+    *,
+    recheck_after: float = RECHECK_AFTER,
+    retry_after: float = RETRY_AFTER,
+) -> None:
+    """Run the check now and then again and again (a background task; cancel it to stop)."""
+    while True:
+        report = await run_model_checks(http)
+        await asyncio.sleep(retry_after if report.status == "unchecked" else recheck_after)

@@ -1,5 +1,6 @@
 """FastAPI app: Workspace, Search and Eligibility endpoints (v0.1)."""
 
+import asyncio
 import logging
 import os
 from contextlib import asynccontextmanager
@@ -35,7 +36,7 @@ from app.domain.rules_table import EXAMPLE_CALLS, GENERAL
 from app.domain.workspace import Workspace, active_call, switch_call
 from app.errors import AppError, UserInputError
 from app.graphs import runtime
-from app.llm import Usage
+from app.llm import Usage, track_fallbacks
 from app.tools.agent_tools import memories_for
 
 log = logging.getLogger(__name__)
@@ -59,8 +60,10 @@ async def lifespan(_app: FastAPI):
     configure_tracing()
     await init_db()
     await runtime.init_runtime(resolve_database_url())
-    await model_checks.run_model_checks()  # reports problems, never stops the app
+    # in the background: it never delays or stops the start (results in /api/health)
+    checks = asyncio.create_task(model_checks.keep_checking())
     yield
+    checks.cancel()
     await runtime.close_runtime()
     await close_db()
 
@@ -176,14 +179,15 @@ class ActionRequest(BaseModel):
 @app.post("/api/workspaces/{workspace_id}/search")
 async def search(workspace_id: str, body: ActionRequest) -> SearchResponse:
     ws = await load_workspace(workspace_id)
-    result = await run_search(ws, body.model)
+    with track_fallbacks() as fallbacks:
+        result = await run_search(ws, body.model)
     ws.agent_data["last_search"] = [
         {"id": c.call.id, "title": c.call.title, "programme": c.call.programme}
         for c in result.cards
     ]
     await repo.save_workspace(ws)
     if result.usage.input_tokens:
-        await _log_usage(ws.id, "search", body.model, result.usage)
+        await _log_usage(ws.id, "search", fallbacks.answered_by(body.model), result.usage)
     return result
 
 
@@ -214,6 +218,7 @@ class EligibilityResponse(BaseModel):
     call: Call | None
     result: EligibilityResult
     usage: Usage
+    model_notice: str = ""  # the fallback model read the call's conditions
 
 
 @app.get("/api/workspaces/{workspace_id}/targets")
@@ -239,9 +244,10 @@ async def targets(workspace_id: str) -> list[TargetOption]:
 @app.get("/api/workspaces/{workspace_id}/eligibility")
 async def eligibility(workspace_id: str, model: str | None = None) -> EligibilityResponse:
     ws = await load_workspace(workspace_id)
-    target, usage = await resolve_target(ws.target, model)
+    with track_fallbacks() as fallbacks:
+        target, usage = await resolve_target(ws.target, model)
     if usage.input_tokens:
-        await _log_usage(ws.id, "eligibility_rules", model, usage)
+        await _log_usage(ws.id, "eligibility_rules", fallbacks.answered_by(model), usage)
     return EligibilityResponse(
         target_id=target.id,
         title=target.title,
@@ -250,6 +256,7 @@ async def eligibility(workspace_id: str, model: str | None = None) -> Eligibilit
         call=target.call,
         result=evaluate(target.rules, ws.partners),
         usage=usage,
+        model_notice=fallbacks.notice,
     )
 
 
@@ -348,13 +355,18 @@ async def call_brief(workspace_id: str, model: str | None = None) -> dict:
     """What the selected call asks for (numbered Expected Outcomes and Scope items, required
     activities, linked projects and initiatives, regulations). Extracted once and cached."""
     ws = await load_workspace(workspace_id)
-    target, _ = await resolve_target(ws.target, model)
-    if target.call is None:
-        return {"call_id": "", "brief": None}
-    brief, usage = await get_call_brief(target.call, model)
+    with track_fallbacks() as fallbacks:
+        target, _ = await resolve_target(ws.target, model)
+        if target.call is None:
+            return {"call_id": "", "brief": None, "model_notice": ""}
+        brief, usage = await get_call_brief(target.call, model)
     if usage.input_tokens:
-        await _log_usage(ws.id, "call_brief", model, usage)
-    return {"call_id": target.call.id, "brief": brief.model_dump()}
+        await _log_usage(ws.id, "call_brief", fallbacks.answered_by(model), usage)
+    return {
+        "call_id": target.call.id,
+        "brief": brief.model_dump(),
+        "model_notice": fallbacks.notice,  # the fallback model read the call
+    }
 
 
 @app.get("/api/workspaces/{workspace_id}/project-list")

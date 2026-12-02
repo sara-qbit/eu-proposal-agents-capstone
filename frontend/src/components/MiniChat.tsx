@@ -2,7 +2,8 @@
 
 // A compact chat box that shares an agent's conversation (e.g. SEA on the 🌍 Impact tab).
 
-type Msg = { role: "user" | "agent"; text: string };
+// "notice": the fallback model wrote the answer above it
+type Msg = { role: "user" | "agent" | "notice"; text: string };
 
 export default function MiniChat({
   title,
@@ -39,7 +40,7 @@ export default function MiniChat({
             key={i}
             style={{ margin: 0, alignSelf: m.role === "user" ? "flex-end" : "flex-start", maxWidth: "85%", whiteSpace: "pre-wrap", fontSize: "14px", lineHeight: 1.5, padding: "8px 12px", borderRadius: "12px", background: m.role === "user" ? "#0b62e8" : "#f3f0ff", color: m.role === "user" ? "#ffffff" : "#1f2937" }}  // prettier-ignore
           >
-            {m.text}
+            {m.role === "notice" ? `⚠️ ${m.text}` : m.text}
           </p>
         ))}
       </div>

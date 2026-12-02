@@ -80,6 +80,7 @@ export default function EligibilityPage() {
     onTarget: (e: React.ChangeEvent<HTMLSelectElement>) => update({ target: e.target.value }),
     targetTitle: data?.title || (loading ? "Reading the call…" : ""),
     targetMeta: error || data?.meta || "",
+    modelNotice: data?.model_notice || "",
     targetUrl: data?.call?.url || "",
     targetExample: data?.call?.source === "example",
     conditions: (data?.conditions || []).map((t) => ({ text: t })),

@@ -14,7 +14,7 @@ from app.domain.calls import ACTION_FULL, Call
 from app.domain.rules_table import EXAMPLE_CALLS, EXAMPLE_SCORES
 from app.domain.workspace import Workspace
 from app.errors import AppError, ExternalAPIError
-from app.llm import Usage, embed_texts, fallback_notice, structured_call, track_fallbacks
+from app.llm import Usage, embed_texts, structured_call, track_fallbacks
 from app.prompts import data_block, render
 from app.rag import DocIn, add_documents
 
@@ -259,7 +259,7 @@ async def run_search(
         try:
             with track_fallbacks() as fallbacks:
                 usage.add(await _why_it_fits(idea, cards[:WHY_N], model_key))
-            notice = notice or fallback_notice(fallbacks)
+            notice = notice or fallbacks.notice
         except AppError as exc:
             notice = notice or exc.user_message
     for card in cards:

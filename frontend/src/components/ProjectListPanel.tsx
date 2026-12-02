@@ -59,6 +59,7 @@ export default function ProjectListPanel({
 }) {
   const [items, setItems] = useState<Item[]>([]);
   const [brief, setBrief] = useState<Brief | null>(null);
+  const [briefNotice, setBriefNotice] = useState("");
   const [briefState, setBriefState] = useState<"idle" | "loading" | "error">("idle");
   const [form, setForm] = useState<{ kind: Kind; name: string; note: string }>({ kind: "regulation", name: "", note: "" });  // prettier-ignore
   const base = `/api/workspaces/${wsId}/project-list`;
@@ -70,11 +71,13 @@ export default function ProjectListPanel({
   useEffect(() => {
     loadItems();
     setBrief(null);
+    setBriefNotice("");
     if (!isCall) return;
     setBriefState("loading");
-    api<{ brief: Brief | null }>(`/api/workspaces/${wsId}/call-brief?model=${encodeURIComponent(model)}`)  // prettier-ignore
+    api<{ brief: Brief | null; model_notice?: string }>(`/api/workspaces/${wsId}/call-brief?model=${encodeURIComponent(model)}`)  // prettier-ignore
       .then((r) => {
         setBrief(r.brief);
+        setBriefNotice(r.model_notice || "");
         setBriefState("idle");
       })
       .catch(() => setBriefState("error"));
@@ -102,6 +105,7 @@ export default function ProjectListPanel({
         {!isCall && <p style={{ margin: 0, fontSize: "14px", color: "#4b5563" }}>Select a specific call to see what it asks for.</p>}  {/* prettier-ignore */}
         {isCall && briefState === "loading" && <p role="status" style={{ margin: 0, fontSize: "14px", color: "#4b5563" }}>📄 Reading the call… (first time only, about 20 seconds)</p>}  {/* prettier-ignore */}
         {isCall && briefState === "error" && <p role="alert" style={{ margin: 0, fontSize: "14px", color: "#b91c1c" }}>The call could not be read. Try again later.</p>}  {/* prettier-ignore */}
+        {briefNotice && <p role="status" style={{ margin: "0 0 8px", fontSize: "14px", color: "#b45309" }}>⚠️ {briefNotice}</p>}  {/* prettier-ignore */}
         {brief && (
           <>
             <Numbered title="Expected Outcomes" items={brief.expected_outcomes} prefix="EO" />

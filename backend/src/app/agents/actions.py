@@ -52,7 +52,7 @@ from app.domain.workspace import (
 )
 from app.errors import AppError, ExternalAPIError, LLMOutputError, UserInputError
 from app.graphs.react import build_agent_graph
-from app.llm import Usage, answered_by, fallback_notice, track_fallbacks
+from app.llm import FallbackLog, Usage, fallback_notice, track_fallbacks
 from app.prompts import render
 from app.tools import agent_tools as T
 
@@ -365,24 +365,23 @@ async def run_action(
 ) -> AsyncIterator[dict]:  # fmt: skip
     """Run (or resume) an Action pipeline, yielding events for the SSE stream.
 
-    When the fallback model answered for the chosen one, a 'notice' event says so as soon as
-    it happens, and the result event carries the same text as `model_notice`.
+    When the chosen model fails and the fallback model takes over, a 'notice' event says so
+    before the fallback's next event (in a chat: before its first token, so the UI can clear a
+    broken answer), and the result event repeats it as `model_notice`.
     """
     with track_fallbacks() as fallbacks:
-        shown = ""
-        async for event in _run_action(ws, action, model, params, start=start, resume=resume):
-            notice = fallback_notice(fallbacks)
-            if notice != shown:
-                shown = notice
-                yield {"type": "notice", "text": notice}
+        stream = _run_action(ws, action, model, params, fallbacks, start=start, resume=resume)
+        async for event in stream:
+            for text in fallbacks.take_notices():
+                yield {"type": "notice", "text": text}
             if event["type"] == "result":
-                event = {**event, "model_notice": notice}
+                event = {**event, "model_notice": fallbacks.notice}
             yield event
 
 
 async def _run_action(
-    ws: Workspace, action: str, model: str | None, params: dict, *, start: int,
-    resume: tuple[str, Any] | None,
+    ws: Workspace, action: str, model: str | None, params: dict, fallbacks: FallbackLog, *,
+    start: int, resume: tuple[str, Any] | None,
 ) -> AsyncIterator[dict]:  # fmt: skip
     if action not in PIPELINES:
         raise UserInputError(f"Unknown action '{action}'.", field="action")
@@ -402,7 +401,7 @@ async def _run_action(
             text = task_message(action, ws, None, params)  # length checks first (no LLM cost)
             check = await check_message(text, model)  # the message and the idea in focus
             if check.checked:
-                await repo.log_usage(ws.id, "guard", answered_by(model),
+                await repo.log_usage(ws.id, "guard", fallbacks.answered_by(model),
                                      check.usage.input_tokens, check.usage.output_tokens,
                                      check.usage.cost_usd)  # fmt: skip
             elif action in RESTRICTED_OK:
@@ -458,7 +457,7 @@ async def _run_action(
         await repo.log_usage(
             ws.id,
             stage.key,
-            answered_by(model),  # the fallback model when it answered
+            fallbacks.answered_by(model),  # the fallback when the chosen model failed
             stage_usage.input_tokens,
             stage_usage.output_tokens,
             stage_usage.cost_usd,
@@ -547,6 +546,9 @@ async def chat_history(ws: Workspace, agent: str) -> list[dict]:
             )  # noqa: E501
         elif m.type == "ai" and isinstance(m.content, str) and m.content.strip():
             out.append({"role": "agent", "text": m.content})
+            fallback = m.response_metadata.get("fallback")
+            if fallback:  # the fallback model wrote this answer
+                out.append({"role": "notice", "text": fallback_notice(*fallback)})
     return out
 
 

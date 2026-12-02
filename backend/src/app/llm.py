@@ -1,9 +1,11 @@
 """Chat models and embeddings through OpenRouter, structured output and cost tracking."""
 
+import asyncio
 import logging
 from collections.abc import Awaitable, Callable, Iterator
 from contextlib import contextmanager, suppress
 from contextvars import ContextVar
+from dataclasses import dataclass, field
 from typing import Any
 
 import openai
@@ -37,9 +39,14 @@ def resolve_model(model_key: str | None) -> str:
 
 # --- fallback model -------------------------------------------------------------------------
 # OpenRouter answers 404 when no provider serves the model, 400 "... is not a valid model ID"
-# for a wrong ID and 502/503 when providers fail. (429 is left out: it can be the account's
-# own rate limit, which the fallback would only double.)
+# for a wrong ID and 502/503 when providers fail; a provider can also fail inside a stream that
+# began with HTTP 200 (a plain `openai.APIError`). These switch to the fallback at once.
+# Passing errors (timeouts, 429 rate limits, 500) are retried on the same model first; 429 can
+# be the account's own limit, which the fallback would only double.
 FALLBACK_STATUSES = {404, 502, 503}
+RETRY_STATUSES = {408, 409, 429, 500, 504}
+RETRIES = 2
+RETRY_DELAY = 0.5  # seconds, doubled on each retry
 
 
 class ModelFallback(BaseModel):
@@ -47,15 +54,44 @@ class ModelFallback(BaseModel):
     answered_by: str  # model key
 
 
-# The fallbacks of one request: set by track_fallbacks(); graph nodes and tools run in tasks
-# that copy the context, so they append to the same list.
-_FALLBACKS: ContextVar[list[ModelFallback] | None] = ContextVar("model_fallbacks", default=None)
+@dataclass
+class FallbackLog:
+    """The model fallbacks of one request (see track_fallbacks)."""
+
+    fallbacks: list[ModelFallback] = field(default_factory=list)
+    unsent: list[str] = field(default_factory=list)  # notices not yet shown to the user
+
+    def take_notices(self) -> list[str]:
+        out, self.unsent = self.unsent, []
+        return out
+
+    @property
+    def notice(self) -> str:
+        """'Opus 5.5 is unavailable, so Gemini answers instead.' (empty without fallbacks)"""
+        pairs = dict.fromkeys((f.chosen, f.answered_by) for f in self.fallbacks)
+        return " ".join(fallback_notice(chosen, used) for chosen, used in pairs)
+
+    def answered_by(self, model_key: str | None) -> str:
+        """The model that now answers for `model_key` (for the cost log)."""
+        key = resolve_model(model_key)
+        return next((f.answered_by for f in self.fallbacks if f.chosen == key), key)
+
+
+# Set by track_fallbacks(); graph nodes and tools run in tasks that copy the context, so they
+# all write to the same log.
+_FALLBACKS: ContextVar[FallbackLog | None] = ContextVar("model_fallbacks", default=None)
 
 
 @contextmanager
-def track_fallbacks() -> Iterator[list[ModelFallback]]:
-    """Collect the model fallbacks of the calls made inside the block."""
-    found: list[ModelFallback] = []
+def track_fallbacks() -> Iterator[FallbackLog]:
+    """Collect the model fallbacks of the calls made inside the block. Within the block a model
+    that failed is not asked again: later calls go straight to its fallback. Nested blocks
+    share the outer block's log."""
+    outer = _FALLBACKS.get()
+    if outer is not None:
+        yield outer
+        return
+    found = FallbackLog()
     token = _FALLBACKS.set(found)
     try:
         yield found
@@ -64,18 +100,45 @@ def track_fallbacks() -> Iterator[list[ModelFallback]]:
             _FALLBACKS.reset(token)
 
 
+def fallback_notice(chosen: str, used: str) -> str:
+    return f"{MODELS[chosen].label} is unavailable, so {MODELS[used].label} answers instead."
+
+
 def is_model_failure(exc: BaseException) -> bool:
     """The model itself is unavailable (not found or its providers fail): try another one."""
-    if not isinstance(exc, openai.APIStatusError):
-        return False
-    if exc.status_code in FALLBACK_STATUSES:
+    if isinstance(exc, openai.APIStatusError):
+        if exc.status_code in FALLBACK_STATUSES:
+            return True
+        return exc.status_code == 400 and "not a valid model" in str(exc.message).lower()
+    return type(exc) is openai.APIError  # an error event inside the stream
+
+
+def is_passing(exc: BaseException) -> bool:
+    if isinstance(exc, openai.APIConnectionError):  # includes timeouts
         return True
-    return exc.status_code == 400 and "not a valid model" in str(exc.message).lower()
+    return isinstance(exc, openai.APIStatusError) and exc.status_code in RETRY_STATUSES
 
 
 def fallback_for(model_key: str) -> str | None:
+    """The configured fallback; the default model stands in when the fallback itself fails."""
     fallback = get_settings().fallback_model
-    return fallback if fallback in MODELS and fallback != model_key else None
+    if fallback not in MODELS:
+        return None
+    if fallback == model_key:
+        fallback = DEFAULT_MODEL
+    return fallback if fallback != model_key else None
+
+
+async def _with_retries[T](call: Callable[[str], Awaitable[T]], key: str) -> T:
+    for attempt in range(RETRIES + 1):
+        try:
+            return await call(key)
+        except openai.APIError as exc:
+            if attempt == RETRIES or not is_passing(exc):
+                raise
+            log.info("Model %s: %s, retrying", key, exc)
+            await asyncio.sleep(RETRY_DELAY * 2**attempt)
+    raise AssertionError("unreachable")
 
 
 async def with_fallback[T](
@@ -86,34 +149,20 @@ async def with_fallback[T](
     Returns the answer and the key of the model that gave it (for pricing and the notice).
     """
     key = resolve_model(model_key)
+    found = _FALLBACKS.get()
+    if found is not None and (used := found.answered_by(key)) != key:
+        return await _with_retries(call, used), used  # it failed earlier in this request
     try:
-        return await call(key), key
+        return await _with_retries(call, key), key
     except openai.APIError as exc:
         fallback = fallback_for(key)
         if fallback is None or not is_model_failure(exc):
             raise
         log.warning("Model %s failed (%s); falling back to %s", key, exc, fallback)
-    result = await call(fallback)
-    found = _FALLBACKS.get()
     if found is not None:
-        found.append(ModelFallback(chosen=key, answered_by=fallback))
-    return result, fallback
-
-
-def answered_by(model_key: str | None) -> str:
-    """The model that answered for `model_key` in the tracked calls so far (for the cost log)."""
-    key = resolve_model(model_key)
-    found = _FALLBACKS.get() or []
-    return next((f.answered_by for f in reversed(found) if f.chosen == key), key)
-
-
-def fallback_notice(fallbacks: list[ModelFallback]) -> str:
-    """'Opus 5.5 was unavailable, so Gemini answered instead.' (empty without fallbacks)"""
-    pairs = list(dict.fromkeys((f.chosen, f.answered_by) for f in fallbacks))
-    return " ".join(
-        f"{MODELS[chosen].label} was unavailable, so {MODELS[used].label} answered instead."
-        for chosen, used in pairs
-    )
+        found.fallbacks.append(ModelFallback(chosen=key, answered_by=fallback))
+        found.unsent.append(fallback_notice(key, fallback))
+    return await _with_retries(call, fallback), fallback
 
 
 def get_chat_model(model_key: str | None = None, *, temperature: float = 0.3) -> ChatOpenAI:
@@ -127,7 +176,7 @@ def get_chat_model(model_key: str | None = None, *, temperature: float = 0.3) ->
         api_key=settings.openrouter_api_key or "missing",
         base_url=settings.openrouter_base_url,
         timeout=90,
-        max_retries=2,
+        max_retries=0,  # retries and fallback: with_fallback
         stream_usage=True,
         **kwargs,
     )

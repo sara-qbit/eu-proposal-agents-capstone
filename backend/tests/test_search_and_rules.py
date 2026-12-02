@@ -220,4 +220,4 @@ async def test_search_names_the_fallback_model(clean_db, llm_on, monkeypatch):
     result = await run_search(ws, "llama", FakeClient([make_call("A", "Grid flexibility")]))
 
     assert result.cards[0].why == "Fits your grid idea."
-    assert result.notice == "Llama was unavailable, so Gemini answered instead."
+    assert result.notice == "Llama is unavailable, so Gemini answers instead."

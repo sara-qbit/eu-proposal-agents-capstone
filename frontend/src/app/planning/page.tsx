@@ -68,7 +68,8 @@ type PmPartners = {
   suggestions: { role: string; organisations: { name: string; country: string; type: string; evidence: string }[] }[];  // prettier-ignore
   notes: string[];
 };
-type Msg = { role: "user" | "agent"; text: string };
+// "notice": the fallback model wrote the answer above it
+type Msg = { role: "user" | "agent" | "notice"; text: string };
 
 const COLORS = ["#0b62e8", "#15803d", "#b45309", "#7e22ce", "#0e7490", "#be185d"];
 const KQ = [
@@ -234,7 +235,11 @@ export default function PlanningPage() {
     ` · ${trlLabel} · ${kqAnswered}/5 key questions answered`;
 
   const chatList = (list: Msg[]) =>
-    list.map((m) => ({ text: m.text, isUser: m.role === "user", isAgent: m.role !== "user" }));
+    list.map((m) => ({
+      text: m.role === "notice" ? `⚠️ ${m.text}` : m.text,
+      isUser: m.role === "user",
+      isAgent: m.role !== "user",
+    }));
 
   const sendChat = (who: "sea" | "pm", draftKey: "sea" | "pm" | "chat" | "impact") => {
     const text = drafts[draftKey].trim();
@@ -253,10 +258,11 @@ export default function PlanningPage() {
           setList((l) => [...l.slice(0, -1), { role: "agent", text: streamed }]);
         },
         onMessage: (t) => setList((l) => [...l.slice(0, -1), { role: "agent", text: t || streamed }]),
-        onResult: (_data, notice) =>
-          loadChats().then(() => {
-            if (notice) setList((l) => [...l, { role: "agent", text: `⚠️ ${notice}` }]);
-          }),
+        onNotice: (t) => {
+          streamed = ""; // the broken answer is dropped; the fallback model answers from the start
+          setList((l) => [...l.slice(0, -1), { role: "notice", text: t }, { role: "agent", text: "…" }]);
+        },
+        onResult: () => loadChats(),
         onError: (msg) => setList((l) => [...l.slice(0, -1), { role: "agent", text: msg }]),
       },
     );

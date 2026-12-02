@@ -9,6 +9,8 @@ import { doneStatus, resumeAction, runAction, type AgentEvent, type ConsentReque
 type Handlers = {
   onToken?: (text: string) => void;
   onMessage?: (text: string) => void;
+  // the chosen model failed and the fallback takes over (in a chat: clear the broken answer)
+  onNotice?: (text: string) => void;
   onResult?: (agentData: Record<string, unknown>, modelNotice: string) => void;
   onError?: (message: string) => void;
   onReview?: () => void;
@@ -23,8 +25,10 @@ export function useAgent(wsId: string | undefined, model: string) {
   const handle = useCallback(
     (action: string, h: Handlers) => (e: AgentEvent) => {
       if (e.type === "progress") setStatus(e.text);
-      else if (e.type === "notice") setStatus(`⚠️ ${e.text}`);
-      else if (e.type === "token") h.onToken?.(e.text);
+      else if (e.type === "notice") {
+        setStatus(`⚠️ ${e.text}`);
+        h.onNotice?.(e.text);
+      } else if (e.type === "token") h.onToken?.(e.text);
       else if (e.type === "message") h.onMessage?.(e.text);
       else if (e.type === "preview") {
         setStatus(e.text);

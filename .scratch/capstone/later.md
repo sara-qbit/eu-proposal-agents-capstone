@@ -67,7 +67,7 @@ responses. Lower `max_retries` to 0 for statuses the fallback covers. Emit the n
 `with_fallback` through the stream writer when inside a graph. Check the embedding model against
 OpenRouter's embeddings list.
 
-**Status:** later
+**Status:** fixed in ticket 03 (follow-up, 2026-12-02)
 
 ## L5: Model check runs once and blocks startup up to 20 s
 
@@ -80,4 +80,4 @@ in health reflects the last check of a list cached for a day, not live provider 
 **Possible fix:** run the check as a background task at startup and re-run it when the report is
 "unchecked" and older than a few minutes (e.g. on a health request).
 
-**Status:** later
+**Status:** fixed in ticket 03 (follow-up, 2026-12-02)

@@ -34,7 +34,14 @@ from app.agents.context import current_ctx
 from app.agents.schemas import SelfCheck
 from app.errors import LLMOutputError
 from app.graphs import runtime
-from app.llm import Usage, get_chat_model, structured_call, usage_from_message, with_fallback
+from app.llm import (
+    Usage,
+    get_chat_model,
+    resolve_model,
+    structured_call,
+    usage_from_message,
+    with_fallback,
+)
 from app.prompts import UNTRUSTED, data_block, render
 
 log = logging.getLogger(__name__)
@@ -121,6 +128,9 @@ def build_agent_graph(
             log.warning("%s: dropped %d tool calls with no tools on offer (used %d)",
                         name, len(response.tool_calls), used)  # fmt: skip
             response = _without_tool_calls(response)
+        if model != resolve_model(ctx.model):  # kept with the answer, so chat history shows it
+            meta = {**response.response_metadata, "fallback": [resolve_model(ctx.model), model]}
+            response = response.model_copy(update={"response_metadata": meta})
         return {
             "messages": [response],
             "usage": _usage_dict(usage_from_message(response, model)),

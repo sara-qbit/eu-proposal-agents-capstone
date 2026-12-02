@@ -1,4 +1,7 @@
-"""OpenRouter's public model list (IDs and prices), cached in PostgreSQL for a day."""
+"""OpenRouter's public model lists (chat and embeddings: IDs and prices), cached in PostgreSQL.
+
+The cache lives a little shorter than the model check's re-check interval, so each hourly
+check reads OpenRouter again."""
 
 from datetime import timedelta
 
@@ -8,7 +11,7 @@ from pydantic import BaseModel
 from app.clients.http_cache import cached_get
 from app.config import get_settings
 
-TTL = timedelta(days=1)
+TTL = timedelta(minutes=55)
 DOWN = "OpenRouter's model list is not available."
 
 
@@ -19,15 +22,21 @@ class OpenRouterModel(BaseModel):
 
 
 def _per_million(value: object) -> float | None:
+    """USD per token as USD per 1M tokens; None when missing or variable (OpenRouter: -1)."""
     try:
-        return float(value) * 1e6  # type: ignore[arg-type]
+        price = float(value)  # type: ignore[arg-type]
     except (TypeError, ValueError):
         return None
+    return price * 1e6 if price >= 0 else None
 
 
-async def fetch_models(http: httpx.AsyncClient | None = None) -> list[OpenRouterModel]:
-    """Every model OpenRouter offers. Raises ExternalAPIError when the list cannot be read."""
-    url = f"{get_settings().openrouter_base_url.rstrip('/')}/models"
+async def fetch_models(
+    http: httpx.AsyncClient | None = None, *, embeddings: bool = False
+) -> list[OpenRouterModel]:
+    """Every chat (or embedding) model OpenRouter offers. Raises ExternalAPIError when the list
+    cannot be read."""
+    path = "embeddings/models" if embeddings else "models"
+    url = f"{get_settings().openrouter_base_url.rstrip('/')}/{path}"
     own = http is None
     http = http or httpx.AsyncClient(timeout=20)
     try:
