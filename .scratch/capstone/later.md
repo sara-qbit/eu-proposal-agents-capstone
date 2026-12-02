@@ -106,3 +106,33 @@ behaviour before 05.
 **Possible fix:** lay the pending Workspace edits over the reloaded copy (the provider knows them).
 
 **Status:** later
+
+## L8: Playwright journeys can fail for reasons outside the code
+
+**Found in:** 05: Visible errors and retry
+
+**Problem:** two kinds of failure that are not bugs in the change under test. (1) Under parallel load, e2e/v14
+failed once: the call switch never reached the backend log while live LLM journeys ran at the same time; it
+passes alone and in later full runs. (2) The live journeys call the real model; v02 "impact and work plan"
+failed once because the model returned an Impact plan with no outcomes (`LLMOutputError`, shown correctly).
+Every ticket that runs Playwright (06, 11, 12, 14, …) can hit these.
+
+**Possible fix:** run the live journeys in their own project with one worker (or tag them and run them
+separately), and give the deterministic journeys recorded backend answers. Retry a live journey once
+before calling it failed.
+
+**Status:** later
+
+## L9: In private browser mode a reload loses unsaved edits without a warning
+
+**Found in:** 05: Visible errors and retry
+
+**Problem:** unsaved edits are kept in memory and copied to localStorage so they survive a reload. When the
+browser refuses storage (private mode, blocked site data), `writeStorage` in `frontend/src/lib/workspace.tsx`
+returns false and the copy is skipped. A reload during an outage then loses the edits, and the user was told
+they are "kept in this browser".
+
+**Possible fix:** when the copy fails, say so in the toast ("Unsaved edits are lost if you reload this
+page"), and warn before unload while edits are pending.
+
+**Status:** later

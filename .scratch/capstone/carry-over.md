@@ -19,6 +19,9 @@ the ticket made them better, worse or no different. Also add any new open proble
 | C5 | Results saved for another call are repaired only when that call is reopened | 11 | | open |
 | C6 | `context.py` reads the work plan as raw dicts | 11 | 13 | open |
 | C7 | "Load, report with Retry, clear on success" repeated in 8 places | 06 | | open |
+| C8 | A refused edit's toast does not name the refused field | 11 | 12 | open |
+| C9 | The no-silent-catch lint rule misses a comment-only `catch` block | 06 | | open |
+| C10 | Refs are updated during render (`useAgent`, Search page) | 06 | | open |
 | L1 | Agent context may stay set when a client disconnects mid-run | after the capstone | 22 | later |
 | L2 | Restricted runs and the tools node rely on implicit assumptions | after the capstone | 13, 17, 22 | later |
 | L3 | Safeguard policy is spread over name sets and a path table | after the capstone | 13, 15, 17 | later |
@@ -26,6 +29,8 @@ the ticket made them better, worse or no different. Also add any new open proble
 | L5 | Model check runs once and blocks startup up to 20 s | 03 | | solved (03 follow-up) |
 | L6 | Search and Eligibility show an error twice (inline and toast) | after the capstone | 06, 21 | later |
 | L7 | Reloading the whole Workspace after a work plan hides unsaved edits | after the capstone | 06, 11 | later |
+| L8 | Playwright journeys can fail for reasons outside the code (parallel load, live model) | after the capstone | 06, 11, 12, 14, 22 | later |
+| L9 | In private browser mode a reload loses unsaved edits without a warning | after the capstone | 06 | later |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -121,5 +126,46 @@ Error keys are loose strings (two components once shared `"models"`).
 
 **Solve in 06:** one hook (e.g. `useReportedLoad(key, title, load, deps)`) and one list of error keys, as
 part of "Autosave and error handling from 05 are shared through hooks".
+
+**Status:** open
+
+## C8: A refused edit's toast does not name the refused field
+
+**Found in:** 05: Visible errors and retry (spec review)
+
+**Problem:** a refused save (422 `user_input_error`) shows the server's message, but not the `field` the
+backend names (`ApiError.field`). Today's messages usually name the field themselves ("'x' cannot be edited
+here."), but nothing guarantees it. The typed section 3 tables of 11 and 12 add many more fields a user can
+get wrong, each a row and column in a table.
+
+**Solve in 11 (and 12 for its tables):** show which table, row and column was refused (in the toast, or by
+marking the cell), and test it with a refused table edit in Playwright.
+
+**Status:** open
+
+## C9: The no-silent-catch lint rule misses a comment-only `catch` block
+
+**Found in:** 05: Visible errors and retry (spec review)
+
+**Problem:** the rule added in 05 (`frontend/eslint.config.mjs`) uses `no-empty`, which counts a block that
+holds only a comment as not empty. `catch { /* ignore */ }` would pass lint and swallow the error. None
+exists today.
+
+**Solve in 06:** extend the rule (for example a `no-restricted-syntax` selector for `CatchClause` whose body
+has no statements) while moving the error handling into shared hooks. Keep the intended fallbacks in
+`readStorage`/`writeStorage`, which return a value.
+
+**Status:** open
+
+## C10: Refs are updated during render (`useAgent`, Search page)
+
+**Found in:** 05: Visible errors and retry (standards review)
+
+**Problem:** `latest.current = { run, resume, busy }` in `frontend/src/lib/useAgent.tsx` and
+`runRef.current = run` in `frontend/src/app/search/page.tsx` are assigned during render so that Retry calls
+the latest function. It works, but React advises against writing refs during render.
+
+**Solve in 06:** when the Action hook is extracted, update these refs in an effect (or use an event-callback
+helper), for the Search page too. Behaviour stays the same; the v23 Retry journeys prove it.
 
 **Status:** open

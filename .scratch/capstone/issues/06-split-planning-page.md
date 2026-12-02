@@ -16,3 +16,5 @@
 
 - [ ] C4: existing Playwright journeys green, including e2e/v14
 - [ ] C7: one hook for "load, report the error with Retry, clear it on success" (repeated in 8 places by 05)
+- [ ] C9: the no-silent-catch lint rule also catches a comment-only `catch` block
+- [ ] C10: refs for Retry updated in an effect, not during render (`useAgent`, Search page)

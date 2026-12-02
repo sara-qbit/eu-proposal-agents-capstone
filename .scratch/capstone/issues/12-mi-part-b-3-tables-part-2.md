@@ -15,3 +15,4 @@
 ## Carried over (see `.scratch/capstone/carry-over.md`)
 
 - [ ] C2: migrated effort and risks always save again; update agent_data.py and the schema sync test
+- [ ] C8: a refused table edit names its table, row and column (as in 11)
