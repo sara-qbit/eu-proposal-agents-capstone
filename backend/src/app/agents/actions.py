@@ -22,10 +22,10 @@ from app.agents.call_rules import resolve_target
 from app.agents.context import (
     KEY_QUESTIONS,
     AgentContext,
+    agent_context,
     arxiv_gate,
     build_context,
     query_text,
-    set_ctx,
 )
 from app.agents.drafting import build_draft_graph, impact_method
 from app.agents.guard import check_message, check_rate_limit
@@ -320,23 +320,27 @@ def thread_for(ws: Workspace, stage: str) -> str:
     return f"{ws.id}:{stage}:{uuid.uuid4().hex[:8]}"
 
 
-async def _stream_stage(stage: Stage, payload: Any, config: dict) -> AsyncIterator[dict]:
-    async for mode, data in stage.graph.astream(
-        payload, config, stream_mode=["custom", "messages", "updates"]
-    ):
-        if mode == "custom":
-            yield data
-        elif mode == "messages" and stage.chat:
-            chunk, meta = data
-            if (
-                meta.get("langgraph_node") == "agent"
-                and isinstance(chunk.content, str)
-                and chunk.content
-                and not getattr(chunk, "tool_call_chunks", None)
-            ):
-                yield {"type": "token", "text": chunk.content}
-        elif mode == "updates" and "__interrupt__" in data:
-            yield {"type": "interrupt", "value": data["__interrupt__"][0].value}
+async def _stream_stage(
+    stage: Stage, payload: Any, config: dict, ctx: AgentContext
+) -> AsyncIterator[dict]:
+    """Run one stage with `ctx` as its context; it is removed on finish, error or pause."""
+    with agent_context(ctx):
+        async for mode, data in stage.graph.astream(
+            payload, config, stream_mode=["custom", "messages", "updates"]
+        ):
+            if mode == "custom":
+                yield data
+            elif mode == "messages" and stage.chat:
+                chunk, meta = data
+                if (
+                    meta.get("langgraph_node") == "agent"
+                    and isinstance(chunk.content, str)
+                    and chunk.content
+                    and not getattr(chunk, "tool_call_chunks", None)
+                ):
+                    yield {"type": "token", "text": chunk.content}
+            elif mode == "updates" and "__interrupt__" in data:
+                yield {"type": "interrupt", "value": data["__interrupt__"][0].value}
 
 
 async def run_action(
@@ -376,11 +380,10 @@ async def run_action(
             thread_id = thread_for(ws, stage.key)
             text = task_message(stage.key, ws, ctx, params)
             payload = {"messages": [HumanMessage(text)], "tool_calls": 0, "result": None}
-        set_ctx(thread_id, ctx)
         config = {"configurable": {"thread_id": thread_id}, "recursion_limit": 60}
         yield {"type": "progress", "text": AGENT_LABEL[stage.agent]}
         paused = False
-        async for event in _stream_stage(stage, payload, config):
+        async for event in _stream_stage(stage, payload, config, ctx):
             if event["type"] == "interrupt":
                 paused = True
                 ws.agent_data.setdefault("pending", {})[thread_id] = {

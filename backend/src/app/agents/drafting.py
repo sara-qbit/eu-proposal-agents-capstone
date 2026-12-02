@@ -18,7 +18,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 from pydantic import BaseModel, Field
 
-from app.agents.context import ctx_for
+from app.agents.context import current_ctx
 from app.agents.planner import euro, plan
 from app.config import BACKEND_DIR
 from app.graphs import runtime
@@ -205,10 +205,10 @@ def recommendation(ev: dict) -> str:
     return "proceed" if ok else "revise"
 
 
-async def _workspace_and_call(config: RunnableConfig):
+async def _workspace_and_call():
     from app.db import repositories as repo  # local import: avoids a cycle at import time
 
-    ctx = ctx_for(config)
+    ctx = current_ctx()
     ws = await repo.get_workspace(ctx.workspace_id)
     return ctx, ws, ctx.target.call
 
@@ -257,7 +257,7 @@ async def _evidence(ctx, query: str) -> str:
 
 
 async def _write(owner: str, keys: list[str], kind: str, state: DraftState, config) -> dict:
-    ctx, ws, call = await _workspace_and_call(config)
+    ctx, ws, call = await _workspace_and_call()
     spec = {k: (h, w) for k, h, o, w in parts_spec(kind)}
     persona = render("scientific_excellence" if owner == "sea" else "project_manager")
     written = "\n".join(
@@ -295,7 +295,7 @@ async def _write(owner: str, keys: list[str], kind: str, state: DraftState, conf
 
 def build_draft_graph():
     async def write_auto(state: DraftState, config: RunnableConfig) -> dict:
-        ctx, ws, call = await _workspace_and_call(config)
+        ctx, ws, call = await _workspace_and_call()
         return {"parts": auto_parts(state["kind"], ws, call, ctx.target), "revisions": 0}
 
     async def write_sea(state: DraftState, config: RunnableConfig) -> dict:
@@ -315,7 +315,7 @@ def build_draft_graph():
         return await _write("pm", keys, state["kind"], state, config)
 
     async def evaluate(state: DraftState, config: RunnableConfig) -> dict:
-        ctx, ws, call = await _workspace_and_call(config)
+        ctx, ws, call = await _workspace_and_call()
         spec = parts_spec(state["kind"])
         draft = "\n\n".join(
             f"[{k}] {h}\n" + "\n".join(state["parts"].get(k, [])) for k, h, _, _ in spec

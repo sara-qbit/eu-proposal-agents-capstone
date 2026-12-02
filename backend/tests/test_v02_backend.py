@@ -6,7 +6,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 
 from app.agents import actions
 from app.agents.call_rules import Target
-from app.agents.context import AgentContext, arxiv_gate, set_ctx
+from app.agents.context import AgentContext, agent_context, arxiv_gate
 from app.agents.planner import plan, work_plan_tips
 from app.agents.schemas import KeyAnswer, KeyAnswers
 from app.clients.arxiv import parse_feed
@@ -169,21 +169,18 @@ async def test_rag_dedup_and_keyword_search_without_llm(clean_db):
 # --- tools and the agent loop -------------------------------------------------------------
 
 
-def make_ctx(thread: str) -> AgentContext:
+def make_ctx() -> AgentContext:
     target = Target(id="gen-RIA", title="General", meta="RIA", rules=GENERAL["gen-RIA"]["rules"])
-    ctx = AgentContext(
+    return AgentContext(
         workspace_id="w1", target=target, context_text="Call: test", query_text="grid"
     )
-    set_ctx(thread, ctx)
-    return ctx
 
 
 async def test_check_eligibility_tool():
-    make_ctx("t-elig")
-    out = await agent_tools.check_eligibility.ainvoke(
-        {"partners": [{"country": "DE", "status": "MS", "type": "SME"}]},
-        config={"configurable": {"thread_id": "t-elig"}},
-    )
+    with agent_context(make_ctx()):
+        out = await agent_tools.check_eligibility.ainvoke(
+            {"partners": [{"country": "DE", "status": "MS", "type": "SME"}]}
+        )
     assert out.startswith("Eligible: False")
 
 
@@ -236,11 +233,11 @@ async def test_agent_graph_calls_tool_then_returns_structured_result(db, monkeyp
     model = ScriptedModel()
     monkeypatch.setattr("app.graphs.react.get_chat_model", lambda *a, **k: model)
     graph = build_agent_graph("test", "You test.", [agent_tools.check_eligibility], KeyAnswers)
-    make_ctx("t-graph")
-    out = await graph.ainvoke(
-        {"messages": [HumanMessage("go")], "tool_calls": 0, "result": None},
-        {"configurable": {"thread_id": "t-graph"}},
-    )
+    with agent_context(make_ctx()):
+        out = await graph.ainvoke(
+            {"messages": [HumanMessage("go")], "tool_calls": 0, "result": None},
+            {"configurable": {"thread_id": "t-graph"}},
+        )
     assert out["result"] == {"answers": [{"key": "why", "answer": "Because."}]}
     assert out["tool_calls"] == 1 and out["usage"]["input_tokens"] == 10
 
@@ -251,6 +248,6 @@ def test_apply_results_and_task_messages():
     assert ws.agent_data["kq_answers"] == {"now": "A"}
     actions.apply_result(ws, "ideas", {"ideas": [{"title": str(i)} for i in range(5)]}, {})
     assert len(ws.agent_data["ideas"]) == 3
-    ctx = make_ctx("t-msg")
+    ctx = make_ctx()
     text = actions.task_message("key_questions", ws, ctx, {"keys": ["now"]})
     assert "now: Why now?" in text and "why:" not in text

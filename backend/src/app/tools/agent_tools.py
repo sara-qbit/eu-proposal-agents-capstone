@@ -1,6 +1,6 @@
 """Function tools for the Scientific Excellence and Project Manager agents.
 
-Each tool reads the run's AgentContext from `ctx_for(config)`, reports progress
+Each tool reads the run's AgentContext from `current_ctx()`, reports progress
 through the LangGraph stream writer, and indexes what it fetches into the RAG store.
 Fetched text is untrusted data: results are wrapped and labelled as data.
 """
@@ -10,14 +10,13 @@ import logging
 import uuid
 from typing import Literal
 
-from langchain_core.runnables import RunnableConfig
 from langchain_core.tools import tool
 from langgraph.config import get_stream_writer
 from langgraph.types import interrupt
 
 from app.agents import project_list as plist
 from app.agents.call_brief import brief_text, cached_brief
-from app.agents.context import AgentContext, ctx_for
+from app.agents.context import AgentContext, current_ctx
 from app.agents.eligibility import evaluate
 from app.clients.arxiv import ArxivClient
 from app.clients.openalex import OpenAlexClient
@@ -32,10 +31,6 @@ log = logging.getLogger(__name__)
 MAX_FULLTEXTS = 10
 
 
-def _ctx(config: RunnableConfig) -> AgentContext:
-    return ctx_for(config)
-
-
 def _progress(text: str) -> None:
     with contextlib.suppress(Exception):  # outside a graph run (tests) there is no writer
         get_stream_writer()({"type": "progress", "text": text})
@@ -46,7 +41,7 @@ def _data(label: str, body: str) -> str:
 
 
 @tool
-async def search_papers(query: str, config: RunnableConfig, eu_funded: bool = False) -> str:
+async def search_papers(query: str, eu_funded: bool = False) -> str:
     """Find recent, highly cited scientific papers (OpenAlex) on a topic.
     Use for the state of the art, ideas and citations. Set eu_funded to only get EU-funded work."""
     _progress(f"⚛️ Searching OpenAlex papers: {query[:60]}")
@@ -72,7 +67,7 @@ async def search_papers(query: str, config: RunnableConfig, eu_funded: bool = Fa
 
 
 @tool
-async def find_cordis_projects(query: str, config: RunnableConfig) -> str:
+async def find_cordis_projects(query: str) -> str:
     """Find EU-funded CORDIS Projects (via OpenAlex awards) similar to a topic: what the EU
     already funded, by whom (coordinator) and how big. Use for the state of the art and partners."""
     _progress(f"🗂️ Searching CORDIS Projects: {query[:60]}")
@@ -99,9 +94,9 @@ async def find_cordis_projects(query: str, config: RunnableConfig) -> str:
 
 
 @tool
-async def search_arxiv(query: str, config: RunnableConfig) -> str:
+async def search_arxiv(query: str) -> str:
     """Find the latest preprints on arXiv (technical and engineering topics only)."""
-    if not _ctx(config).use_arxiv:
+    if not current_ctx().use_arxiv:
         return "arXiv is only used for technical and engineering calls; use search_papers instead."
     _progress(f"📄 Searching arXiv: {query[:60]}")
     try:
@@ -120,12 +115,10 @@ async def search_arxiv(query: str, config: RunnableConfig) -> str:
 
 
 @tool
-async def fetch_arxiv_fulltext(
-    arxiv_ids: list[str], titles: list[str], config: RunnableConfig
-) -> str:  # noqa: E501
+async def fetch_arxiv_fulltext(arxiv_ids: list[str], titles: list[str]) -> str:  # noqa: E501
     """Read the full text of arXiv preprints (by id, e.g. 2611.18298) when abstracts are not
     enough. Asks the user for consent first (time and token cost). Max 10 papers per Action."""
-    ctx = _ctx(config)
+    ctx = current_ctx()
     if not ctx.use_arxiv:
         return "arXiv is only used for technical and engineering calls; use search_papers instead."
     client = ArxivClient()
@@ -169,14 +162,12 @@ async def fetch_arxiv_fulltext(
 
 
 @tool
-async def search_knowledge(
-    query: str, config: RunnableConfig, sources: list[str] | None = None
-) -> str:  # noqa: E501
+async def search_knowledge(query: str, sources: list[str] | None = None) -> str:  # noqa: E501
     """Search the knowledge base (RAG over PostgreSQL): cached calls, papers, CORDIS Projects,
     arXiv texts, the consortium's Funded Projects and publications, and its Project list.
     Optional `sources` filter: call, paper, cordis, arxiv, funded_project, publication,
     project_list."""
-    ctx = _ctx(config)
+    ctx = current_ctx()
     _progress(f"🧠 Searching the knowledge base: {query[:60]}")
     call_id = ctx.target.call.id if ctx.target.call else ""
     hits, _ = await rag_search(query, ctx.workspace_id, sources=sources, call_id=call_id)
@@ -185,11 +176,11 @@ async def search_knowledge(
 
 
 @tool
-async def remember(fact: str, config: RunnableConfig, for_all_calls: bool = False) -> str:
+async def remember(fact: str, for_all_calls: bool = False) -> str:
     """Save a decision or preference the user stated (e.g. 'focus on Nordic hospitals',
     'write formally') to long-term memory. It applies to the selected call only, unless
     `for_all_calls` is true (facts about the consortium or the user's general preferences)."""
-    ctx = _ctx(config)
+    ctx = current_ctx()
     call = "" if for_all_calls else ctx.target.id
     await runtime.store().aput(
         ("workspace", ctx.workspace_id, "memories"),
@@ -201,7 +192,7 @@ async def remember(fact: str, config: RunnableConfig, for_all_calls: bool = Fals
 
 
 @tool
-async def find_organisations(role: str, config: RunnableConfig) -> str:
+async def find_organisations(role: str) -> str:
     """Find real organisations for an expertise, ranked by evidence (CORDIS Projects and papers on
     the topic) in EU Member States and associated countries. Suggestions only. Give 2-4 topic
     keywords as `role`, e.g. "grid flexibility forecasting" (long phrases find nothing)."""
@@ -219,12 +210,12 @@ async def find_organisations(role: str, config: RunnableConfig) -> str:
 
 
 @tool
-async def check_eligibility(partners: list[dict], config: RunnableConfig) -> str:
+async def check_eligibility(partners: list[dict]) -> str:
     """Check a proposed consortium against the selected call's rules with the rule-based
     Eligibility-Checker. The call's eligibility rules are already loaded: use this tool directly
     for any "is this consortium eligible?" question. Each partner: {country,
     status: MS|AC|OTHER, type: HE|RES|PUB|SME|COMP|NGO, gep: bool}."""
-    ctx = _ctx(config)
+    ctx = current_ctx()
     plist = []
     for i, p in enumerate(partners):
         try:
@@ -238,13 +229,13 @@ async def check_eligibility(partners: list[dict], config: RunnableConfig) -> str
 
 @tool
 async def read_call_section(
-    section: Literal["expected_outcome", "scope", "conditions", "brief"], config: RunnableConfig
+    section: Literal["expected_outcome", "scope", "conditions", "brief"],
 ) -> str:
     """Read the selected call's exact wording: `expected_outcome`, `scope`, `conditions`, or the
     full `brief`. The brief is already in your context, so use this tool only when you need the
     call's exact words (e.g. to quote it). It is not a search: for papers, EU projects,
     organisations or eligibility, use those tools directly."""
-    ctx = _ctx(config)
+    ctx = current_ctx()
     call = ctx.target.call
     if call is None:
         return "No specific call is selected (general programme rules only)."
@@ -262,12 +253,11 @@ async def add_to_project_list(
     name: str,
     kind: Literal["funded", "cordis", "project", "regulation"],
     note: str,
-    config: RunnableConfig,
 ) -> str:
     """Add an entry to the consortium's 📚 Project list for the selected call: a funded project,
     a CORDIS project, another project or initiative, or a regulation or act (e.g. the AI Act).
     `note` says how the consortium should take it into account. Use it when the user asks."""
-    ctx = _ctx(config)
+    ctx = current_ctx()
     item = await plist.add_item(
         ctx.workspace_id, ctx.target.id,
         plist.ProjectItem(kind=kind, name=name[:200], note=note[:600], added_by="agent"),

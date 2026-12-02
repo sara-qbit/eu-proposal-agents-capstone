@@ -1,5 +1,9 @@
 """The 'always fed' context block for SEA and PM (spec § 5.2), built from the Workspace."""
 
+from collections.abc import Iterator
+from contextlib import contextmanager, suppress
+from contextvars import ContextVar
+
 from pydantic import BaseModel
 
 from app.agents.call_rules import Target
@@ -36,16 +40,26 @@ class AgentContext(BaseModel):
     partner_countries: list[str] = []
 
 
-# The run context lives here, keyed by thread id (it is not JSON for the checkpointer).
-_CONTEXTS: dict[str, AgentContext] = {}
+# The run's context belongs to one request: graph nodes and tools run in tasks that copy
+# this variable, so concurrent runs never see each other's (and it is not JSON for the
+# checkpointer, so it cannot live in graph state).
+_RUN_CTX: ContextVar[AgentContext] = ContextVar("agent_context")
 
 
-def set_ctx(thread_id: str, ctx: AgentContext) -> None:
-    _CONTEXTS[thread_id] = ctx
+@contextmanager
+def agent_context(ctx: AgentContext) -> Iterator[None]:
+    """Make `ctx` the current run's context; it is removed again when the block ends."""
+    token = _RUN_CTX.set(ctx)
+    try:
+        yield
+    finally:
+        with suppress(ValueError):  # closed from another context (e.g. a GC'd generator)
+            _RUN_CTX.reset(token)
 
 
-def ctx_for(config) -> AgentContext:
-    return _CONTEXTS[config["configurable"]["thread_id"]]
+def current_ctx() -> AgentContext:
+    """The context of the run in progress; LookupError outside a run."""
+    return _RUN_CTX.get()
 
 
 def arxiv_gate(call: Call | None, topic_field: str = "") -> bool:

@@ -9,7 +9,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 from app.agents import actions, call_brief, preview
 from app.agents import project_list as plist
 from app.agents.call_rules import Target
-from app.agents.context import AgentContext, set_ctx
+from app.agents.context import AgentContext, agent_context
 from app.agents.schemas import CallBrief, Idea, Ideas, Regulation, SelfCheck
 from app.api.main import app
 from app.domain.calls import Call
@@ -39,14 +39,12 @@ CALL = Call(
 )
 
 
-def make_ctx(thread: str, call: Call | None = CALL) -> AgentContext:
+def make_ctx(call: Call | None = CALL) -> AgentContext:
     target = Target(id=call.id if call else "gen-RIA", title=call.title if call else "General",
                     meta="RIA", rules=GENERAL["gen-RIA"]["rules"], call=call)  # fmt: skip
-    ctx = AgentContext(
+    return AgentContext(
         workspace_id="w15", target=target, context_text="Call: test", query_text="ai"
     )
-    set_ctx(thread, ctx)
-    return ctx
 
 
 # --- call brief -----------------------------------------------------------------------------
@@ -89,14 +87,11 @@ async def test_brief_is_cached_and_never_misses_a_named_regulation(clean_db, llm
 
 
 async def test_read_call_section_tool(clean_db):
-    make_ctx("t-read")
-    cfg = {"configurable": {"thread_id": "t-read"}}
-    out = await agent_tools.read_call_section.ainvoke({"section": "scope"}, config=cfg)
+    with agent_context(make_ctx()):
+        out = await agent_tools.read_call_section.ainvoke({"section": "scope"})
     assert "three hospitals" in out and out.startswith("<data")
-    make_ctx("t-read-none", call=None)
-    out = await agent_tools.read_call_section.ainvoke(
-        {"section": "scope"}, config={"configurable": {"thread_id": "t-read-none"}}
-    )
+    with agent_context(make_ctx(call=None)):
+        out = await agent_tools.read_call_section.ainvoke({"section": "scope"})
     assert "No specific call" in out
 
 
@@ -104,11 +99,10 @@ async def test_project_list_tool_and_reindex(clean_db):
     from app.db.database import get_pool, resolve_database_url
 
     await runtime.init_runtime(resolve_database_url())
-    make_ctx("t-plist")
-    out = await agent_tools.add_to_project_list.ainvoke(
-        {"name": "AI Act", "kind": "regulation", "note": "high-risk medical AI"},
-        config={"configurable": {"thread_id": "t-plist"}},
-    )
+    with agent_context(make_ctx()):
+        out = await agent_tools.add_to_project_list.ainvoke(
+            {"name": "AI Act", "kind": "regulation", "note": "high-risk medical AI"}
+        )
     assert "AI Act" in out
     items = await plist.list_items("w15", CALL.id)
     assert [(i.name, i.kind, i.added_by) for i in items] == [("AI Act", "regulation", "agent")]
@@ -172,11 +166,11 @@ async def test_self_check_sends_the_agent_back_once(db, monkeypatch):
 
     monkeypatch.setattr("app.graphs.react.structured_call", fake_check)
     graph = build_agent_graph("t", "You test.", [], Ideas, check=True)
-    make_ctx("t-check")
-    out = await graph.ainvoke(
-        {"messages": [HumanMessage("go")], "tool_calls": 0, "result": None},
-        {"configurable": {"thread_id": "t-check"}},
-    )
+    with agent_context(make_ctx()):
+        out = await graph.ainvoke(
+            {"messages": [HumanMessage("go")], "tool_calls": 0, "result": None},
+            {"configurable": {"thread_id": "t-check"}},
+        )
     assert out["result"]["ideas"][0]["title"] == "round 2"  # rewritten after the self-check
     assert out["checks"] == 2 and verdicts == []  # one check, then the retry is accepted
     assert any("Idea ignores EO2" in s for s in model.seen)
@@ -187,7 +181,7 @@ async def test_self_check_sends_the_agent_back_once(db, monkeypatch):
 
 def test_assess_idea_task_and_result():
     ws = Workspace(id="w1", target=CALL.id)
-    ctx = make_ctx("t-assess")
+    ctx = make_ctx()
     text = actions.task_message("assess_idea", ws, ctx, {"message": "AI triage for sepsis"})
     assert "AI triage for sepsis" in text and "EO1" in text
     result = preview.assess_idea(ws, ctx.target, "AI triage for sepsis. More text.")

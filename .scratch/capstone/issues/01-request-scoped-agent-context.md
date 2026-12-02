@@ -6,9 +6,9 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Two concurrent Actions on different Workspaces never see each other's context (test through the API)
-- [ ] After a run (success, error or interrupt) no context for it remains
-- [ ] Paused runs (drafting review, arXiv consent) still resume correctly
-- [ ] All existing tests stay green
+- [x] Two concurrent Actions on different Workspaces never see each other's context (test through the API)
+- [x] After a run (success, error or interrupt) no context for it remains
+- [x] Paused runs (drafting review, arXiv consent) still resume correctly
+- [x] All existing tests stay green

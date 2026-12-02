@@ -24,7 +24,7 @@ from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode
 from pydantic import BaseModel
 
-from app.agents.context import ctx_for
+from app.agents.context import current_ctx
 from app.agents.schemas import SelfCheck
 from app.errors import LLMOutputError
 from app.graphs import runtime
@@ -64,20 +64,20 @@ def build_agent_graph(
     chat: bool = False,
     check: bool = False,
 ):
-    """Compile a tool-calling agent. The run's AgentContext comes in config['configurable']."""
+    """Compile a tool-calling agent. The run's AgentContext comes from current_ctx()."""
 
-    def system_for(config: RunnableConfig, state: AgentState) -> SystemMessage:
-        ctx = ctx_for(config)
+    def system_for(state: AgentState) -> SystemMessage:
+        ctx = current_ctx()
         text = f"{system_prompt}\n\n{UNTRUSTED}\n\n## What you are always fed\n{ctx.context_text}"
         if state.get("summary"):
             text += f"\n\n## Earlier conversation (summary)\n{state['summary']}"
         return SystemMessage(text)
 
     async def agent(state: AgentState, config: RunnableConfig) -> dict:
-        ctx = ctx_for(config)
+        ctx = current_ctx()
         llm = get_chat_model(ctx.model)
         used = state.get("tool_calls", 0)
-        messages = [system_for(config, state), *state["messages"]]
+        messages = [system_for(state), *state["messages"]]
         if used >= MAX_TOOL_CALLS or not tools:
             if used >= MAX_TOOL_CALLS:
                 messages.append(
@@ -100,12 +100,12 @@ def build_agent_graph(
         return "finalize" if schema else END
 
     async def finalize(state: AgentState, config: RunnableConfig) -> dict:
-        ctx = ctx_for(config)
+        ctx = current_ctx()
         llm = get_chat_model(ctx.model).with_structured_output(
             schema, method="json_schema", include_raw=True
         )
         messages = [
-            system_for(config, state),
+            system_for(state),
             *state["messages"],
             HumanMessage("Now give your final answer in the required structure."),
         ]
@@ -128,7 +128,7 @@ def build_agent_graph(
         while cut < len(messages) and messages[cut].type == "tool":
             cut += 1
         old = messages[:cut]
-        ctx = ctx_for(config)
+        ctx = current_ctx()
         transcript = "\n".join(
             f"{m.type}: {m.content if isinstance(m.content, str) else ''}"[:600] for m in old
         )
@@ -146,7 +146,7 @@ def build_agent_graph(
 
     async def self_check(state: AgentState, config: RunnableConfig) -> dict:
         """Reflection: does the structured answer follow the selected call? One retry at most."""
-        ctx = ctx_for(config)
+        ctx = current_ctx()
         if ctx.target.call is None or state.get("checks", 0) >= 1:
             return {"checks": state.get("checks", 0) + 1}
         with contextlib.suppress(Exception):
