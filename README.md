@@ -156,7 +156,7 @@ flowchart LR
 | **Security** | Input length caps, LLM guard (off-topic and prompt injection) that fails closed, tool allowlist and 8-call tool budget enforced in code, rate limit 30 Actions/hour, keys only in the backend | `agents/guard.py`, `graphs/react.py`, `domain/limits.py` |
 | | Typed errors: `ExternalAPIError`, `LLMOutputError`, `UserInputError`, each with its own message | `errors.py` |
 | **Reliability** | Model IDs and prices (chat models, fallback, embedding model) checked in the background from startup against OpenRouter's model lists, hourly and every 5 minutes while OpenRouter is unreachable | `model_checks.py` |
-| | Fallback chain gpt-6-luna → Gemini 3.5 Flash Lite → Mistral Nemo → Solar Mini 4.5 (the last two are the cheapest OpenRouter models with tool calls and structured output, fallback only): when a model is not found or its providers fail (also inside a stream), the next one answers from the start; passing errors (timeouts, 429, 500) are retried first; a failed model is not asked again in the same request; the UI and the chat history say which model answered, and costs are logged under it | `llm.py` |
+| | Fallback chain, cheapest first: gpt-6-luna → Solar Mini 4.5 → Mistral Nemo → Gemini 3.5 Flash Lite (Solar Mini and Mistral Nemo are the cheapest OpenRouter models with tool calls and structured output, fallback only): when a model is not found or its providers fail (also inside a stream), the next one answers from the start; passing errors (timeouts, 429, 500) are retried first; a failed model is not asked again in the same request; the UI and the chat history say which model answered, and costs are logged under it | `llm.py` |
 | | `GET /api/health`: database, LLM provider and model-check status (503 only when the database is down) | `api/main.py` |
 | **Evaluation** | **Agentic RAG evaluation (Ragas)**: faithfulness 0.95, answer relevancy 0.75, context precision 0.99, context recall 1.00 | `backend/eval/run.py`, [report](docs/evaluation-report.md) |
 | | **Tool-calling evaluation**: 11 scenarios, right tool 100%, right arguments 100% | `backend/eval/run.py` |
@@ -414,7 +414,7 @@ The first start creates a local PostgreSQL with pgvector in `backend/.pgdata` (o
 |---|---|---|
 | `OPENROUTER_API_KEY` | **yes** | All chat models and embeddings. Without it the app runs in preview mode (keyword search, rules, templates) |
 | `OPENROUTER_BASE_URL` | no | Default `https://openrouter.ai/api/v1` |
-| `FALLBACK_MODELS` | no | Models that answer in turn when the chosen one is unavailable (JSON list, default `["gemini", "mistral-nemo", "solar-mini"]`; gpt-6-luna comes first when another model was chosen; `[]` = no fallback) |
+| `FALLBACK_MODELS` | no | Models that answer in turn when the chosen one is unavailable (JSON list, default `["solar-mini", "mistral-nemo", "gemini"]`; gpt-6-luna comes first when another model was chosen; `[]` = no fallback) |
 | `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` | no | Tracing of every agent run in LangSmith |
 | `DATABASE_URL` | no | Your own PostgreSQL with the `vector` extension; empty = embedded local server |
 | `SEDIA_API_KEY` | no | The Portal's public key, `SEDIA` by default |
@@ -501,7 +501,7 @@ a larger reference set reviewed by partners, and a second judge model to reduce 
 | Invalid input | A message next to the field |
 | Off-topic or prompt-injection chat message | "I can only help with EU funding proposals…" |
 | No `OPENROUTER_API_KEY` | Preview mode with a yellow note |
-| The chosen model is unavailable (not found, provider error) | The next model in the chain answers: "⚠️ gpt-6-luna is unavailable, so Gemini answers instead." |
+| The chosen model is unavailable (not found, provider error) | The next model in the chain answers: "⚠️ gpt-6-luna is unavailable, so Solar Mini answers instead." |
 | A configured model ID or price is wrong | Logged and listed under `models.problems` in `GET /api/health`; the app still starts |
 
 ## Known limits

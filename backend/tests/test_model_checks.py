@@ -293,7 +293,8 @@ async def run(client, action: str, ws_id: str | None = None, **body) -> list[dic
     return events
 
 
-FALLBACK_NOTICE = "gpt-6-luna is unavailable, so Gemini answers instead."
+FALLBACK_NOTICE = "gpt-6-luna is unavailable, so Solar Mini answers instead."
+SOLAR_COST = (1000 * 0.01 + 100 * 0.04) / 1e6  # 1000 in / 100 out tokens at Solar Mini's rates
 LUNA = "gpt-6-luna"
 
 
@@ -314,12 +315,12 @@ async def test_chosen_model_fails_and_the_fallback_answers(action_client, models
 
     assert not [e for e in events if e["type"] == "error"]
     message = next(e for e in events if e["type"] == "message")
-    assert message["text"] == "answer from gemini"
+    assert message["text"] == "answer from solar-mini"
     assert {"type": "notice", "text": FALLBACK_NOTICE} in events
     result = next(e for e in events if e["type"] == "result")
     assert result["model_notice"] == FALLBACK_NOTICE
     # the agent's answer (1000 in / 100 out tokens) is priced at the fallback's rates
-    assert result["usage"]["cost_usd"] == pytest.approx((1000 * 0.30 + 100 * 2.50) / 1e6)
+    assert result["usage"]["cost_usd"] == pytest.approx(SOLAR_COST)
 
 
 async def test_a_failed_model_is_not_retried_and_not_asked_again(action_client, models):
@@ -328,8 +329,8 @@ async def test_a_failed_model_is_not_retried_and_not_asked_again(action_client, 
 
     await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
 
-    # the guard asks gpt-6-luna once, then Gemini; the agent goes straight to Gemini
-    assert models["calls"] == [LUNA, "gemini", "gemini"]
+    # the guard asks gpt-6-luna once, then Solar Mini; the agent goes straight to Solar Mini
+    assert models["calls"] == [LUNA, "solar-mini", "solar-mini"]
 
 
 async def test_a_passing_error_is_retried_on_the_same_model(action_client, models):
@@ -340,7 +341,7 @@ async def test_a_passing_error_is_retried_on_the_same_model(action_client, model
 
     assert next(e for e in events if e["type"] == "message")["text"] == "answer from gpt-6-luna"
     assert not [e for e in events if e["type"] == "notice"]
-    assert "gemini" not in models["calls"]
+    assert "solar-mini" not in models["calls"]
 
 
 async def test_working_model_gives_no_notice(action_client, models):
@@ -352,12 +353,12 @@ async def test_working_model_gives_no_notice(action_client, models):
 
 
 async def test_other_errors_do_not_switch_models(action_client, models):
-    models["failing"] = {LUNA: always, "gemini": always}
+    models["failing"] = {LUNA: always, "solar-mini": always}
     models["error"] = api_error(401, "Invalid API key")
 
     events = await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
 
-    assert "gemini" not in models["calls"]
+    assert "solar-mini" not in models["calls"]
     assert [e["type"] for e in events][-1] == "error"
 
 
@@ -370,16 +371,16 @@ async def test_every_model_in_the_chain_failing_is_an_error(action_client, model
     assert not [e for e in events if e["type"] == "result"]
 
 
-async def test_the_chain_goes_on_to_mistral_nemo_and_solar_mini(action_client, models):
-    models["failing"] = {LUNA: always, "gemini": always}
+async def test_the_chain_goes_on_cheapest_first_then_gemini(action_client, models):
+    models["failing"] = {LUNA: always, "solar-mini": always}
 
     events = await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
 
     assert next(e for e in events if e["type"] == "message")["text"] == "answer from mistral-nemo"
     notices = [e["text"] for e in events if e["type"] == "notice"]
     assert notices == [
-        "gpt-6-luna is unavailable, so Gemini answers instead.",
-        "Gemini is unavailable, so Mistral Nemo answers instead.",
+        "gpt-6-luna is unavailable, so Solar Mini answers instead.",
+        "Solar Mini is unavailable, so Mistral Nemo answers instead.",
     ]
     result = next(e for e in events if e["type"] == "result")
     assert result["model_notice"] == "gpt-6-luna is unavailable, so Mistral Nemo answers instead."
@@ -387,7 +388,7 @@ async def test_the_chain_goes_on_to_mistral_nemo_and_solar_mini(action_client, m
     models["failing"]["mistral-nemo"] = always
     events = await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
 
-    assert next(e for e in events if e["type"] == "message")["text"] == "answer from solar-mini"
+    assert next(e for e in events if e["type"] == "message")["text"] == "answer from gemini"
 
 
 async def test_another_chosen_model_falls_back_to_gpt_6_luna_first(action_client, models):
@@ -421,8 +422,8 @@ async def test_costs_are_logged_under_the_model_that_answered(action_client, mod
     await run(action_client, "chat_sea", ws, model=LUNA, message="Which partners?")
 
     usage = (await action_client.get(f"/api/workspaces/{ws}/usage")).json()
-    assert set(usage["by_model"]) == {LUNA, "gemini"}
-    assert usage["by_model"]["gemini"] == pytest.approx((1000 * 0.30 + 100 * 2.50) / 1e6)
+    assert set(usage["by_model"]) == {LUNA, "solar-mini"}
+    assert usage["by_model"]["solar-mini"] == pytest.approx(SOLAR_COST)
 
 
 async def test_the_chat_history_keeps_the_notice(action_client, models):
@@ -433,7 +434,7 @@ async def test_the_chat_history_keeps_the_notice(action_client, models):
 
     history = (await action_client.get(f"/api/workspaces/{ws}/chat/sea")).json()
     assert history[-2:] == [
-        {"role": "agent", "text": "answer from gemini"},
+        {"role": "agent", "text": "answer from solar-mini"},
         {"role": "notice", "text": FALLBACK_NOTICE},
     ]
 
@@ -482,8 +483,8 @@ async def test_a_stream_that_breaks_restarts_on_the_fallback(action_client, mode
     before = "".join(e["text"] for e in events[:notice] if e["type"] == "token")
     after = "".join(e["text"] for e in events[notice:] if e["type"] == "token")
     assert before == "answer from "  # the broken answer, which the UI clears on the notice
-    assert after == "answer from gemini"
-    assert next(e for e in events if e["type"] == "message")["text"] == "answer from gemini"
+    assert after == "answer from solar-mini"
+    assert next(e for e in events if e["type"] == "message")["text"] == "answer from solar-mini"
 
 
 # --- eligibility and call brief name the fallback -----------------------------------------

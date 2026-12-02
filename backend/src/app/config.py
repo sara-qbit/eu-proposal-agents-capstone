@@ -86,9 +86,9 @@ class Settings(BaseSettings):
     openrouter_api_key: str = ""
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     # When the chosen model fails with model-not-found or a provider error, these answer in turn
-    # (keys in MODELS; empty = no fallback). gpt-6-luna, the default, always comes first when
-    # another model was chosen. FALLBACK_MODELS in .env is a JSON list.
-    fallback_models: list[str] = ["gemini", "mistral-nemo", "solar-mini"]
+    # (keys in MODELS; empty = no fallback): the cheapest first, Gemini last. gpt-6-luna, the
+    # default, always comes first when another model was chosen. In .env: a JSON list.
+    fallback_models: list[str] = ["solar-mini", "mistral-nemo", "gemini"]
 
     langsmith_tracing: bool = False
     langsmith_api_key: str = ""
