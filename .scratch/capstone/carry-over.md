@@ -1,14 +1,13 @@
 # Carry-over: every open problem and when it will be solved
 
-Every open problem found while doing a ticket, in one table:
-- **C items** will be solved by a later capstone ticket (the owner). Details are below.
-- **L items** will be solved after the capstone is finished. Details are in `later.md`. They are listed
-  here so that a ticket touching the same code notices them ("Related tickets").
+Every open problem found while doing a ticket, in one table, each owned by a ticket:
+- Every item is solved inside a capstone ticket (the owner); nothing is left for after the capstone.
+  "Related tickets" touch the same code and should notice the item. Details are below.
 
 **Routine:** when a ticket **starts**, list the items whose owner or related ticket is that ticket, and
-plan the C items into the work. When a ticket **finishes**, check each of those items again: mark it
-solved (with the commit), or move it to the ticket that now owns it and say why. For L items, say whether
-the ticket made them better, worse or no different. Also add any new open problem the ticket leaves.
+plan the items into the work. When a ticket **finishes**, check each of those items again: mark it
+solved (with the commit), or move it to the ticket that now owns it and say why. Also add any new open problem the
+ticket leaves, always with an owner ticket.
 
 | # | Problem | Owner | Related tickets | Status |
 |---|---|---|---|---|
@@ -26,15 +25,15 @@ the ticket made them better, worse or no different. Also add any new open proble
 | C12 | Search page and the saved-model check still report errors by hand | 21 |  | open |
 | C13 | The planning context is one wide object every tab reads | 11 | 12, 14 | open |
 | C14 | The shared frontend hooks are tested only through Playwright | 22 |  | open |
-| L1 | Agent context may stay set when a client disconnects mid-run | after the capstone | 22 | later |
-| L2 | Restricted runs and the tools node rely on implicit assumptions | after the capstone | 13, 17, 22 | later |
-| L3 | Safeguard policy is spread over name sets and a path table | after the capstone | 13, 15, 17 | later |
-| L4 | Fallback model gaps (streamed errors, silent paths, retries first) | 03 | | solved (03 follow-up) |
-| L5 | Model check runs once and blocks startup up to 20 s | 03 | | solved (03 follow-up) |
-| L6 | Search and Eligibility show an error twice (inline and toast) | after the capstone | 06, 21 | later |
-| L7 | Reloading the whole Workspace after a work plan hides unsaved edits | after the capstone | 06, 11 | later |
-| L8 | Playwright journeys can fail for reasons outside the code (parallel load, live model) | after the capstone | 06, 11, 12, 14, 22 | later |
-| L9 | In private browser mode a reload loses unsaved edits without a warning | after the capstone | 06 | later |
+| C15 | Agent context may stay set when a client disconnects mid-run | 22 |  | open |
+| C16 | Restricted runs and the tools node rely on implicit assumptions | 13 | 17, 22 | open |
+| C17 | Safeguard policy is spread over name sets and a path table | 17 | 13, 15 | open |
+| C18 | Fallback model gaps (streamed errors, silent paths, retries first) | 03 |  | solved (03 follow-up) |
+| C19 | Model check runs once and blocks startup up to 20 s | 03 |  | solved (03 follow-up) |
+| C20 | Search and Eligibility show an error twice (inline and toast) | 21 |  | open |
+| C21 | Reloading the whole Workspace after a work plan hides unsaved edits | 13 | 11 | open |
+| C22 | Playwright journeys can fail for reasons outside the code (parallel load, live model) | 22 | 11, 12, 14 | open |
+| C23 | In private browser mode a reload loses unsaved edits without a warning | 11 |  | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -96,7 +95,7 @@ passed alone; it passed in both later full runs.
 Solved for 06 (0e463a6): three full runs. Run 2 was 17/17 green. Runs 1 and 3 were 16/17: v14 failed under
 parallel load while the live LLM journeys ran ("other call is saved" not visible within 5 s). v14 then
 passed alone (1/1, then 5/5 repeated) and 27/27 repeated alongside every non-live journey in parallel. No code
-path of the split touches the call switch v14 checks. The failures belong to L8, which now happens more often
+path of the split touches the call switch v14 checks. The failures belong to C22, which now happens more often
 than in 05 (2 of 3 full runs instead of 1 of 3).
 
 ## C5: Results saved for another call are repaired only when that call is reopened
@@ -141,7 +140,7 @@ part of "Autosave and error handling from 05 are shared through hooks".
 Retry, drops results of overtaken loads; after an unmount a load still reports or clears its toast and Retry
 still loads) and `useReportedStep` (one-off steps). Used in all 8 places. `frontend/src/lib/errorKeys.ts` lists
 every key; `report`/`dismiss` accept only an `ErrorKey`. The Search page and the saved-model check still
-report by hand (not in the 8 places): L11.
+report by hand (not in the 8 places): C12.
 
 ## C8: A refused edit's toast does not name the refused field
 
@@ -200,19 +199,19 @@ is written out four times. A change to how a call loads must be made in three pl
 
 **Solve in 14:** before the budget tab adds a fourth copy, write one `loadCall(ws, model)` helper and a `CallOption` type in `frontend/src/lib/api.ts`, and use them in all three places and in the budget tab.
 
-**Status:** open (moved from L10 after ticket 06)
+**Status:** open (moved into ticket 14 after ticket 06)
 
 ## C12: Search page and the saved-model check still report errors by hand
 
 **Found in:** 06: Split the planning page (spec review)
 
 **Problem:** C7 moved the 8 listed places onto `useReportedLoad`/`useReportedStep`. The Search page (its own
-request counter and inline error, see L6) and the saved-model check in `frontend/src/lib/workspace.tsx` still
+request counter and inline error, see C20) and the saved-model check in `frontend/src/lib/workspace.tsx` still
 call `report`/`dismiss` by hand. They use the typed error keys, so nothing is loose, but the shape is repeated.
 
-**Solve in 21:** while typing the Search view, move the Search page onto `useReportedLoad`/`useReportedStep` (keeping "only the latest search sets the results") and the saved-model check in `workspace.tsx` too. Fixing the Search page's double error (L6) belongs to the same change.
+**Solve in 21:** while typing the Search view, move the Search page onto `useReportedLoad`/`useReportedStep` (keeping "only the latest search sets the results") and the saved-model check in `workspace.tsx` too. Fixing the Search page's double error (C20) belongs to the same change.
 
-**Status:** open (moved from L11 after ticket 06)
+**Status:** open (moved into ticket 21 after ticket 06)
 
 ## C13: The planning context is one wide object every tab reads
 
@@ -225,7 +224,7 @@ change re-renders every tab.
 
 **Solve in 11:** before adding the section 3 tables, keep only shared values in the context (Workspace, agent, call, Planner, chats); move tab-only state (the project form, `saveIdeaInputs`) into the tab that uses it; let tabs call `useWorkspace()` themselves. Tickets 12 and 14 then add their state to their own tab.
 
-**Status:** open (moved from L12 after ticket 06)
+**Status:** open (moved into ticket 11 after ticket 06)
 
 ## C14: The shared frontend hooks are tested only through Playwright
 
@@ -238,4 +237,143 @@ pytest; adding a frontend test runner is a scope decision.
 
 **Solve in 22:** add Vitest with React Testing Library to the frontend and test `useReportedLoad` (debounce, polling, Retry, overtaken loads, Retry after unmount), `useReportedStep` and `useLatest` with fake timers. Add the frontend tests to the checks in the README.
 
-**Status:** open (moved from L13 after ticket 06)
+**Status:** open (moved into ticket 22 after ticket 06)
+
+## C15: Agent context may stay set when a client disconnects mid-run
+
+**Found in:** 01: Request-scoped agent context (code review)
+
+**Problem:** `agent_context()` in `backend/src/app/agents/context.py` resets the context variable in a
+`finally`, inside `suppress(ValueError)`. If the client disconnects and the SSE generator is closed from
+another context (for example by garbage collection), the reset raises `ValueError` and is silently
+skipped. The context then stays set in the finished request's own context. No other request can see it,
+so nothing leaks between runs, but it is an unlogged exception to "no context remains after a run".
+
+**Solve in 22:** log a warning when the reset is skipped. Close the generator explicitly in the SSE
+handler on disconnect so the reset always runs in its own context. Add a test that closes a run
+mid-stream (`aclose()`) and checks that no context remains.
+
+**Status:** open (moved into ticket 22 after ticket 06)
+
+## C16: Restricted runs and the tools node rely on implicit assumptions
+
+**Found in:** 02: Guard fails closed, tool allowlist and tool budget (code review)
+
+**Problem:** `restricted` is not stored with a paused run, so a resumed run is never restricted. This is
+safe today only because a restricted run has no tools and therefore cannot pause. Also, `run_tools` in
+`backend/src/app/graphs/react.py` maps each tool reply back by `tool_call_id`. A future tool that returns a
+`Command`, or a reply without that id, would raise a `KeyError`.
+
+**Solve in 13:** save `restricted` in `agent_data["pending"]` and restore it on resume. Give `run_tools`
+a fallback error reply for any call that got no reply.
+
+**Status:** open (moved into ticket 13 after ticket 06)
+
+## C17: Safeguard policy is spread over name sets and a path table
+
+**Found in:** 02: Guard fails closed, tool allowlist and tool budget (code review)
+
+**Problem:** the guard policy is kept as action-name sets (`GUARDED`, `RESTRICTED_OK`) in `actions.py`,
+next to `PIPELINES` and `DRAFT_STAGES`. The Workspace text caps are a path table (`WORKSPACE_TEXT` in
+`domain/limits.py`) walked by string paths, so renaming a field silently skips its check. Some tests also
+assert on what the fake model received (`model.bound`, `model.turns`), not only on API responses.
+
+**Solve in 17:** put the guard policy on the `Stage` or pipeline definition. Move the caps to
+`Field(max_length=…)` on the Workspace models once loading old, longer data is handled, for example
+by validating on PATCH only. Keep the fake-model assertions only where no API output shows the same
+fact.
+
+**Status:** open (moved into ticket 17 after ticket 06)
+
+## C18: Fallback model gaps (streamed errors, silent paths, retries first)
+
+**Found in:** 03: Model checks at startup, fallback model, health endpoint (code review)
+
+**Problem:** the fallback only fires when the chosen model fails before its first byte. A provider
+error that arrives mid-stream in a chat (HTTP 200, then an SSE error) is an `openai.APIError` that is
+not an `APIStatusError`, so it does not fall back, and tokens already shown stay in front of the
+error. `/call-brief` and the eligibility rule extraction (`call_rules.resolve_target`) do fall back,
+but their responses do not name the model (both are extracted once and cached). `ChatOpenAI`'s
+`max_retries=2` retries 502/503 with backoff before the fallback is tried, which adds latency. In a
+chat the notice arrives after the fallback's streamed tokens. The embedding model and its price are not
+checked at startup (OpenRouter's chat model list does not include embeddings).
+
+**Possible fix:** treat a mid-stream provider error as a model failure and restart the turn on the
+fallback (clearing the streamed tokens in the UI). Add `model_notice` to the call-brief and eligibility
+responses. Lower `max_retries` to 0 for statuses the fallback covers. Emit the notice from
+`with_fallback` through the stream writer when inside a graph. Check the embedding model against
+OpenRouter's embeddings list.
+
+**Status:** fixed in ticket 03 (follow-up, 2026-12-02)
+
+## C19: Model check runs once and blocks startup up to 20 s
+
+**Found in:** 03: Model checks at startup, fallback model, health endpoint (code review)
+
+**Problem:** the model check runs only in the startup lifespan. When OpenRouter is unreachable the
+report stays "unchecked" until a restart, and the 20 s timeout can hold up startup. `llm.reachable`
+in health reflects the last check of a list cached for a day, not live provider status.
+
+**Possible fix:** run the check as a background task at startup and re-run it when the report is
+"unchecked" and older than a few minutes (e.g. on a health request).
+
+**Status:** fixed in ticket 03 (follow-up, 2026-12-02)
+
+## C20: Search and Eligibility show an error twice (inline and toast)
+
+**Found in:** 05: Visible errors and retry (standards review)
+
+**Problem:** the Search and Eligibility pages keep the mockup's inline error text (`notice`, `targetMeta`)
+and now also show the toast, which adds the Retry. The same message appears twice.
+
+**Solve in 21:** keep only the toast, or show the inline text without the message. Check against the
+mockup texts first (they must stay word for word).
+
+**Status:** open (moved into ticket 21 after ticket 06)
+
+## C21: Reloading the whole Workspace after a work plan hides unsaved edits
+
+**Found in:** 05: Visible errors and retry (review)
+
+**Problem:** after the "Draft work plan" Action, `refreshAll` in `planning/page.tsx` replaces the local
+Workspace with the server's copy. Workspace edits still pending (for example during a backend outage) stay
+queued and are saved later, but the screen shows the older server values until then. This was already the
+behaviour before 05.
+
+**Solve in 13:** lay the pending Workspace edits over the reloaded copy (the provider knows them).
+
+**Status:** open (moved into ticket 13 after ticket 06)
+
+## C22: Playwright journeys can fail for reasons outside the code
+
+**Found in:** 05: Visible errors and retry
+
+**Problem:** two kinds of failure that are not bugs in the change under test. (1) Under parallel load, e2e/v14
+failed once: the call switch never reached the backend log while live LLM journeys ran at the same time; it
+passes alone and in later full runs. (2) The live journeys call the real model; v02 "impact and work plan"
+failed once because the model returned an Impact plan with no outcomes (`LLMOutputError`, shown correctly).
+Every ticket that runs Playwright (06, 11, 12, 14, …) can hit these.
+
+**Seen again in 06:** v14 failed in 2 of 3 full runs, each time while the live journeys ran. It passed 27/27
+when repeated alongside every non-live journey in parallel. So the trigger is the single backend process
+being busy with live LLM calls; v14's 5 s wait for "other call is saved" is too short then.
+
+**Solve in 22:** run the live journeys in their own project with one worker (or tag them and run them
+separately), and give the deterministic journeys recorded backend answers. Retry a live journey once
+before calling it failed.
+
+**Status:** open (moved into ticket 22 after ticket 06)
+
+## C23: In private browser mode a reload loses unsaved edits without a warning
+
+**Found in:** 05: Visible errors and retry
+
+**Problem:** unsaved edits are kept in memory and copied to localStorage so they survive a reload. When the
+browser refuses storage (private mode, blocked site data), `writeStorage` in `frontend/src/lib/workspace.tsx`
+returns false and the copy is skipped. A reload during an outage then loses the edits, and the user was told
+they are "kept in this browser".
+
+**Solve in 11:** when the copy fails, say so in the toast ("Unsaved edits are lost if you reload this
+page"), and warn before unload while edits are pending.
+
+**Status:** open (moved into ticket 11 after ticket 06)

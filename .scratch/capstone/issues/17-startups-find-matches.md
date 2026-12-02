@@ -12,3 +12,7 @@
 - [ ] Test: PM Organisations are ranked by matching coordinated projects and carry links and the disclaimer
 - [ ] Test: no person names or contact details in the output
 - [ ] Playwright: find matches from a saved profile
+
+## Carried over (see `.scratch/capstone/carry-over.md`)
+
+- [ ] C17: the guard policy lives on the pipeline definition; text caps are `Field(max_length=…)` on the models

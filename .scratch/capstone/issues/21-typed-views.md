@@ -14,3 +14,4 @@
 ## Carried over (see `.scratch/capstone/carry-over.md`)
 
 - [ ] C12: the Search page and the saved-model check use the shared error hooks
+- [ ] C20: Search and Eligibility show each error once (toast or inline, not both)

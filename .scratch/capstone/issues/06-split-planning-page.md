@@ -8,7 +8,7 @@
 
 **Status:** done (0e463a6)
 
-- [x] Every planning tab looks and behaves as before (existing Playwright journeys green; v14 flaky under live load, see C4/L8)
+- [x] Every planning tab looks and behaves as before (existing Playwright journeys green; v14 flaky under live load, see C4/C22)
 - [x] No single planning component is longer than about 200 lines (largest: `views/plan/IdeaView.tsx`, 184)
 - [x] Autosave and error handling from 05 are shared through hooks (autosave: `useWorkspace`/`useSaver`; loads and steps: `useReportedLoad`/`useReportedStep`; Actions: `useAgent` with the context's `saveLatest`)
 

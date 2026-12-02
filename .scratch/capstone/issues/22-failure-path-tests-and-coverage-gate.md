@@ -14,3 +14,5 @@
 ## Carried over (see `.scratch/capstone/carry-over.md`)
 
 - [ ] C14: Vitest unit tests for the shared frontend hooks (`useReportedLoad`, `useReportedStep`, `useLatest`)
+- [ ] C15: agent context is always reset when a client disconnects mid-run (test closes a run mid-stream)
+- [ ] C22: live Playwright journeys run apart with one worker; deterministic journeys never fail from load
