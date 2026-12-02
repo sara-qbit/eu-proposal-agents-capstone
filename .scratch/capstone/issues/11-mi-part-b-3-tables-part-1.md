@@ -19,3 +19,4 @@
 - [ ] C5: migration and the Impact repair also cover results shelved for other calls (by_call)
 - [ ] C6: context.py reads the work plan and Impact plan through the typed models
 - [ ] C8: a refused table edit names its table, row and column (Playwright)
+- [ ] C13: the planning context holds only shared values; tab-only state lives in its tab

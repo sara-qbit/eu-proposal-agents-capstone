@@ -10,3 +10,7 @@
 
 - [ ] Each failure path has a test through the API
 - [ ] The test command fails below the coverage threshold
+
+## Carried over (see `.scratch/capstone/carry-over.md`)
+
+- [ ] C14: Vitest unit tests for the shared frontend hooks (`useReportedLoad`, `useReportedStep`, `useLatest`)

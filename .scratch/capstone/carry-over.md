@@ -22,6 +22,10 @@ the ticket made them better, worse or no different. Also add any new open proble
 | C8 | A refused edit's toast does not name the refused field | 11 | 12 | open |
 | C9 | The no-silent-catch lint rule misses a comment-only `catch` block | 06 | | solved (0e463a6) |
 | C10 | Refs are updated during render (`useAgent`, Search page) | 06 | | solved (0e463a6) |
+| C11 | Loading the call (save, eligibility, targets) is written three times | 14 | 21 | open |
+| C12 | Search page and the saved-model check still report errors by hand | 21 |  | open |
+| C13 | The planning context is one wide object every tab reads | 11 | 12, 14 | open |
+| C14 | The shared frontend hooks are tested only through Playwright | 22 |  | open |
 | L1 | Agent context may stay set when a client disconnects mid-run | after the capstone | 22 | later |
 | L2 | Restricted runs and the tools node rely on implicit assumptions | after the capstone | 13, 17, 22 | later |
 | L3 | Safeguard policy is spread over name sets and a path table | after the capstone | 13, 15, 17 | later |
@@ -30,10 +34,6 @@ the ticket made them better, worse or no different. Also add any new open proble
 | L6 | Search and Eligibility show an error twice (inline and toast) | after the capstone | 06, 21 | later |
 | L7 | Reloading the whole Workspace after a work plan hides unsaved edits | after the capstone | 06, 11 | later |
 | L8 | Playwright journeys can fail for reasons outside the code (parallel load, live model) | after the capstone | 06, 11, 12, 14, 22 | later |
-| L10 | Loading the call (save, eligibility, targets) is written three times | after the capstone | 11, 14, 21 | later |
-| L11 | Search page and the saved-model check still report errors by hand | after the capstone | 21 | later |
-| L12 | The planning context is one wide object every tab reads | after the capstone | 11, 12, 14 | later |
-| L13 | The shared frontend hooks are tested only through Playwright | after the capstone | 22 | later |
 | L9 | In private browser mode a reload loses unsaved edits without a warning | after the capstone | 06 | later |
 
 ## C1: Refused agent-data edit is lost without a message
@@ -188,3 +188,54 @@ helper), for the Search page too. Behaviour stays the same; the v23 Retry journe
 journeys are green. `latestWs` in the Workspace provider (`workspace.tsx`) and on the planning page now use
 the new `useLatest` helper (also a layout effect), which goes slightly beyond the two places named. Only a
 child's layout effect that calls `update` could read an older Workspace; none exists.
+
+## C11: Loading the call (save, eligibility, targets) is written three times
+
+**Found in:** 06: Split the planning page (standards review)
+
+**Problem:** "save the target, then load `/eligibility?model=` and `/targets`" appears in
+`frontend/src/app/eligibility/page.tsx`, `frontend/src/components/DraftPage.tsx` and
+`frontend/src/components/planning/usePlanningData.ts`. The call option type `{ id: string; label: string }[]`
+is written out four times. A change to how a call loads must be made in three places.
+
+**Solve in 14:** before the budget tab adds a fourth copy, write one `loadCall(ws, model)` helper and a `CallOption` type in `frontend/src/lib/api.ts`, and use them in all three places and in the budget tab.
+
+**Status:** open (moved from L10 after ticket 06)
+
+## C12: Search page and the saved-model check still report errors by hand
+
+**Found in:** 06: Split the planning page (spec review)
+
+**Problem:** C7 moved the 8 listed places onto `useReportedLoad`/`useReportedStep`. The Search page (its own
+request counter and inline error, see L6) and the saved-model check in `frontend/src/lib/workspace.tsx` still
+call `report`/`dismiss` by hand. They use the typed error keys, so nothing is loose, but the shape is repeated.
+
+**Solve in 21:** while typing the Search view, move the Search page onto `useReportedLoad`/`useReportedStep` (keeping "only the latest search sets the results") and the saved-model check in `workspace.tsx` too. Fixing the Search page's double error (L6) belongs to the same change.
+
+**Status:** open (moved from L11 after ticket 06)
+
+## C13: The planning context is one wide object every tab reads
+
+**Found in:** 06: Split the planning page (standards review)
+
+**Problem:** `usePlanningState` in `frontend/src/components/planning/PlanningContext.tsx` returns about 30
+values that change for different reasons: tab state, the "add a funded project" form, the "always fed" line,
+save presets, plus pass-through values from `useWorkspace`. Tickets 11, 12 and 14 will add more, and each
+change re-renders every tab.
+
+**Solve in 11:** before adding the section 3 tables, keep only shared values in the context (Workspace, agent, call, Planner, chats); move tab-only state (the project form, `saveIdeaInputs`) into the tab that uses it; let tabs call `useWorkspace()` themselves. Tickets 12 and 14 then add their state to their own tab.
+
+**Status:** open (moved from L12 after ticket 06)
+
+## C14: The shared frontend hooks are tested only through Playwright
+
+**Found in:** 06: Split the planning page (standards review)
+
+**Problem:** `useReportedLoad`, `useReportedStep` and `useLatest` (`frontend/src/lib/useReportedLoad.ts`) now
+carry the error handling of 8+ components: debounce, polling, Retry, overtaken loads, unmount. The frontend
+has no unit test runner, so only the Playwright journeys (v23 and others) cover them. "Work test-first" names
+pytest; adding a frontend test runner is a scope decision.
+
+**Solve in 22:** add Vitest with React Testing Library to the frontend and test `useReportedLoad` (debounce, polling, Retry, overtaken loads, Retry after unmount), `useReportedStep` and `useLatest` with fake timers. Add the frontend tests to the checks in the README.
+
+**Status:** open (moved from L13 after ticket 06)

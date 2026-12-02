@@ -12,3 +12,7 @@
 - [ ] Test: totals and call-budget check through the API
 - [ ] Test: old Workspace cost data migrated
 - [ ] Playwright: enter a rate, see personnel and totals update, see the call check
+
+## Carried over (see `.scratch/capstone/carry-over.md`)
+
+- [ ] C11: one `loadCall(ws, model)` helper and a `CallOption` type, used by Eligibility, drafts, planning and the budget tab
