@@ -5,6 +5,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { api, type EligibilityResponse, type Partner } from "@/lib/api";
+import { useErrors } from "@/lib/errors";
 import { partnerLabel, saveNow, useWorkspace } from "@/lib/workspace";
 import EligView from "@/views/EligView";
 
@@ -12,7 +13,9 @@ const GEP_TYPES = new Set(["HE", "RES", "PUB"]);
 
 export default function EligibilityPage() {
   const { ws, update, model } = useWorkspace();
+  const { report, dismiss } = useErrors();
   const router = useRouter();
+  const [reload, setReload] = useState(0); // Retry of a failed check reruns the effect
   const [data, setData] = useState<EligibilityResponse | null>(null);
   const [options, setOptions] = useState<{ id: string; label: string }[]>([]);
   const [loading, setLoading] = useState(false);
@@ -36,9 +39,13 @@ export default function EligibilityPage() {
           setData(elig);
           setOptions(opts);
           setError("");
+          dismiss("eligibility");
         }
       } catch (e) {
-        if (!cancelled) setError(e instanceof Error ? e.message : String(e));
+        if (!cancelled) {
+          setError(e instanceof Error ? e.message : String(e));
+          report("eligibility", "The eligibility check did not finish", e, () => setReload((n) => n + 1));  // prettier-ignore
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -48,7 +55,7 @@ export default function EligibilityPage() {
       clearTimeout(t);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, model]);
+  }, [key, model, reload]);
 
   if (!ws) return <main style={{ flex: 1, padding: "40px 32px" }}>Loading…</main>;
 

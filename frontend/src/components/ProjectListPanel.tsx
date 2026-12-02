@@ -7,6 +7,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/api";
+import { useErrors } from "@/lib/errors";
 
 type Kind = "funded" | "cordis" | "project" | "regulation";
 type Item = { id: string; kind: Kind; name: string; note: string; added_by: "user" | "agent" };
@@ -57,7 +58,9 @@ export default function ProjectListPanel({
   model: string;
   funded: { name: string; results: string }[];
 }) {
+  const { report, dismiss } = useErrors();
   const [items, setItems] = useState<Item[]>([]);
+  const [briefReload, setBriefReload] = useState(0); // Retry of a failed brief reruns the effect
   const [brief, setBrief] = useState<Brief | null>(null);
   const [briefNotice, setBriefNotice] = useState("");
   const [briefState, setBriefState] = useState<"idle" | "loading" | "error">("idle");
@@ -65,8 +68,13 @@ export default function ProjectListPanel({
   const base = `/api/workspaces/${wsId}/project-list`;
 
   const loadItems = useCallback(() => {
-    api<Item[]>(base).then(setItems).catch(() => {});
-  }, [base]);
+    api<Item[]>(base)
+      .then((list) => {
+        setItems(list);
+        dismiss("project-list");
+      })
+      .catch((e) => report("project-list", "The project list could not be loaded", e, loadItems));
+  }, [base, report, dismiss]);
 
   useEffect(() => {
     loadItems();
@@ -79,15 +87,28 @@ export default function ProjectListPanel({
         setBrief(r.brief);
         setBriefNotice(r.model_notice || "");
         setBriefState("idle");
+        dismiss("call-brief");
       })
-      .catch(() => setBriefState("error"));
-  }, [wsId, target, isCall, model, loadItems]);
+      .catch((e) => {
+        setBriefState("error");
+        report("call-brief", "The call could not be read", e, () => setBriefReload((n) => n + 1));
+      });
+  }, [wsId, target, isCall, model, loadItems, briefReload, report, dismiss]);
 
-  const add = async (kind: Kind, name: string, note: string) => {
-    if (!name.trim()) return;
-    setItems(await api<Item[]>(base, { method: "POST", body: JSON.stringify({ kind, name: name.trim(), note: note.trim() }) }));  // prettier-ignore
+  const change = async (path: string, init: RequestInit, retry: () => unknown) => {
+    try {
+      setItems(await api<Item[]>(path, init));
+      dismiss("project-list-edit");
+    } catch (e) {
+      report("project-list-edit", "Your project list change is not saved", e, retry);
+    }
   };
-  const remove = async (id: string) => setItems(await api<Item[]>(`${base}/${id}`, { method: "DELETE" }));  // prettier-ignore
+  const add = async (kind: Kind, name: string, note: string): Promise<void> => {
+    if (!name.trim()) return;
+    await change(base, { method: "POST", body: JSON.stringify({ kind, name: name.trim(), note: note.trim() }) }, () => add(kind, name, note));  // prettier-ignore
+  };
+  const remove = async (id: string): Promise<void> =>
+    change(`${base}/${id}`, { method: "DELETE" }, () => remove(id));
   const listed = new Set(items.map((i) => i.name.toLowerCase()));
 
   return (

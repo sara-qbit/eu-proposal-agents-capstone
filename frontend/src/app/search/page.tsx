@@ -5,6 +5,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, formatUsage, type SearchResponse, type Workspace } from "@/lib/api";
+import { useErrors } from "@/lib/errors";
 import { saveNow, useWorkspace } from "@/lib/workspace";
 import SearchView from "@/views/SearchView";
 
@@ -29,6 +30,7 @@ const CLUSTER_NAMES: Record<string, string> = {
 
 export default function SearchPage() {
   const { ws, update, model } = useWorkspace();
+  const { report, dismiss } = useErrors();
   const router = useRouter();
   const [result, setResult] = useState<SearchResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -47,15 +49,23 @@ export default function SearchPage() {
           method: "POST",
           body: JSON.stringify({ model }),
         });
-        if (id === requestId.current) setResult(r);
+        if (id === requestId.current) {
+          setResult(r);
+          dismiss("search");
+        }
       } catch (e) {
-        if (id === requestId.current) setError(e instanceof Error ? e.message : String(e));
+        if (id === requestId.current) {
+          setError(e instanceof Error ? e.message : String(e));
+          report("search", "The search did not finish", e, () => runRef.current(current));
+        }
       } finally {
         if (id === requestId.current) setLoading(false);
       }
     },
-    [model],
+    [model, report, dismiss],
   );
+  const runRef = useRef(run);
+  runRef.current = run;
 
   useEffect(() => {
     if (ws && !started.current) {

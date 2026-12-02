@@ -4,22 +4,39 @@
 
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
+import { useErrors } from "@/lib/errors";
 import { useWorkspace } from "@/lib/workspace";
 
 type Memory = { id: string; fact: string };
 
 export default function MemoryPanel() {
   const { ws } = useWorkspace();
+  const { report, dismiss } = useErrors();
   const [items, setItems] = useState<Memory[]>([]);
   const id = ws?.id;
 
   useEffect(() => {
     if (!id) return;
-    const load = () => api<Memory[]>(`/api/workspaces/${id}/memories`).then(setItems).catch(() => {});
+    // polled: a failure shows once and clears itself when the backend answers again
+    const load = () =>
+      api<Memory[]>(`/api/workspaces/${id}/memories`)
+        .then((list) => {
+          setItems(list);
+          dismiss("memories");
+        })
+        .catch((e) => report("memories", "The memory could not be loaded", e, load));
     load();
     const t = setInterval(load, 15000);
     return () => clearInterval(t);
-  }, [id]);
+  }, [id, report, dismiss]);
+
+  const forget = (m: Memory): Promise<void> =>
+    api<Memory[]>(`/api/workspaces/${id}/memories/${m.id}`, { method: "DELETE" })
+      .then((list) => {
+        setItems(list);
+        dismiss("forget");
+      })
+      .catch((e) => report("forget", "The memory was not forgotten", e, () => forget(m)));
 
   if (!id) return null;
   return (
@@ -42,9 +59,7 @@ export default function MemoryPanel() {
               <button
                 type="button"
                 aria-label={`Forget: ${m.fact}`}
-                onClick={() =>
-                  api<Memory[]>(`/api/workspaces/${id}/memories/${m.id}`, { method: "DELETE" }).then(setItems)  // prettier-ignore
-                }
+                onClick={() => forget(m)}
                 style={{ background: "none", border: "none", color: "#b91c1c", cursor: "pointer", font: "inherit", fontSize: "13px" }}  // prettier-ignore
               >
                 Forget

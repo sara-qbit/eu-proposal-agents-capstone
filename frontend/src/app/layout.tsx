@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import StatusBar from "@/components/StatusBar";
+import { ErrorProvider } from "@/lib/errors";
 import { WorkspaceProvider } from "@/lib/workspace";
 import "./globals.css";
 
@@ -14,6 +15,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
+        <ErrorProvider>
         <WorkspaceProvider>
           <div
             style={{
@@ -30,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </div>
         </WorkspaceProvider>
+        </ErrorProvider>
       </body>
     </html>
   );

@@ -56,7 +56,14 @@ async function stream(path: string, body: unknown, onEvent: (e: AgentEvent) => v
   const decoder = new TextDecoder();
   let buffer = "";
   for (;;) {
-    const { done, value } = await reader.read();
+    let chunk: ReadableStreamReadResult<Uint8Array>;
+    try {
+      chunk = await reader.read();
+    } catch {
+      onEvent({ type: "error", code: "error", message: "The connection to the agents broke off before they finished." });  // prettier-ignore
+      return;
+    }
+    const { done, value } = chunk;
     if (done) break;
     buffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, "\n");
     let idx;
@@ -69,11 +76,16 @@ async function stream(path: string, body: unknown, onEvent: (e: AgentEvent) => v
         .map((l) => l.slice(5).trim())
         .join("\n");
       if (data) {
+        let event: AgentEvent;
         try {
-          onEvent(JSON.parse(data));
+          event = JSON.parse(data);
         } catch {
-          /* ignore keep-alive lines */
+          // an unreadable event ends the run: later events could contradict the error
+          onEvent({ type: "error", code: "error", message: "The app could not read the agents' answer." });  // prettier-ignore
+          await reader.cancel();
+          return;
         }
+        onEvent(event);
       }
     }
   }

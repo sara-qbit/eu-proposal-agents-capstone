@@ -4,6 +4,7 @@
 
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
+import { useErrors } from "@/lib/errors";
 import { useWorkspace } from "@/lib/workspace";
 
 type Models = {
@@ -14,12 +15,23 @@ type Models = {
 
 export default function ModelSelector() {
   const { model, setModel } = useWorkspace();
+  const { report, dismiss } = useErrors();
   const [open, setOpen] = useState(false);
   const [data, setData] = useState<Models | null>(null);
 
   useEffect(() => {
-    api<Models>("/api/models").then(setData).catch(() => setData(null));
-  }, []);
+    const load = () =>
+      api<Models>("/api/models")
+        .then((m) => {
+          setData(m);
+          dismiss("models");
+        })
+        .catch((e) => {
+          setData(null);
+          report("models", "The list of models could not be loaded", e, load);
+        });
+    load();
+  }, [report, dismiss]);
 
   const label = data?.models.find((m) => m.key === model)?.label || model;
   return (

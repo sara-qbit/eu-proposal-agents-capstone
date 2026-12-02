@@ -12,6 +12,7 @@ import MiniChat from "@/components/MiniChat";
 import ProjectListPanel from "@/components/ProjectListPanel";
 import WorkPlanPanel, { type WorkPlanData } from "@/components/WorkPlanPanel";
 import { api, type EligibilityResponse, type Workspace } from "@/lib/api";
+import { useErrors } from "@/lib/errors";
 import { useAgent } from "@/lib/useAgent";
 import { partnerLabel, saveNow, useWorkspace } from "@/lib/workspace";
 import PlanView from "@/views/PlanView";
@@ -91,7 +92,11 @@ function euro(n: number) {
 }
 
 export default function PlanningPage() {
-  const { ws, update, setLocal, model } = useWorkspace();
+  const { ws, update, setLocal, saveAgentData, applyAgentResult, model } = useWorkspace();
+  // saves before an Action (also on Retry, later) send the latest edits
+  const latestWs = useRef(ws);
+  latestWs.current = ws;
+  const { report, dismiss } = useErrors();
   const router = useRouter();
   const agent = useAgent(ws?.id, model);
   const [tab, setTab] = useState("partners");
@@ -103,7 +108,9 @@ export default function PlanningPage() {
   const [drafts, setDrafts] = useState({ sea: "", pm: "", chat: "", impact: "" });
   const [newProj, setNewProj] = useState({ name: "", result: "" });
   const [notes, setNotes] = useState({ idea: "", kq: "" });
-  const editTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // Retry of a failed load reruns its effect
+  const [callReload, setCallReload] = useState(0);
+  const [planReload, setPlanReload] = useState(0);
 
   // the call (target) and its rules
   const targetKey = ws ? JSON.stringify([ws.target, ws.partners]) : "";
@@ -118,13 +125,14 @@ export default function PlanningPage() {
         ]);
         setElig(e);
         setOptions(o);
-      } catch {
-        /* StatusBar shows backend errors */
+        dismiss("call");
+      } catch (e) {
+        report("call", "The call and its rules could not be loaded", e, () => setCallReload((n) => n + 1));  // prettier-ignore
       }
     }, 300);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [targetKey]);
+  }, [targetKey, callReload]);
 
   // the rule-based Planner, rerun after every change
   const planKey = ws
@@ -133,28 +141,38 @@ export default function PlanningPage() {
   useEffect(() => {
     if (!ws) return;
     const t = setTimeout(async () => {
-      await saveNow(ws, {
-        wps: ws.wps,
-        duration: ws.duration,
-        costs: ws.costs,
-        steps_done: ws.steps_done,
-        deadline_override: ws.deadline_override,
-      }).catch(() => {});
-      api<Planner>(`/api/workspaces/${ws.id}/planner`).then(setPlanner).catch(() => {});
+      try {
+        await saveNow(ws, {
+          wps: ws.wps,
+          duration: ws.duration,
+          costs: ws.costs,
+          steps_done: ws.steps_done,
+          deadline_override: ws.deadline_override,
+        });
+        setPlanner(await api<Planner>(`/api/workspaces/${ws.id}/planner`));
+        dismiss("planner");
+      } catch (e) {
+        report("planner", "The Planner 🗺️ could not update your plan", e, () => setPlanReload((n) => n + 1));  // prettier-ignore
+      }
     }, 500);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [planKey]);
+  }, [planKey, planReload]);
 
   // chat histories (short-term memory lives in the backend)
   const loadChats = useCallback(async () => {
     if (!ws) return;
-    const [s, p] = await Promise.all([
-      api<Msg[]>(`/api/workspaces/${ws.id}/chat/sea`),
-      api<Msg[]>(`/api/workspaces/${ws.id}/chat/pm`),
-    ]).catch(() => [[], []] as Msg[][]);
-    setSeaChat(s);
-    setPmChat(p);
+    try {
+      const [s, p] = await Promise.all([
+        api<Msg[]>(`/api/workspaces/${ws.id}/chat/sea`),
+        api<Msg[]>(`/api/workspaces/${ws.id}/chat/pm`),
+      ]);
+      setSeaChat(s);
+      setPmChat(p);
+      dismiss("chats");
+    } catch (e) {
+      report("chats", "The chat history could not be loaded", e, () => loadChats());
+    }
   }, [ws?.id, ws?.target]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     loadChats();
@@ -174,12 +192,14 @@ export default function PlanningPage() {
   const sea = partnersFresh ? (data.sea_partners as SeaPartners | undefined) : undefined;
   const pm = partnersFresh ? (data.pm_partners as PmPartners | undefined) : undefined;
 
-  const setAgentData = (patch: Record<string, unknown>) => {
-    setLocal({ ...ws, agent_data: { ...ws.agent_data, ...patch } });
-    api(`/api/workspaces/${ws.id}/agent-data`, { method: "PATCH", body: JSON.stringify(patch) }).catch(() => {});  // prettier-ignore
+  const applyResult = applyAgentResult;
+  const saveLatest = (pick: (w: Workspace) => Partial<Workspace>) => () => {
+    const w = latestWs.current ?? ws;
+    return saveNow(w, pick(w));
   };
-  const applyResult = (agentData: Record<string, unknown>) =>
-    setLocal({ ...ws, agent_data: { ...ws.agent_data, ...agentData } });
+  // the edits an Action reads, saved before it starts
+  const saveIdeaInputs = saveLatest((w) => ({ projects: w.projects, pubs: w.pubs, search: w.search, trl_initial: w.trl_initial, trl_target: w.trl_target }));  // prettier-ignore
+  const saveAnswers = saveLatest((w) => ({ key_answers: w.key_answers }));
 
   // --- TRL and bands (deterministic, from the mockup)
   // v1.6: the TRL comes from the call (planner.trl); never a silent default
@@ -319,26 +339,24 @@ export default function PlanningPage() {
   }));
 
   const partnersBusy = agent.busy === "best_partners";
-  const saveAgentData = (patch: Record<string, unknown>) => {
-    setLocal({ ...ws, agent_data: { ...ws.agent_data, ...patch } });
-    clearTimeout(editTimer.current);
-    editTimer.current = setTimeout(() => {
-      api(`/api/workspaces/${ws.id}/agent-data`, { method: "PATCH", body: JSON.stringify(patch) }).catch(() => {});  // prettier-ignore
-    }, 600);
-  };
+  // typing in the agents' tables: save after a short pause
+  const editAgentData = (patch: Record<string, unknown>) => saveAgentData(patch, 600);
   const refreshAll = async () => {
-    const fresh = await api<Workspace>(`/api/workspaces/${ws.id}`);
-    setLocal(fresh);
+    try {
+      setLocal(await api<Workspace>(`/api/workspaces/${ws.id}`));
+      dismiss("refresh");
+    } catch (e) {
+      report("refresh", "The new results could not be loaded", e, refreshAll);
+    }
   };
   const impactPanel = (
     <>
     <ImpactPanel
       plan={(data.impact_plan as ImpactPlan) || null}
-      onChange={(p) => saveAgentData({ impact_plan: p })}
-      onGenerate={async () => {
-        await saveNow(ws, { wps: ws.wps, search: ws.search });
-        agent.run("impact", {}, { onResult: applyResult });
-      }}
+      onChange={(p) => editAgentData({ impact_plan: p })}
+      onGenerate={() =>
+        agent.run("impact", {}, { onResult: applyResult }, saveLatest((w) => ({ wps: w.wps, search: w.search })))  // prettier-ignore
+      }
       busy={agent.busy === "impact"}
       status={agent.busy === "impact" || (tab === "impact" && agent.status) ? agent.status : ""}
       tips={planner?.impact_tips || []}
@@ -359,7 +377,7 @@ export default function PlanningPage() {
   );
   const useImprovedIdea = (idea: ImprovedIdea) => {
     const rest = ideas.filter((x) => x.title !== idea.title).slice(0, 2);
-    setAgentData({ ideas: [idea, ...rest], focus_idea: 0 });
+    saveAgentData({ ideas: [idea, ...rest], focus_idea: 0 });
   };
   const ideaAssessPanel = (
     <IdeaAssessPanel
@@ -367,10 +385,9 @@ export default function PlanningPage() {
       assessment={data.idea_assessment as IdeaAssessment | undefined}
       busy={!!agent.busy}
       status={agent.busy === "assess_idea" ? agent.status : ""}
-      onAssess={async (idea) => {
-        await saveNow(ws, { projects: ws.projects, pubs: ws.pubs, search: ws.search, trl_initial: ws.trl_initial, trl_target: ws.trl_target });  // prettier-ignore
-        agent.run("assess_idea", { message: idea }, { onResult: applyResult });
-      }}
+      onAssess={(idea) =>
+        agent.run("assess_idea", { message: idea }, { onResult: applyResult }, saveIdeaInputs)
+      }
       onUse={useImprovedIdea}
     />
   );
@@ -378,11 +395,10 @@ export default function PlanningPage() {
     <WorkPlanPanel
       ws={ws}
       plan={(data.work_plan as WorkPlanData) || null}
-      onChange={(p) => saveAgentData({ work_plan: p })}
-      onGenerate={async () => {
-        await saveNow(ws, { wps: ws.wps, duration: ws.duration, partners: ws.partners });
-        agent.run("work_plan", {}, { onResult: () => refreshAll() });
-      }}
+      onChange={(p) => editAgentData({ work_plan: p })}
+      onGenerate={() =>
+        agent.run("work_plan", {}, { onResult: (d) => { applyResult(d); refreshAll(); } }, saveLatest((w) => ({ wps: w.wps, duration: w.duration, partners: w.partners })))  // prettier-ignore
+      }
       busy={agent.busy === "work_plan"}
       status={agent.busy === "work_plan" || (tab === "planning" && agent.status) ? agent.status : ""}
       tips={[]}
@@ -475,10 +491,9 @@ export default function PlanningPage() {
     extra,
     onExtra: (e: React.ChangeEvent<HTMLTextAreaElement>) => update({ search: { ...ws.search, extra: e.target.value } }),  // prettier-ignore
     // ideas
-    genIdeas: async () => {
-      await saveNow(ws, { projects: ws.projects, pubs: ws.pubs, search: ws.search, trl_initial: ws.trl_initial, trl_target: ws.trl_target });  // prettier-ignore
+    genIdeas: () => {
       setNotes({ ...notes, idea: "" });
-      agent.run("ideas", {}, { onResult: applyResult });
+      agent.run("ideas", {}, { onResult: applyResult }, saveIdeaInputs);
     },
     ideasThinking: agent.busy === "ideas",
     ideasStatus: agent.busy === "ideas" ? agent.status : "",
@@ -493,7 +508,7 @@ export default function PlanningPage() {
       citations: d.citations || [],
       pubList: (d.publications || []).map((t) => ({ t })),
       discuss: () => {
-        setAgentData({ focus_idea: i });
+        saveAgentData({ focus_idea: i });
         setSeaChat((l) => [...l, { role: "agent", text: `Let’s work on “${d.title}”. What would you like to sharpen first: the objectives, the methodology, or how it goes beyond the state of the art?` }]);  // prettier-ignore
         document.getElementById("sea-chat")?.scrollIntoView({ behavior: "smooth", block: "start" });
       },
@@ -512,17 +527,12 @@ export default function PlanningPage() {
         hasAns: !!kqAns[x.key] && !busy,
         busy,
         askLabel: kqAns[x.key] ? "Ask again" : "Ask the agent",
-        ask: async () => {
-          await saveNow(ws, { key_answers: ws.key_answers });
-          agent.run("key_questions", { keys: [x.key] }, { onResult: applyResult });
-        },
+        ask: () => agent.run("key_questions", { keys: [x.key] }, { onResult: applyResult }, saveAnswers),  // prettier-ignore
       };
     }),
     kqNote: agent.busy === "key_questions" ? agent.status : notes.kq,
-    kqAskAll: async () => {
-      await saveNow(ws, { key_answers: ws.key_answers });
-      agent.run("key_questions", { keys: KQ.map((x) => x.key) }, { onResult: applyResult });
-    },
+    kqAskAll: () =>
+      agent.run("key_questions", { keys: KQ.map((x) => x.key) }, { onResult: applyResult }, saveAnswers),  // prettier-ignore
     // work plan (Planner)
     duration: ws.duration,
     onDuration: (e: React.ChangeEvent<HTMLSelectElement>) => update({ duration: parseInt(e.target.value, 10) || 36 }),  // prettier-ignore

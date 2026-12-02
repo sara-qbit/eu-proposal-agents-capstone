@@ -7,7 +7,8 @@ import { useEffect, useState } from "react";
 import ReviewPanel, { type Evaluation, type Weakness } from "@/components/ReviewPanel";
 import { doneStatus, resumeAction, type AgentEvent } from "@/lib/actions";
 import { api, type EligibilityResponse } from "@/lib/api";
-import { useAgent } from "@/lib/useAgent";
+import { useErrors } from "@/lib/errors";
+import { AGENT_ERROR_TITLE, useAgent } from "@/lib/useAgent";
 import { saveNow, useWorkspace } from "@/lib/workspace";
 
 type Draft = {
@@ -29,8 +30,10 @@ function euro(n: number) {
 }
 
 export function useDraftValues(kind: "pager" | "four") {
-  const { ws, update, setLocal, model } = useWorkspace();
+  const { ws, update, setLocal, applyAgentResult, model } = useWorkspace();
   const agent = useAgent(ws?.id, model);
+  const { report, dismiss } = useErrors();
+  const [reload, setReload] = useState(0); // Retry of a failed load reruns the effect
   const [elig, setElig] = useState<EligibilityResponse | null>(null);
   const [options, setOptions] = useState<{ id: string; label: string }[]>([]);
   const [budget, setBudget] = useState<number | null>(null);
@@ -39,14 +42,24 @@ export function useDraftValues(kind: "pager" | "four") {
   useEffect(() => {
     if (!ws) return;
     const t = setTimeout(async () => {
-      await saveNow(ws, { target: ws.target }).catch(() => {});
-      api<EligibilityResponse>(`/api/workspaces/${ws.id}/eligibility?model=${encodeURIComponent(model)}`).then(setElig).catch(() => {});  // prettier-ignore
-      api<{ id: string; label: string }[]>(`/api/workspaces/${ws.id}/targets`).then(setOptions).catch(() => {});  // prettier-ignore
-      api<{ total_eu: number }>(`/api/workspaces/${ws.id}/planner`).then((p) => setBudget(p.total_eu)).catch(() => {});  // prettier-ignore
+      try {
+        await saveNow(ws, { target: ws.target });
+        const [e, o, p] = await Promise.all([
+          api<EligibilityResponse>(`/api/workspaces/${ws.id}/eligibility?model=${encodeURIComponent(model)}`),  // prettier-ignore
+          api<{ id: string; label: string }[]>(`/api/workspaces/${ws.id}/targets`),
+          api<{ total_eu: number }>(`/api/workspaces/${ws.id}/planner`),
+        ]);
+        setElig(e);
+        setOptions(o);
+        setBudget(p.total_eu);
+        dismiss("draft-inputs");
+      } catch (e) {
+        report("draft-inputs", "The call and plan for this draft could not be loaded", e, () => setReload((n) => n + 1));  // prettier-ignore
+      }
     }, 300);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ws?.id, ws?.target]);
+  }, [ws?.id, ws?.target, reload]);
 
   if (!ws) return null;
   const data = ws.agent_data as Record<string, unknown>;
@@ -67,16 +80,21 @@ export function useDraftValues(kind: "pager" | "four") {
     ...(kind === "four" ? [pagerAccepted ? "your accepted Pager as the Abstract" : "no accepted Pager yet"] : []),  // prettier-ignore
   ].join(" · ");
 
-  const applyResult = (agentData: Record<string, unknown>) =>
-    setLocal({ ...ws, agent_data: { ...ws.agent_data, ...agentData } });
+  const applyResult = applyAgentResult;
 
   const refresh = async () => {
-    const fresh = await api<Record<string, unknown>>(`/api/workspaces/${ws.id}/agent-data`);
-    setLocal({ ...ws, agent_data: fresh });
+    try {
+      const fresh = await api<Record<string, unknown>>(`/api/workspaces/${ws.id}/agent-data`);
+      setLocal((cur) => cur && { ...cur, agent_data: fresh });
+      dismiss("draft-refresh");
+    } catch (e) {
+      report("draft-refresh", "The latest draft could not be loaded", e, refresh);
+    }
   };
 
+  // agent.run reports its own errors (with Retry)
   const generate = () =>
-    agent.run(kind, {}, { onResult: applyResult, onReview: () => refresh() }).then(refresh).catch(() => {});  // prettier-ignore
+    agent.run(kind, {}, { onResult: applyResult, onReview: () => refresh() }).then(refresh);
 
   const onDecide = async (decision: string, weaknesses?: Weakness[]) => {
     if (!draft?.thread_id) return;
@@ -85,8 +103,14 @@ export function useDraftValues(kind: "pager" | "four") {
     await resumeAction(ws.id, draft.thread_id, { decision, weaknesses }, (e: AgentEvent) => {
       if (e.type === "progress") agent.setStatus(e.text);
       if (e.type === "notice") agent.setStatus(`⚠️ ${e.text}`);
-      if (e.type === "error") agent.setStatus(e.message);
-      if (e.type === "result") agent.setStatus(doneStatus(e));
+      if (e.type === "error") {
+        agent.setStatus(e.message);
+        report(`decide:${kind}`, AGENT_ERROR_TITLE, e, () => onDecide(decision, weaknesses));
+      }
+      if (e.type === "result") {
+        agent.setStatus(doneStatus(e));
+        dismiss(`decide:${kind}`);
+      }
     });
     await refresh();
     setResuming("");
