@@ -153,7 +153,7 @@ async def test_a_draft_in_review_resumes_with_its_own_context(agents_on, monkeyp
 
     seen: list[str] = []
 
-    async def fake_structured_call(schema, system, user, model_key=None):
+    async def fake_structured_call(schema, system, user, model_key=None, **kwargs):
         seen.append(current_ctx().workspace_id)
         if schema is drafting.Evaluation:
             return schema(excellence=4, impact=4, implementation=4, outcomes=[], strengths=[],

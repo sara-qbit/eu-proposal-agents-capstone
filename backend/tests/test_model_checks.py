@@ -55,6 +55,12 @@ def openrouter(
     return httpx.AsyncClient(transport=httpx.MockTransport(handler))
 
 
+@pytest.fixture(autouse=True)
+def fresh_model_check(monkeypatch):
+    """Each test starts with the model check not run (a test's report never leaks out)."""
+    monkeypatch.setattr(model_checks, "_report", model_checks.ModelCheckReport(status="unchecked"))
+
+
 @pytest_asyncio.fixture
 async def client(clean_db):
     transport = httpx.ASGITransport(app=app)
@@ -242,10 +248,15 @@ class KeyedModel:
         fails = self.state["failing"].get(self.key)
         if fails is not None and fails(n):
             raise self.state["error"]
-        raw = AIMessage(f"answer from {self.key}", usage_metadata={
+        meta = {}
+        if self.key in self.state["reported_cost"]:  # OpenRouter's own cost for the call
+            meta = {"token_usage": {"cost": self.state["reported_cost"][self.key]}}
+        raw = AIMessage(f"answer from {self.key}", response_metadata=meta, usage_metadata={
             "input_tokens": 1000, "output_tokens": 100, "total_tokens": 1100})  # fmt: skip
         if self.schema is None:
             return raw
+        if self.key in self.state["malformed"]:  # an answer that does not fit the schema
+            return {"raw": raw, "parsed": None, "parsing_error": "not valid JSON"}
         answer = self.state["answers"].get(self.schema.__name__)
         if answer is None:  # the guard
             answer = self.schema(allowed=True, reason="on topic")
@@ -260,6 +271,8 @@ def models(monkeypatch):
         "error": api_error(404, "No endpoints found"),
         "calls": [],
         "answers": {},
+        "malformed": set(),
+        "reported_cost": {},
     }
 
     def factory(model_key=None, **kwargs):
@@ -315,7 +328,7 @@ async def test_chosen_model_fails_and_the_fallback_answers(action_client, models
 
     assert not [e for e in events if e["type"] == "error"]
     message = next(e for e in events if e["type"] == "message")
-    assert message["text"] == "answer from solar-mini"
+    assert message["text"].endswith("answer from solar-mini")  # after the safety-check note
     assert {"type": "notice", "text": FALLBACK_NOTICE} in events
     result = next(e for e in events if e["type"] == "result")
     assert result["model_notice"] == FALLBACK_NOTICE
@@ -329,8 +342,8 @@ async def test_a_failed_model_is_not_retried_and_not_asked_again(action_client, 
 
     await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
 
-    # the guard asks gpt-6-luna once, then Solar Mini; the agent goes straight to Solar Mini
-    assert models["calls"] == [LUNA, "solar-mini", "solar-mini"]
+    # the safety check asks only gpt-6-luna; the agent asks it once, then Solar Mini
+    assert models["calls"] == [LUNA, LUNA, "solar-mini"]
 
 
 async def test_a_passing_error_is_retried_on_the_same_model(action_client, models):
@@ -376,7 +389,9 @@ async def test_the_chain_goes_on_cheapest_first_then_gemini(action_client, model
 
     events = await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
 
-    assert next(e for e in events if e["type"] == "message")["text"] == "answer from mistral-nemo"
+    assert next(e for e in events if e["type"] == "message")["text"].endswith(
+        "answer from mistral-nemo"
+    )
     notices = [e["text"] for e in events if e["type"] == "notice"]
     assert notices == [
         "gpt-6-luna is unavailable, so Solar Mini answers instead.",
@@ -388,7 +403,7 @@ async def test_the_chain_goes_on_cheapest_first_then_gemini(action_client, model
     models["failing"]["mistral-nemo"] = always
     events = await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
 
-    assert next(e for e in events if e["type"] == "message")["text"] == "answer from gemini"
+    assert next(e for e in events if e["type"] == "message")["text"].endswith("answer from gemini")
 
 
 async def test_another_chosen_model_falls_back_to_gpt_6_luna_first(action_client, models):
@@ -396,7 +411,8 @@ async def test_another_chosen_model_falls_back_to_gpt_6_luna_first(action_client
 
     events = await run(action_client, "chat_sea", model="opus-5.5", message="Which partners?")
 
-    assert next(e for e in events if e["type"] == "message")["text"] == "answer from gpt-6-luna"
+    message = next(e for e in events if e["type"] == "message")["text"]
+    assert message.endswith("answer from gpt-6-luna")
     result = next(e for e in events if e["type"] == "result")
     assert result["model_notice"] == "Opus 5.5 is unavailable, so gpt-6-luna answers instead."
 
@@ -408,11 +424,97 @@ async def test_fallback_only_models_are_not_in_the_selector(client):
     assert [m["key"] for m in body["models"]] == [LUNA, "opus-5.5", "gemini", "llama"]
 
 
-def test_every_request_asks_for_providers_that_support_all_parameters(llm_on):
+def test_mistral_nemo_asks_for_providers_that_support_all_parameters(llm_on):
+    """Only some Mistral Nemo providers have tool calls and structured output."""
     chat = llm.get_chat_model("mistral-nemo")
 
     assert chat.model_name == "mistralai/mistral-nemo"
-    assert chat.extra_body == {"provider": {"require_parameters": True}}
+    assert chat.extra_body["provider"] == {"require_parameters": True}
+    assert chat.extra_body["usage"] == {"include": True}  # OpenRouter reports each call's cost
+
+
+def test_gpt_6_luna_goes_to_its_cheapest_provider(llm_on):
+    """Live (2026-12-02): require_parameters leaves gpt-6-luna no endpoint at all (404)."""
+    chat = llm.get_chat_model(LUNA)
+
+    assert chat.extra_body["provider"] == {"sort": "price"}
+
+
+# --- the safety check never falls back ----------------------------------------------------
+
+
+async def test_the_safety_check_never_uses_a_fallback_model(action_client, models):
+    models["failing"] = {LUNA: always}
+
+    events = await run(action_client, "assess_idea", model=LUNA, message="A soil sensor")
+
+    error = next(e for e in events if e["type"] == "error")
+    assert "safety check for messages is unavailable" in error["message"]
+    assert models["calls"] == [LUNA]  # no other model judged the message
+
+
+async def test_a_chat_without_safety_check_answers_without_tools(action_client, models):
+    models["failing"] = {LUNA: always}
+
+    events = await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
+
+    message = next(e for e in events if e["type"] == "message")["text"]
+    assert "safety check is unavailable" in message
+
+
+# --- malformed answers --------------------------------------------------------------------
+
+
+async def test_a_malformed_answer_from_a_fallback_model_goes_to_the_next(client, llm_on, models):
+    models["failing"] = {LUNA: always}
+    models["malformed"] = {"solar-mini"}
+    models["answers"]["ExtractedConditions"] = ExtractedConditions()
+    ws = await workspace_on_call(client)
+
+    body = (await client.get(f"/api/workspaces/{ws}/eligibility?model=gpt-6-luna")).json()
+
+    assert models["calls"] == [LUNA, "solar-mini", "solar-mini", "mistral-nemo"]  # 1 retry each
+    assert body["model_notice"] == "gpt-6-luna is unavailable, so Mistral Nemo answers instead."
+
+
+async def test_a_malformed_answer_from_gpt_6_luna_is_not_passed_on(client, llm_on, models):
+    models["malformed"] = {LUNA}
+    ws = await workspace_on_call(client)
+
+    body = (await client.get(f"/api/workspaces/{ws}/eligibility?model=gpt-6-luna")).json()
+
+    assert models["calls"] == [LUNA, LUNA]  # its one retry, then the rules stay unchecked
+    assert body["model_notice"] == ""
+
+
+# --- costs as OpenRouter reports them -----------------------------------------------------
+
+
+async def test_the_cost_openrouter_reports_is_used(action_client, models):
+    models["reported_cost"] = {LUNA: 0.0042}
+    ws = await new_workspace(action_client)
+
+    events = await run(action_client, "chat_sea", ws, model=LUNA, message="Which partners?")
+
+    result = next(e for e in events if e["type"] == "result")
+    assert result["usage"]["cost_usd"] == pytest.approx(0.0042)  # the agent's answer
+    usage = (await action_client.get(f"/api/workspaces/{ws}/usage")).json()
+    assert usage["cost_usd"] == pytest.approx(2 * 0.0042)  # with the safety check
+
+
+# --- a fallback model OpenRouter does not have is skipped ---------------------------------
+
+
+async def test_a_missing_fallback_model_is_skipped(action_client, models):
+    offered = chat_catalogue()
+    offered["data"] = [m for m in offered["data"] if m["id"] != "upstage/solar-mini-4-5"]
+    await model_checks.run_model_checks(openrouter(offered))
+    models["failing"] = {LUNA: lambda n: n >= 1}  # the safety check works, the agent fails
+
+    events = await run(action_client, "chat_sea", model=LUNA, message="Which partners?")
+
+    assert next(e for e in events if e["type"] == "message")["text"] == "answer from mistral-nemo"
+    assert "solar-mini" not in models["calls"]
 
 
 async def test_costs_are_logged_under_the_model_that_answered(action_client, models):

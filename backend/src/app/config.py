@@ -19,6 +19,10 @@ class ModelOption(BaseModel):
     price_out: float  # USD per 1M output tokens
     supports_temperature: bool = True
     selectable: bool = True  # False: only answers as a fallback, not in the selector
+    provider_sort: str = ""  # OpenRouter provider order, e.g. "price": the cheapest first
+    # only providers that support every parameter sent (tools, structured output); set it only
+    # where some providers lack them: on gpt-6-luna it leaves no endpoint at all (404, live)
+    require_parameters: bool = False
 
 
 MODELS: dict[str, ModelOption] = {
@@ -30,6 +34,7 @@ MODELS: dict[str, ModelOption] = {
             openrouter_id="openai/gpt-6-luna",
             price_in=0.10,
             price_out=0.50,
+            provider_sort="price",  # the user's choice: always its cheapest provider
         ),
         ModelOption(
             key="opus-5.5",
@@ -61,6 +66,7 @@ MODELS: dict[str, ModelOption] = {
             price_in=0.029,
             price_out=0.03,
             selectable=False,
+            require_parameters=True,  # only 3 of its 6 providers have tools + structured output
         ),
         ModelOption(
             key="solar-mini",

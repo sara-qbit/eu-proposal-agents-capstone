@@ -187,23 +187,24 @@ def build_agent_graph(
             *state["messages"],
             HumanMessage("Now give your final answer in the required structure."),
         ]
-        model = ctx.model
+        usage = Usage()
 
-        async def ask(key: str) -> Any:
+        async def ask(key: str) -> BaseModel:
+            """Two tries per model; then LLMOutputError (a fallback model passes it on)."""
             llm = get_chat_model(key).with_structured_output(
                 schema, method="json_schema", include_raw=True
             )
-            return await llm.ainvoke(messages, config)
+            error = ""
+            for _ in range(2):
+                out: Any = await llm.ainvoke(messages, config)
+                usage.add(usage_from_message(out.get("raw"), key))
+                if isinstance(out.get("parsed"), schema):
+                    return out["parsed"]
+                error = str(out.get("parsing_error"))
+            raise LLMOutputError(detail=f"{name} ({key}): {error}")
 
-        usage = Usage()
-        error = ""
-        for _ in range(2):
-            out, model = await with_fallback(model, ask)  # a retry stays with the answering model
-            usage.add(usage_from_message(out.get("raw"), model))
-            if isinstance(out.get("parsed"), schema):
-                return {"result": out["parsed"].model_dump(), "usage": _usage_dict(usage)}
-            error = str(out.get("parsing_error"))
-        raise LLMOutputError(detail=f"{name}: {error}")
+        parsed, _ = await with_fallback(ctx.model, ask)
+        return {"result": parsed.model_dump(), "usage": _usage_dict(usage)}
 
     async def trim(state: AgentState, config: RunnableConfig) -> dict:
         messages = state["messages"]

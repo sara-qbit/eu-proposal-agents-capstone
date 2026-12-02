@@ -13,6 +13,7 @@ from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from pydantic import BaseModel, ValidationError
 
+from app import model_checks
 from app.config import DEFAULT_MODEL, EMBEDDING_MODEL, EMBEDDING_PRICE, MODELS, get_settings
 from app.errors import ExternalAPIError, LLMOutputError, UserInputError
 
@@ -106,6 +107,12 @@ def fallback_notice(chosen: str, used: str) -> str:
     return f"{MODELS[chosen].label} is unavailable, so {MODELS[used].label} answers instead."
 
 
+def unusable_notice(model: str, used: str) -> str:
+    return (
+        f"{MODELS[model].label} gave an unusable answer, so {MODELS[used].label} answers instead."
+    )
+
+
 def is_model_failure(exc: BaseException) -> bool:
     """The model itself is unavailable (not found or its providers fail): try another one."""
     if isinstance(exc, openai.APIStatusError):
@@ -123,9 +130,11 @@ def is_passing(exc: BaseException) -> bool:
 
 def fallback_chain(model_key: str) -> list[str]:
     """The models that answer in turn when `model_key` fails: the default model first (when
-    another model was chosen), then the configured fallbacks."""
+    another model was chosen), then the configured fallbacks, without those the model check
+    found missing on OpenRouter."""
+    missing = set(model_checks.latest_report().missing)
     chain = [DEFAULT_MODEL, *get_settings().fallback_models]
-    return [m for m in dict.fromkeys(chain) if m in MODELS and m != model_key]
+    return [m for m in dict.fromkeys(chain) if m in MODELS and m != model_key and m not in missing]
 
 
 async def _with_retries[T](call: Callable[[str], Awaitable[T]], key: str) -> T:
@@ -141,26 +150,43 @@ async def _with_retries[T](call: Callable[[str], Awaitable[T]], key: str) -> T:
 
 
 async def with_fallback[T](
-    model_key: str | None, call: Callable[[str], Awaitable[T]]
+    model_key: str | None, call: Callable[[str], Awaitable[T]], *, fallback: bool = True
 ) -> tuple[T, str]:
-    """`call(key)` with the chosen model; on a model failure once more with the fallback.
+    """`call(key)` with the chosen model; when it is unavailable, with the next model of the
+    fallback chain. A fallback model whose answer is unusable (`call` raises LLMOutputError)
+    also passes on to the next one; the chosen model's does not. `fallback=False` (the safety
+    check) asks only the chosen model.
 
     Returns the answer and the key of the model that gave it (for pricing and the notice).
     """
     key = resolve_model(model_key)
     found = _FALLBACKS.get()
     failed = found.failed if found is not None else set()
-    order = [m for m in [key, *fallback_chain(key)] if m not in failed] or [key]
+    if fallback:
+        order = [m for m in [key, *fallback_chain(key)] if m not in failed] or [key]
+    else:
+        order = [key]
     for i, model in enumerate(order):
+        last = i == len(order) - 1
         try:
             result = await _with_retries(call, model)
         except openai.APIError as exc:
-            if i == len(order) - 1 or not is_model_failure(exc):
+            if not is_model_failure(exc) or not fallback:  # the safety check stays put
                 raise
             failed.add(model)
+            if last:
+                raise
             log.warning("Model %s failed (%s); falling back to %s", model, exc, order[i + 1])
             if found is not None:
                 found.unsent.append(fallback_notice(model, order[i + 1]))
+            continue
+        except LLMOutputError as exc:
+            if model == key or last:
+                raise
+            log.warning("Model %s: unusable answer (%s); passing on to %s",
+                        model, exc.detail, order[i + 1])  # fmt: skip
+            if found is not None:
+                found.unsent.append(unusable_notice(model, order[i + 1]))
             continue
         if model != key and found is not None:
             found.fallbacks.append(ModelFallback(chosen=key, answered_by=model))
@@ -174,14 +200,19 @@ def get_chat_model(model_key: str | None = None, *, temperature: float = 0.3) ->
     kwargs = {}
     if option.supports_temperature:
         kwargs["temperature"] = temperature
+    provider: dict[str, Any] = {}
+    if option.require_parameters:
+        provider["require_parameters"] = True
+    if option.provider_sort:
+        provider["sort"] = option.provider_sort  # e.g. "price": the cheapest provider first
     return ChatOpenAI(
         model=option.openrouter_id,
         api_key=settings.openrouter_api_key or "missing",
         base_url=settings.openrouter_base_url,
         timeout=90,
         max_retries=0,  # retries and fallback: with_fallback
-        # only providers that support every parameter sent (tools, structured output)
-        extra_body={"provider": {"require_parameters": True}},
+        # usage.include: OpenRouter returns what each call really cost
+        extra_body={"provider": provider, "usage": {"include": True}},
         stream_usage=True,
         **kwargs,
     )
@@ -197,11 +228,21 @@ def get_embeddings() -> OpenAIEmbeddings:
     )
 
 
+def reported_cost(message: BaseMessage | None) -> float | None:
+    """The cost OpenRouter reported for the call (USD), when it did."""
+    meta = getattr(message, "response_metadata", None) or {}
+    cost = (meta.get("token_usage") or {}).get("cost")
+    return float(cost) if isinstance(cost, int | float) else None
+
+
 def usage_from_message(message: BaseMessage | None, model_key: str) -> Usage:
+    """Tokens and cost of one call: the cost OpenRouter reported, else the configured prices."""
     meta = getattr(message, "usage_metadata", None) or {}
     option = MODELS[resolve_model(model_key)]
     tin, tout = int(meta.get("input_tokens", 0)), int(meta.get("output_tokens", 0))
-    cost = tin / 1e6 * option.price_in + tout / 1e6 * option.price_out
+    cost = reported_cost(message)
+    if cost is None:
+        cost = tin / 1e6 * option.price_in + tout / 1e6 * option.price_out
     return Usage(input_tokens=tin, output_tokens=tout, cost_usd=cost)
 
 
@@ -212,36 +253,39 @@ async def structured_call[T: BaseModel](
     *,
     model_key: str | None = None,
     retries: int = 1,
+    fallback: bool = True,
 ) -> tuple[T, Usage]:
-    """One LLM call whose answer must be a `schema` instance (json_schema structured output)."""
+    """One LLM call whose answer must be a `schema` instance (json_schema structured output).
+
+    Each model gets `retries` more tries when its answer does not fit the schema.
+    `fallback=False` asks only the chosen model (the safety check)."""
     if not get_settings().llm_available:
         raise ExternalAPIError("openrouter", "No AI connection: the agents run in preview mode.")
-    model_key = resolve_model(model_key)
     messages = [SystemMessage(system), HumanMessage(user)]
+    usage = Usage()
 
-    async def ask(key: str) -> Any:
+    async def ask(key: str) -> T:
         llm = get_chat_model(key).with_structured_output(
             schema, method="json_schema", include_raw=True
         )
-        return await llm.ainvoke(messages)
+        last_error = ""
+        for _attempt in range(retries + 1):
+            result = await llm.ainvoke(messages)
+            usage.add(usage_from_message(result.get("raw"), key))
+            parsed = result.get("parsed")
+            if isinstance(parsed, schema):
+                return parsed
+            last_error = str(result.get("parsing_error") or "empty answer")
+            log.warning("Structured output failed (%s), retrying", last_error)
+        raise LLMOutputError(detail=f"{key}: {last_error}")
 
-    usage = Usage()
-    last_error = ""
-    for _attempt in range(retries + 1):
-        try:
-            result, used = await with_fallback(model_key, ask)
-        except openai.APIError as exc:
-            raise ExternalAPIError(
-                "openrouter", "The AI model is not responding, please try again.", detail=str(exc)
-            ) from exc
-        model_key = used  # a retry stays with the model that answered
-        usage.add(usage_from_message(result.get("raw"), used))
-        parsed = result.get("parsed")
-        if isinstance(parsed, schema):
-            return parsed, usage
-        last_error = str(result.get("parsing_error") or "empty answer")
-        log.warning("Structured output failed (%s), retrying", last_error)
-    raise LLMOutputError(detail=last_error)
+    try:
+        parsed, _ = await with_fallback(model_key, ask, fallback=fallback)
+    except openai.APIError as exc:
+        raise ExternalAPIError(
+            "openrouter", "The AI model is not responding, please try again.", detail=str(exc)
+        ) from exc
+    return parsed, usage
 
 
 async def embed_texts(texts: list[str]) -> tuple[list[list[float]], Usage]:

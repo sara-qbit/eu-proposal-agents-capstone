@@ -69,7 +69,7 @@ def test_brief_text_numbers_items():
 async def test_brief_is_cached_and_never_misses_a_named_regulation(clean_db, llm_on, monkeypatch):
     calls = []
 
-    async def fake(schema, system, user, model_key=None):
+    async def fake(schema, system, user, model_key=None, **kwargs):
         calls.append(1)
         return CallBrief(expected_outcomes=["EO a"], scope_items=["S a"], required_activities=[],
                          linked_items=[], regulations=[Regulation(name="GDPR", why="data")],
@@ -161,7 +161,7 @@ async def test_self_check_sends_the_agent_back_once(db, monkeypatch):
     monkeypatch.setattr("app.graphs.react.get_chat_model", lambda *a, **k: model)
     verdicts = [SelfCheck(ok=False, issues=["Idea ignores EO2"])]
 
-    async def fake_check(schema, system, user, model_key=None):
+    async def fake_check(schema, system, user, model_key=None, **kwargs):
         return verdicts.pop(0), Usage(input_tokens=3)
 
     monkeypatch.setattr("app.graphs.react.structured_call", fake_check)

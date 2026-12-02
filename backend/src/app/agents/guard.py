@@ -51,7 +51,7 @@ async def check_message(text: str, model: str | None) -> GuardCheck:
     try:
         verdict, usage = await structured_call(
             GuardVerdict, render("guard"), data_block("user message", text[:GUARD_INPUT_MAX]),
-            model_key=model,
+            model_key=model, fallback=False,  # a smaller model must not judge injections
         )  # fmt: skip
     except AppError as exc:  # the guard model is down or answered out of schema
         log.warning("Guard unavailable, message unchecked: %s", exc.detail or exc.user_message)

@@ -35,6 +35,7 @@ class ModelCheckReport(BaseModel):
     status: Literal["ok", "problems", "unchecked"]
     checked_at: str = ""  # empty: the check has not run yet
     problems: list[ModelProblem] = []
+    missing: list[str] = []  # model keys OpenRouter does not have (skipped as fallbacks)
     detail: str = ""
 
 
@@ -112,8 +113,12 @@ async def run_model_checks(http: httpx.AsyncClient | None = None) -> ModelCheckR
         return _report
     for p in problems:
         log.error("Model check: %s: %s", p.model, p.problem)
+    missing = [p.model for p in problems if p.model in MODELS and "has no model" in p.problem]
     _report = ModelCheckReport(
-        status="problems" if problems else "ok", checked_at=now, problems=problems
+        status="problems" if problems else "ok",
+        checked_at=now,
+        problems=problems,
+        missing=missing,
     )
     return _report
 

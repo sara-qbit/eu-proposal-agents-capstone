@@ -67,7 +67,7 @@ def test_four_page_abstract_is_the_accepted_pager():
 
 
 async def test_guard_refuses_injection(llm_on, monkeypatch):
-    async def fake(schema, system, user, model_key=None):
+    async def fake(schema, system, user, model_key=None, **kwargs):
         assert "<data" in user
         return schema(allowed=False, reason="prompt injection"), Usage()
 

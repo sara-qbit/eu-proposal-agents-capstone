@@ -62,7 +62,7 @@ async def test_search_ranks_with_embeddings_and_writes_why(clean_db, llm_on, mon
     async def fake_sims(ids, qvec):
         return {"A": 0.6, "B": 0.1}
 
-    async def fake_structured(schema, system, user, model_key=None):
+    async def fake_structured(schema, system, user, model_key=None, **kwargs):
         assert schema is WhyList
         return WhyList(items=[WhyItem(call_id="A", why="Fits your grid idea.")]), Usage(
             input_tokens=10, output_tokens=5, cost_usd=0.001
@@ -153,7 +153,7 @@ async def test_call_rules_extracted_once_and_cached(clean_db, llm_on, monkeypatc
     await repo.upsert_calls([call])
     calls_made = []
 
-    async def fake_structured(schema, system, user, model_key=None):
+    async def fake_structured(schema, system, user, model_key=None, **kwargs):
         calls_made.append(user)
         return ExtractedConditions(
             conditions=[

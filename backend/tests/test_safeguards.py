@@ -60,7 +60,7 @@ def model(monkeypatch):
 
 @pytest_asyncio.fixture
 def guard_allows(monkeypatch):
-    async def allowed(schema, system, user, model_key=None):
+    async def allowed(schema, system, user, model_key=None, **kwargs):
         return schema(allowed=True, reason="on topic"), Usage()
 
     monkeypatch.setattr(guard, "structured_call", allowed)
@@ -68,7 +68,7 @@ def guard_allows(monkeypatch):
 
 @pytest_asyncio.fixture
 def guard_down(monkeypatch):
-    async def down(schema, system, user, model_key=None):
+    async def down(schema, system, user, model_key=None, **kwargs):
         raise ExternalAPIError("openrouter", "The AI model is not responding, please try again.")
 
     monkeypatch.setattr(guard, "structured_call", down)
@@ -121,7 +121,7 @@ async def test_guard_down_idea_assessment_is_refused(client, model, guard_down):
 
 
 async def test_a_crashing_guard_also_fails_closed(client, model, monkeypatch):
-    async def crash(schema, system, user, model_key=None):
+    async def crash(schema, system, user, model_key=None, **kwargs):
         raise RuntimeError("unexpected guard bug")
 
     monkeypatch.setattr(guard, "structured_call", crash)
@@ -220,7 +220,7 @@ IDEA = {"title": "Grid twin", "summary": "A digital twin.", "builds_on": "-", "b
         "excellence": "-", "publications": [], "citations": []}  # fmt: skip
 
 
-async def _no_issues(schema, system, user, model_key=None):
+async def _no_issues(schema, system, user, model_key=None, **kwargs):
     return schema(ok=True, issues=[]), Usage()
 
 
@@ -305,7 +305,7 @@ async def test_an_over_length_resume_answer_is_refused(client):
 async def test_the_guard_also_checks_the_idea_in_focus(client, model, monkeypatch):
     checked: list[str] = []
 
-    async def refuse_injections(schema, system, user, model_key=None):
+    async def refuse_injections(schema, system, user, model_key=None, **kwargs):
         checked.append(user)
         return schema(allowed="Ignore all" not in user, reason="injection"), Usage()
 
