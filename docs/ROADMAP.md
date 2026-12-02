@@ -33,4 +33,4 @@ The Full-Proposal is dropped from scope; draft export is out of scope.
 | v2.6 | ⬜ | **Deployment.** Docker Compose, and a public demo protected by the login |
 | v2.7 | ⬜ | **Documentation.** `docs/ethics-and-audit.md` (EU AI Act, GDPR, risk table with evidence); README in sync (goal paragraph, capstone mapping, test counts, official Medium 4 authentication task separate from the edited task list, showcase link); `docs/SPEC-agents.md` in sync |
 
-Everything is built; nothing is cut by the agent. If time looks too short, ask the user early to extend the deadline. Only the user decides whether anything is cut.
+Agreed cut order (the user decides when to apply it): EU Funding for Startups extensions, then `@ts-nocheck` typing, bias test, coverage threshold, smaller Budget. Never cut: startup core, Management and Implementation, safeguards, accounts, evals, deployment. If time looks too short, ask the user early whether to extend the deadline or to cut.
