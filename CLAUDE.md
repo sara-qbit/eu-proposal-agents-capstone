@@ -5,7 +5,9 @@ funding call, check eligibility, build the best consortium and idea, plan the pr
 and generate Pager and Four Page proposal drafts.
 
 ## Sources of truth (obligatory)
-- `Use Case.md`: requirements, optional tasks and evaluation criteria. Every rule there is mandatory.
+- `AE.CAP_afa.md`: the capstone brief, reviewer scoring and review topics. Every rule there is mandatory.
+- `docs/ROADMAP.md` "Capstone Project": the capstone version plan (v2.x), including the Sprint 3 review fixes.
+- `Use Case.md`: the Sprint 3 requirements, optional tasks and evaluation criteria (still apply).
 - `docs/project-brief.md`: the user's original brief, verbatim, with the **engineering practices and
   common mistakes** (mandatory). The Engineering rules section below is their short form.
 - `docs/mockup/eu-funding-agents-site/SPEC.md`: pages, agents, shared data, domain rules, design.
@@ -21,9 +23,12 @@ and generate Pager and Four Page proposal drafts.
 
 ## Scope
 - Programmes: Horizon Europe (RIA, IA, CSA; Clusters 1–6), Digital Europe, CEF, closed H2020 calls (learning only).
-- Sprint 3: Search, Eligibility, Planning & Preparation (incl. 🌍 Impact and 🗓️ Management and
+- Sprint 3 (done, v1.6.3): Search, Eligibility, Planning & Preparation (incl. 🌍 Impact and 🗓️ Management and
   Implementation), Pager-Proposal, Four Page Proposal.
-- Capstone: 🧾 Financial Administration/Budget and Full-Proposal (shown as "coming soon").
+- Capstone (this repo, branch `capstone`), requirements in `AE.CAP_afa.md`, deadline Sun 2026-12-06 15:00:
+  build 🧾 Financial Administration/Budget (no longer "coming soon"); deploy with Docker Compose and
+  as a password-protected public demo; add ethics and AI audit evidence. Full-Proposal is dropped.
+- This is a separate copy. Never edit `C:\Turing\eu-proposal-agents` (the Sprint 3 project).
 
 ## Decisions
 1. Model selector in the top-left of the Overview page only. Default **gpt-6-luna**; also Opus 5.5, Gemini, Llama, all through **OpenRouter** (one key; embeddings too).

@@ -17,9 +17,20 @@ merged to `main` by its own pull request and tagged.
 | v1.5 | ✅ done | The call comes first: call brief (numbered EO/S, activities, linked initiatives, regulations), `read_call_section` tool, self-check node; "What idea do you have?" assessment; 📚 Project list (Store per call, indexed into RAG, `add_to_project_list` tool) | #54 |
 | v1.6 | ✅ done | The TRL comes from the call, never a default: read from the Work Programme topic's own "Technology Readiness Level" section (then conditions/EO/Scope, only a clear project target), exact quote and General Annex B scale; a call without a TRL says so and the agents do not invent one; the consortium may set its own estimate (labelled as such) | v1.6 PR |
 
-## Capstone Project (next)
+## Capstone Project (in progress, deadline Sunday 2026-12-06 15:00)
 
-- 🧾 Financial Administration/Budget (full budget tool) and the Full-Proposal.
-- User accounts and a shared consortium workspace with roles (replaces share-by-link).
-- Export of drafts (Word/PDF) and of the meeting agenda.
-- A larger, partner-reviewed evaluation set and a second judge model.
+Requirements and reviewer scoring: `AE.CAP_afa.md`. The plan also follows the Sprint 3 review.
+The Full-Proposal is dropped from scope; draft export is out of scope.
+
+| Version | Status | Contents |
+|---|---|---|
+| v2.0 | ⬜ | **Safeguards.** The guard fails closed (restricted run without tools when the guard model is unavailable); tool allowlist and per-run tool budget enforced in code; `<data>` tags are not treated as a security boundary; tests for the guard-down path. Request-scoped agent context (`contextvars`) replaces the process-global `_CONTEXTS`. Pydantic validation of `PATCH /agent-data`; planner checks robust to malformed rows. Startup validation of OpenRouter model IDs and prices, fallback model, `/health` |
+| v2.1 | ⬜ | **Authentication.** User accounts (email + password), per-workspace roles (owner, editor, viewer), hashed, scoped, expiring and revocable share tokens replace the `?ws=` link, authorization on every read and write. Login and members UI |
+| v2.2 | ⬜ | **Privacy and observability.** LangSmith tracing opt-in per workspace, with proposal and consortium fields redacted |
+| v2.3 | ⬜ | **Frontend quality.** Visible error state, toasts and retry instead of silent `.catch(() => {})` (autosave, planner, drafts); `planning/page.tsx` split into hooks and components; `@ts-nocheck` removed from the six views through shared view props |
+| v2.4 | ⬜ | **🧾 Financial Administration/Budget.** Budget per partner and EU cost category, with funding rate and indirect costs |
+| v2.5 | ⬜ | **Evals.** Regression suite that runs on every change, second judge model, answer-quality metric for tool scenarios; tests for LLMOutputError/retry exhaustion, ExternalAPIError, Evaluator terminate/revise, resume after interrupt; coverage gate |
+| v2.6 | ⬜ | **Deployment.** Docker Compose, and a public demo protected by the login |
+| v2.7 | ⬜ | **Documentation.** `docs/ethics-and-audit.md` (EU AI Act, GDPR, risk table with evidence); README in sync (goal paragraph, capstone mapping, test counts, official Medium 4 authentication task separate from the edited task list, showcase link); `docs/SPEC-agents.md` in sync |
+
+If time runs short, cut in this order: `@ts-nocheck` typing, bias test, coverage threshold, smaller Budget.
