@@ -8,6 +8,7 @@ from datetime import date, timedelta
 
 from pydantic import BaseModel
 
+from app.domain.agent_data import WpDetail, read_agent_data
 from app.domain.calls import Call
 from app.domain.trl import ANNEX_B, effective_trl
 from app.domain.workspace import ORG_KIND, Workspace, partner_label
@@ -50,6 +51,10 @@ STEPS = [
         "Submit early in the portal. You can still resubmit until the deadline; the last version counts.",
     ),  # noqa: E501
 ]
+UNREADABLE = (
+    "Some saved {part} rows could not be read ({problem}). "
+    "Fix them in the table or ask the agent again; the checks on those rows wait until then."
+)
 HE_INDIRECT = {
     "indirect": 25,
     "indirectHeadline": "25%",
@@ -117,24 +122,26 @@ def work_plan_tips(ws: Workspace) -> list[str]:
 
 def work_plan_detail_checks(ws: Workspace, personnel_eur: float) -> list[str]:
     """Checks on the 🗓️ Management and Implementation details (deliverables, effort...)."""
-    plan_data = ws.agent_data.get("work_plan") or {}
-    details = plan_data.get("details") or {}
-    if not details:
+    plan_data, problem = read_agent_data("work_plan", ws.agent_data.get("work_plan") or None)
+    if problem:
+        return [UNREADABLE.format(part="Management and Implementation", problem=problem)]
+    if plan_data is None or not plan_data.details:
         return []
+    details: dict[str, WpDetail] = plan_data.details
     tips = []
     ids = [p.id for p in ws.partners]
     effort_total: dict[int, float] = {}
     for i, w in enumerate(ws.wps):
         code = f"WP{i + 1}"
-        d = details.get(code) or {}
-        if not d.get("deliverables"):
+        d = details.get(code) or WpDetail()
+        if not d.deliverables:
             tips.append(f"{code} has no deliverable yet. Every work package needs at least one.")
-        months = [x.get("month", 0) for x in d.get("deliverables", []) + d.get("milestones", [])]
+        months = [x.month for x in d.deliverables + d.milestones]
         if any(m < 1 or m > ws.duration for m in months):
             tips.append(
                 f"{code}: some deliverables or milestones fall outside the {ws.duration} months."
             )
-        effort = {int(k): float(v) for k, v in (d.get("effort") or {}).items() if str(k).isdigit()}
+        effort = {int(k): v for k, v in d.effort.items() if k.isdigit()}
         for num, pm in effort.items():
             if 1 <= num <= len(ids):
                 effort_total[ids[num - 1]] = effort_total.get(ids[num - 1], 0) + pm
@@ -157,14 +164,17 @@ def work_plan_detail_checks(ws: Workspace, personnel_eur: float) -> list[str]:
 
 def impact_checks(ws: Workspace) -> list[str]:
     """Checks on the 🌍 Impact plan."""
-    plan_data = ws.agent_data.get("impact_plan")
-    if not plan_data:
+    plan_data, problem = read_agent_data("impact_plan", ws.agent_data.get("impact_plan") or None)
+    if plan_data is None and not problem:
         return []
     tips = []
-    if any(not (o.get("result") or "").strip() for o in plan_data.get("outcomes", [])):
-        tips.append("Link every Expected Outcome of the call to at least one project result.")
-    if any(not re.search(r"\d", str(s.get("target", ""))) for s in plan_data.get("pathway", [])):
-        tips.append("Give every KPI in the pathway to impact a target number.")
+    if problem:  # the row checks wait for readable rows; the work package check does not
+        tips.append(UNREADABLE.format(part="Impact", problem=problem))
+    else:
+        if any(not o.result.strip() for o in plan_data.outcomes):
+            tips.append("Link every Expected Outcome of the call to at least one project result.")
+        if any(not re.search(r"\d", s.target) for s in plan_data.pathway):
+            tips.append("Give every KPI in the pathway to impact a target number.")
     names = " | ".join(w.name.lower() for w in ws.wps)
     if not re.search(r"dissemination|exploitation|communication", names):
         tips.append(

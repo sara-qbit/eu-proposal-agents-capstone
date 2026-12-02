@@ -6,8 +6,8 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Test: PATCH agent-data with a wrong shape for an allowed key -> clear UserInputError, nothing saved
-- [ ] Test: a Workspace holding old malformed rows still loads the planner, with a finding about the bad rows
-- [ ] Existing valid Workspaces load unchanged
+- [x] Test: PATCH agent-data with a wrong shape for an allowed key -> clear UserInputError, nothing saved
+- [x] Test: a Workspace holding old malformed rows still loads the planner, with a finding about the bad rows
+- [x] Existing valid Workspaces load unchanged

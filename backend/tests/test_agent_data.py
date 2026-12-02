@@ -1,0 +1,186 @@
+"""Validated agent data (ticket 04): every editable agent-data key has a schema, malformed
+edits are refused with a clear message and nothing is saved, and the planner reports old
+malformed rows instead of crashing. Tested through the API."""
+
+import httpx
+import pytest
+import pytest_asyncio
+
+from app.api.main import app
+from app.db import repositories as repo
+from app.domain.agent_data import read_agent_data
+
+
+@pytest_asyncio.fixture
+async def client(clean_db):
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as c:
+        yield c
+
+
+async def new_workspace(client) -> str:
+    return (await client.post("/api/workspaces")).json()["id"]
+
+
+IDEA = {
+    "title": "Grid twin",
+    "summary": "s",
+    "builds_on": "",
+    "beyond": "",
+    "excellence": "",
+    "publications": [],
+    "citations": [],
+}
+IMPACT = {
+    "outcomes": [{"outcome": "EO1", "result": "R1", "how": "h"}, {}],  # a just-added empty row
+    "lead_users": [{"group": "Grid operators", "use": "u", "involvement": "i"}],
+    "pathway": [
+        {"stage": "outcome", "description": "d", "kpi": "k", "target": "5", "year": "2029"}
+    ],
+    "dec": [],
+}
+WORK_PLAN = {
+    "details": {
+        "WP1": {
+            "objectives": ["o"],
+            "deliverables": [{"code": "D1.1", "title": "t", "month": 3, "type": "Report"}],
+            "milestones": [{"code": "MS1", "title": "m", "month": 6, "verification": "v"}],
+            "effort": {"1": 12, "2": 4.5},
+        }
+    },
+    "risks": [
+        {
+            "risk": "r",
+            "likelihood": "low",
+            "impact": "high",
+            "work_package": "WP1",
+            "mitigation": "m",
+        }
+    ],  # fmt: skip
+    "governance": "A steering board.",
+}
+VALID = {
+    "ideas": [IDEA],
+    "focus_idea": 0,
+    "kq_answers": {"why": "Because."},
+    "impact_plan": IMPACT,
+    "work_plan": WORK_PLAN,
+}
+
+
+async def test_valid_edits_of_every_key_are_saved_unchanged(client):
+    ws = await new_workspace(client)
+    r = await client.patch(f"/api/workspaces/{ws}/agent-data", json=VALID)
+
+    assert r.status_code == 200
+    saved = (await repo.get_workspace(ws)).agent_data
+    assert {k: saved[k] for k in VALID} == VALID
+
+
+@pytest.mark.parametrize(
+    ("key", "value"),
+    [
+        ("ideas", {"title": "not a list"}),
+        ("ideas", [{"summary": "no title"}]),
+        ("focus_idea", "first"),
+        ("focus_idea", -1),
+        ("kq_answers", {"why": ["a", "list"]}),
+        ("impact_plan", {"outcomes": "EO1 -> R1"}),
+        ("impact_plan", {"pathway": [{"target": 5}]}),
+        ("work_plan", {"details": {"WP1": {"deliverables": [{"month": "soon"}]}}}),
+        ("work_plan", {"details": {"WP1": {"effort": {"1": "lots"}}}}),
+        ("work_plan", {"risks": [{"risk": "r", "colour": "red"}]}),
+    ],
+)
+async def test_a_wrong_shape_is_refused_and_nothing_is_saved(client, key, value):
+    ws = await new_workspace(client)
+    # the valid key comes first: a refused edit must not save half of the patch
+    r = await client.patch(f"/api/workspaces/{ws}/agent-data",
+                           json={"kq_answers": {"now": "kept?"}, key: value})  # fmt: skip
+
+    assert r.status_code == 422
+    body = r.json()
+    assert body["error"] == "user_input_error" and body["field"] == key
+    assert body["message"].startswith("This edit could not be saved:")
+    assert (await repo.get_workspace(ws)).agent_data == {}
+
+
+async def test_old_malformed_rows_still_load_the_planner_with_a_finding(client):
+    ws_id = await new_workspace(client)
+    ws = await repo.get_workspace(ws_id)
+    ws.agent_data["work_plan"] = {
+        "details": {"WP1": {"deliverables": [{"title": "no month", "month": None}],
+                            "effort": {"1": "lots"}}},
+        "risks": "not a table",
+    }  # fmt: skip
+    ws.agent_data["impact_plan"] = {"outcomes": [{"result": None}], "pathway": [7]}
+    ws.wps = ws.wps[:3]  # no dissemination work package
+    await repo.save_workspace(ws)
+
+    r = await client.get(f"/api/workspaces/{ws_id}/planner")
+
+    assert r.status_code == 200
+    out = r.json()
+    assert any(t.startswith("Some saved Management and Implementation rows") for t in out["tips"])
+    assert any(t.startswith("Some saved Impact rows") for t in out["impact_tips"])
+    wp_check = (
+        "Your impact plan needs a dissemination, exploitation and communication work package."
+    )
+    assert wp_check in out["impact_tips"]  # checks that do not need the bad rows still run
+
+
+async def test_valid_workspaces_get_the_same_planner_checks(client):
+    ws = await new_workspace(client)
+    await client.patch(f"/api/workspaces/{ws}/agent-data", json=VALID)
+
+    out = (await client.get(f"/api/workspaces/{ws}/planner")).json()
+
+    assert not any("could not be read" in t for t in out["tips"] + out["impact_tips"])
+    assert "WP2 has no deliverable yet. Every work package needs at least one." in out["tips"]
+
+
+def test_reading_returns_the_model_or_the_problem():
+    model, problem = read_agent_data("work_plan", WORK_PLAN)
+    assert problem == "" and model.details["WP1"].effort == {"1": 12, "2": 4.5}
+
+    model, problem = read_agent_data("work_plan", {"risks": "x"})
+    assert model is None and "risks" in problem
+
+    model, problem = read_agent_data("impact_plan", None)
+    assert model is None and problem == ""
+
+
+@pytest.mark.parametrize(
+    ("stored", "produced"),
+    [
+        ("StoredIdea", "Idea"),
+        ("OutcomeRow", "OutcomeLink"),
+        ("LeadUserRow", "LeadUser"),
+        ("PathwayRow", "PathwayStep"),
+        ("DecRow", "DecMeasure"),
+        ("StoredImpactPlan", "ImpactPlan"),
+        ("DeliverableRow", "Deliverable"),
+        ("MilestoneRow", "Milestone"),
+        ("RiskRow", "Risk"),
+    ],
+)
+def test_stored_rows_accept_every_field_the_agents_write(stored, produced):
+    """Unknown columns are refused, so an agent schema field missing here would make the
+    agent's own results unreadable."""
+    from app.agents import schemas
+    from app.domain import agent_data
+
+    stored_fields = set(getattr(agent_data, stored).model_fields)
+    assert set(getattr(schemas, produced).model_fields) == stored_fields
+
+
+def test_negative_effort_from_the_agent_is_saved_as_zero():
+    from app.agents.actions import apply_work_plan
+    from app.domain.workspace import Workspace
+
+    ws = Workspace(id="w")
+    wp = {"name": "Management", "start": 1, "end": 6, "lead_partner": 1, "effort": {"1": -3}}
+    apply_work_plan(ws, {"work_packages": [wp], "risks": [], "governance": ""})
+
+    assert ws.agent_data["work_plan"]["details"]["WP1"]["effort"] == {"1": 0.0}
+    assert read_agent_data("work_plan", ws.agent_data["work_plan"])[1] == ""

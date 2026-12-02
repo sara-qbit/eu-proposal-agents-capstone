@@ -319,7 +319,7 @@ def apply_work_plan(ws: Workspace, result: dict) -> None:
             "objectives": wp.get("objectives", []),
             "deliverables": wp.get("deliverables", []),
             "milestones": wp.get("milestones", []),
-            "effort": wp.get("effort", {}),
+            "effort": {k: max(0.0, float(v)) for k, v in (wp.get("effort") or {}).items()},
         }
     if wps:
         ws.wps = wps

@@ -24,6 +24,7 @@ from app.agents.search import SearchResponse, run_search
 from app.config import DEFAULT_MODEL, MODELS, get_settings
 from app.db import repositories as repo
 from app.db.database import close_db, init_db, resolve_database_url
+from app.domain.agent_data import EDITABLE, validate_edit
 from app.domain.calls import Call
 from app.domain.limits import (
     AGENT_DATA_MAX,
@@ -337,12 +338,12 @@ async def agent_data(workspace_id: str) -> dict:
 async def patch_agent_data(workspace_id: str, patch: dict[str, Any]) -> dict:
     """User edits of agent results (e.g. the chosen idea), limited to known keys."""
     ws = await load_workspace(workspace_id)
-    allowed = {"focus_idea", "ideas", "kq_answers", "impact_plan", "work_plan"}
-    for key, value in patch.items():
-        if key not in allowed:
+    for key, value in patch.items():  # check every key first: a refused edit saves nothing
+        if key not in EDITABLE:
             raise UserInputError(f"'{key}' cannot be edited here.", field=key)
         check_json_size(value, "This edit", AGENT_DATA_MAX, key)
-        ws.agent_data[key] = value
+        validate_edit(key, value)
+    ws.agent_data.update(patch)
     await repo.save_workspace(ws)
     return agent_actions.public_agent_data(ws)
 
