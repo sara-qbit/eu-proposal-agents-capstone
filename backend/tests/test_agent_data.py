@@ -122,7 +122,7 @@ async def test_old_malformed_rows_still_load_the_planner_with_a_finding(client):
     assert r.status_code == 200
     out = r.json()
     assert any(t.startswith("Some saved Management and Implementation rows") for t in out["tips"])
-    assert any(t.startswith("Some saved Impact rows") for t in out["impact_tips"])
+    assert any(t.startswith("Some saved Impact rows were repaired") for t in out["impact_tips"])
     wp_check = (
         "Your impact plan needs a dissemination, exploitation and communication work package."
     )
@@ -184,3 +184,74 @@ def test_negative_effort_from_the_agent_is_saved_as_zero():
 
     assert ws.agent_data["work_plan"]["details"]["WP1"]["effort"] == {"1": 0.0}
     assert read_agent_data("work_plan", ws.agent_data["work_plan"])[1] == ""
+
+
+async def test_focus_idea_must_point_at_an_existing_idea(client):
+    ws = await new_workspace(client)
+    await client.patch(f"/api/workspaces/{ws}/agent-data", json={"ideas": [IDEA]})
+
+    r = await client.patch(f"/api/workspaces/{ws}/agent-data", json={"focus_idea": 1})
+
+    assert r.status_code == 422 and r.json()["field"] == "focus_idea"
+    assert r.json()["message"] == (
+        "This edit could not be saved: the chosen idea is not in the list of ideas."
+    )
+    assert "focus_idea" not in (await repo.get_workspace(ws)).agent_data
+    # ideas and focus sent together are checked against each other
+    r = await client.patch(f"/api/workspaces/{ws}/agent-data",
+                           json={"ideas": [IDEA, IDEA], "focus_idea": 1})  # fmt: skip
+    assert r.status_code == 200
+
+
+async def test_focus_idea_without_any_idea_is_refused(client):
+    ws = await new_workspace(client)
+    r = await client.patch(f"/api/workspaces/{ws}/agent-data", json={"focus_idea": 0})
+    assert r.status_code == 422 and r.json()["field"] == "focus_idea"
+
+
+async def test_an_old_broken_impact_table_is_repaired_on_load_and_can_be_saved_again(client):
+    ws_id = await new_workspace(client)
+    ws = await repo.get_workspace(ws_id)
+    ws.agent_data["impact_plan"] = {
+        "outcomes": [{"outcome": "EO1", "result": None, "colour": "red"}, "a stray note"],
+        "pathway": [{"kpi": "Pilots", "target": 5, "year": 2029}],
+        "lead_users": [],
+        "dec": [],
+    }
+    await repo.save_workspace(ws)
+
+    out = (await client.get(f"/api/workspaces/{ws_id}/planner")).json()
+
+    note = (
+        "Some saved Impact rows were repaired when this Workspace opened: "
+        "3 empty or number values became text and 2 items the table cannot show were set aside. "
+        "Check the Impact table."
+    )
+    assert note in out["impact_tips"]
+    assert not any("could not be read" in t for t in out["impact_tips"])
+    saved = (await repo.get_workspace(ws_id)).agent_data
+    assert saved["impact_plan"]["outcomes"] == [{"outcome": "EO1", "result": ""}]
+    assert saved["impact_plan"]["pathway"] == [{"kpi": "Pilots", "target": "5", "year": "2029"}]
+    assert saved["impact_plan_set_aside"] == [
+        {"where": "outcomes › 0 › colour", "value": "red"},
+        {"where": "outcomes › 1", "value": "a stray note"},
+    ]
+
+    # the page sends the whole repaired table back with one cell edited: it saves
+    table = saved["impact_plan"]
+    table["outcomes"][0]["result"] = "R1"
+    r = await client.patch(f"/api/workspaces/{ws_id}/agent-data", json={"impact_plan": table})
+    assert r.status_code == 200
+    out = (await client.get(f"/api/workspaces/{ws_id}/planner")).json()
+    assert note not in out["impact_tips"]  # the note goes once the user has saved the table
+
+
+async def test_a_valid_impact_table_is_not_touched_on_load(client):
+    ws = await new_workspace(client)
+    await client.patch(f"/api/workspaces/{ws}/agent-data", json={"impact_plan": IMPACT})
+
+    out = (await client.get(f"/api/workspaces/{ws}/planner")).json()
+
+    assert not any("repaired" in t for t in out["impact_tips"])
+    saved = (await repo.get_workspace(ws)).agent_data
+    assert saved["impact_plan"] == IMPACT and "impact_plan_set_aside" not in saved

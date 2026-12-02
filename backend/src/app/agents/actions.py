@@ -41,6 +41,7 @@ from app.agents.schemas import (
 from app.clients.openalex import OpenAlexClient
 from app.config import get_settings
 from app.db import repositories as repo
+from app.domain.agent_data import IMPACT_REPAIRED
 from app.domain.limits import FOCUS_MAX, MESSAGE_MAX, check_text
 from app.domain.trl import effective_trl
 from app.domain.workspace import (
@@ -295,6 +296,7 @@ def apply_result(ws: Workspace, stage: str, result: dict | None, params: dict) -
         data["kq_answers"] = answers
     elif stage == "impact":
         data["impact_plan"] = result
+        data.pop(IMPACT_REPAIRED, None)
     elif stage == "work_plan":
         apply_work_plan(ws, result)
     elif stage == "key_questions":

@@ -8,7 +8,7 @@ from datetime import date, timedelta
 
 from pydantic import BaseModel
 
-from app.domain.agent_data import WpDetail, read_agent_data
+from app.domain.agent_data import IMPACT_REPAIRED, WpDetail, read_agent_data
 from app.domain.calls import Call
 from app.domain.trl import ANNEX_B, effective_trl
 from app.domain.workspace import ORG_KIND, Workspace, partner_label
@@ -164,10 +164,11 @@ def work_plan_detail_checks(ws: Workspace, personnel_eur: float) -> list[str]:
 
 def impact_checks(ws: Workspace) -> list[str]:
     """Checks on the 🌍 Impact plan."""
+    note = ws.agent_data.get(IMPACT_REPAIRED)
+    tips = [note] if isinstance(note, str) else []
     plan_data, problem = read_agent_data("impact_plan", ws.agent_data.get("impact_plan") or None)
     if plan_data is None and not problem:
-        return []
-    tips = []
+        return tips
     if problem:  # the row checks wait for readable rows; the work package check does not
         tips.append(UNREADABLE.format(part="Impact", problem=problem))
     else:

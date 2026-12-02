@@ -122,6 +122,8 @@ CALL_SCOPED_DATA = (
     "focus_idea",
     "kq_answers",
     "impact_plan",
+    "impact_plan_repaired",
+    "impact_plan_set_aside",
     "work_plan",
     "pager",
     "four",

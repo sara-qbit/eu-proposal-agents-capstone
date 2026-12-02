@@ -11,6 +11,7 @@ from typing import Annotated, Any
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 
+from app.domain.limits import AGENT_DATA_MAX, check_json_size
 from app.errors import UserInputError
 
 
@@ -125,6 +126,23 @@ def validate_edit(key: str, value: Any) -> None:
         ) from e
 
 
+def validate_patch(patch: dict[str, Any], saved: dict) -> None:
+    """Check a whole agent-data edit before anything is saved: known keys, size, each key's
+    schema, and that the chosen idea exists among the ideas."""
+    for key, value in patch.items():
+        if key not in EDITABLE:
+            raise UserInputError(f"'{key}' cannot be edited here.", field=key)
+        check_json_size(value, "This edit", AGENT_DATA_MAX, key)
+        validate_edit(key, value)
+    if "focus_idea" in patch:
+        ideas = patch["ideas"] if "ideas" in patch else saved.get("ideas")
+        if patch["focus_idea"] >= (len(ideas) if isinstance(ideas, list) else 0):
+            raise UserInputError(
+                "This edit could not be saved: the chosen idea is not in the list of ideas.",
+                field="focus_idea",
+            )
+
+
 def read_agent_data(key: str, value: Any) -> tuple[Any, str]:
     """Saved data as its model. Returns (model, "") when valid, (None, problem) when malformed,
     and (None, "") when nothing is saved."""
@@ -134,3 +152,72 @@ def read_agent_data(key: str, value: Any) -> tuple[Any, str]:
         return SCHEMAS[key].validate_python(value), ""
     except ValidationError as e:
         return None, _problem(e)
+
+
+# --- repair of old Impact tables (ticket 04) ------------------------------------------------
+# The page sends the whole Impact table on every save, so one broken row saved by an older
+# version would make every later save fail. When a Workspace opens, such a table is repaired
+# once: missing values and numbers become text, and what the table cannot show is set aside.
+
+IMPACT_REPAIRED = "impact_plan_repaired"  # the note shown by the Planner until the next save
+IMPACT_SET_ASIDE = "impact_plan_set_aside"  # removed items, kept so nothing is lost
+IMPACT_ROWS: dict[str, type[Row]] = {
+    "outcomes": OutcomeRow,
+    "lead_users": LeadUserRow,
+    "pathway": PathwayRow,
+    "dec": DecRow,
+}
+
+
+def _repair_row(card: str, i: int, row: dict, aside: list[dict]) -> tuple[dict, int]:
+    columns = IMPACT_ROWS[card].model_fields
+    clean, fixed = {}, 0
+    for col, value in row.items():
+        where = f"{card} › {i} › {col}"
+        if col not in columns:
+            aside.append({"where": where, "value": value})
+        elif isinstance(value, str):
+            clean[col] = value
+        elif value is None or isinstance(value, int | float):
+            clean[col] = "" if value is None else str(value)
+            fixed += 1
+        else:
+            aside.append({"where": where, "value": value})
+            clean[col] = ""
+    return clean, fixed
+
+
+def repair_impact_plan(data: dict) -> bool:
+    """Repair a saved Impact table that no longer matches its schema. Returns True if changed."""
+    plan = data.get("impact_plan")
+    if plan is None or not read_agent_data("impact_plan", plan)[1]:
+        return False
+    aside: list[dict] = []
+    fixed = 0
+    clean: dict[str, list[dict]] = {}
+    for card, rows in (plan if isinstance(plan, dict) else {"impact_plan": plan}).items():
+        if card not in IMPACT_ROWS or not isinstance(rows, list):
+            aside.append({"where": card, "value": rows})
+            continue
+        clean[card] = []
+        for i, row in enumerate(rows):
+            if not isinstance(row, dict):
+                aside.append({"where": f"{card} › {i}", "value": row})
+                continue
+            row_clean, row_fixed = _repair_row(card, i, row, aside)
+            clean[card].append(row_clean)
+            fixed += row_fixed
+    data["impact_plan"] = clean
+    if aside:
+        data.setdefault(IMPACT_SET_ASIDE, []).extend(aside)
+    parts = []
+    if fixed:
+        parts.append(f"{fixed} empty or number values became text")
+    if aside:
+        parts.append(f"{len(aside)} items the table cannot show were set aside")
+    data[IMPACT_REPAIRED] = (
+        "Some saved Impact rows were repaired when this Workspace opened: "
+        + " and ".join(parts)
+        + ". Check the Impact table."
+    )
+    return True

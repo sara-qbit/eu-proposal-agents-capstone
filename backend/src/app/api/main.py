@@ -24,10 +24,9 @@ from app.agents.search import SearchResponse, run_search
 from app.config import DEFAULT_MODEL, MODELS, get_settings
 from app.db import repositories as repo
 from app.db.database import close_db, init_db, resolve_database_url
-from app.domain.agent_data import EDITABLE, validate_edit
+from app.domain.agent_data import IMPACT_REPAIRED, repair_impact_plan, validate_patch
 from app.domain.calls import Call
 from app.domain.limits import (
-    AGENT_DATA_MAX,
     KEYS_MAX,
     RESUME_MAX,
     check_json_size,
@@ -132,6 +131,8 @@ async def load_workspace(workspace_id: str) -> Workspace:
     ws = await repo.get_workspace(workspace_id)
     if ws is None:
         raise UserInputError("This workspace does not exist. A new one was created.", field="ws")
+    if repair_impact_plan(ws.agent_data):  # an old broken Impact table would block every save
+        await repo.save_workspace(ws)
     return ws
 
 
@@ -338,12 +339,10 @@ async def agent_data(workspace_id: str) -> dict:
 async def patch_agent_data(workspace_id: str, patch: dict[str, Any]) -> dict:
     """User edits of agent results (e.g. the chosen idea), limited to known keys."""
     ws = await load_workspace(workspace_id)
-    for key, value in patch.items():  # check every key first: a refused edit saves nothing
-        if key not in EDITABLE:
-            raise UserInputError(f"'{key}' cannot be edited here.", field=key)
-        check_json_size(value, "This edit", AGENT_DATA_MAX, key)
-        validate_edit(key, value)
+    validate_patch(patch, ws.agent_data)  # every key is checked first: a refused edit saves nothing
     ws.agent_data.update(patch)
+    if "impact_plan" in patch:
+        ws.agent_data.pop(IMPACT_REPAIRED, None)
     await repo.save_workspace(ws)
     return agent_actions.public_agent_data(ws)
 
