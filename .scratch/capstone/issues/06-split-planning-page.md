@@ -11,3 +11,7 @@
 - [ ] Every planning tab looks and behaves as before (existing Playwright journeys green)
 - [ ] No single planning component is longer than about 200 lines
 - [ ] Autosave and error handling from 05 are shared through hooks
+
+## Carried over (see `.scratch/capstone/carry-over.md`)
+
+- [ ] C4: existing Playwright journeys green, including e2e/v14

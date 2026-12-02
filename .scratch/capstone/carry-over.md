@@ -1,0 +1,94 @@
+# Carry-over: open problems owned by a later ticket
+
+Problems found while doing a ticket that another capstone ticket will solve. Unlike `later.md` (after the
+capstone), each item here has an owner ticket and must be solved there.
+
+**Routine:** when a ticket **starts**, list the items whose owner is that ticket and plan them into the
+work. When a ticket **finishes**, check each of those items again: mark it solved (with the commit), or
+move it to the ticket that now owns it and say why. Also add any new open problem the ticket leaves behind.
+
+| # | Problem | Owner | Status |
+|---|---|---|---|
+| C1 | Refused agent-data edit is lost without a message | 05 | open |
+| C2 | Old broken work plan can block saves | 11, 12 | open |
+| C3 | Month typed as text is stored as text | 11 | open |
+| C4 | Playwright not run after ticket 04 | 05, 06 | open |
+| C5 | Results saved for another call are repaired only when that call is reopened | 11 | open |
+| C6 | `context.py` reads the work plan as raw dicts | 11 | open |
+
+## C1: Refused agent-data edit is lost without a message
+
+**Found in:** 04: Validated agent data (review)
+
+**Problem:** since ticket 04, `PATCH /agent-data` refuses malformed edits with a 422. The planning page
+ignores failed saves (`.catch(() => {})` in `setAgentData` and `saveAgentData` in
+`frontend/src/app/planning/page.tsx`), so the edit stays on screen while the server keeps the old value.
+Retry alone cannot fix a refused edit: sending the same data again is refused again.
+
+**Solve in 05:** a refused edit (422 `user_input_error`) shows the server's message and tells the user to
+change the data; it is not offered only as "Retry".
+
+**Status:** open
+
+## C2: Old broken work plan can block saves
+
+**Found in:** 04: Validated agent data (review)
+
+**Problem:** the page sends the whole work plan on every save (effort table, governance). A work plan saved
+by an older version with a broken row is refused on every save until the agent writes a new one. The
+Planner reports it ("Some saved Management and Implementation rows could not be read") and does not crash.
+Ticket 04 repaired only the Impact table (`repair_impact_plan` in `backend/src/app/domain/agent_data.py`).
+
+**Solve in 11 and 12:** migrating old Workspaces on load ("unknown rows kept aside and reported") covers
+this: a migrated work plan always saves again. Replace `StoredWorkPlan` and its row models in
+`agent_data.py` with the new section 3 models, and update the schema sync test in
+`backend/tests/test_agent_data.py`. 11: work packages, deliverables, milestones. 12: effort, risks.
+
+**Status:** open
+
+## C3: Month typed as text is stored as text
+
+**Found in:** 04: Validated agent data (review)
+
+**Problem:** edits are saved as sent, so `{"month": "3"}` passes the check (lax mode) and is stored as
+text. The Planner reads it correctly.
+
+**Solve in 11:** the typed deliverable and milestone tables store due months as numbers.
+
+**Status:** open
+
+## C4: Playwright not run after ticket 04
+
+**Found in:** 04: Validated agent data
+
+**Problem:** ticket 04 changed only the backend, so Playwright was not run. `e2e/v14.spec.ts` saves ideas
+through `PATCH /agent-data` and must still pass with the new checks.
+
+**Solve in 05 and 06:** both run the existing Playwright journeys; confirm v14 is green.
+
+**Status:** open
+
+## C5: Results saved for another call are repaired only when that call is reopened
+
+**Found in:** 04: Validated agent data
+
+**Problem:** results of other calls are kept in `agent_data["by_call"]`. The Impact repair runs on the
+top-level data when a Workspace loads, so a shelved table is repaired only after the user switches back
+to that call and the Workspace loads again. Nothing crashes meanwhile.
+
+**Solve in 11:** the work plan migration must also cover shelved results (on load, or when `switch_call`
+restores them). Do the same for the Impact repair.
+
+**Status:** open
+
+## C6: `context.py` reads the work plan as raw dicts
+
+**Found in:** 04: Validated agent data (standards review)
+
+**Problem:** `build_context` in `backend/src/app/agents/context.py` reads `impact_plan` and `work_plan` as raw
+dicts. It skips bad rows, so it does not crash, but there are two ways to read the same data.
+
+**Solve in 11:** when the work plan becomes a typed model, read it through that model in `context.py` too
+(and the Impact plan through `StoredImpactPlan`).
+
+**Status:** open

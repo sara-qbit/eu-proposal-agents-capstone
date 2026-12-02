@@ -11,3 +11,10 @@
 - [ ] Test: an old Workspace's work packages, deliverables and milestones appear in the new tables
 - [ ] Test (pure rules): WP without deliverable, months outside the duration, deliverable without WP are flagged
 - [ ] Playwright: edit each table, autosave, reload and see the edits
+
+## Carried over (see `.scratch/capstone/carry-over.md`)
+
+- [ ] C2: migrated work plans always save again; replace StoredWorkPlan rows in agent_data.py and update the schema sync test (work packages, deliverables, milestones)
+- [ ] C3: due months stored as numbers
+- [ ] C5: migration and the Impact repair also cover results shelved for other calls (by_call)
+- [ ] C6: context.py reads the work plan and Impact plan through the typed models
