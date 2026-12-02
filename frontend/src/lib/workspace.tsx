@@ -46,7 +46,19 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const callChanged = useRef(false);
 
   useEffect(() => {
-    setModelState(readStorage(MODEL_KEY) || DEFAULT_MODEL);
+    const stored = readStorage(MODEL_KEY);
+    setModelState(stored || DEFAULT_MODEL);
+    if (stored && stored !== DEFAULT_MODEL) {
+      // a saved model the backend no longer offers (e.g. blocked by the OpenRouter guardrail)
+      api<{ models: { key: string }[] }>("/api/models")
+        .then((r) => {
+          if (!r.models.some((m) => m.key === stored)) {
+            setModelState(DEFAULT_MODEL);
+            writeStorage(MODEL_KEY, DEFAULT_MODEL);
+          }
+        })
+        .catch(() => {});
+    }
     const fromUrl = new URLSearchParams(window.location.search).get("ws");
     const id = fromUrl || readStorage(WS_KEY);
     (async () => {

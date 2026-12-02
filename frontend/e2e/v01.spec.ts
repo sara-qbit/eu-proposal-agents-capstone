@@ -4,7 +4,7 @@ test("overview shows the hero and the model selector", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText("Your proposal Planning and Preparation become easy with AI Agents.")).toBeVisible();
   await page.getByRole("button", { name: /Model:/ }).click();
-  await expect(page.getByRole("option", { name: /Opus 5.5/ })).toBeVisible();
+  await expect(page.getByRole("option", { name: /Gemini/ })).toBeVisible();
 });
 
 test("search finds live calls and opens eligibility", async ({ page }) => {

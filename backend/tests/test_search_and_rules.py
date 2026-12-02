@@ -199,7 +199,7 @@ async def test_search_names_the_fallback_model(clean_db, llm_on, monkeypatch):
             return self
 
         async def ainvoke(self, messages):
-            if self.key == "llama":
+            if self.key == "gemini":
                 response = httpx.Response(404, request=httpx.Request("POST", "https://x"))
                 raise openai.NotFoundError("No endpoints found", response=response, body=None)
             return {"raw": AIMessage(""), "parsed": WhyList(items=[WhyItem(call_id="A",
@@ -217,7 +217,7 @@ async def test_search_names_the_fallback_model(clean_db, llm_on, monkeypatch):
     ws = Workspace(id="w1")
     ws.search.query = "AI grid flexibility"
 
-    result = await run_search(ws, "llama", FakeClient([make_call("A", "Grid flexibility")]))
+    result = await run_search(ws, "gemini", FakeClient([make_call("A", "Grid flexibility")]))
 
     assert result.cards[0].why == "Fits your grid idea."
-    assert result.notice == "Llama is unavailable, so gpt-6-luna answers instead."
+    assert result.notice == "Gemini is unavailable, so gpt-6-luna answers instead."

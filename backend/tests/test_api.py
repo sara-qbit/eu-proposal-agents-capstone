@@ -14,7 +14,7 @@ async def client(clean_db):
 async def test_models(client):
     body = (await client.get("/api/models")).json()
     assert body["default"] == "gpt-6-luna"
-    assert [m["label"] for m in body["models"]] == ["gpt-6-luna", "Opus 5.5", "Gemini", "Llama"]
+    assert [m["label"] for m in body["models"]] == ["gpt-6-luna", "Gemini"]
 
 
 async def test_workspace_create_patch_and_eligibility(client):

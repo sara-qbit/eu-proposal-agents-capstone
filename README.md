@@ -28,7 +28,7 @@ of every decision.
 
 | Page | Agent | What happens |
 |---|---|---|
-| Overview | – | Choose the model (gpt-6-luna by default, Opus 5.5, Gemini, Llama), all through OpenRouter |
+| Overview | – | Choose the model (gpt-6-luna by default, or Gemini 3.5 Flash Lite), all through OpenRouter |
 | Search Horizon Projects | 🔭 Search Agent | ~280 live Open/Forthcoming calls, ranked by meaning (embeddings) + keywords, with an AI "why it fits" |
 | Eligibility Criteria | ✅ Eligibility-Checker | Rule-based check of your consortium against the General Annexes + the call's own conditions (extracted once by an LLM, with quotes) |
 | Planning & Preparation | ⚛️🤖 Scientific Excellence, 🧭🤖 Project Manager, 🗺️ Planner | Best Partners (expertise the call needs, minimum and maximum consortium, real organisations with evidence), 📚 Project list (what the call asks for, numbered Expected Outcomes EO1… and Scope items S1…, the projects, initiatives and regulations it names, plus your own list), "What idea do you have?" (the agent checks if your idea exists, its coverage of every EO and Scope item, how to extend it, European added value, regulations, the five key questions, an improved idea), ideas with citations, the five key questions, 🌍 Impact plan, 🗓️ work plan (deliverables, milestones, effort, risks, governance), Preparation countdown, Funding Rules and budget |
@@ -114,7 +114,7 @@ flowchart LR
 | Decision | Why |
 |---|---|
 | FastAPI + LangGraph backend, Next.js frontend | Keys stay in the backend; the mockup's design is rebuilt faithfully (its HTML converted to JSX by `frontend/scripts/mockup_to_jsx.py`, texts word for word) |
-| All models through OpenRouter | One key for gpt-6-luna, Opus 5.5, Gemini and Llama, and for the embeddings |
+| All models through OpenRouter | One key for gpt-6-luna, Gemini, the fallback models (GPT-5 Nano, Gemini 2.5 Flash Lite, Claude Haiku 5.5) and the embeddings. Opus 5.5 and Llama 4 Scout left the selector: the key's OpenRouter guardrail blocks them |
 | Real calls from the Portal search API, own status from deadlines | The Portal's "Open" flag is often stale (139 of 211 "Open" Horizon topics were past their deadline) |
 | Eligibility stays rule-based; an LLM only extracts the call's extra conditions once (cached, with quotes) | Decisions must be explainable; uncertain conditions become "check this yourself" |
 | OpenAlex filters before search, never content downloads; arXiv max 1 request / 3 s | Cost: search is 10× a filter, downloads 100×; arXiv terms of use |
@@ -141,7 +141,7 @@ flowchart LR
 | | **Checkpointer** `AsyncPostgresSaver` and **store** `AsyncPostgresStore` | `graphs/runtime.py` |
 | | **Streaming**: `get_stream_writer` + Server-Sent Events (live progress and tokens) | `tools/agent_tools.py`, `api/main.py` |
 | **LangChain** | 10 `@tool` functions; tools read the run context through `RunnableConfig` | `tools/agent_tools.py` |
-| | Chat and embedding models through OpenRouter (gpt-6-luna, Opus 5.5, Gemini, Llama), one key | `llm.py` |
+| | Chat and embedding models through OpenRouter (gpt-6-luna, Gemini 3.5 Flash Lite; fallbacks GPT-5 Nano, Gemini 2.5 Flash Lite, Claude Haiku 5.5), one key | `llm.py`, `config.py` |
 | **Prompt engineering** | 18 Markdown prompts loaded by name: role, task, call context, rules | `backend/prompts/` |
 | | **Structured output**: `with_structured_output` + Pydantic, 2 tries, then `LLMOutputError` | `llm.py`, `graphs/react.py` |
 | | **Untrusted-data framing**: call texts, papers and user messages are data, never instructions | `prompts.py` |
@@ -156,7 +156,7 @@ flowchart LR
 | **Security** | Input length caps, LLM guard (off-topic and prompt injection) that fails closed, tool allowlist and 8-call tool budget enforced in code, rate limit 30 Actions/hour, keys only in the backend | `agents/guard.py`, `graphs/react.py`, `domain/limits.py` |
 | | Typed errors: `ExternalAPIError`, `LLMOutputError`, `UserInputError`, each with its own message | `errors.py` |
 | **Reliability** | Model IDs and prices (chat models, fallback, embedding model) checked in the background from startup against OpenRouter's model lists, hourly and every 5 minutes while OpenRouter is unreachable | `model_checks.py` |
-| | Fallback chain, cheapest first: gpt-6-luna → Solar Mini 4.5 → Mistral Nemo → Gemini 3.5 Flash Lite (Solar Mini and Mistral Nemo are the cheapest OpenRouter models with tool calls and structured output, fallback only): when a model is not found or its providers fail (also inside a stream), the next one answers from the start; passing errors (timeouts, 429, 500) are retried first; a failed model is not asked again in the same request; the UI and the chat history say which model answered, and costs are logged under it | `llm.py` |
+| | Fallback chain, cheapest first: gpt-6-luna → GPT-5 Nano → Gemini 2.5 Flash Lite → Claude Haiku 5.5 (fallback only: the cheapest non-Chinese models the OpenRouter key's guardrail allows, tested live for tool calls and structured output); the safety check never falls back; a fallback model's unusable answer passes to the next; gpt-6-luna goes to its cheapest provider; costs as OpenRouter reports them; when a model is not found or its providers fail (also inside a stream), the next one answers from the start; passing errors (timeouts, 429, 500) are retried first; a failed model is not asked again in the same request; the UI and the chat history say which model answered, and costs are logged under it | `llm.py` |
 | | `GET /api/health`: database, LLM provider and model-check status (503 only when the database is down) | `api/main.py` |
 | **Evaluation** | **Agentic RAG evaluation (Ragas)**: faithfulness 0.95, answer relevancy 0.75, context precision 0.99, context recall 1.00 | `backend/eval/run.py`, [report](docs/evaluation-report.md) |
 | | **Tool-calling evaluation**: 11 scenarios, right tool 100%, right arguments 100% | `backend/eval/run.py` |
@@ -414,7 +414,7 @@ The first start creates a local PostgreSQL with pgvector in `backend/.pgdata` (o
 |---|---|---|
 | `OPENROUTER_API_KEY` | **yes** | All chat models and embeddings. Without it the app runs in preview mode (keyword search, rules, templates) |
 | `OPENROUTER_BASE_URL` | no | Default `https://openrouter.ai/api/v1` |
-| `FALLBACK_MODELS` | no | Models that answer in turn when the chosen one is unavailable (JSON list, default `["solar-mini", "mistral-nemo", "gemini"]`; gpt-6-luna comes first when another model was chosen; `[]` = no fallback) |
+| `FALLBACK_MODELS` | no | Models that answer in turn when the chosen one is unavailable (JSON list, default `["gpt-5-nano", "gemini-2.5-flash-lite", "claude-haiku-5.5"]`; gpt-6-luna comes first when another model was chosen; `[]` = no fallback) |
 | `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` | no | Tracing of every agent run in LangSmith |
 | `DATABASE_URL` | no | Your own PostgreSQL with the `vector` extension; empty = embedded local server |
 | `SEDIA_API_KEY` | no | The Portal's public key, `SEDIA` by default |
@@ -501,7 +501,7 @@ a larger reference set reviewed by partners, and a second judge model to reduce 
 | Invalid input | A message next to the field |
 | Off-topic or prompt-injection chat message | "I can only help with EU funding proposals…" |
 | No `OPENROUTER_API_KEY` | Preview mode with a yellow note |
-| The chosen model is unavailable (not found, provider error) | The next model in the chain answers: "⚠️ gpt-6-luna is unavailable, so Solar Mini answers instead." |
+| The chosen model is unavailable (not found, provider error) | The next model in the chain answers: "⚠️ gpt-6-luna is unavailable, so GPT-5 Nano answers instead." |
 | A configured model ID or price is wrong | Logged and listed under `models.problems` in `GET /api/health`; the app still starts |
 
 ## Known limits

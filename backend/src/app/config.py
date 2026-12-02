@@ -36,14 +36,8 @@ MODELS: dict[str, ModelOption] = {
             price_out=0.50,
             provider_sort="price",  # the user's choice: always its cheapest provider
         ),
-        ModelOption(
-            key="opus-5.5",
-            label="Opus 5.5",
-            openrouter_id="anthropic/claude-opus-5.5",
-            price_in=4.0,
-            price_out=20.0,
-            supports_temperature=False,
-        ),
+        # Opus 5.5 and Llama 4 Scout left the selector (2026-12-02): Turing's OpenRouter
+        # guardrail blocks them for this key. Only models that work are offered.
         ModelOption(
             key="gemini",
             label="Gemini",
@@ -51,30 +45,34 @@ MODELS: dict[str, ModelOption] = {
             price_in=0.30,
             price_out=2.50,
         ),
+        # Fallback-only (the user's chain, 2026-12-02): the cheapest non-Chinese models the
+        # guardrail allows that passed live structured-output and tool-call tests.
         ModelOption(
-            key="llama",
-            label="Llama",
-            openrouter_id="meta-llama/llama-4-scout",
+            key="gpt-5-nano",
+            label="GPT-5 Nano",
+            openrouter_id="openai/gpt-5-nano",
+            price_in=0.05,
+            price_out=0.40,
+            supports_temperature=False,
+            selectable=False,
+        ),
+        ModelOption(
+            key="gemini-2.5-flash-lite",
+            label="Gemini 2.5 Flash Lite",
+            openrouter_id="google/gemini-2.5-flash-lite",
             price_in=0.10,
-            price_out=0.30,
-        ),
-        # fallback-only: the cheapest models with tool calls and structured output (2026-12)
-        ModelOption(
-            key="mistral-nemo",
-            label="Mistral Nemo",
-            openrouter_id="mistralai/mistral-nemo",
-            price_in=0.029,
-            price_out=0.03,
+            price_out=0.40,
             selectable=False,
-            require_parameters=True,  # only 3 of its 6 providers have tools + structured output
         ),
         ModelOption(
-            key="solar-mini",
-            label="Solar Mini",
-            openrouter_id="upstage/solar-mini-4-5",
-            price_in=0.01,
-            price_out=0.04,
+            key="claude-haiku-5.5",
+            label="Claude Haiku 5.5",
+            openrouter_id="anthropic/claude-haiku-5.5",
+            price_in=0.10,
+            price_out=0.50,
+            supports_temperature=False,
             selectable=False,
+            require_parameters=True,  # 2 of its 5 providers have no structured output
         ),
     ]
 }
@@ -92,9 +90,9 @@ class Settings(BaseSettings):
     openrouter_api_key: str = ""
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     # When the chosen model fails with model-not-found or a provider error, these answer in turn
-    # (keys in MODELS; empty = no fallback): the cheapest first, Gemini last. gpt-6-luna, the
-    # default, always comes first when another model was chosen. In .env: a JSON list.
-    fallback_models: list[str] = ["solar-mini", "mistral-nemo", "gemini"]
+    # (keys in MODELS; empty = no fallback), cheapest first. gpt-6-luna, the default, always
+    # comes first when another model was chosen. In .env: a JSON list.
+    fallback_models: list[str] = ["gpt-5-nano", "gemini-2.5-flash-lite", "claude-haiku-5.5"]
 
     langsmith_tracing: bool = False
     langsmith_api_key: str = ""

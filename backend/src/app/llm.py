@@ -68,7 +68,7 @@ class FallbackLog:
 
     @property
     def notice(self) -> str:
-        """'Opus 5.5 is unavailable, so Gemini answers instead.' (empty without fallbacks)"""
+        """'gpt-6-luna is unavailable, so GPT-5 Nano answers instead.' (empty without fallbacks)"""
         pairs = dict.fromkeys((f.chosen, f.answered_by) for f in self.fallbacks)
         return " ".join(fallback_notice(chosen, used) for chosen, used in pairs)
 
