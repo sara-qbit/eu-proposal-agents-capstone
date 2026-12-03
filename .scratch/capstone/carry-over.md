@@ -34,9 +34,13 @@ ticket leaves, always with an owner ticket.
 | C21 | Reloading the whole Workspace after a work plan hides unsaved edits | 13 | 11 | open |
 | C22 | Playwright journeys can fail for reasons outside the code (parallel load, live model) | 22 | 11, 12, 14 | open |
 | C23 | In private browser mode a reload loses unsaved edits without a warning | 11 |  | open |
-| C24 | Two overlapping Workspace saves can lose an edit | 08 | 11 | open |
+| C24 | Two overlapping Workspace saves can lose an edit | 08 | 11 | solved (7b08314) |
 | C25 | No rate limit on sign-in and register | 26 | 17 | open |
 | C26 | The session cookie must be HTTPS-only on the public demo | 26 | 25 | open |
+| C27 | Overlapping saves of the same agent-data key still lose one side | 13 | 11 | open |
+| C28 | A changed role shows only after a reload | 09 | 21 | open |
+| C29 | A viewer's reads can spend LLM credit and write a repair | 17 | 26 | open |
+| C30 | Adding a member by email tells an owner whether an account exists | 26 | 09 | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -366,6 +370,10 @@ registering took 5.5 s while other journeys ran (0.6 s for 8 parallel registrati
 v07 waits 15 s after register and sign-in. Separately, `test_concurrent_actions_never_see_each_others_context`
 (backend) failed once in 3 full pytest runs: it asserts both runs are inside the model at the same moment.
 
+**Seen again in 08:** two full runs with default workers failed 3 and 2 different journeys (v08, v14, v23
+refused edit; then v07, v01), each time while the live journeys ran. v07, v08, v14 and v23 then passed
+21/21 (3 repeats, 2 workers).
+
 **Solve in 22:** run the live journeys in their own project with one worker (or tag them and run them
 separately), and give the deterministic journeys recorded backend answers. Retry a live journey once
 before calling it failed.
@@ -399,7 +407,11 @@ was lost and the eligibility box kept "Looks eligible". Older than ticket 07; th
 **Solve in 08:** lock the row for the read-modify-write (`SELECT … FOR UPDATE` in one transaction) for every
 Workspace write, and test two overlapping PATCHes of different keys: both edits are kept.
 
-**Status:** open
+**Status:** solved in 7b08314. Every Workspace write goes through `save_workspace`
+(`backend/src/app/db/repositories.py`): it locks the row, reads the stored copy and writes only the fields
+and agent-data keys this request changed since it loaded the Workspace (`Workspace.stored_as()`). This covers
+PATCH, agent-data edits, Search, Actions and the repair on load. Tests: `test_roles.py` (two PATCHes of
+different keys, and a PATCH with an agent-data edit, both forced to overlap). Same-key overlaps: C27.
 
 ## C25: No rate limit on sign-in and register
 
@@ -422,5 +434,59 @@ session cookie could be sent over plain http.
 
 **Solve in 26:** set `COOKIE_SECURE=true` in the demo deployment (and in the Compose example of 25 when it runs
 behind HTTPS), and check the `Set-Cookie` header of the deployed demo.
+
+**Status:** open
+
+## C27: Overlapping saves of the same agent-data key still lose one side
+
+**Found in:** 08: Roles and members (spec review)
+
+**Problem:** the C24 merge works per key. `agent_data["pending"]` holds every paused run in one dict, so two
+Actions that pause at the same moment each write the whole dict and one paused run is lost (its resume then
+says "This paused run no longer exists"). An Action that started before a call switch saves its result into
+the newly selected call's keys. Both need two overlapping Actions in one Workspace.
+
+**Solve in 13:** merge `pending` per thread (or store paused runs in their own table), and drop an Action's
+result when the Workspace's call changed while it ran (or shelve it under its own call). Test both with the
+forced-overlap fixture in `test_roles.py`.
+
+**Status:** open
+
+## C28: A changed role shows only after a reload
+
+**Found in:** 08: Roles and members (spec review)
+
+**Problem:** the frontend reads the user's role from the Workspace list it loads at start. A member promoted
+to editor stays read-only until they reload; a member demoted to viewer keeps editable screens, and their
+saves are refused with the 403 message. Nothing is saved wrongly.
+
+**Solve in 09:** joining by share link reloads the list anyway; also reload the list when a save or Action
+returns `forbidden`, so the screens follow the new role at once.
+
+**Status:** open
+
+## C29: A viewer's reads can spend LLM credit and write a repair
+
+**Found in:** 08: Roles and members (spec review)
+
+**Problem:** `GET /eligibility?model=` and `GET /call-brief?model=` extract a call's rules or brief with the
+LLM the first time a call is read (cached after that), also for a viewer, who can choose the model. Every
+load (also a viewer's) runs the Impact-table repair and saves it. The call is chosen only by editors, so a
+viewer triggers extraction only for the Workspace's own call.
+
+**Solve in 17:** with the safeguard policy, decide whether reads may start an extraction (for example only
+with the default model for viewers), and count it against the Workspace's usage limit.
+
+**Status:** open
+
+## C30: Adding a member by email tells an owner whether an account exists
+
+**Found in:** 08: Roles and members (user decision: add by email)
+
+**Problem:** "No account uses this email" lets any Workspace owner check whether an email is registered,
+while registration itself hides it (ticket 07).
+
+**Solve in 26:** rate-limit `POST /members` together with sign-in and register (C25). Ticket 09's share
+links are the way to invite someone without an account.
 
 **Status:** open
