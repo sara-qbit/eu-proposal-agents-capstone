@@ -1,8 +1,10 @@
 "use client";
 
 // Ticket 07: the signed-in user's Workspaces. Open one, rename the current one, or create one
-// with a typed name ("Workspace N" when left empty).
+// with a typed name ("Workspace N" when left empty). Ticket 08: a viewer cannot rename it; every
+// member can open the Members page.
 
+import Link from "next/link";
 import { useState } from "react";
 import { ERROR_KEYS } from "@/lib/errorKeys";
 import { useErrors } from "@/lib/errors";
@@ -14,7 +16,7 @@ const ITEM = { display: "block", width: "100%", textAlign: "left", border: "none
 const SMALL = { fontSize: "12px", fontWeight: 600, color: "#6b7280", textTransform: "uppercase", letterSpacing: "0.04em" } as const;  // prettier-ignore
 
 export default function WorkspaceMenu() {
-  const { ws, workspaces, update, openWorkspace, createWorkspace } = useWorkspace();
+  const { ws, workspaces, update, openWorkspace, createWorkspace, role, readOnly } = useWorkspace();
   const { report } = useErrors();
   const [newName, setNewName] = useState("");
   const [busy, setBusy] = useState(false);
@@ -42,8 +44,14 @@ export default function WorkspaceMenu() {
       <div style={{ position: "absolute", right: 0, top: "40px", zIndex: 20, width: "300px", padding: "12px", borderRadius: "14px", border: "1px solid #e5e7eb", background: "#ffffff", boxShadow: "0 10px 30px rgba(17,24,39,.12)", display: "flex", flexDirection: "column", gap: "12px" }}>  {/* prettier-ignore */}
         <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
           <span style={SMALL}>Workspace name</span>
-          <input value={ws.name} maxLength={100} onChange={(e) => update({ name: e.target.value })} style={INPUT} />  {/* prettier-ignore */}
+          <input value={ws.name} maxLength={100} disabled={readOnly} onChange={(e) => update({ name: e.target.value })} style={INPUT} />  {/* prettier-ignore */}
         </label>
+        <p style={{ margin: 0, display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "14px", color: "#4b5563" }}>  {/* prettier-ignore */}
+          <span>Your role: {role}</span>
+          <Link href="/members" style={{ color: "#0b56cc", fontWeight: 600 }}>
+            Members
+          </Link>
+        </p>
         <div>
           <span style={SMALL}>Your Workspaces</span>
           <ul style={{ listStyle: "none", margin: "6px 0 0", padding: 0 }}>

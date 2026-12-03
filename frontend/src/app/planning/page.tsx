@@ -6,6 +6,7 @@
 
 import { useRouter } from "next/navigation";
 import MemoryPanel from "@/components/MemoryPanel";
+import ReadOnlyArea from "@/components/ReadOnlyArea";
 import FundingTab from "@/components/planning/FundingTab";
 import IdeaTab from "@/components/planning/IdeaTab";
 import ImpactTab from "@/components/planning/ImpactTab";
@@ -32,7 +33,7 @@ export default function PlanningPage() {
   const planning = usePlanningState();
   const router = useRouter();
   if (!planning) return <main style={{ flex: 1, padding: "40px 32px" }}>Loading…</main>;
-  const { ws, update, tab, setTab, options, agent } = planning;
+  const { ws, update, tab, setTab, options, agent, readOnly } = planning;
 
   // header and tab bar: tabX / notTabX / goX for each tab, with the mockup's names (flag)
   const tabFlags = Object.fromEntries(
@@ -43,6 +44,7 @@ export default function PlanningPage() {
   );
   const v = {
     isPlan: true,
+    readOnly,
     target: ws.target,
     callOptions: options.filter((o) => !o.id.startsWith("gen-")),
     onTarget: (e: React.ChangeEvent<HTMLSelectElement>) => update({ target: e.target.value }),
@@ -64,10 +66,14 @@ export default function PlanningPage() {
             {otherCalls.length === 1 ? "it" : "one"} again ({otherCalls.join(", ")}).
           </p>
         )}
-        <PlanView v={v}>{TABS[tab].render()}</PlanView>
+        <PlanView v={v}>
+          <ReadOnlyArea>{TABS[tab].render()}</ReadOnlyArea>
+        </PlanView>
         {(tab === "idea" || tab === "partners") && (
           <div style={{ maxWidth: "1120px", width: "100%", margin: "0 auto", padding: "0 32px 48px", boxSizing: "border-box" }}>  {/* prettier-ignore */}
-            <MemoryPanel key={ws.target} />
+            <ReadOnlyArea>
+              <MemoryPanel key={ws.target} />
+            </ReadOnlyArea>
           </div>
         )}
         {agent.dialog}

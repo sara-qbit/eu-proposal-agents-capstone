@@ -33,6 +33,11 @@ _Avoid_: Token (in the UI)
 An Account's place in one Workspace, with a role: owner, editor or viewer. The creator is the owner.
 _Avoid_: Access, permission (for the stored link)
 
+**Role**:
+What a member may do in one Workspace. A viewer reads; an editor also changes the Workspace and runs
+Actions; an owner also manages members. A Workspace always keeps at least one owner.
+_Avoid_: Permission level, admin
+
 **Pager-Proposal**:
 The short first proposal in 8 parts, from the call topic to costs and duration.
 _Avoid_: One-pager, One Page Proposal (in the UI)

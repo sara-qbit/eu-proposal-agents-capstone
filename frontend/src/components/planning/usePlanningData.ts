@@ -6,12 +6,12 @@
 import { api, type EligibilityResponse, type Workspace } from "@/lib/api";
 import { ERROR_KEYS } from "@/lib/errorKeys";
 import { useReportedLoad } from "@/lib/useReportedLoad";
-import { saveNow } from "@/lib/workspace";
+import type { SaveNow } from "@/lib/workspace";
 import type { Planner } from "./model";
 
 type CallData = { elig: EligibilityResponse; options: { id: string; label: string }[] };
 
-export function usePlanningData(ws: Workspace | null, model: string) {
+export function usePlanningData(ws: Workspace | null, model: string, saveNow: SaveNow) {
   const targetKey = ws ? JSON.stringify([ws.target, ws.partners]) : "";
   const call = useReportedLoad<CallData>(
     ERROR_KEYS.call,

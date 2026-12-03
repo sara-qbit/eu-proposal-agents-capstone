@@ -7,7 +7,7 @@ import psycopg
 from pydantic import BaseModel
 
 from app.db.database import get_pool
-from app.domain.accounts import Role
+from app.domain.accounts import Role, check_member_change
 
 
 class User(BaseModel):
@@ -129,3 +129,64 @@ async def workspaces_of(user_id: str) -> list[WorkspaceEntry]:
         )
         rows = await cur.fetchall()
     return [WorkspaceEntry(id=r[0], name=r[1], role=r[2]) for r in rows]
+
+
+# --- members (ticket 08) ----------------------------------------------------------------
+
+
+class Member(BaseModel):
+    user_id: str
+    email: str
+    role: Role
+
+
+async def members_of(workspace_id: str) -> list[Member]:
+    """Owners first, then editors, then viewers; by email within a role."""
+    async with get_pool().connection() as conn:
+        cur = await conn.execute(
+            """SELECT u.id, u.email, m.role FROM memberships m JOIN users u ON u.id = m.user_id
+               WHERE m.workspace_id = %s
+               ORDER BY array_position(ARRAY['owner', 'editor', 'viewer'], m.role), u.email""",
+            (workspace_id,),
+        )
+        rows = await cur.fetchall()
+    return [Member(user_id=r[0], email=r[1], role=r[2]) for r in rows]
+
+
+async def add_new_member(workspace_id: str, user_id: str, role: Role) -> bool:
+    """False when the user is already a member (their role stays as it is)."""
+    async with get_pool().connection() as conn:
+        cur = await conn.execute(
+            """INSERT INTO memberships (workspace_id, user_id, role) VALUES (%s, %s, %s)
+               ON CONFLICT (workspace_id, user_id) DO NOTHING""",
+            (workspace_id, user_id, role),
+        )
+        return cur.rowcount == 1
+
+
+async def change_member(
+    workspace_id: str, actor_id: str, user_id: str, new_role: Role | None
+) -> None:
+    """Give a member a new role, or remove them (None), when `check_member_change` allows it.
+
+    The Workspace's membership rows stay locked until the change is written, so the actor's own
+    role is the current one, and two owners who demote each other at the same moment cannot
+    leave the Workspace without an owner.
+    """
+    async with get_pool().connection() as conn, conn.transaction():
+        cur = await conn.execute(
+            "SELECT user_id, role FROM memberships WHERE workspace_id = %s FOR UPDATE",
+            (workspace_id,),
+        )
+        roles = {r[0]: r[1] for r in await cur.fetchall()}
+        check_member_change(roles, actor_id, user_id, new_role)
+        if new_role is None:
+            await conn.execute(
+                "DELETE FROM memberships WHERE workspace_id = %s AND user_id = %s",
+                (workspace_id, user_id),
+            )
+        else:
+            await conn.execute(
+                "UPDATE memberships SET role = %s WHERE workspace_id = %s AND user_id = %s",
+                (new_role, workspace_id, user_id),
+            )

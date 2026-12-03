@@ -22,6 +22,8 @@ export const ERROR_KEYS = {
   draftRefresh: "draft-refresh",
   workspaces: "workspaces",
   signOut: "sign-out",
+  members: "members",
+  membersEdit: "members-edit",
 } as const;
 
 export type ErrorKey =

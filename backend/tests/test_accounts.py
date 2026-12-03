@@ -123,6 +123,7 @@ def fill(path: str, ws_id: str) -> str:
         .replace("{agent}", "sea")
         .replace("{item_id}", "i1")
         .replace("{memory_id}", "m1")
+        .replace("{user_id}", "u1")
     )
 
 

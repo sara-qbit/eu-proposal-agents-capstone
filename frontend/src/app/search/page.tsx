@@ -7,7 +7,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { api, formatUsage, type SearchResponse, type Workspace } from "@/lib/api";
 import { ERROR_KEYS } from "@/lib/errorKeys";
 import { useErrors } from "@/lib/errors";
-import { saveNow, useWorkspace } from "@/lib/workspace";
+import ReadOnlyArea from "@/components/ReadOnlyArea";
+import { useWorkspace } from "@/lib/workspace";
 import SearchView from "@/views/SearchView";
 
 const PROGS = [
@@ -30,7 +31,7 @@ const CLUSTER_NAMES: Record<string, string> = {
 };
 
 export default function SearchPage() {
-  const { ws, update, model } = useWorkspace();
+  const { ws, update, model, saveNow, readOnly } = useWorkspace();
   const { report, dismiss } = useErrors();
   const router = useRouter();
   const [result, setResult] = useState<SearchResponse | null>(null);
@@ -43,6 +44,7 @@ export default function SearchPage() {
 
   const run = useCallback(
     async (current: Workspace) => {
+      if (readOnly) return; // a search is an Action: viewers cannot run it (ticket 08)
       const id = ++requestId.current; // only the latest search may set the results
       setLoading(true);
       setError("");
@@ -65,7 +67,7 @@ export default function SearchPage() {
         if (id === requestId.current) setLoading(false);
       }
     },
-    [model, report, dismiss],
+    [model, report, dismiss, saveNow, readOnly],
   );
   useLayoutEffect(() => {
     runRef.current = run;
@@ -210,7 +212,9 @@ export default function SearchPage() {
   };
   return (
     <div style={{ display: "flex", flex: 1, flexDirection: "column" }}>
-      <SearchView v={v} />
+      <ReadOnlyArea>
+        <SearchView v={v} />
+      </ReadOnlyArea>
     </div>
   );
 }

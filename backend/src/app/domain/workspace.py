@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
 
 CountryStatus = Literal["MS", "AC", "OTHER"]
 OrgType = Literal["HE", "RES", "PUB", "SME", "COMP", "NGO"]
@@ -70,6 +70,19 @@ class Workspace(BaseModel):
     """Owned by the backend; graphs write back only the fields they own."""
 
     model_config = ConfigDict(extra="ignore")
+
+    def stored_as(self) -> dict | None:
+        """The stored JSON this copy was loaded from (or last saved as); None for a new copy.
+
+        A save writes only the fields and agent-data keys that differ from it, so overlapping
+        saves keep each other's edits (C24)."""
+        return self._stored
+
+    def mark_stored(self) -> None:
+        """Remember this copy's current JSON as what is stored."""
+        self._stored = self.model_dump(mode="json")
+
+    _stored: dict | None = PrivateAttr(default=None)
 
     id: str = ""
     name: str = ""  # ticket 07: typed by the owner ("Workspace N" by default)

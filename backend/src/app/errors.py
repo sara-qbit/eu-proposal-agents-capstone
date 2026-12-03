@@ -61,7 +61,7 @@ class NotSignedInError(AppError):
 
 
 class ForbiddenError(AppError):
-    """Signed in, but not allowed: not a member of the Workspace."""
+    """Signed in, but not allowed: not a member of the Workspace, or the role is too low."""
 
     status_code = 403
     code = "forbidden"
@@ -70,3 +70,7 @@ class ForbiddenError(AppError):
         self, user_message: str = "You are not a member of this Workspace.", *, detail: str = ""
     ) -> None:
         super().__init__(user_message, detail=detail)
+
+
+VIEWER_REFUSED = "Viewers can read this Workspace but cannot change it or run agent Actions."
+OWNER_ONLY = "Only an owner can manage the members of this Workspace."

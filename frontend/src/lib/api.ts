@@ -88,8 +88,15 @@ export type Workspace = {
   agent_data: Record<string, unknown>;
 };
 
+/** Ticket 08: a viewer reads, an editor also writes and runs Actions, an owner also manages members. */
+export type Role = "owner" | "editor" | "viewer";
+
 /** One entry of the user's Workspace menu, most recently opened first. */
-export type WorkspaceEntry = { id: string; name: string; role: "owner" | "editor" | "viewer" };
+export type WorkspaceEntry = { id: string; name: string; role: Role };
+
+export type Member = { user_id: string; email: string; role: Role };
+/** The members screen: everyone in the Workspace, and the signed-in user's ID and role. */
+export type MembersView = { you: string; role: Role; members: Member[] };
 
 export type Call = {
   id: string;

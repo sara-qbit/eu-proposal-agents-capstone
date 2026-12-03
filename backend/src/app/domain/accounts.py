@@ -13,9 +13,11 @@ from typing import Literal
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError
 
-from app.errors import UserInputError
+from app.errors import OWNER_ONLY, ForbiddenError, UserInputError
 
 Role = Literal["owner", "editor", "viewer"]
+# ticket 08: a viewer reads, an editor also writes and runs Actions, an owner also manages members
+_RANK: dict[Role, int] = {"viewer": 0, "editor": 1, "owner": 2}
 
 PASSWORD_MIN = 12
 PASSWORD_MAX = 128
@@ -69,3 +71,33 @@ def new_session_token() -> str:
 
 def token_digest(token: str) -> str:
     return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+
+# --- roles (ticket 08) ---------------------------------------------------------------------
+
+
+def role_allows(role: Role, minimum: Role) -> bool:
+    """True when `role` may do what `minimum` may do."""
+    return _RANK[role] >= _RANK[minimum]
+
+
+def check_member_change(
+    roles: dict[str, Role], actor_id: str, user_id: str, new_role: Role | None
+) -> None:
+    """Raise when `actor_id` may not give `user_id` the role `new_role` (None: remove them).
+
+    `roles` holds every member's current role. Owners manage members; anyone may leave (remove
+    themselves). A Workspace always keeps at least one owner.
+    """
+    actor = roles.get(actor_id)
+    leaving = new_role is None and actor_id == user_id
+    if actor is None or not (leaving or role_allows(actor, "owner")):
+        raise ForbiddenError(OWNER_ONLY) if actor else ForbiddenError()
+    if user_id not in roles:
+        raise UserInputError("This person is not a member of this Workspace.", field="user_id")
+    owners = sum(1 for r in roles.values() if r == "owner")
+    if roles[user_id] == "owner" and new_role != "owner" and owners == 1:
+        raise UserInputError(
+            "A Workspace needs at least one owner. Make another member an owner first.",
+            field="role",
+        )

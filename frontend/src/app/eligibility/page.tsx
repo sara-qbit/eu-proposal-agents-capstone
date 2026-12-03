@@ -6,13 +6,14 @@ import { useRouter } from "next/navigation";
 import { api, type EligibilityResponse, type Partner } from "@/lib/api";
 import { ERROR_KEYS } from "@/lib/errorKeys";
 import { useReportedLoad } from "@/lib/useReportedLoad";
-import { partnerLabel, saveNow, useWorkspace } from "@/lib/workspace";
+import ReadOnlyArea from "@/components/ReadOnlyArea";
+import { partnerLabel, useWorkspace } from "@/lib/workspace";
 import EligView from "@/views/EligView";
 
 const GEP_TYPES = new Set(["HE", "RES", "PUB"]);
 
 export default function EligibilityPage() {
-  const { ws, update, model } = useWorkspace();
+  const { ws, update, model, saveNow } = useWorkspace();
   const router = useRouter();
 
   const key = ws ? JSON.stringify([ws.target, ws.partners]) : "";
@@ -92,7 +93,9 @@ export default function EligibilityPage() {
   };
   return (
     <div style={{ display: "flex", flex: 1, flexDirection: "column" }}>
-      <EligView v={v} />
+      <ReadOnlyArea>
+        <EligView v={v} />
+      </ReadOnlyArea>
     </div>
   );
 }

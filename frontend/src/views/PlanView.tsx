@@ -33,7 +33,7 @@ export default function PlanView({ v, children }: { v: any; children?: React.Rea
 
       <div style={{marginTop: "24px", display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "flex-end"}}>
         <label style={{flex: "1 1 320px", maxWidth: "460px", display: "flex", flexDirection: "column", gap: "4px", fontSize: "14px", fontWeight: "600", color: "#374151"}}>Your call
-          <select value={v.target} onChange={v.onTarget} style={{height: "40px", border: "1px solid #d1d5db", borderRadius: "10px", padding: "0 10px", font: "inherit", fontSize: "15px", fontWeight: "400", color: "#111827", background: "#ffffff", maxWidth: "100%"}}>
+          <select value={v.target} onChange={v.onTarget} disabled={v.readOnly} style={{height: "40px", border: "1px solid #d1d5db", borderRadius: "10px", padding: "0 10px", font: "inherit", fontSize: "15px", fontWeight: "400", color: "#111827", background: "#ffffff", maxWidth: "100%"}}>
             <optgroup label="General Horizon Europe rules">
               <option value="gen-RIA">General rules · RIA</option>
               <option value="gen-IA">General rules · IA</option>

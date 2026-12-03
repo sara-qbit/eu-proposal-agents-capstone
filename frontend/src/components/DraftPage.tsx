@@ -11,7 +11,7 @@ import { decideKey, ERROR_KEYS } from "@/lib/errorKeys";
 import { useErrors } from "@/lib/errors";
 import { AGENT_ERROR_TITLE, useAgent } from "@/lib/useAgent";
 import { useReportedLoad, useReportedStep } from "@/lib/useReportedLoad";
-import { saveNow, useWorkspace } from "@/lib/workspace";
+import { useWorkspace } from "@/lib/workspace";
 
 type Draft = {
   kind: string;
@@ -32,7 +32,7 @@ function euro(n: number) {
 }
 
 export function useDraftValues(kind: "pager" | "four") {
-  const { ws, update, setLocal, applyAgentResult, model } = useWorkspace();
+  const { ws, update, setLocal, applyAgentResult, model, saveNow } = useWorkspace();
   const agent = useAgent(ws?.id, model);
   const { report, dismiss } = useErrors();
   const attempt = useReportedStep();

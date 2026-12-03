@@ -4,9 +4,10 @@
 // v2.3: a failed save is shown with Retry, and unsaved edits are kept (also across a reload)
 // until the backend accepts them. A refused edit is set aside, so it never blocks other edits.
 // Ticket 07: only the signed-in user's Workspaces open; the most recently opened one loads first.
+// Ticket 08: a viewer's edits are never queued or sent (the screens are read-only too).
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { api, ApiError, type Workspace, type WorkspaceEntry } from "./api";
+import { api, ApiError, type Role, type Workspace, type WorkspaceEntry } from "./api";
 import { ERROR_KEYS, type ErrorKey } from "./errorKeys";
 import { describeError, useErrors } from "./errors";
 import { useLatest } from "./useReportedLoad";
@@ -15,6 +16,8 @@ const MODEL_KEY = "eu-agents.model";
 export const DEFAULT_MODEL = "gpt-6-luna";
 
 type Patch = Record<string, unknown>;
+/** Save edits at once (a viewer saves nothing). */
+export type SaveNow = (ws: Workspace, patch: Partial<Workspace>) => Promise<void>;
 type Unsaved = { ws: Patch; agent: Patch };
 const unsavedKey = (id: string) => `eu-agents.unsaved.${id}`;
 
@@ -37,6 +40,12 @@ type Ctx = {
   createWorkspace: (name: string) => Promise<void>;
   /** Send pending edits now; true when nothing is left unsaved (before sign-out). */
   saveAll: () => Promise<boolean>;
+  /** Save edits at once, before an Action or a check reads them on the server. */
+  saveNow: SaveNow;
+  /** The signed-in user's role in this Workspace. */
+  role: Role | null;
+  /** A viewer: nothing can be changed. */
+  readOnly: boolean;
 };
 
 const WorkspaceContext = createContext<Ctx | null>(null);
@@ -211,6 +220,9 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const { queue: queueWs, flush: flushWs } = wsSaver;
   const { queue: queueAgent, forget: forgetAgent, flush: flushAgent } = agentSaver;
   const latestWs = useLatest(ws);
+  const role = workspaces.find((w) => w.id === ws?.id)?.role ?? null;
+  const readOnly = role === "viewer";
+  const latestReadOnly = useLatest(readOnly);
 
   useEffect(() => {
     const stored = readStorage(MODEL_KEY);
@@ -256,20 +268,21 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const update = useCallback(
     (patch: Partial<Workspace>) => {
       const cur = latestWs.current;
-      if (!cur) return;
+      if (!cur || latestReadOnly.current) return;
       if (patch.target !== undefined && patch.target !== cur.target) callChanged.current = true;
       setWs((w) => w && { ...w, ...patch });
       queueWs(cur.id, patch, callChanged.current ? 0 : 500);
     },
-    [queueWs, latestWs],
+    [queueWs, latestWs, latestReadOnly],
   );
 
   const saveAgentData = useCallback(
     (patch: Patch, delay = 0) => {
+      if (latestReadOnly.current) return;
       setWs((cur) => cur && { ...cur, agent_data: { ...cur.agent_data, ...patch } });
       if (wsId.current) queueAgent(wsId.current, patch, delay);
     },
-    [queueAgent],
+    [queueAgent, latestReadOnly],
   );
 
   const applyAgentResult = useCallback(
@@ -292,6 +305,13 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     const left = { ...savers.current.ws?.unsaved(), ...savers.current.agent?.unsaved() };
     return !Object.keys(left).length;
   }, [flushWs, flushAgent]);
+
+  const saveNow = useCallback(
+    async (w: Workspace, patch: Partial<Workspace>) => {
+      if (!latestReadOnly.current) await sendWorkspace(w.id, patch);
+    },
+    [latestReadOnly],
+  );
 
   const openWorkspace = useCallback(
     async (id: string) => {
@@ -320,7 +340,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <WorkspaceContext.Provider
-      value={{ ws, error, update, setLocal: setWs, saveAgentData, applyAgentResult, model, setModel, workspaces, openWorkspace, createWorkspace, saveAll }}  // prettier-ignore
+      value={{ ws, error, update, setLocal: setWs, saveAgentData, applyAgentResult, model, setModel, workspaces, openWorkspace, createWorkspace, saveAll, saveNow, role, readOnly }}  // prettier-ignore
     >
       {children}
     </WorkspaceContext.Provider>
@@ -341,11 +361,6 @@ export function clearAppStorage() {
   } catch {
     return; // storage refused (private mode): nothing was stored
   }
-}
-
-/** Flush pending edits before an Action reads the Workspace on the server. */
-export async function saveNow(ws: Workspace, patch: Partial<Workspace>) {
-  await sendWorkspace(ws.id, patch);
 }
 
 export function partnerLabel(partners: Workspace["partners"], i: number): string {

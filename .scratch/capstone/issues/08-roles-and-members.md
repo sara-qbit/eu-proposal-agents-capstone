@@ -6,8 +6,8 @@
 
 **Blocked by:** 07: Accounts and sign-in
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Test: a viewer cannot write or run an Action (403 with a clear message)
-- [ ] Test: only an owner can change roles; the last owner cannot be removed
-- [ ] Playwright: a viewer sees read-only screens
+- [x] Test: a viewer cannot write or run an Action (403 with a clear message)
+- [x] Test: only an owner can change roles; the last owner cannot be removed
+- [x] Playwright: a viewer sees read-only screens

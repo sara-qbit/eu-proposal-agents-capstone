@@ -21,8 +21,9 @@ from app.agents.eligibility import EligibilityResult, evaluate
 from app.agents.planner import PlannerOutput, plan
 from app.agents.project_list import ProjectItem
 from app.agents.search import SearchResponse, run_search
-from app.api.auth import CurrentUser, MemberWorkspace
+from app.api.auth import CurrentUser, EditorWorkspace, MemberWorkspace
 from app.api.auth import router as auth_router
+from app.api.members import router as members_router
 from app.config import DEFAULT_MODEL, MODELS, get_settings
 from app.db import accounts
 from app.db import repositories as repo
@@ -84,6 +85,7 @@ app.add_middleware(
 
 
 app.include_router(auth_router)
+app.include_router(members_router)
 
 
 @app.exception_handler(AppError)
@@ -165,7 +167,7 @@ async def get_workspace(ws: MemberWorkspace, user: CurrentUser) -> Workspace:
 
 
 @app.patch("/api/workspaces/{workspace_id}")
-async def patch_workspace(ws: MemberWorkspace, patch: dict[str, Any]) -> Workspace:
+async def patch_workspace(ws: EditorWorkspace, patch: dict[str, Any]) -> Workspace:
     new_target = patch.get("target")
     if isinstance(new_target, str) and new_target and new_target != active_call(ws):
         switch_call(ws, new_target)  # each call keeps its own agent results (stale-call fix)
@@ -178,14 +180,16 @@ async def patch_workspace(ws: MemberWorkspace, patch: dict[str, Any]) -> Workspa
             raise UserInputError(f"Unknown field '{key}'.", field=key)
         data[key] = value
     try:
-        updated = Workspace.model_validate(data)
+        checked = Workspace.model_validate(data)
     except ValueError as exc:
         raise UserInputError("Some values are not valid.", detail=str(exc)) from exc
-    check_workspace_text(updated, set(patch))
-    await repo.save_workspace(updated)
+    for key in patch.keys() - {"id", "agent_data"}:
+        setattr(ws, key, getattr(checked, key))  # the same copy saves only what changed (C24)
+    check_workspace_text(ws, set(patch))
+    await repo.save_workspace(ws)
     if {"projects", "pubs", "target"} & patch.keys():
-        await plist.reindex(updated)  # the knowledge base follows the consortium's own work
-    return updated
+        await plist.reindex(ws)  # the knowledge base follows the consortium's own work
+    return ws
 
 
 # --- search -----------------------------------------------------------------------------
@@ -196,7 +200,7 @@ class ActionRequest(BaseModel):
 
 
 @app.post("/api/workspaces/{workspace_id}/search")
-async def search(ws: MemberWorkspace, body: ActionRequest) -> SearchResponse:
+async def search(ws: EditorWorkspace, body: ActionRequest) -> SearchResponse:
     with track_fallbacks() as fallbacks:
         result = await run_search(ws, body.model)
     ws.agent_data["last_search"] = [
@@ -312,7 +316,7 @@ async def _sse(gen):
 
 
 @app.post("/api/workspaces/{workspace_id}/actions/{action}")
-async def run_agent_action(ws: MemberWorkspace, action: str, body: AgentActionRequest):
+async def run_agent_action(ws: EditorWorkspace, action: str, body: AgentActionRequest):
     from sse_starlette.sse import EventSourceResponse
 
     check_json_size(body.keys, "The list of key questions", KEYS_MAX, "keys")
@@ -325,7 +329,7 @@ class ResumeRequest(BaseModel):
 
 
 @app.post("/api/workspaces/{workspace_id}/runs/{thread_id}/resume")
-async def resume_agent_action(ws: MemberWorkspace, thread_id: str, body: ResumeRequest):
+async def resume_agent_action(ws: EditorWorkspace, thread_id: str, body: ResumeRequest):
     from sse_starlette.sse import EventSourceResponse
 
     check_json_size(body.value, "Your answer", RESUME_MAX, "value")
@@ -345,7 +349,7 @@ async def agent_data(ws: MemberWorkspace) -> dict:
 
 
 @app.patch("/api/workspaces/{workspace_id}/agent-data")
-async def patch_agent_data(ws: MemberWorkspace, patch: dict[str, Any]) -> dict:
+async def patch_agent_data(ws: EditorWorkspace, patch: dict[str, Any]) -> dict:
     """User edits of agent results (e.g. the chosen idea), limited to known keys."""
     validate_patch(patch, ws.agent_data)  # every key is checked first: a refused edit saves nothing
     ws.agent_data.update(patch)
@@ -382,14 +386,14 @@ async def get_project_list(ws: MemberWorkspace) -> list[ProjectItem]:
 
 
 @app.post("/api/workspaces/{workspace_id}/project-list")
-async def add_project_item(ws: MemberWorkspace, item: ProjectItem) -> list[ProjectItem]:
+async def add_project_item(ws: EditorWorkspace, item: ProjectItem) -> list[ProjectItem]:
     await plist.add_item(ws.id, ws.target, item.model_copy(update={"id": "", "added_by": "user"}))
     await plist.reindex(ws)
     return await plist.list_items(ws.id, ws.target)
 
 
 @app.delete("/api/workspaces/{workspace_id}/project-list/{item_id}")
-async def delete_project_item(ws: MemberWorkspace, item_id: str) -> list[ProjectItem]:
+async def delete_project_item(ws: EditorWorkspace, item_id: str) -> list[ProjectItem]:
     await plist.delete_item(ws.id, ws.target, item_id)
     await plist.reindex(ws)
     return await plist.list_items(ws.id, ws.target)
@@ -404,6 +408,6 @@ async def list_memories(ws: MemberWorkspace) -> list[dict]:
 
 
 @app.delete("/api/workspaces/{workspace_id}/memories/{memory_id}")
-async def delete_memory(ws: MemberWorkspace, memory_id: str) -> list[dict]:
+async def delete_memory(ws: EditorWorkspace, memory_id: str) -> list[dict]:
     await runtime.store().adelete(("workspace", ws.id, "memories"), memory_id)
     return await memories_for(ws.id, ws.target)

@@ -408,7 +408,9 @@ npm run dev                   # http://localhost:3000
 
 Open http://localhost:3000 and create an account ("No account yet? Create one"). Every page needs
 a signed-in user; your Workspaces belong to you. The header menu (📁) lists them, renames the current
-one and creates new ones.
+one and creates new ones. Its **Members** page shows who is in the Workspace: an owner adds an
+existing account by email as owner, editor or viewer, changes roles and removes members; anyone may
+leave. A viewer sees every screen read-only.
 
 The first start creates a local PostgreSQL with pgvector in `backend/.pgdata` (or uses `DATABASE_URL`).
 

@@ -8,7 +8,7 @@ import { createContext, useContext, useState } from "react";
 import type { Workspace } from "@/lib/api";
 import { useAgent } from "@/lib/useAgent";
 import { useLatest } from "@/lib/useReportedLoad";
-import { saveNow, useWorkspace } from "@/lib/workspace";
+import { useWorkspace } from "@/lib/workspace";
 import { KQ, trlOf, type Idea, type PmPartners, type SeaPartners } from "./model";
 import { useChats } from "./useChats";
 import { usePlanningData } from "./usePlanningData";
@@ -16,14 +16,14 @@ import { usePlanningData } from "./usePlanningData";
 export type Tab = "partners" | "idea" | "projects" | "impact" | "management" | "preparation" | "funding" | "fin";  // prettier-ignore
 
 export function usePlanningState() {
-  const { ws, update, setLocal, saveAgentData, applyAgentResult, model } = useWorkspace();
+  const { ws, update, setLocal, saveAgentData, applyAgentResult, model, saveNow, readOnly } = useWorkspace();
   // saves before an Action (also on Retry, later) send the latest edits
   const latestWs = useLatest(ws);
   const agent = useAgent(ws?.id, model);
   const [tab, setTab] = useState<Tab>("partners");
   // the "add a funded project" form keeps its text across tab switches
   const [newProj, setNewProj] = useState({ name: "", result: "" });
-  const { elig, options, planner } = usePlanningData(ws, model);
+  const { elig, options, planner } = usePlanningData(ws, model, saveNow);
   const chats = useChats(ws?.id, ws?.target, agent);
   if (!ws) return null;
 
@@ -55,6 +55,7 @@ export function usePlanningState() {
 
   return {
     ws,
+    readOnly,
     update,
     setLocal,
     saveAgentData,

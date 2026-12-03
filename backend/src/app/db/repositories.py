@@ -36,16 +36,52 @@ async def get_workspace(workspace_id: str) -> Workspace | None:
     async with get_pool().connection() as conn:
         cur = await conn.execute("SELECT data FROM workspaces WHERE id = %s", (workspace_id,))
         row = await cur.fetchone()
-    return Workspace.model_validate(row[0]) if row else None
+    if not row:
+        return None
+    ws = Workspace.model_validate(row[0])
+    ws.mark_stored()
+    return ws
+
+
+_MISSING = object()
+
+
+def _merge(current: dict, base: dict, mine: dict) -> dict:
+    """`current` with every top-level key (and agent-data key) that `mine` changed since `base`.
+
+    Keys this copy did not change keep what others saved meanwhile (C24)."""
+    merged = {**current}
+    for key, value in mine.items():
+        if key != "agent_data" and value != base.get(key, _MISSING):
+            merged[key] = value
+    agent = dict(current.get("agent_data") or {})
+    mine_agent, base_agent = mine.get("agent_data") or {}, base.get("agent_data") or {}
+    for key in mine_agent.keys() | base_agent.keys():
+        value = mine_agent.get(key, _MISSING)
+        if value == base_agent.get(key, _MISSING):
+            continue
+        if value is _MISSING:
+            agent.pop(key, None)
+        else:
+            agent[key] = value
+    merged["agent_data"] = agent
+    return merged
 
 
 async def save_workspace(ws: Workspace) -> None:
-    async with get_pool().connection() as conn:
+    """Write this copy's changes. The row stays locked from read to write, so two overlapping
+    saves of different fields both land; a copy that was never loaded is written whole."""
+    base, mine = ws.stored_as(), ws.model_dump(mode="json")
+    async with get_pool().connection() as conn, conn.transaction():
+        cur = await conn.execute("SELECT data FROM workspaces WHERE id = %s FOR UPDATE", (ws.id,))
+        row = await cur.fetchone()
+        data = _merge(row[0], base, mine) if row and base is not None else mine
         await conn.execute(
             """INSERT INTO workspaces (id, data) VALUES (%s, %s)
                ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = now()""",
-            (ws.id, Jsonb(ws.model_dump(mode="json"))),
+            (ws.id, Jsonb(data)),
         )
+    ws.mark_stored()
 
 
 # --- API cache ---------------------------------------------------------------

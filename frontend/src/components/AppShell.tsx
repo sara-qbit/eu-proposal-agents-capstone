@@ -4,6 +4,7 @@
 // page; the Workspace loads only after sign-in (it belongs to the user).
 
 import Header from "@/components/Header";
+import { ReadOnlyBanner } from "@/components/ReadOnlyArea";
 import SignInScreen from "@/components/SignInScreen";
 import StatusBar from "@/components/StatusBar";
 import { useAuth } from "@/lib/auth";
@@ -16,6 +17,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <WorkspaceProvider>
         <Header signedIn />
         <StatusBar />
+        <ReadOnlyBanner />
         {children}
       </WorkspaceProvider>
     );

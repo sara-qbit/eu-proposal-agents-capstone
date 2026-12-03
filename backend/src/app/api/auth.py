@@ -1,5 +1,5 @@
 """Accounts and sign-in (ticket 07): register, sign in and out, and the authorization
-dependencies every Workspace route uses.
+dependencies every Workspace route uses (ticket 08: each names the minimum role).
 
 The session lives in an httpOnly, SameSite=Lax cookie holding a random token; the database keeps
 only its digest. A Workspace ID is never a credential: every Workspace route checks membership.
@@ -16,9 +16,16 @@ from app.db import accounts
 from app.db import repositories as repo
 from app.db.accounts import User
 from app.domain import accounts as rules
+from app.domain.accounts import Role
 from app.domain.agent_data import repair_impact_plan
 from app.domain.workspace import Workspace
-from app.errors import ForbiddenError, NotSignedInError, UserInputError
+from app.errors import (
+    OWNER_ONLY,
+    VIEWER_REFUSED,
+    ForbiddenError,
+    NotSignedInError,
+    UserInputError,
+)
 
 router = APIRouter(prefix="/api/auth")
 
@@ -127,17 +134,46 @@ async def me(user: CurrentUser) -> Me:
     return Me(email=user.email)
 
 
-async def member_workspace(workspace_id: str, user: CurrentUser) -> Workspace:
-    """The Workspace, when the signed-in user is a member; 403 otherwise (also when it does not
-    exist, so an ID never reveals whether a Workspace exists)."""
-    if await accounts.role_of(workspace_id, user.id) is None:
+class Membership(BaseModel):
+    """The signed-in user's place in a Workspace (ticket 08)."""
+
+    user: User
+    role: Role
+
+
+async def _load(workspace_id: str, user: User, minimum: Role) -> tuple[Workspace, Role]:
+    """The Workspace and the user's role, when they are a member with at least `minimum`.
+
+    403 for non-members, also when the Workspace does not exist (an ID never reveals whether a
+    Workspace exists); 403 with the role's own message when the role is too low."""
+    role = await accounts.role_of(workspace_id, user.id)
+    if role is None:
         raise ForbiddenError()
+    if not rules.role_allows(role, minimum):
+        raise ForbiddenError(OWNER_ONLY if minimum == "owner" else VIEWER_REFUSED)
     ws = await repo.get_workspace(workspace_id)
     if ws is None:
         raise ForbiddenError()
     if repair_impact_plan(ws.agent_data):  # an old broken Impact table would block every save
         await repo.save_workspace(ws)
-    return ws
+    return ws, role
 
 
-MemberWorkspace = Annotated[Workspace, Depends(member_workspace)]
+def _workspace_for(minimum: Role):
+    async def dependency(workspace_id: str, user: CurrentUser) -> Workspace:
+        return (await _load(workspace_id, user, minimum))[0]
+
+    return dependency
+
+
+async def membership(workspace_id: str, user: CurrentUser) -> Membership:
+    """Any member's role (the members screen, leaving a Workspace)."""
+    _, role = await _load(workspace_id, user, "viewer")
+    return Membership(user=user, role=role)
+
+
+MemberWorkspace = Annotated[Workspace, Depends(_workspace_for("viewer"))]
+"""Read: any member."""
+EditorWorkspace = Annotated[Workspace, Depends(_workspace_for("editor"))]
+"""Write and run Actions: editors and owners."""
+CurrentMembership = Annotated[Membership, Depends(membership)]
