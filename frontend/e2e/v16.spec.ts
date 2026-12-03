@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 // v1.6: the TRL comes from the call; a call without a TRL says so instead of using a default.
 test("planning shows where the TRL comes from", async ({ page }) => {

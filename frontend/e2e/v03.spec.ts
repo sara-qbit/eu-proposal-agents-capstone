@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 test("pager: agents write, the Evaluator scores, the user accepts (live)", async ({ page }) => {
   test.setTimeout(420_000);

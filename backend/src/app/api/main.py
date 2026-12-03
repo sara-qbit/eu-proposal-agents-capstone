@@ -21,15 +21,21 @@ from app.agents.eligibility import EligibilityResult, evaluate
 from app.agents.planner import PlannerOutput, plan
 from app.agents.project_list import ProjectItem
 from app.agents.search import SearchResponse, run_search
+from app.api.auth import CurrentUser, MemberWorkspace
+from app.api.auth import router as auth_router
 from app.config import DEFAULT_MODEL, MODELS, get_settings
+from app.db import accounts
 from app.db import repositories as repo
+from app.db.accounts import WorkspaceEntry
 from app.db.database import close_db, init_db, resolve_database_url
-from app.domain.agent_data import IMPACT_REPAIRED, repair_impact_plan, validate_patch
+from app.domain.agent_data import IMPACT_REPAIRED, validate_patch
 from app.domain.calls import Call
 from app.domain.limits import (
     KEYS_MAX,
     RESUME_MAX,
+    WORKSPACE_NAME_MAX,
     check_json_size,
+    check_text,
     check_workspace_text,
 )
 from app.domain.rules_table import EXAMPLE_CALLS, GENERAL
@@ -75,6 +81,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+app.include_router(auth_router)
 
 
 @app.exception_handler(AppError)
@@ -127,28 +136,36 @@ async def models() -> dict:
 # --- workspaces -------------------------------------------------------------------------
 
 
-async def load_workspace(workspace_id: str) -> Workspace:
-    ws = await repo.get_workspace(workspace_id)
-    if ws is None:
-        raise UserInputError("This workspace does not exist. A new one was created.", field="ws")
-    if repair_impact_plan(ws.agent_data):  # an old broken Impact table would block every save
-        await repo.save_workspace(ws)
-    return ws
+class NewWorkspace(BaseModel):
+    name: str = ""
+
+
+@app.get("/api/workspaces")
+async def my_workspaces(user: CurrentUser) -> list[WorkspaceEntry]:
+    """The signed-in user's Workspaces, most recently opened first."""
+    return await accounts.workspaces_of(user.id)
 
 
 @app.post("/api/workspaces")
-async def create_workspace() -> Workspace:
-    return await repo.create_workspace()
+async def create_workspace(user: CurrentUser, body: NewWorkspace | None = None) -> Workspace:
+    """A new Workspace owned by its creator ("Workspace N" when no name is given)."""
+    name = (body.name if body else "").strip()
+    check_text(name, "The Workspace name", WORKSPACE_NAME_MAX, "name")
+    if not name:
+        name = f"Workspace {len(await accounts.workspaces_of(user.id)) + 1}"
+    ws = await repo.create_workspace(name)
+    await accounts.add_member(ws.id, user.id, "owner")
+    return ws
 
 
 @app.get("/api/workspaces/{workspace_id}")
-async def get_workspace(workspace_id: str) -> Workspace:
-    return await load_workspace(workspace_id)
+async def get_workspace(ws: MemberWorkspace, user: CurrentUser) -> Workspace:
+    await accounts.mark_opened(ws.id, user.id)  # the next sign-in opens this Workspace
+    return ws
 
 
 @app.patch("/api/workspaces/{workspace_id}")
-async def patch_workspace(workspace_id: str, patch: dict[str, Any]) -> Workspace:
-    ws = await load_workspace(workspace_id)
+async def patch_workspace(ws: MemberWorkspace, patch: dict[str, Any]) -> Workspace:
     new_target = patch.get("target")
     if isinstance(new_target, str) and new_target and new_target != active_call(ws):
         switch_call(ws, new_target)  # each call keeps its own agent results (stale-call fix)
@@ -179,8 +196,7 @@ class ActionRequest(BaseModel):
 
 
 @app.post("/api/workspaces/{workspace_id}/search")
-async def search(workspace_id: str, body: ActionRequest) -> SearchResponse:
-    ws = await load_workspace(workspace_id)
+async def search(ws: MemberWorkspace, body: ActionRequest) -> SearchResponse:
     with track_fallbacks() as fallbacks:
         result = await run_search(ws, body.model)
     ws.agent_data["last_search"] = [
@@ -224,8 +240,7 @@ class EligibilityResponse(BaseModel):
 
 
 @app.get("/api/workspaces/{workspace_id}/targets")
-async def targets(workspace_id: str) -> list[TargetOption]:
-    ws = await load_workspace(workspace_id)
+async def targets(ws: MemberWorkspace) -> list[TargetOption]:
     options = [
         TargetOption(id=k, label=f"General rules · {k.removeprefix('gen-')}") for k in GENERAL
     ]
@@ -244,8 +259,7 @@ async def targets(workspace_id: str) -> list[TargetOption]:
 
 
 @app.get("/api/workspaces/{workspace_id}/eligibility")
-async def eligibility(workspace_id: str, model: str | None = None) -> EligibilityResponse:
-    ws = await load_workspace(workspace_id)
+async def eligibility(ws: MemberWorkspace, model: str | None = None) -> EligibilityResponse:
     with track_fallbacks() as fallbacks:
         target, usage = await resolve_target(ws.target, model)
     if usage.input_tokens:
@@ -263,16 +277,15 @@ async def eligibility(workspace_id: str, model: str | None = None) -> Eligibilit
 
 
 @app.get("/api/workspaces/{workspace_id}/usage")
-async def usage(workspace_id: str) -> dict:
-    return await repo.usage_summary(workspace_id)
+async def usage(ws: MemberWorkspace) -> dict:
+    return await repo.usage_summary(ws.id)
 
 
 # --- planner (rule-based, rerun on every change) ---------------------------------------
 
 
 @app.get("/api/workspaces/{workspace_id}/planner")
-async def planner(workspace_id: str) -> PlannerOutput:
-    ws = await load_workspace(workspace_id)
+async def planner(ws: MemberWorkspace) -> PlannerOutput:
     call = None
     if ws.target not in GENERAL:
         call = await repo.get_call(ws.target) or next(
@@ -299,10 +312,9 @@ async def _sse(gen):
 
 
 @app.post("/api/workspaces/{workspace_id}/actions/{action}")
-async def run_agent_action(workspace_id: str, action: str, body: AgentActionRequest):
+async def run_agent_action(ws: MemberWorkspace, action: str, body: AgentActionRequest):
     from sse_starlette.sse import EventSourceResponse
 
-    ws = await load_workspace(workspace_id)
     check_json_size(body.keys, "The list of key questions", KEYS_MAX, "keys")
     params = {"message": body.message, "focus": body.focus, "keys": body.keys}
     return EventSourceResponse(_sse(agent_actions.run_action(ws, action, body.model, params)))
@@ -313,32 +325,28 @@ class ResumeRequest(BaseModel):
 
 
 @app.post("/api/workspaces/{workspace_id}/runs/{thread_id}/resume")
-async def resume_agent_action(workspace_id: str, thread_id: str, body: ResumeRequest):
+async def resume_agent_action(ws: MemberWorkspace, thread_id: str, body: ResumeRequest):
     from sse_starlette.sse import EventSourceResponse
 
     check_json_size(body.value, "Your answer", RESUME_MAX, "value")
-    ws = await load_workspace(workspace_id)
     return EventSourceResponse(_sse(agent_actions.resume_action(ws, thread_id, body.value)))
 
 
 @app.get("/api/workspaces/{workspace_id}/chat/{agent}")
-async def get_chat(workspace_id: str, agent: str) -> list[dict]:
+async def get_chat(ws: MemberWorkspace, agent: str) -> list[dict]:
     if agent not in ("sea", "pm"):
         raise UserInputError("Unknown agent.", field="agent")
-    ws = await load_workspace(workspace_id)
     return await agent_actions.chat_history(ws, agent)
 
 
 @app.get("/api/workspaces/{workspace_id}/agent-data")
-async def agent_data(workspace_id: str) -> dict:
-    ws = await load_workspace(workspace_id)
+async def agent_data(ws: MemberWorkspace) -> dict:
     return agent_actions.public_agent_data(ws)
 
 
 @app.patch("/api/workspaces/{workspace_id}/agent-data")
-async def patch_agent_data(workspace_id: str, patch: dict[str, Any]) -> dict:
+async def patch_agent_data(ws: MemberWorkspace, patch: dict[str, Any]) -> dict:
     """User edits of agent results (e.g. the chosen idea), limited to known keys."""
-    ws = await load_workspace(workspace_id)
     validate_patch(patch, ws.agent_data)  # every key is checked first: a refused edit saves nothing
     ws.agent_data.update(patch)
     if "impact_plan" in patch:
@@ -351,10 +359,9 @@ async def patch_agent_data(workspace_id: str, patch: dict[str, Any]) -> dict:
 
 
 @app.get("/api/workspaces/{workspace_id}/call-brief")
-async def call_brief(workspace_id: str, model: str | None = None) -> dict:
+async def call_brief(ws: MemberWorkspace, model: str | None = None) -> dict:
     """What the selected call asks for (numbered Expected Outcomes and Scope items, required
     activities, linked projects and initiatives, regulations). Extracted once and cached."""
-    ws = await load_workspace(workspace_id)
     with track_fallbacks() as fallbacks:
         target, _ = await resolve_target(ws.target, model)
         if target.call is None:
@@ -370,22 +377,19 @@ async def call_brief(workspace_id: str, model: str | None = None) -> dict:
 
 
 @app.get("/api/workspaces/{workspace_id}/project-list")
-async def get_project_list(workspace_id: str) -> list[ProjectItem]:
-    ws = await load_workspace(workspace_id)
+async def get_project_list(ws: MemberWorkspace) -> list[ProjectItem]:
     return await plist.list_items(ws.id, ws.target)
 
 
 @app.post("/api/workspaces/{workspace_id}/project-list")
-async def add_project_item(workspace_id: str, item: ProjectItem) -> list[ProjectItem]:
-    ws = await load_workspace(workspace_id)
+async def add_project_item(ws: MemberWorkspace, item: ProjectItem) -> list[ProjectItem]:
     await plist.add_item(ws.id, ws.target, item.model_copy(update={"id": "", "added_by": "user"}))
     await plist.reindex(ws)
     return await plist.list_items(ws.id, ws.target)
 
 
 @app.delete("/api/workspaces/{workspace_id}/project-list/{item_id}")
-async def delete_project_item(workspace_id: str, item_id: str) -> list[ProjectItem]:
-    ws = await load_workspace(workspace_id)
+async def delete_project_item(ws: MemberWorkspace, item_id: str) -> list[ProjectItem]:
     await plist.delete_item(ws.id, ws.target, item_id)
     await plist.reindex(ws)
     return await plist.list_items(ws.id, ws.target)
@@ -395,13 +399,11 @@ async def delete_project_item(workspace_id: str, item_id: str) -> list[ProjectIt
 
 
 @app.get("/api/workspaces/{workspace_id}/memories")
-async def list_memories(workspace_id: str) -> list[dict]:
-    await load_workspace(workspace_id)
-    return await memories_for(workspace_id, (await load_workspace(workspace_id)).target)
+async def list_memories(ws: MemberWorkspace) -> list[dict]:
+    return await memories_for(ws.id, ws.target)
 
 
 @app.delete("/api/workspaces/{workspace_id}/memories/{memory_id}")
-async def delete_memory(workspace_id: str, memory_id: str) -> list[dict]:
-    await load_workspace(workspace_id)
-    await runtime.store().adelete(("workspace", workspace_id, "memories"), memory_id)
-    return await memories_for(workspace_id, (await load_workspace(workspace_id)).target)
+async def delete_memory(ws: MemberWorkspace, memory_id: str) -> list[dict]:
+    await runtime.store().adelete(("workspace", ws.id, "memories"), memory_id)
+    return await memories_for(ws.id, ws.target)

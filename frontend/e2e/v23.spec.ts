@@ -1,8 +1,9 @@
-import { expect, test, type Page } from "@playwright/test";
+import { type Page } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 // v2.3 visible errors: a failed save or agent call shows its typed message, keeps the
 // user's edit and offers a Retry. Backend failures are injected with page.route.
-const api = "http://localhost:8000/api";
+const api = "/api";
 
 async function newWorkspace(request: import("@playwright/test").APIRequestContext) {
   return (await (await request.post(`${api}/workspaces`)).json()) as { id: string };
@@ -26,7 +27,7 @@ test("a failed autosave is shown, keeps the edit and Retry saves it", async ({ p
     message: "The database did not answer.",
   });
 
-  await page.goto(`/planning?ws=${ws.id}`);
+  await page.goto("/planning");
   await page.getByRole("button", { name: /Scientific Excellence\/Best Idea/ }).first().click();
   const pubs = page.getByPlaceholder(/Deep learning for short-term load forecasting/);
   await pubs.fill("Grid paper, 2025");
@@ -67,7 +68,7 @@ test("a failed agent call shows its typed message and Retry runs it again", asyn
     return route.fulfill({ status: 200, contentType: "text/event-stream", body: `data: ${JSON.stringify(result)}\n\n` });  // prettier-ignore
   });
 
-  await page.goto(`/planning?ws=${ws.id}`);
+  await page.goto("/planning");
   await page.getByRole("button", { name: /Scientific Excellence\/Best Idea/ }).first().click();
   await page.getByRole("button", { name: /Generate ideas/ }).click();
 
@@ -93,7 +94,7 @@ test("a refused agent-data edit says to change the data instead of retrying", as
     field: "focus_idea",
   });
 
-  await page.goto(`/planning?ws=${ws.id}`);
+  await page.goto("/planning");
   await page.getByRole("button", { name: /Scientific Excellence\/Best Idea/ }).first().click();
   await page.getByRole("button", { name: /Discuss this idea/ }).click();
 
@@ -122,7 +123,7 @@ test("a refused edit is set aside and does not block other edits", async ({ page
     return route.fallback();
   });
 
-  await page.goto(`/planning?ws=${ws.id}`);
+  await page.goto("/planning");
   await page.getByRole("button", { name: /Scientific Excellence\/Best Idea/ }).first().click();
   await page.getByPlaceholder(/Deep learning for short-term load forecasting/).fill("Too long");
   const alert = page.getByRole("alert").filter({ hasText: "Publications are too long." });

@@ -34,6 +34,9 @@ ticket leaves, always with an owner ticket.
 | C21 | Reloading the whole Workspace after a work plan hides unsaved edits | 13 | 11 | open |
 | C22 | Playwright journeys can fail for reasons outside the code (parallel load, live model) | 22 | 11, 12, 14 | open |
 | C23 | In private browser mode a reload loses unsaved edits without a warning | 11 |  | open |
+| C24 | Two overlapping Workspace saves can lose an edit | 08 | 11 | open |
+| C25 | No rate limit on sign-in and register | 26 | 17 | open |
+| C26 | The session cookie must be HTTPS-only on the public demo | 26 | 25 | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -358,6 +361,11 @@ Every ticket that runs Playwright (06, 11, 12, 14, …) can hit these.
 when repeated alongside every non-live journey in parallel. So the trigger is the single backend process
 being busy with live LLM calls; v14's 5 s wait for "other call is saved" is too short then.
 
+**Seen again in 07:** v14 failed in parallel runs again (same 5 s wait). New journey v07 failed once when
+registering took 5.5 s while other journeys ran (0.6 s for 8 parallel registrations called directly), so
+v07 waits 15 s after register and sign-in. Separately, `test_concurrent_actions_never_see_each_others_context`
+(backend) failed once in 3 full pytest runs: it asserts both runs are inside the model at the same moment.
+
 **Solve in 22:** run the live journeys in their own project with one worker (or tag them and run them
 separately), and give the deterministic journeys recorded backend answers. Retry a live journey once
 before calling it failed.
@@ -377,3 +385,42 @@ they are "kept in this browser".
 page"), and warn before unload while edits are pending.
 
 **Status:** open (moved into ticket 11 after ticket 06)
+
+## C24: Two overlapping Workspace saves can lose an edit
+
+**Found in:** 07: Accounts and sign-in (Playwright, v01 "eligibility reacts to the consortium")
+
+**Problem:** `PATCH /api/workspaces/{id}` reads the whole Workspace, applies the patch and writes the whole
+document back. Two saves that overlap can lose an edit: in one run a call change (1.2 s, it also reindexes)
+read the Workspace with 3 partners and wrote it back after a partner removal had been saved, so the removal
+was lost and the eligibility box kept "Looks eligible". Older than ticket 07; the eligibility page's extra
+`saveNow` beside the autosave makes overlaps likely.
+
+**Solve in 08:** lock the row for the read-modify-write (`SELECT … FOR UPDATE` in one transaction) for every
+Workspace write, and test two overlapping PATCHes of different keys: both edits are kept.
+
+**Status:** open
+
+## C25: No rate limit on sign-in and register
+
+**Found in:** 07: Accounts and sign-in (spec review)
+
+**Problem:** each sign-in or register request costs one Argon2 hash (~50 ms CPU). On the public demo this
+allows password guessing and CPU exhaustion. The invite code limits registration only.
+
+**Solve in 26:** limit attempts per IP (and per email for sign-in) on `/api/auth/*`, with a clear 429
+message, and test it.
+
+**Status:** open
+
+## C26: The session cookie must be HTTPS-only on the public demo
+
+**Found in:** 07: Accounts and sign-in (spec review)
+
+**Problem:** `COOKIE_SECURE` defaults to false so local http works. On the HTTPS demo it must be true, or the
+session cookie could be sent over plain http.
+
+**Solve in 26:** set `COOKIE_SECURE=true` in the demo deployment (and in the Compose example of 25 when it runs
+behind HTTPS), and check the `Set-Cookie` header of the deployed demo.
+
+**Status:** open

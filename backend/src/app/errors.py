@@ -48,3 +48,25 @@ class UserInputError(AppError):
     def __init__(self, user_message: str, *, field: str = "", detail: str = "") -> None:
         super().__init__(user_message, detail=detail)
         self.field = field
+
+
+class NotSignedInError(AppError):
+    """No valid session (signed out, expired, or wrong email or password)."""
+
+    status_code = 401
+    code = "not_signed_in"
+
+    def __init__(self, user_message: str = "Please sign in.", *, detail: str = "") -> None:
+        super().__init__(user_message, detail=detail)
+
+
+class ForbiddenError(AppError):
+    """Signed in, but not allowed: not a member of the Workspace."""
+
+    status_code = 403
+    code = "forbidden"
+
+    def __init__(
+        self, user_message: str = "You are not a member of this Workspace.", *, detail: str = ""
+    ) -> None:
+        super().__init__(user_message, detail=detail)

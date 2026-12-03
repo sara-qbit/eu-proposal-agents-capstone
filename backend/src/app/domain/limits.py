@@ -14,7 +14,10 @@ GUARD_INPUT_MAX = MESSAGE_MAX + FOCUS_MAX + 100  # the message with its focus li
 
 # Workspace text fields: (top-level key, path inside it) -> (label, max characters).
 # "*" is every list item or every dict value.
+WORKSPACE_NAME_MAX = 100
+
 WORKSPACE_TEXT: dict[tuple[str, ...], tuple[str, int]] = {
+    ("name",): ("The Workspace name", WORKSPACE_NAME_MAX),
     ("target",): ("The selected call", 200),
     ("search", "query"): ("Project idea", 2000),
     ("search", "extra"): ("Other key search and expertise", 2000),

@@ -2,7 +2,6 @@
 
 import json
 
-import httpx
 import pytest_asyncio
 from langchain_core.messages import AIMessage, HumanMessage
 
@@ -11,7 +10,6 @@ from app.agents import project_list as plist
 from app.agents.call_rules import Target
 from app.agents.context import AgentContext, agent_context
 from app.agents.schemas import CallBrief, Idea, Ideas, Regulation, SelfCheck
-from app.api.main import app
 from app.domain.calls import Call
 from app.domain.rules_table import GENERAL
 from app.domain.workspace import FundedProject, Workspace
@@ -19,6 +17,7 @@ from app.graphs import runtime
 from app.graphs.react import build_agent_graph
 from app.llm import Usage
 from app.tools import agent_tools
+from tests.conftest import signed_in_client
 
 CALL = Call(
     id="HORIZON-HLTH-TEST-01",
@@ -197,8 +196,7 @@ async def client(clean_db):
     from app.db.database import resolve_database_url
 
     await runtime.init_runtime(resolve_database_url())
-    transport = httpx.ASGITransport(app=app)
-    async with httpx.AsyncClient(transport=transport, base_url="http://test") as c:
+    async with signed_in_client() as c:
         yield c
 
 

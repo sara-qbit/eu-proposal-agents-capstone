@@ -1,11 +1,10 @@
 """v1.4 stale-call fix: every call keeps its own agent results, chats, memories and call texts."""
 
-import httpx
 import pytest_asyncio
 
 from app.agents import actions
-from app.api.main import app
 from app.domain.workspace import WorkPackage, Workspace, switch_call
+from tests.conftest import signed_in_client
 
 
 def _ws_with_results(target: str) -> Workspace:
@@ -58,8 +57,7 @@ def test_chat_threads_are_per_call():
 
 @pytest_asyncio.fixture
 async def client(clean_db):
-    transport = httpx.ASGITransport(app=app)
-    async with httpx.AsyncClient(transport=transport, base_url="http://test") as c:
+    async with signed_in_client() as c:
         yield c
 
 

@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LOGO_SVG } from "./logo";
-import ShareButton from "./ShareButton";
 import UsageBadge from "./UsageBadge";
+import AccountBar from "./AccountBar";
+import WorkspaceMenu from "./WorkspaceMenu";
 
 const MENU = [
   { href: "/", label: "Overview" },
@@ -25,7 +26,8 @@ const ACTIVE = {
 } as const;
 const IDLE = { color: "#374151", textDecoration: "none", padding: "8px 0 12px" } as const;
 
-export default function Header() {
+/** `signedIn`: show the usage, the Workspace menu and the account (they need a Workspace). */
+export default function Header({ signedIn }: { signedIn: boolean }) {
   const path = usePathname();
   return (
     <header style={{ borderBottom: "1px solid #e5e7eb", display: "flex", flexDirection: "column" }}>
@@ -54,8 +56,13 @@ export default function Header() {
           </span>
         </Link>
         <span style={{ marginLeft: "auto", display: "inline-flex", flexWrap: "wrap", alignItems: "center", gap: "10px" }}>  {/* prettier-ignore */}
-          <UsageBadge />
-          <ShareButton />
+          {signedIn && (
+            <>
+              <UsageBadge />
+              <WorkspaceMenu />
+              <AccountBar />
+            </>
+          )}
         </span>
       </div>
       <nav

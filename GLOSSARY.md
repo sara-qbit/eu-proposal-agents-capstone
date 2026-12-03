@@ -21,6 +21,18 @@ _Avoid_: EU project, award
 All shared data for one New Proposed Project: call, consortium, idea, TRL, fed knowledge, planning and chats.
 _Avoid_: Project, session, shared state
 
+**Account**:
+A user who signs in with email and password. Workspaces belong to their members, never to whoever holds an ID or link.
+_Avoid_: Profile (that is the Startup Profile), login (as a noun)
+
+**Session** (sign-in session):
+The signed-in state of one browser: an httpOnly cookie, ended by sign-out or after 14 days. Only this meaning; a Workspace is never a session.
+_Avoid_: Token (in the UI)
+
+**Membership**:
+An Account's place in one Workspace, with a role: owner, editor or viewer. The creator is the owner.
+_Avoid_: Access, permission (for the stored link)
+
 **Pager-Proposal**:
 The short first proposal in 8 parts, from the call topic to costs and duration.
 _Avoid_: One-pager, One Page Proposal (in the UI)

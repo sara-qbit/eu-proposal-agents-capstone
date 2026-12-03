@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 test("planning: planner, preparation and funding rules work without AI", async ({ page }) => {
   await page.goto("/planning");

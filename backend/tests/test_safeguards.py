@@ -3,16 +3,15 @@ and to a per-run budget in code, and free-text inputs have length caps. Tested t
 
 import json
 
-import httpx
 import pytest
 import pytest_asyncio
 from langchain_core.messages import AIMessage
 
 from app.agents import guard
-from app.api.main import app
 from app.errors import ExternalAPIError
 from app.graphs import runtime
 from app.llm import Usage
+from tests.conftest import signed_in_client
 
 
 class ToolHungryModel:
@@ -46,8 +45,7 @@ async def client(clean_db, llm_on):
     from app.db.database import resolve_database_url
 
     await runtime.init_runtime(resolve_database_url())
-    transport = httpx.ASGITransport(app=app)
-    async with httpx.AsyncClient(transport=transport, base_url="http://test") as c:
+    async with signed_in_client() as c:
         yield c
 
 

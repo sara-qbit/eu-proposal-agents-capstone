@@ -1,15 +1,15 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 // v1.4 stale-call fix: switching the call never shows the previous call's agent results,
 // and switching back brings them back.
 test("each call keeps its own planning results", async ({ page, request }) => {
-  const api = "http://localhost:8000/api";
+  const api = "/api";
   const ws = await (await request.post(`${api}/workspaces`)).json();
   await request.patch(`${api}/workspaces/${ws.id}/agent-data`, {
     data: { ideas: [{ title: "Idea only for RIA rules", summary: "s", builds_on: "", beyond: "", excellence: "", publications: [], citations: [] }] },  // prettier-ignore
   });
 
-  await page.goto(`/planning?ws=${ws.id}`);
+  await page.goto("/planning");
   await page.getByRole("button", { name: /Scientific Excellence\/Best Idea/ }).first().click();
   await expect(page.getByText("Idea only for RIA rules")).toBeVisible();
 

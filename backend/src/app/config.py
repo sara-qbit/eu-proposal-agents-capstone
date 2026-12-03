@@ -103,6 +103,11 @@ class Settings(BaseSettings):
     )
     openalex_api_key: str = ""
 
+    # ticket 07: registration needs this code (empty = open registration, e.g. locally)
+    invite_code: str = ""
+    # the session cookie is sent only over HTTPS when true (the public demo); false locally
+    cookie_secure: bool = False
+
     cors_origins: list[str] = ["http://localhost:3000"]
     actions_per_hour: int = 30
 

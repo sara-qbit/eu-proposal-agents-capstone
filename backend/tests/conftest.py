@@ -3,6 +3,8 @@ import json
 import shutil
 import sys
 import tempfile
+import uuid
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 import pytest
@@ -56,7 +58,8 @@ async def db():
 async def clean_db(db):
     async with db.connection() as conn:
         await conn.execute(
-            "TRUNCATE workspaces, api_cache, calls, call_rules, usage_log, documents "
+            "TRUNCATE workspaces, api_cache, calls, call_rules, usage_log, documents, "
+            "users, sessions, memberships "
             "RESTART IDENTITY"
         )
     yield db
@@ -67,3 +70,20 @@ def llm_on(offline_settings):
     offline_settings.openrouter_api_key = "test-key"
     yield offline_settings
     offline_settings.openrouter_api_key = ""
+
+
+@asynccontextmanager
+async def signed_in_client():
+    """An API client signed in as a fresh user (ticket 07: every Workspace route needs one)."""
+    import httpx
+
+    from app.api.main import app
+
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as c:
+        resp = await c.post(
+            "/api/auth/register",
+            json={"email": f"user-{uuid.uuid4().hex[:8]}@example.com", "password": "x" * 12},
+        )
+        assert resp.status_code == 200, resp.text
+        yield c

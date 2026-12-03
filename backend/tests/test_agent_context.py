@@ -3,7 +3,6 @@
 import asyncio
 import json
 
-import httpx
 import pytest
 import pytest_asyncio
 from langchain_core.messages import AIMessage
@@ -11,10 +10,10 @@ from langchain_core.messages import AIMessage
 from app.agents import actions
 from app.agents.context import current_ctx
 from app.agents.guard import GuardCheck
-from app.api.main import app
 from app.db import repositories as repo
 from app.graphs import runtime
 from app.llm import Usage
+from tests.conftest import signed_in_client
 
 
 class ContextEchoModel:
@@ -127,8 +126,7 @@ async def test_a_paused_run_keeps_no_context_and_resumes_with_its_own(agents_on,
 
 
 async def test_concurrent_actions_never_see_each_others_context(agents_on):
-    transport = httpx.ASGITransport(app=app)
-    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+    async with signed_in_client() as client:
 
         async def chat(ws_id: str) -> list[dict]:
             events = []

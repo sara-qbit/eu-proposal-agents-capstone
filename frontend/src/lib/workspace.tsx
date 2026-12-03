@@ -3,14 +3,14 @@
 // Shared Workspace state (mockup § 3): loaded from the backend, edits auto-saved (debounced).
 // v2.3: a failed save is shown with Retry, and unsaved edits are kept (also across a reload)
 // until the backend accepts them. A refused edit is set aside, so it never blocks other edits.
+// Ticket 07: only the signed-in user's Workspaces open; the most recently opened one loads first.
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { api, ApiError, type Workspace } from "./api";
+import { api, ApiError, type Workspace, type WorkspaceEntry } from "./api";
 import { ERROR_KEYS, type ErrorKey } from "./errorKeys";
 import { describeError, useErrors } from "./errors";
 import { useLatest } from "./useReportedLoad";
 
-const WS_KEY = "eu-agents.workspace";
 const MODEL_KEY = "eu-agents.model";
 export const DEFAULT_MODEL = "gpt-6-luna";
 
@@ -29,7 +29,14 @@ type Ctx = {
   applyAgentResult: (agentData: Patch) => void;
   model: string;
   setModel: (m: string) => void;
-  shareLink: string;
+  /** The signed-in user's Workspaces, most recently opened first. */
+  workspaces: WorkspaceEntry[];
+  /** Save pending edits, then open another Workspace (the page reloads with it). */
+  openWorkspace: (id: string) => Promise<void>;
+  /** Create a Workspace ("Workspace N" when the name is empty) and open it. */
+  createWorkspace: (name: string) => Promise<void>;
+  /** Send pending edits now; true when nothing is left unsaved (before sign-out). */
+  saveAll: () => Promise<boolean>;
 };
 
 const WorkspaceContext = createContext<Ctx | null>(null);
@@ -156,11 +163,28 @@ const sendWorkspace = (id: string, patch: Patch) =>
 const sendAgentData = (id: string, patch: Patch) =>
   api(`/api/workspaces/${id}/agent-data`, { method: "PATCH", body: JSON.stringify(patch) });
 
+let firstLoad: Promise<WorkspaceEntry[]> | null = null;
+
+/** The user's Workspaces; a first one is created when there is none. Shared by the effect's
+ * double run in development, so it never creates two. */
+function myWorkspaces(): Promise<WorkspaceEntry[]> {
+  firstLoad ??= (async () => {
+    const list = await api<WorkspaceEntry[]>("/api/workspaces");
+    if (list.length) return list;
+    await api<Workspace>("/api/workspaces", { method: "POST", body: "{}" });
+    return api<WorkspaceEntry[]>("/api/workspaces");
+  })().finally(() => {
+    firstLoad = null;
+  });
+  return firstLoad;
+}
+
 export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const { report } = useErrors();
   const [ws, setWs] = useState<Workspace | null>(null);
   const [error, setError] = useState("");
   const [model, setModelState] = useState(DEFAULT_MODEL);
+  const [workspaces, setWorkspaces] = useState<WorkspaceEntry[]>([]);
   const wsId = useRef("");
   const callChanged = useRef(false);
 
@@ -184,8 +208,8 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const wsSaver = useSaver(ERROR_KEYS.autosave, "Your changes are not saved yet", sendWs, keepUnsaved);
   const agentSaver = useSaver(ERROR_KEYS.agentData, "Your edit of the agents' results is not saved", sendAgentData, keepUnsaved);  // prettier-ignore
   savers.current = { ws: wsSaver, agent: agentSaver };
-  const { queue: queueWs } = wsSaver;
-  const { queue: queueAgent, forget: forgetAgent } = agentSaver;
+  const { queue: queueWs, flush: flushWs } = wsSaver;
+  const { queue: queueAgent, forget: forgetAgent, flush: flushAgent } = agentSaver;
   const latestWs = useLatest(ws);
 
   useEffect(() => {
@@ -204,21 +228,15 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
           .catch((e) => report(ERROR_KEYS.savedModel, "Your chosen model could not be checked", e, check));
       check();
     }
-    const fromUrl = new URLSearchParams(window.location.search).get("ws");
-    const id = fromUrl || readStorage(WS_KEY);
+    // an old `?ws=` link opens nothing any more (ticket 07): drop it from the address
+    if (new URLSearchParams(window.location.search).has("ws")) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
     (async () => {
       try {
-        let loaded: Workspace;
-        try {
-          loaded = id
-            ? await api<Workspace>(`/api/workspaces/${id}`)
-            : await api<Workspace>("/api/workspaces", { method: "POST" });
-        } catch (e) {
-          if (e instanceof ApiError && e.field === "ws") {
-            loaded = await api<Workspace>("/api/workspaces", { method: "POST" });
-          } else throw e;
-        }
-        writeStorage(WS_KEY, loaded.id);
+        const list = await myWorkspaces();
+        const loaded = await api<Workspace>(`/api/workspaces/${list[0].id}`);
+        setWorkspaces(list);
         wsId.current = loaded.id;
         // edits from an earlier visit that never reached the backend: show them and save them
         const unsaved = readUnsaved(loaded.id);
@@ -267,12 +285,42 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     writeStorage(MODEL_KEY, m);
   }, []);
 
-  const shareLink =
-    ws && typeof window !== "undefined" ? `${window.location.origin}/?ws=${ws.id}` : "";
+  /** Send pending edits now; true when nothing is left unsaved. */
+  const saveAll = useCallback(async (): Promise<boolean> => {
+    if (!wsId.current) return true;
+    await Promise.all([flushWs(wsId.current), flushAgent(wsId.current)]);
+    const left = { ...savers.current.ws?.unsaved(), ...savers.current.agent?.unsaved() };
+    return !Object.keys(left).length;
+  }, [flushWs, flushAgent]);
+
+  const openWorkspace = useCallback(
+    async (id: string) => {
+      await saveAll(); // unsaved edits that still fail stay in this browser's backup
+      await api<Workspace>(`/api/workspaces/${id}`); // marks it as the latest opened
+      window.location.reload();
+    },
+    [saveAll],
+  );
+
+  const createWorkspace = useCallback(
+    async (name: string) => {
+      await saveAll();
+      await api<Workspace>("/api/workspaces", { method: "POST", body: JSON.stringify({ name }) });
+      window.location.reload(); // the newest Workspace is the latest opened
+    },
+    [saveAll],
+  );
+
+  // a renamed Workspace shows its new name in the menu at once
+  const name = ws?.name;
+  useEffect(() => {
+    if (name === undefined) return;
+    setWorkspaces((list) => list.map((w) => (w.id === wsId.current ? { ...w, name } : w)));
+  }, [name]);
 
   return (
     <WorkspaceContext.Provider
-      value={{ ws, error, update, setLocal: setWs, saveAgentData, applyAgentResult, model, setModel, shareLink }}  // prettier-ignore
+      value={{ ws, error, update, setLocal: setWs, saveAgentData, applyAgentResult, model, setModel, workspaces, openWorkspace, createWorkspace, saveAll }}  // prettier-ignore
     >
       {children}
     </WorkspaceContext.Provider>
@@ -283,6 +331,16 @@ export function useWorkspace(): Ctx {
   const ctx = useContext(WorkspaceContext);
   if (!ctx) throw new Error("useWorkspace must be used inside WorkspaceProvider");
   return ctx;
+}
+
+/** On sign-out: this app's data leaves the browser (unsaved-edit backups, chosen model). */
+export function clearAppStorage() {
+  try {
+    const keys = Object.keys(window.localStorage).filter((k) => k.startsWith("eu-agents."));
+    keys.forEach((k) => window.localStorage.removeItem(k));
+  } catch {
+    return; // storage refused (private mode): nothing was stored
+  }
 }
 
 /** Flush pending edits before an Action reads the Workspace on the server. */

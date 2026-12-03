@@ -1,6 +1,12 @@
 // Thin client for the FastAPI backend. API keys stay in the backend (decision 3).
+// Ticket 07: the browser calls its own origin (`/api/*`); Next.js proxies to the backend
+// (next.config.ts), so the httpOnly session cookie is first-party.
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+const UNREACHABLE =
+  "The app's backend is not reachable. Start it with `uv run python -m app` in backend/.";
+
+/** Sent when the backend says the session is gone (signed out elsewhere, or expired). */
+export const SIGNED_OUT_EVENT = "eu-agents:signed-out";
 
 export class ApiError extends Error {
   constructor(
@@ -12,28 +18,37 @@ export class ApiError extends Error {
   }
 }
 
+/** The typed error of a failed response; the proxy answers 5xx without JSON when the backend is down. */
+export async function responseError(resp: Response): Promise<ApiError> {
+  let body: { error?: string; message?: string; field?: string } | null = null;
+  try {
+    body = await resp.json();
+  } catch {
+    body = null;
+  }
+  if (!body && resp.status >= 500) return new ApiError("network", UNREACHABLE);
+  if (resp.status === 401 && body?.error === "not_signed_in" && typeof window !== "undefined") {
+    window.dispatchEvent(new Event(SIGNED_OUT_EVENT));
+  }
+  return new ApiError(
+    body?.error || "error",
+    body?.message || "Something went wrong, please try again.",
+    body?.field,
+  );
+}
+
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   let resp: Response;
   try {
-    resp = await fetch(`${API_URL}${path}`, {
+    resp = await fetch(path, {
       ...init,
       headers: { "Content-Type": "application/json", ...(init?.headers || {}) },
     });
   } catch {
-    throw new ApiError(
-      "network",
-      "The app's backend is not reachable. Start it with `uv run python -m app` in backend/.",
-    );
+    throw new ApiError("network", UNREACHABLE);
   }
-  const body = await resp.json().catch(() => ({}));
-  if (!resp.ok) {
-    throw new ApiError(
-      body.error || "error",
-      body.message || "Something went wrong, please try again.",
-      body.field,
-    );
-  }
-  return body as T;
+  if (!resp.ok) throw await responseError(resp);
+  return (await resp.json().catch(() => ({}))) as T;
 }
 
 export type Partner = {
@@ -47,6 +62,7 @@ export type Partner = {
 
 export type Workspace = {
   id: string;
+  name: string;
   target: string;
   partners: Partner[];
   search: {
@@ -71,6 +87,9 @@ export type Workspace = {
   costs: Record<string, { personnel: number; other: number; sub: number }>;
   agent_data: Record<string, unknown>;
 };
+
+/** One entry of the user's Workspace menu, most recently opened first. */
+export type WorkspaceEntry = { id: string; name: string; role: "owner" | "editor" | "viewer" };
 
 export type Call = {
   id: string;

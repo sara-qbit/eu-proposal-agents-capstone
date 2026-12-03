@@ -1,13 +1,11 @@
-import httpx
 import pytest_asyncio
 
-from app.api.main import app
+from tests.conftest import signed_in_client
 
 
 @pytest_asyncio.fixture
 async def client(clean_db):
-    transport = httpx.ASGITransport(app=app)
-    async with httpx.AsyncClient(transport=transport, base_url="http://test") as c:
+    async with signed_in_client() as c:
         yield c
 
 
@@ -43,10 +41,11 @@ async def test_unknown_field_is_user_input_error(client):
     }
 
 
-async def test_missing_workspace(client):
+async def test_missing_workspace_looks_like_a_foreign_one(client):
+    """Ticket 07: an unknown ID gets the same 403 as another user's Workspace."""
     resp = await client.get("/api/workspaces/doesnotexist")
-    assert resp.status_code == 422
-    assert resp.json()["field"] == "ws"
+    assert resp.status_code == 403
+    assert resp.json()["error"] == "forbidden"
 
 
 async def test_targets_include_general_rules(client):

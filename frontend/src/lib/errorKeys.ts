@@ -20,6 +20,8 @@ export const ERROR_KEYS = {
   callBrief: "call-brief",
   draftInputs: "draft-inputs",
   draftRefresh: "draft-refresh",
+  workspaces: "workspaces",
+  signOut: "sign-out",
 } as const;
 
 export type ErrorKey =

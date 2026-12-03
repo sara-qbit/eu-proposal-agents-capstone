@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Header from "@/components/Header";
-import StatusBar from "@/components/StatusBar";
+import AppShell from "@/components/AppShell";
+import { AuthProvider } from "@/lib/auth";
 import { ErrorProvider } from "@/lib/errors";
-import { WorkspaceProvider } from "@/lib/workspace";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,7 +15,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <ErrorProvider>
-        <WorkspaceProvider>
+        <AuthProvider>
           <div
             style={{
               fontFamily: "Inter, system-ui, -apple-system, Segoe UI, sans-serif",
@@ -27,11 +26,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               flexDirection: "column",
             }}
           >
-            <Header />
-            <StatusBar />
-            {children}
+            <AppShell>{children}</AppShell>
           </div>
-        </WorkspaceProvider>
+        </AuthProvider>
         </ErrorProvider>
       </body>
     </html>

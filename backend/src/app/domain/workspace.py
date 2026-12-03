@@ -72,6 +72,7 @@ class Workspace(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
     id: str = ""
+    name: str = ""  # ticket 07: typed by the owner ("Workspace N" by default)
     target: str = "gen-RIA"  # a call identifier or gen-RIA / gen-IA / gen-CSA
     partners: list[Partner] = Field(
         default_factory=lambda: [

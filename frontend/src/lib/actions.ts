@@ -1,6 +1,6 @@
 // Agent Actions over Server-Sent Events: progress, token, notice, interrupt, result, error.
 
-import { API_URL, formatUsage } from "./api";
+import { formatUsage, responseError } from "./api";
 
 export type AgentEvent =
   | { type: "progress"; text: string }
@@ -34,7 +34,7 @@ export type ConsentRequest = {
 async function stream(path: string, body: unknown, onEvent: (e: AgentEvent) => void) {
   let resp: Response;
   try {
-    resp = await fetch(`${API_URL}${path}`, {
+    resp = await fetch(path, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
@@ -44,12 +44,8 @@ async function stream(path: string, body: unknown, onEvent: (e: AgentEvent) => v
     return;
   }
   if (!resp.ok || !resp.body) {
-    const err = await resp.json().catch(() => ({}));
-    onEvent({
-      type: "error",
-      code: err.error || "error",
-      message: err.message || "Something went wrong, please try again.",
-    });
+    const err = await responseError(resp);
+    onEvent({ type: "error", code: err.code, message: err.message });
     return;
   }
   const reader = resp.body.getReader();

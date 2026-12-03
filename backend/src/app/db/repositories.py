@@ -26,8 +26,8 @@ async def ping() -> None:
 # --- workspaces -------------------------------------------------------------
 
 
-async def create_workspace() -> Workspace:
-    ws = Workspace(id=uuid.uuid4().hex[:12])
+async def create_workspace(name: str = "") -> Workspace:
+    ws = Workspace(id=uuid.uuid4().hex[:12], name=name)
     await save_workspace(ws)
     return ws
 

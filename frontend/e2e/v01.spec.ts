@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 test("overview shows the hero and the model selector", async ({ page }) => {
   await page.goto("/");

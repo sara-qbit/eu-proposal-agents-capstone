@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 // v1.5: the 📚 Project list tab and the "What idea do you have?" assessment.
 test("project list: add and remove an entry for the selected call", async ({ page }) => {
@@ -6,7 +6,7 @@ test("project list: add and remove an entry for the selected call", async ({ pag
   await page.getByRole("button", { name: /Project list/ }).first().click();
   await expect(page.getByRole("heading", { name: "📚 Project list" })).toBeVisible({ timeout: 20_000 });
   await page.getByLabel("Type").selectOption("regulation");
-  await page.getByLabel("Name").fill("AI Act");
+  await page.getByLabel("Name", { exact: true }).fill("AI Act");
   await page.getByLabel("How we take it into account").fill("high-risk medical AI");
   await page.getByRole("button", { name: "Add", exact: true }).click();
   await expect(page.getByText("high-risk medical AI")).toBeVisible({ timeout: 20_000 });

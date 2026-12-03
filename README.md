@@ -406,6 +406,10 @@ npm install
 npm run dev                   # http://localhost:3000
 ```
 
+Open http://localhost:3000 and create an account ("No account yet? Create one"). Every page needs
+a signed-in user; your Workspaces belong to you. The header menu (📁) lists them, renames the current
+one and creates new ones.
+
 The first start creates a local PostgreSQL with pgvector in `backend/.pgdata` (or uses `DATABASE_URL`).
 
 ### Configuration (`backend/.env`)
@@ -419,8 +423,13 @@ The first start creates a local PostgreSQL with pgvector in `backend/.pgdata` (o
 | `DATABASE_URL` | no | Your own PostgreSQL with the `vector` extension; empty = embedded local server |
 | `SEDIA_API_KEY` | no | The Portal's public key, `SEDIA` by default |
 | `OPENALEX_API_KEY` | no | Free OpenAlex key: $1/day of credits instead of $0.10/day shared per IP |
+| `INVITE_CODE` | no | Registration needs this code (set it on any shared server); empty = anyone can register |
+| `COOKIE_SECURE` | no | `true` on HTTPS: the session cookie is then sent only over HTTPS (default `false` for local use) |
 
-The frontend reads `NEXT_PUBLIC_API_URL` (default `http://127.0.0.1:8000`, see `frontend/.env.local.example`).
+The browser calls `/api/*` on the frontend's own address; Next.js forwards it to the backend at
+`BACKEND_URL` (default `http://127.0.0.1:8000`, see `frontend/.env.local.example`). So the session
+cookie (httpOnly, SameSite=Lax, 14 days) stays first-party. Passwords are stored only as Argon2id
+hashes and session tokens only as SHA-256 digests.
 The model selector is on the Overview page; the choice is stored in your browser.
 
 ### Checks
@@ -502,11 +511,14 @@ a larger reference set reviewed by partners, and a second judge model to reduce 
 | Off-topic or prompt-injection chat message | "I can only help with EU funding proposals…" |
 | No `OPENROUTER_API_KEY` | Preview mode with a yellow note |
 | The chosen model is unavailable (not found, provider error) | The next model in the chain answers: "⚠️ gpt-6-luna is unavailable, so Gemini 2.5 Flash Lite answers instead." |
+| Signed out, or the session expired | The sign-in screen: "Sign in to open your Workspaces." |
+| An old `?ws=` link | "Workspace links no longer open a Workspace. Please sign in. The owner can add you as a member." |
+| A Workspace you are not a member of | "You are not a member of this Workspace." (403) |
 | A configured model ID or price is wrong | Logged and listed under `models.problems` in `GET /api/health`; the app still starts |
 
 ## Known limits
 
-- No user accounts yet: a workspace is shared by its link (`?ws=<id>`), so anyone with the link can edit it.
+- Workspaces cannot be shared yet: members, roles and share links come in the next capstone tickets. Workspaces created before accounts have no member and stay closed.
 - `institution_awarded` in CORDIS data usually names only the coordinator, so organisation evidence is partial.
 - Agent answers can be wrong: check every claim, citation and eligibility condition against the call text.
 - The TRL is read from each topic's own Work Programme text; most RIA (88%) and CSA topics state none, and then the app says so instead of guessing.

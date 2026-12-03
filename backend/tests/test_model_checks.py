@@ -18,11 +18,11 @@ from langchain_core.outputs import ChatGeneration, ChatGenerationChunk, ChatResu
 from app import llm, model_checks
 from app.agents.call_rules import ExtractedCondition, ExtractedConditions
 from app.agents.schemas import CallBrief
-from app.api.main import app
 from app.config import EMBEDDING_MODEL, EMBEDDING_PRICE, MODELS
 from app.db import repositories as repo
 from app.domain.calls import Call
 from app.graphs import runtime
+from tests.conftest import signed_in_client
 
 
 def chat_catalogue() -> dict:
@@ -63,8 +63,7 @@ def fresh_model_check(monkeypatch):
 
 @pytest_asyncio.fixture
 async def client(clean_db):
-    transport = httpx.ASGITransport(app=app)
-    async with httpx.AsyncClient(transport=transport, base_url="http://test") as c:
+    async with signed_in_client() as c:
         yield c
 
 

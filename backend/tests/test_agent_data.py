@@ -2,19 +2,17 @@
 edits are refused with a clear message and nothing is saved, and the planner reports old
 malformed rows instead of crashing. Tested through the API."""
 
-import httpx
 import pytest
 import pytest_asyncio
 
-from app.api.main import app
 from app.db import repositories as repo
 from app.domain.agent_data import read_agent_data
+from tests.conftest import signed_in_client
 
 
 @pytest_asyncio.fixture
 async def client(clean_db):
-    transport = httpx.ASGITransport(app=app)
-    async with httpx.AsyncClient(transport=transport, base_url="http://test") as c:
+    async with signed_in_client() as c:
         yield c
 
 
