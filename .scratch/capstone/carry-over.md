@@ -38,9 +38,13 @@ ticket leaves, always with an owner ticket.
 | C25 | No rate limit on sign-in and register | 26 | 17 | open |
 | C26 | The session cookie must be HTTPS-only on the public demo | 26 | 25 | open |
 | C27 | Overlapping saves of the same agent-data key still lose one side | 13 | 11 | open |
-| C28 | A changed role shows only after a reload | 09 | 21 | open |
+| C28 | A changed role shows only after a reload | 09 | 21 | solved (227b876) |
 | C29 | A viewer's reads can spend LLM credit and write a repair | 17 | 26 | open |
 | C30 | Adding a member by email tells an owner whether an account exists | 26 | 09 | open |
+| C31 | A refused share link answers 403, the spec's example says 401 | 26 | 27 | open |
+| C32 | Share-link joins are not rate-limited | 26 |  | open |
+| C33 | A guest invited by share link still needs the invite code to register | 26 | 27 | open |
+| C34 | The share-link lengths (1, 7, 30 days) are written in the frontend and the backend | 21 |  | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -463,7 +467,10 @@ saves are refused with the 403 message. Nothing is saved wrongly.
 **Solve in 09:** joining by share link reloads the list anyway; also reload the list when a save or Action
 returns `forbidden`, so the screens follow the new role at once.
 
-**Status:** open
+**Status:** solved (227b876). The Workspace list (and the role) reloads on every 403 `forbidden` and when
+the tab regains focus: a promoted viewer never sends a request that could be refused, so the focus reload
+is what unlocks their screens. A member removed while the Workspace is open gets read-only screens and
+"You are no longer a member of this Workspace". Playwright: `v09.spec.ts` (promoted viewer, no reload).
 
 ## C29: A viewer's reads can spend LLM credit and write a repair
 
@@ -488,5 +495,54 @@ while registration itself hides it (ticket 07).
 
 **Solve in 26:** rate-limit `POST /members` together with sign-in and register (C25). Ticket 09's share
 links are the way to invite someone without an account.
+
+**Status:** open
+
+## C31: A refused share link answers 403, the spec's example says 401
+
+**Found in:** 09: Share tokens (spec review)
+
+**Problem:** `spec.md` Testing Decisions gives "a revoked share link returns 401" as an example test. The
+code answers 403 `forbidden` ("This share link is not valid. It may have expired or been revoked."): the
+user is signed in, and the frontend treats 401 `not_signed_in` as "signed out". The user has not chosen.
+
+**Solve in 26:** ask the user: keep 403 and correct the spec line (ticket 27 updates the docs), or answer
+401 with its own error code so the frontend does not sign the user out.
+
+**Status:** open
+
+## C32: Share-link joins are not rate-limited
+
+**Found in:** 09: Share tokens
+
+**Problem:** `POST /api/share-links/join` can be called without limit. A token has 256 random bits, so
+guessing is not practical, but each call is a database query and the public demo should not allow floods.
+
+**Solve in 26:** include `/api/share-links/join` in the rate limit for sign-in and register (C25).
+
+**Status:** open
+
+## C33: A guest invited by share link still needs the invite code to register
+
+**Found in:** 09: Share tokens
+
+**Problem:** on the public demo registration needs the invite code (ticket 07). A partner who opens a share
+link without an account is told to create one, but cannot without the code, so the owner must send it with
+the link. Whether a valid share link should replace the invite code is the user's decision.
+
+**Solve in 26:** ask the user; either let a valid share link stand in for the invite code at registration,
+or say on the sign-in screen that the owner also has to send the invite code (and in the README, ticket 27).
+
+**Status:** open
+
+## C34: The share-link lengths (1, 7, 30 days) are written in the frontend and the backend
+
+**Found in:** 09: Share tokens (standards review)
+
+**Problem:** `ShareLinks.tsx` lists `[1, 7, 30]` and the default 7; the backend has `SHARE_DAYS` and
+`SHARE_DAYS_DEFAULT`. Changing one without the other offers a length the backend refuses.
+
+**Solve in 21:** with the typed views, send the offered lengths and the default with the share-link list
+(or from `/api/auth/config`), and build the select from them.
 
 **Status:** open
