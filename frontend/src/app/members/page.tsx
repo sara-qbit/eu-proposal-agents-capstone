@@ -4,8 +4,10 @@
 // members by the email of an existing account, change roles and remove members. Any member may
 // leave. The backend keeps at least one owner and says so when a change would remove the last.
 // Ticket 09: owners also make, see and revoke share links here.
+// Ticket 10: the privacy settings (LangSmith tracing) and deleting the Workspace.
 
 import { useState } from "react";
+import PrivacySettings from "@/components/PrivacySettings";
 import ShareLinks from "@/components/ShareLinks";
 import { api, type MembersView, type Role } from "@/lib/api";
 import { ERROR_KEYS } from "@/lib/errorKeys";
@@ -141,6 +143,7 @@ export default function MembersPage() {
           </form>
         )}
         {isOwner && <ShareLinks workspaceId={ws.id} />}
+        {data && <PrivacySettings workspaceId={ws.id} name={ws.name || "this Workspace"} isOwner={isOwner} />}  {/* prettier-ignore */}
       </div>
     </main>
   );

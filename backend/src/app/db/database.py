@@ -16,6 +16,8 @@ CREATE TABLE IF NOT EXISTS workspaces (
     data JSONB NOT NULL,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+-- ticket 10: "Share traces with LangSmith", off until an owner turns it on
+ALTER TABLE workspaces ADD COLUMN IF NOT EXISTS share_traces BOOLEAN NOT NULL DEFAULT false;
 
 -- ticket 07: accounts. Passwords and session tokens are stored only hashed.
 CREATE TABLE IF NOT EXISTS users (

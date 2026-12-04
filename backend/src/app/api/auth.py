@@ -179,7 +179,7 @@ EditorWorkspace = Annotated[Workspace, Depends(_workspace_for("editor"))]
 CurrentMembership = Annotated[Membership, Depends(membership)]
 
 
-def require_owner(me: Membership) -> None:
-    """Members and share links are managed by owners only."""
+def require_owner(me: Membership, message: str = OWNER_ONLY) -> None:
+    """Members, share links, tracing and deleting the Workspace are for owners only."""
     if not rules.role_allows(me.role, "owner"):
-        raise ForbiddenError(OWNER_ONLY)
+        raise ForbiddenError(message)

@@ -74,3 +74,5 @@ class ForbiddenError(AppError):
 
 VIEWER_REFUSED = "Viewers can read this Workspace but cannot change it or run agent Actions."
 OWNER_ONLY = "Only an owner can manage the members of this Workspace."
+OWNER_ONLY_PRIVACY = "Only an owner can change whether this Workspace shares traces."
+OWNER_ONLY_DELETE = "Only an owner can delete this Workspace."

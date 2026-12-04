@@ -49,3 +49,26 @@ def store() -> AsyncPostgresStore:
     if _store is None:
         raise RuntimeError("LangGraph runtime not initialised")
     return _store
+
+
+async def forget_workspace(workspace_id: str) -> None:
+    """Delete everything LangGraph keeps for a Workspace: its Store items (memories, Project
+    lists) and its runs' checkpoints (chats, paused runs). Thread IDs start with its ID."""
+    st, saver = store(), checkpointer()
+    prefix = ("workspace", workspace_id)
+    # a namespace disappears with its last item, so this ends when nothing is left
+    while namespaces := await st.alist_namespaces(prefix=prefix, limit=100):
+        for namespace in namespaces:
+            while items := await st.asearch(namespace, limit=100):
+                for item in items:
+                    await st.adelete(namespace, item.key)
+    if _pool is None:
+        raise RuntimeError("LangGraph runtime not initialised")
+    async with _pool.connection() as conn:
+        cur = await conn.execute(
+            "SELECT DISTINCT thread_id FROM checkpoints WHERE thread_id LIKE %s",
+            (f"{workspace_id}:%",),
+        )
+        threads = [row["thread_id"] for row in await cur.fetchall()]
+    for thread_id in threads:
+        await saver.adelete_thread(thread_id)

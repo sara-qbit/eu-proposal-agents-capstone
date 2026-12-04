@@ -43,6 +43,7 @@ export default function FourView({ v }: { v: any }) {
           <p style={{margin: "0", fontSize: "12px", fontWeight: "700", letterSpacing: "0.08em", textTransform: "uppercase", color: "#6d28d9"}}>Four Page Proposal · {v.statusLabel}</p>
           <h2 style={{margin: "6px 0 0", fontSize: "24px", fontWeight: "700", lineHeight: "1.3"}}>{v.fourTitle}</h2>
           <p style={{margin: "4px 0 0", fontSize: "13px", color: "#6b7280"}}>For: {v.fourFor}</p>
+          <p role="note" style={{margin: "10px 0 0", display: "inline-block", fontSize: "12px", fontWeight: "700", padding: "4px 10px", borderRadius: "999px", background: "#fef3c7", color: "#92400e"}}>⚠️ AI-generated draft, check before submitting</p>
           {(v.fourSections || []).map((sec: any, sec_i: number) => (<React.Fragment key={sec_i}>
             <section style={{marginTop: "20px"}}>
               <div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px"}}>

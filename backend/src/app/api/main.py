@@ -2,7 +2,6 @@
 
 import asyncio
 import logging
-import os
 from contextlib import asynccontextmanager
 from typing import Any
 
@@ -12,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-from app import model_checks
+from app import model_checks, tracing
 from app.agents import actions as agent_actions
 from app.agents import project_list as plist
 from app.agents.call_brief import get_call_brief
@@ -24,6 +23,7 @@ from app.agents.search import SearchResponse, run_search
 from app.api.auth import CurrentUser, EditorWorkspace, MemberWorkspace
 from app.api.auth import router as auth_router
 from app.api.members import router as members_router
+from app.api.privacy import router as privacy_router
 from app.api.share_links import router as share_links_router
 from app.config import DEFAULT_MODEL, MODELS, get_settings
 from app.db import accounts
@@ -50,22 +50,9 @@ from app.tools.agent_tools import memories_for
 log = logging.getLogger(__name__)
 
 
-def configure_tracing() -> None:
-    """LangSmith tracing (optional task Hard 2) when a key is configured."""
-    s = get_settings()
-    if s.langsmith_api_key and s.langsmith_tracing:
-        os.environ.setdefault("LANGSMITH_TRACING", "true")
-        os.environ.setdefault("LANGSMITH_API_KEY", s.langsmith_api_key)
-        os.environ.setdefault("LANGSMITH_PROJECT", s.langsmith_project)
-        if s.langsmith_endpoint:
-            os.environ.setdefault("LANGSMITH_ENDPOINT", s.langsmith_endpoint)
-        if s.langsmith_workspace_id:
-            os.environ.setdefault("LANGSMITH_WORKSPACE_ID", s.langsmith_workspace_id)
-
-
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    configure_tracing()
+    tracing.configure()  # off; each Workspace opts in (ticket 10)
     await init_db()
     await runtime.init_runtime(resolve_database_url())
     # in the background: it never delays or stops the start (results in /api/health)
@@ -88,6 +75,7 @@ app.add_middleware(
 app.include_router(auth_router)
 app.include_router(members_router)
 app.include_router(share_links_router)
+app.include_router(privacy_router)
 
 
 @app.exception_handler(AppError)
@@ -203,7 +191,7 @@ class ActionRequest(BaseModel):
 
 @app.post("/api/workspaces/{workspace_id}/search")
 async def search(ws: EditorWorkspace, body: ActionRequest) -> SearchResponse:
-    with track_fallbacks() as fallbacks:
+    with await _tracing(ws), track_fallbacks() as fallbacks:
         result = await run_search(ws, body.model)
     ws.agent_data["last_search"] = [
         {"id": c.call.id, "title": c.call.title, "programme": c.call.programme}
@@ -213,6 +201,11 @@ async def search(ws: EditorWorkspace, body: ActionRequest) -> SearchResponse:
     if result.usage.input_tokens:
         await _log_usage(ws.id, "search", fallbacks.answered_by(body.model), result.usage)
     return result
+
+
+async def _tracing(ws: Workspace):
+    """LangSmith tracing for this request's LLM calls, as the Workspace's owner chose."""
+    return tracing.workspace_tracing(await repo.traces_shared(ws.id))
 
 
 async def _log_usage(workspace_id: str, action: str, model: str | None, usage: Usage) -> None:
@@ -266,7 +259,7 @@ async def targets(ws: MemberWorkspace) -> list[TargetOption]:
 
 @app.get("/api/workspaces/{workspace_id}/eligibility")
 async def eligibility(ws: MemberWorkspace, model: str | None = None) -> EligibilityResponse:
-    with track_fallbacks() as fallbacks:
+    with await _tracing(ws), track_fallbacks() as fallbacks:
         target, usage = await resolve_target(ws.target, model)
     if usage.input_tokens:
         await _log_usage(ws.id, "eligibility_rules", fallbacks.answered_by(model), usage)
@@ -310,10 +303,11 @@ class AgentActionRequest(BaseModel):
     keys: list[str] = []
 
 
-async def _sse(gen):
+async def _sse(workspace_id: str, gen):
     import json
 
-    async for event in agent_actions.safe_stream(gen):
+    traced = tracing.traced_stream(await repo.traces_shared(workspace_id), gen)
+    async for event in agent_actions.safe_stream(traced):
         yield {"event": event.get("type", "message"), "data": json.dumps(event, default=str)}
 
 
@@ -323,7 +317,9 @@ async def run_agent_action(ws: EditorWorkspace, action: str, body: AgentActionRe
 
     check_json_size(body.keys, "The list of key questions", KEYS_MAX, "keys")
     params = {"message": body.message, "focus": body.focus, "keys": body.keys}
-    return EventSourceResponse(_sse(agent_actions.run_action(ws, action, body.model, params)))
+    return EventSourceResponse(
+        _sse(ws.id, agent_actions.run_action(ws, action, body.model, params))
+    )
 
 
 class ResumeRequest(BaseModel):
@@ -335,7 +331,7 @@ async def resume_agent_action(ws: EditorWorkspace, thread_id: str, body: ResumeR
     from sse_starlette.sse import EventSourceResponse
 
     check_json_size(body.value, "Your answer", RESUME_MAX, "value")
-    return EventSourceResponse(_sse(agent_actions.resume_action(ws, thread_id, body.value)))
+    return EventSourceResponse(_sse(ws.id, agent_actions.resume_action(ws, thread_id, body.value)))
 
 
 @app.get("/api/workspaces/{workspace_id}/chat/{agent}")
@@ -368,7 +364,7 @@ async def patch_agent_data(ws: EditorWorkspace, patch: dict[str, Any]) -> dict:
 async def call_brief(ws: MemberWorkspace, model: str | None = None) -> dict:
     """What the selected call asks for (numbered Expected Outcomes and Scope items, required
     activities, linked projects and initiatives, regulations). Extracted once and cached."""
-    with track_fallbacks() as fallbacks:
+    with await _tracing(ws), track_fallbacks() as fallbacks:
         target, _ = await resolve_target(ws.target, model)
         if target.call is None:
             return {"call_id": "", "brief": None, "model_notice": ""}

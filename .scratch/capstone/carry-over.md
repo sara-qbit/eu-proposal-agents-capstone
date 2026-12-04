@@ -46,6 +46,8 @@ ticket leaves, always with an owner ticket.
 | C33 | A guest invited by share link still needs the invite code to register | 26 | 27 | open |
 | C34 | The share-link lengths (1, 7, 30 days) are written in the frontend and the backend | 21 |  | open |
 | C35 | The OpenWiki pages must describe the final code at submission | 27 | 10-26 | open |
+| C36 | An Action running while its Workspace is deleted can leave memories or checkpoints behind | 13 | 17 | open |
+| C37 | The Four Page Proposal's AI label has no Playwright check | 22 |  | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -562,5 +564,39 @@ runs, or it does not advance its checkpoint. If a page is "restored after its wo
 submitting", run it again. Check `openwiki/.last-update.json` says `complete` at the current commit,
 spot-check pages against the code, then commit. Related tickets 10-26 may refresh it earlier if the outdated
 pages mislead an agent.
+
+**Seen in 10:** the wiki still describes LangSmith tracing as switched on for the whole server by environment
+variables (`configure_tracing` in `api/main.py`). Ticket 10 replaced it: tracing is off by default, turned on
+per Workspace by its owner, and redacted (`backend/src/app/tracing.py`). Not refreshed now: one run of the
+wiki at 27 covers tickets 10-26. Until then, an agent reading the wiki about tracing should read `tracing.py`.
+
+**Status:** open
+
+## C36: An Action running while its Workspace is deleted can leave memories or checkpoints behind
+
+**Found in:** 10: Privacy, tracing, delete, AI label (spec review)
+
+**Problem:** deleting a Workspace removes its LangGraph data (Store items, checkpoints) and then its rows.
+An Action that is still running can save a memory or a checkpoint after that, under the deleted
+Workspace's ID. Nobody can reach that data, but it is kept. The Workspace row itself cannot come back:
+`save_workspace` refuses a copy whose row is gone ("This Workspace was deleted.", test
+`test_a_save_that_overlaps_the_delete_does_not_bring_the_workspace_back`).
+
+**Solve in 13:** with the overlapping-Actions work (C27), stop an Action from writing when its Workspace
+no longer exists (check before each Store or checkpoint write, or delete the LangGraph data again once
+the running Actions have ended), and test it with a forced overlap.
+
+**Status:** open
+
+## C37: The Four Page Proposal's AI label has no Playwright check
+
+**Found in:** 10: Privacy, tracing, delete, AI label (spec review)
+
+**Problem:** the "AI-generated draft, check before submitting" label is checked only on the Pager-Proposal,
+in the live journey v03. The Four Page Proposal uses the same markup in `FourView.tsx`, but no journey
+generates a Four Page draft, because it needs a live model.
+
+**Solve in 22:** when the deterministic journeys get recorded backend answers (C22), add a Four Page draft
+journey that checks the label.
 
 **Status:** open

@@ -390,6 +390,11 @@ export function useWorkspace(): Ctx {
   return ctx;
 }
 
+/** After a Workspace is deleted: its unsaved-edit backup leaves the browser too (ticket 10). */
+export function forgetWorkspaceLocally(id: string) {
+  writeStorage(unsavedKey(id), "");
+}
+
 /** On sign-out: this app's data leaves the browser (unsaved-edit backups, chosen model). */
 export function clearAppStorage() {
   try {

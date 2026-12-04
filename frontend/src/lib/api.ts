@@ -104,6 +104,8 @@ export type WorkspaceEntry = { id: string; name: string; role: Role };
 export type Member = { user_id: string; email: string; role: Role };
 /** The members screen: everyone in the Workspace, and the signed-in user's ID and role. */
 export type MembersView = { you: string; role: Role; members: Member[] };
+/** Ticket 10: whether the Workspace's agent runs are traced (redacted) in LangSmith. */
+export type Privacy = { share_traces: boolean; tracing_available: boolean };
 
 export type Call = {
   id: string;

@@ -6,6 +6,7 @@ test("pager: agents write, the Evaluator scores, the user accepts (live)", async
   await page.getByRole("button", { name: /Generate Pager-Proposal/ }).click();
   await expect(page.getByText(/Evaluator’s score · round 1/)).toBeVisible({ timeout: 300_000 });
   await expect(page.getByText("2. Title and acronym")).toBeVisible();
+  await expect(page.getByRole("note").filter({ hasText: "AI-generated draft, check before submitting" })).toBeVisible();  // prettier-ignore
   await page.screenshot({ path: "e2e-report/pager-review.png", fullPage: true });
   await page.getByRole("button", { name: "Accept draft" }).click();
   await expect(page.getByText(/Pager-Proposal · accepted/)).toBeVisible({ timeout: 60_000 });

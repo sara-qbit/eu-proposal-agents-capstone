@@ -46,15 +46,20 @@ async def team(clean_db):
         yield owner, editor, viewer, ws_id
 
 
-def member_route(path: str) -> bool:
-    """Members and share links are managed by owners (tested below and in test_share_tokens)."""
-    return "/members" in path or "/share-links" in path
+def owner_route(method: str, path: str) -> bool:
+    """Members and share links are managed by owners (tested below and in test_share_tokens);
+    so are tracing and deleting the Workspace (test_privacy)."""
+    if "/members" in path or "/share-links" in path:
+        return True
+    changes_privacy = method == "PUT" and path.endswith("/privacy")
+    deletes = method == "DELETE" and path == "/api/workspaces/{workspace_id}"
+    return changes_privacy or deletes
 
 
 async def test_a_viewer_reads_but_cannot_write_or_run_an_action(team):
     owner, _, viewer, ws_id = team
     for method, path in workspace_routes():
-        if member_route(path):
+        if owner_route(method, path):
             continue  # members are managed by owners (tested below)
         resp = await call(viewer, method, fill(path, ws_id))
         if method == "GET":
@@ -74,7 +79,7 @@ async def test_an_editor_writes_and_runs_actions(team):
     assert resp.status_code == 200
     assert (await owner.get(f"/api/workspaces/{ws_id}")).json()["name"] == "Wind pilots"
     for method, path in workspace_routes():
-        if member_route(path):
+        if owner_route(method, path):
             continue
         resp = await call(editor, method, fill(path, ws_id))
         assert resp.status_code != 403, (method, path, resp.text)

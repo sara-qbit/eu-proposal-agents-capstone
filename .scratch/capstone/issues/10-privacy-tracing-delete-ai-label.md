@@ -6,9 +6,10 @@
 
 **Blocked by:** 08: Roles and members
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Test: tracing off -> no trace is sent for that Workspace's runs
-- [ ] Test (pure function): redaction replaces the listed fields and keeps the metadata
-- [ ] Test: delete removes the Workspace, memberships, share tokens and its knowledge documents
-- [ ] The AI label shows on Pager-Proposal and Four Page Proposal drafts
+- [x] Test: tracing off -> no trace is sent for that Workspace's runs
+- [x] Test (pure function): redaction replaces the listed fields and keeps the metadata
+- [x] Test: delete removes the Workspace, memberships, share tokens and its knowledge documents
+- [x] The AI label shows on Pager-Proposal and Four Page Proposal drafts
+- [x] Playwright: owner turns tracing on, an editor cannot, owner deletes the Workspace (v10); the Pager label is checked in the live v03 journey

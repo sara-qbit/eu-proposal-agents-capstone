@@ -11,6 +11,7 @@ from psycopg.types.json import Jsonb
 from app.db.database import get_pool
 from app.domain.calls import Call, Rules
 from app.domain.workspace import Workspace
+from app.errors import ForbiddenError
 
 
 def content_hash(text: str) -> str:
@@ -70,11 +71,15 @@ def _merge(current: dict, base: dict, mine: dict) -> dict:
 
 async def save_workspace(ws: Workspace) -> None:
     """Write this copy's changes. The row stays locked from read to write, so two overlapping
-    saves of different fields both land; a copy that was never loaded is written whole."""
+    saves of different fields both land; a copy that was never loaded is written whole.
+
+    A loaded copy whose row is gone was deleted meanwhile (ticket 10): it is not written back."""
     base, mine = ws.stored_as(), ws.model_dump(mode="json")
     async with get_pool().connection() as conn, conn.transaction():
         cur = await conn.execute("SELECT data FROM workspaces WHERE id = %s FOR UPDATE", (ws.id,))
         row = await cur.fetchone()
+        if row is None and base is not None:
+            raise ForbiddenError("This Workspace was deleted.")
         data = _merge(row[0], base, mine) if row and base is not None else mine
         await conn.execute(
             """INSERT INTO workspaces (id, data) VALUES (%s, %s)
@@ -82,6 +87,32 @@ async def save_workspace(ws: Workspace) -> None:
             (ws.id, Jsonb(data)),
         )
     ws.mark_stored()
+
+
+async def traces_shared(workspace_id: str) -> bool:
+    """Whether the Workspace's owner shares its (redacted) traces with LangSmith."""
+    async with get_pool().connection() as conn:
+        cur = await conn.execute(
+            "SELECT share_traces FROM workspaces WHERE id = %s", (workspace_id,)
+        )
+        row = await cur.fetchone()
+    return bool(row and row[0])
+
+
+async def set_traces_shared(workspace_id: str, shared: bool) -> None:
+    async with get_pool().connection() as conn:
+        await conn.execute(
+            "UPDATE workspaces SET share_traces = %s WHERE id = %s", (shared, workspace_id)
+        )
+
+
+async def delete_workspace(workspace_id: str) -> None:
+    """The Workspace and its rows: memberships and share tokens go with it (ON DELETE CASCADE),
+    its own knowledge-base documents and its usage log are deleted here."""
+    async with get_pool().connection() as conn, conn.transaction():
+        await conn.execute("DELETE FROM documents WHERE workspace_id = %s", (workspace_id,))
+        await conn.execute("DELETE FROM usage_log WHERE workspace_id = %s", (workspace_id,))
+        await conn.execute("DELETE FROM workspaces WHERE id = %s", (workspace_id,))
 
 
 # --- API cache ---------------------------------------------------------------

@@ -28,6 +28,9 @@ export const ERROR_KEYS = {
   shareLinksEdit: "share-links-edit",
   join: "join",
   role: "role",
+  privacy: "privacy",
+  privacyEdit: "privacy-edit",
+  deleteWorkspace: "delete-workspace",
 } as const;
 
 export type ErrorKey =
