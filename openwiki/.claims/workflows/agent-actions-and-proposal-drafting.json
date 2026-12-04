@@ -1,36 +1,32 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ad9d75daad311bce1795b3a436a50e85eab5acdbed7ef0cb97495b8eb56c4851",
+  "pageVersion": "sha256:9fcc2d377bdc0388f934f07dfbb5a4d1ef4e04d7f47e3f891dd1e0183b8695ce",
   "claims": [
     {
       "id": "claim_9b53a26469c64e02ac24017de1b1832f",
-      "statement": "Planning keeps generated Actions and deterministic checks distinct: the Planner endpoint computes preparation countdown, funding and budget figures, and work-plan and impact tips from persisted Workspace inputs rather than generating plans with an LLM.",
+      "statement": "The Planner endpoint returns deterministic preparation countdown, funding/budget figures, and work-plan and impact feedback computed from Workspace inputs; it does not generate or repair plans with an LLM.",
       "evidence": [
         {
-          "resource": "repo://backend/src/app/agents/planner.py#L230-L338",
-          "version": "repo-lines-v1:sha256:976a2e4f00c1daa9e4af9cd0e223abd900501926814bd6b8f93be50a83671f97:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmNzc2YjYxZTgyZDk0NGE3YWM0MTY0YzQ0ZTE2YTJlMDdhZmMzNGI1OWUxYmVjOTc0YzJhNjBiMGM0ODNiZjI3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjOTIyMDRjNjVmNTAyZGMxNjQ1NGI2MjQwODU2YTlhYjdhZGUwMDNhOGU5Zjg2MzMzZWMwYjdjOWU0MDk0OTFkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0ZjZlMmFmMjQ1Mzg1ZmE4NzY0Njc0MDkzOGFiZTY0YzQ2MzU1OTE5M2U0ZmQyOTg2YjUxMTNmMDE1ODdkNTk1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://backend/src/app/agents/planner.py",
+          "version": "repo-file-v1:sha256:d4c369da22b30d65f35b0e5690ec7d7caba3a7a2ba72e91458059c051d07a246"
         },
         {
-          "resource": "repo://backend/src/app/agents/planner.py#L47-L89",
-          "version": "repo-lines-v1:sha256:ee11f05f2def6e2de809581e7a870f82bcd7513887eb87cdd907fcfaf6839b2e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4Y2JlMDdlODAyY2ZkZmExMmNiMzEyNWNiMDBhNmVjMmIxNzBjZDJiYzE2MmIzMjEzNGEzMzgwMmEwZGVkOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5MTNiNTQ3YjFmMDQwMWI5OWVlM2U1MjU4NWMyNzg4MzczMmI2MzY0ZDA1YzYxOTcxYmVlMWZjY2JlOTYzYmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyOThjMGViY2RjYWQ1YzQ0ZjYyMjgxODk2YmUxYmJjZGQxODZmNDE5MDY5OWQ1NDdjNjVlMWI5NzJmZDE2M2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OThmOGNmNzBkZDcyMjAwMDJhZDFhMDA1NGU5OGE5NDBjZGFmNmQ2MTcwYmEyZWRmMzRjNjRkZmUwN2UxZDYifQ"
-        },
-        {
-          "resource": "repo://backend/src/app/api/main.py#L180-L190",
-          "version": "repo-lines-v1:sha256:9b36cab7290fae9ddae6f81874c6ed3af4320eb45c6bff86f6ffbd0cb3502ff2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4ZWZjOGNkMDMxYTFhZWIzZGJmOWZkZjU1MmE5NzU3NTQ3MGIwNWExNzBhNGNkMzAwMzliMDQ2ZmM3Yzc4NWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyNjJiNmVkNGMwZWE2OTQ1NzE2YzgyM2Q3OTJkODRkYzlkN2I3ODAwYjRjNGY3MjVjMmI3MzRjZjVkZmZmZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0N2VmNjk1NWZhODUxNjBjNGMyMjBmYTM0ZDYzZjk5NWVlNzU4ZDE1MjYyMThmYmYxMTE3MDI3ODQ3YTI0MGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhMjcxMWFkMGQ3MzA5NDZmNmM0ZjdlMmNjMzQ0YzBmMjEzZDU2NDk4NjhlMmNiYWQ1NDNlMTI4N2VjZTAyMmEifQ"
+          "resource": "repo://backend/src/app/api/main.py",
+          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
         }
       ]
     },
     {
       "id": "claim_9b527291495746359a8af795f89a0715",
-      "statement": "Actions are fixed user-selected pipelines with no supervisor router; Best Partners runs SEA and then PM, and the runner rebuilds Workspace-derived context between completed stages so later stages can consume earlier results.",
+      "statement": "Actions are fixed user-selected pipelines rather than supervisor-routed tasks; Best Partners runs SEA then PM, and the runner rebuilds Workspace-derived context between completed stages so later stages can use earlier results.",
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:8ac00d5fad4c894a4c014a51fed59e77321965d4456095c3f2a494533531a279"
+          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
         },
         {
           "resource": "repo://backend/src/app/agents/context.py",
-          "version": "repo-file-v1:sha256:290c36687d3b41bbfbd9bc64cae49c5a060cbf7b805430d60bdb20b009983259"
+          "version": "repo-file-v1:sha256:0533d354c672603682f18635863407b11791c01ec74b3236a281bf2a94cd7566"
         }
       ]
     },
@@ -40,19 +36,19 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:8ac00d5fad4c894a4c014a51fed59e77321965d4456095c3f2a494533531a279"
+          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
         },
         {
           "resource": "repo://backend/src/app/agents/call_brief.py",
-          "version": "repo-file-v1:sha256:f923368fbb534bd16c5e40d88e4cdfcc24f91d22ae1c9d45f9971138499489fb"
+          "version": "repo-file-v1:sha256:5b64c1054441bdb841d24731e92c707e9e45110df552ccd958a2df4ee6d810cd"
         },
         {
           "resource": "repo://backend/src/app/agents/context.py",
-          "version": "repo-file-v1:sha256:290c36687d3b41bbfbd9bc64cae49c5a060cbf7b805430d60bdb20b009983259"
+          "version": "repo-file-v1:sha256:0533d354c672603682f18635863407b11791c01ec74b3236a281bf2a94cd7566"
         },
         {
           "resource": "repo://backend/src/app/agents/project_list.py",
-          "version": "repo-file-v1:sha256:2c187a985d71961a451c1a5f9b48ef285279ae2a464133a785c9304d49b74abb"
+          "version": "repo-file-v1:sha256:fac113d43a33a1614c6d9aeccb519dd4d08f3da222713ace7bcde1e6639a71f3"
         }
       ]
     },
@@ -62,25 +58,21 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/graphs/react.py",
-          "version": "repo-file-v1:sha256:d7347e9c05edded751837fe552ac4d45a3f31f0f0f3032bfdc0c5a44b1e311c1"
+          "version": "repo-file-v1:sha256:7882239111d304f2ff52ada1ab09ce8e15da4e3c3a6a9aef1030be48f494b12a"
         }
       ]
     },
     {
       "id": "claim_cff5ed03d40e4abd89f43c5a59271976",
-      "statement": "SEA and PM have distinct tool sets for scientific retrieval, organisation suggestions, knowledge search, eligibility checks, and Workspace-scoped memory; external suggestions do not automatically mutate the Workspace consortium.",
+      "statement": "SEA and PM have distinct tool allowlists for scientific retrieval, organisation suggestions, knowledge search, eligibility checks, and Workspace-scoped memory; organisation search returns suggestions rather than mutating the consortium. A separate tool can add user-requested entries to the selected call's project list.",
       "evidence": [
         {
-          "resource": "repo://backend/src/app/tools/agent_tools.py#L176-L226",
-          "version": "repo-lines-v1:sha256:b18a6215b3570b5e55414a86cb26ae0fdfd5f963cf0838c8d7fbd1a5d9166929:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1MWIzNzVmODBhYzZjNGNjMWYzMjJlNTkwNjY1NDU1YmY4NWNkNzY5Nzg3MWE3YjMyYmZjYTE2NmVjYWM2ZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiY2ZmNDE1OGIyZmI0OGRkYWJhNTRhMzNhNWFiMGFiN2IwMjhiNzhhOTI3YmEyYmZhMGNjYjA4MGQxMmI5NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzODA5YmJiOGVjNTI5N2I5MDJjNDVjYjMyMTFmMTJlMzlhNzdhNzMzNDI3NzVhNzUzMjhjY2VhZjc4YmJjNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxN2NkYmY5ZjYxYjI0NTZlYWM0OTE3YjlkYzgzMTNjYjgxNzUzZTYzMDc3Y2ZhYmRhZGMxMjJhZWE4YTIxNTkifQ"
+          "resource": "repo://backend/src/app/agents/project_list.py",
+          "version": "repo-file-v1:sha256:fac113d43a33a1614c6d9aeccb519dd4d08f3da222713ace7bcde1e6639a71f3"
         },
         {
-          "resource": "repo://backend/src/app/tools/agent_tools.py#L231-L303",
-          "version": "repo-lines-v1:sha256:80df9dec34bc70cfbc8ba96775b38d871ca3d02e3d7cc09d2fc1f865658cf822:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNDcxNDUyOTVhNWMwYTRmOTcyMmRhZTM3Zjc0NzljMTA1YzEyMWU0OWQxMmZiYTQ1ZTVkODBlNzBjNzEzM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM5NmU1ODBjYWI2ODVkZTdhYzFkNGMwY2QxNzA4MDA1ZjFmNmY2OTU3OGZhZmI4NjBhNTcxYjJhY2U2Y2QyMGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0NmFhYmYxMzkxNWVhYjUzZmQzNzc5YzhiZDUzODk0OTM0ZWQ2NDhjZmYzM2Q4Y2JkMmVjMzIzZGRiYjAzYTEifQ"
-        },
-        {
-          "resource": "repo://backend/src/app/tools/agent_tools.py#L30-L46",
-          "version": "repo-lines-v1:sha256:03acd3171a1e3ae7d55d36c1506ae39ef384feff8fc894aca14d731483ee785e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5ZGEwYzY1ODE4ZGQ0ZjVjNWQyY2Y1MWEyNzQwMDk5MjdjOWRjMzgzOGMzZjEzYTY2ZjFkNTY4MDBiZjVkMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyZTQ2ZTBkYTFjMzUzNGJmYTU5MmExN2E5OGZhZDk1NzE0NDFmMGQxMWJjZDE0NzYxOTQzNWE5MmYyMjdkOGUifQ"
+          "resource": "repo://backend/src/app/tools/agent_tools.py",
+          "version": "repo-file-v1:sha256:9a9b55df2f34c1a62ce060534612a55faa0cfb2d847afdb77b303615b45dc274"
         }
       ]
     },
@@ -89,16 +81,16 @@
       "statement": "The arXiv tool gate is deterministic and limited to Digital Europe, CEF Digital, Horizon Europe clusters 4/5, or designated technical topic fields; full-text retrieval caps at ten IDs and interrupts for user consent when any requested texts are not cached.",
       "evidence": [
         {
-          "resource": "repo://backend/src/app/agents/context.py#L44-L56",
-          "version": "repo-lines-v1:sha256:6761d5e117d855bac610f07ef1f0d9fdbe15c984911e23d6ed914cc49a9223f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxMWIzYmMwMGRhMzU1N2E2MTI1NTY4NTcwNGRlNzE5M2FjYjljZTYzZDljZGQ0ZmNlM2EyODJiMzAyNzk4ZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNjU1OGJlMjEzOGE3YzY3ZjJlOGM0MjY0ODhiY2EwMzI3ZThlZDJmNzI1ZGQ1YjRkYzY1NzJiYTc1MWQyMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyNjZhNDE3YmE0NTcxNjU4YmI1NmZiNzViMTRiYWIwYzdhNDczMTg4ZDg0MjFjY2M2NDRhZDk3MGM5NGVkM2UifQ"
+          "resource": "repo://backend/src/app/agents/context.py",
+          "version": "repo-file-v1:sha256:0533d354c672603682f18635863407b11791c01ec74b3236a281bf2a94cd7566"
         },
         {
-          "resource": "repo://backend/src/app/tools/agent_tools.py#L102-L170",
-          "version": "repo-lines-v1:sha256:b5051e818765ed5054f3756e92fe082d112b640f359b5530f8080ace80478ab0:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNWYwYzA4ZTFhOTI0ZTBjZjEzNzk3N2FjNzg3MDlmYTFkOWY2ZjNjYmFiOGY0MDI1ZjczZjM3MmIzN2Q5NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5NjFjNWRmMWE5NThkNzczOGVmZjI0NmRhZjE3YzdhMmQyNDdlZmVhOTdmOTZjZmZmMzI2YTIxMjAzMzEzY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzYzNkYzA3NTA2YWJlNzZjMDRjODE1Y2E2MmJmNGFmOGRhYWFiYjMzYTU0YTk4M2JkNzAyOWVlOTdkZTQxYmMifQ"
+          "resource": "repo://backend/src/app/tools/agent_tools.py",
+          "version": "repo-file-v1:sha256:9a9b55df2f34c1a62ce060534612a55faa0cfb2d847afdb77b303615b45dc274"
         },
         {
-          "resource": "repo://backend/tests/test_v02_backend.py#L57-L65",
-          "version": "repo-lines-v1:sha256:21b95be0f022d6ae9bec8874a087658d51e507240707b3e0e9e3c956523a4658:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2VmYTNjNmRlMmQ4YTA2MDA1ZWRkZjIxYmZkZDU0ZmYwYjZmMDhmYjBmMjA2ZTk0ZmY2ZjQwYjA0M2JkMWIwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ2MDk4NTQxNTRmYWUwM2UyZjc2ZTgxZDVlOGU1NWFhMDczMWNlYmFmZTViNWE5NDFiM2NiNmE4Y2I3NDBmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNhM2JlMzNhZTg2NzhiYzA3ZjBhNjEzZDQzYzdiZWQ1N2E5ZDQ2OWJjZWVlMWU0MjE3OGViMzFjNmRhZDc4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjVmOTY4OTc3ZjUxYzBhNWRjOTZjOGIyYmIxNDgwOTQ2OGVjNTU1MWIwYjFlYWMzN2JjMDQ3NDQ0YTY3NDBjYyJ9"
+          "resource": "repo://backend/tests/test_v02_backend.py",
+          "version": "repo-file-v1:sha256:dbfedc0a7bae6fc4bb0762be32f8feb191a9bda9fcbf537a05c70526eb182100"
         }
       ]
     },
@@ -107,20 +99,12 @@
       "statement": "Fetched materials are indexed in a shared PostgreSQL RAG corpus with global or Workspace scope, content-hash deduplication, chunking and hybrid full-text/vector retrieval merged by reciprocal rank fusion; keyword search remains available when vector embedding fails or is unavailable.",
       "evidence": [
         {
-          "resource": "repo://backend/src/app/rag.py#L1-L20",
-          "version": "repo-lines-v1:sha256:c8440fe014b08722d14ca6f273b4105461ce498322f68ef64ba53bc0c7d50040:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4MDBkMGQ1NzhkMWU2YTMyODk4YzQwMmY3NjNkYjk0M2I4NWMxODZjNjBhMmIxMzVhMzgyMTJhNGMyNWU1ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlNGM3MmRhMjY3ZmU3YzgwNDAyMmQ1NzJhZGYwYzFjNjZmNjA2YjE3MGI2YjVhN2ZlOTBkYWQxMGM0ODc0YjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1YjQxY2Y2MmZjOWViNzhhYjdiODY3ZWZmYWFiOThhNjhhZmQzZGUwMjM4NjA0ZWRjZTYzZGFkYWM2NWMwNjAifQ"
+          "resource": "repo://backend/src/app/rag.py",
+          "version": "repo-file-v1:sha256:dd5fcad4a329f6409677003672bafb574ff5693e168a68350b2adcf11c7be150"
         },
         {
-          "resource": "repo://backend/src/app/rag.py#L104-L164",
-          "version": "repo-lines-v1:sha256:5b1cd9a1cfa7722a32060ad25cb7d0f615e36de0671465c7b7dcb0e85ee14b4c:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5Yzg4NzA0ZTY5OGM4OTdjYzJjZGEwYTk0ODFmMjMyMWY1YWFkNjIyOGRlM2IyYjBlM2JhNzE4NTdhODkwM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxMGZlZmVkODM1Mjg1M2Y0NGJkOGEzNmU4YWQ3ZjUxNzNiZGVmYjA1ZWQ0NWQ1NDNkMjc1ZmNjNTUzNWVhNmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3NmJjZGNmZTljNmY0YTNhNDgyODJkYTBjYzE0YzYyMjA3Mjc5Y2JiYzNjNTU3ODJkN2NhNWQ0ZjJkNmU5MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        },
-        {
-          "resource": "repo://backend/src/app/rag.py#L52-L101",
-          "version": "repo-lines-v1:sha256:13236fc63d7bc7e10c0f27b3500d97738d3f324e2821892a79ddc0d44f402101:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhMTUwM2M2ZWNhMTg0MGM5ZWYyNTc4NTVmOGNhYWVjYTYzMTA2ZWNkZDYyYWJhNTY2MWEwOTA2NjM5MTY2MDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjNzhkNzE0MWI2MDVhNjg2NGYyZjVjYzBlOGYxYjY4MDA0YzIyYTQwMDRkYTA0ZGE2ZTUyNmM1NzVmZmMwMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwNmQ0ZGM2ZGFhZTQwNmQ0MmIwYzZkYTNhNmEzY2RiNmUyYTE1Y2Y0ZDM1NjVmMjBlZTY4NmIzZTE5NmRlZDkifQ"
-        },
-        {
-          "resource": "repo://backend/tests/test_v02_backend.py#L132-L165",
-          "version": "repo-lines-v1:sha256:a933f9de5dc83bb729edefaf83378335026276b96410cd7332c8b73185ea9bab:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyZTkzMzg5MGUwMmMyNTg4Zjc1OTc5NmEwMmExNjJmMjM1NjRkNWU3NDdiNWFhYTRmOTI0Mjk2NmIyZWYyYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyNzIwMjI3ZTM4NzFhY2NmZjdkYmIzZmIwY2UwMjA1MmE1NTJjZGZhMmJlZjAxOWYyM2Q5NWQ3ZjdlM2M3YWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlNWRiMDI0OGE1OWJhYTEwMGFjYzI2ZmY4MmM1MWUzMTYzMGI4OGQyNWJhZTc2OTczMGZiMzk5MmM2YTUyNjIifQ"
+          "resource": "repo://backend/tests/test_v02_backend.py",
+          "version": "repo-file-v1:sha256:dbfedc0a7bae6fc4bb0762be32f8feb191a9bda9fcbf537a05c70526eb182100"
         }
       ]
     },
@@ -130,11 +114,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:8ac00d5fad4c894a4c014a51fed59e77321965d4456095c3f2a494533531a279"
+          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
         },
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c76f9960d7036add5807ceca2a3f3995c18a7ea12812c87870d04c4fc6b4e124"
+          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
         }
       ]
     },
@@ -144,29 +128,29 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:8ac00d5fad4c894a4c014a51fed59e77321965d4456095c3f2a494533531a279"
+          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
         },
         {
           "resource": "repo://backend/src/app/graphs/runtime.py",
-          "version": "repo-file-v1:sha256:9b107fb7e604e14e1a5111923cc9acbaace89529ff053296d9ce6deb422d774f"
+          "version": "repo-file-v1:sha256:8124f11894e6a75c82e3e64ee6dcead54007eae91e1233ca2e798367b317fde7"
         }
       ]
     },
     {
       "id": "claim_12b34e2b29754fbd91149a183f5d93c2",
-      "statement": "Live Actions are subject to a per-Workspace hourly rate limit; live chats and idea assessment require a nonempty message of at most 2,000 characters and pass an on-topic/prompt-injection check whose application errors fail open, while user text is treated as untrusted data. Preview mode bypasses the live limit and guard but retains chat length validation.",
+      "statement": "Live LLM-backed Actions are subject to a per-Workspace hourly rate limit. Guarded chat and idea-assessment messages must be nonempty and at most 2,000 characters and pass an on-topic/prompt-injection check; rejected messages are refused, while guard execution or parsing failures run chats with no tools and refuse idea assessment. Preview mode bypasses the live limit and guard but retains chat length validation.",
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:8ac00d5fad4c894a4c014a51fed59e77321965d4456095c3f2a494533531a279"
+          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
         },
         {
           "resource": "repo://backend/src/app/agents/guard.py",
-          "version": "repo-file-v1:sha256:667e3d89fa5e0d2a06e501577b65443763bc265fd6702ad6afaa0d8d3d18cad8"
+          "version": "repo-file-v1:sha256:f1d2efa2ebb1f254d2a8b83fa8406314c42591d631ac0e339dbe0d078618cc69"
         },
         {
           "resource": "repo://backend/src/app/graphs/react.py",
-          "version": "repo-file-v1:sha256:d7347e9c05edded751837fe552ac4d45a3f31f0f0f3032bfdc0c5a44b1e311c1"
+          "version": "repo-file-v1:sha256:7882239111d304f2ff52ada1ab09ce8e15da4e3c3a6a9aef1030be48f494b12a"
         }
       ]
     },
@@ -176,11 +160,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:8ac00d5fad4c894a4c014a51fed59e77321965d4456095c3f2a494533531a279"
+          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
         },
         {
           "resource": "repo://backend/tests/test_v10_backend.py",
-          "version": "repo-file-v1:sha256:bf745d242f0cc9c832a04cdbbf876958c072e45aaab70ef47dc4472ae0d0c251"
+          "version": "repo-file-v1:sha256:c93b6bf5896546286b1bd682f53bf117bcad3fe614f102eb893186fdeb202226"
         }
       ]
     },
@@ -189,20 +173,12 @@
       "statement": "Pager and Four Page drafts share a graph with deterministic auto-written Pager topic/cost sections, SEA-owned and PM-owned sections in fixed writing order, structured section generation, retrieved evidence, and an accepted same-target Pager as the optional Four Page Abstract input.",
       "evidence": [
         {
-          "resource": "repo://backend/src/app/agents/drafting.py#L174-L272",
-          "version": "repo-lines-v1:sha256:789c5650ef50e3769b58c54b0197a68e0962b2019e43d4176e2d6fc1a7eb6d30:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzNjc0MjY2ZTAzM2Q5NjY0ZjY3MTEwZDI3ZWFjNjM0ZWM3NzM5MWU2NjIzNGI2OTU1MmJlNWRjMmY2YTBiZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmYWRhOWEzZDk3OGY1ZDQ3YjgxNmM3ZTc5NTJjYTg5MWI5NWQwZTNkYmZmYzRjMzBkY2YxZjQ3ZGQ3YmU1MGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmMmRiMDBmNDhiMGRmM2ZhMWI5OTQ1ZGMzNDM0M2E1M2YzM2NmNDZiYTUxY2MzZjMxN2I3OTllZDUxZTEwMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjYjNiMWUzYmQ3MTE1OGFjYjUwMDExOTg1ZjFiZWM0NGMzYTBjODFlYzgxMTFhMzVhZjQ2Y2IwYzU2NDRlOTIifQ"
+          "resource": "repo://backend/src/app/agents/drafting.py",
+          "version": "repo-file-v1:sha256:d58f559a7d9ac75e7cb4ba19b0011cd8a51ca4f3f8caf750ec19ea66103c8856"
         },
         {
-          "resource": "repo://backend/src/app/agents/drafting.py#L276-L322",
-          "version": "repo-lines-v1:sha256:f22ea437335697e9f273d2a29e71f4cad4a4a7522e1bfb36f75fbb5bb86e82d0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmOTE1MzAxODZmODBhMzFjMmIxN2ExOWZkYTUxZDljNTlhYWJlZTFkZTZmZDc5NTgxODFjZDNiMzkzNmYxMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhOWY4YzJiYzdhMTQxYTAyMmFmM2ZlYjhhYjUwMDhlYzI1NzU3ZWYyNGFjZDA0OWY1MDg5YTc0YjdjOWFlODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjYjNiMWUzYmQ3MTE1OGFjYjUwMDExOTg1ZjFiZWM0NGMzYTBjODFlYzgxMTFhMzVhZjQ2Y2IwYzU2NDRlOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiYTgwNGE4ODc4NjdiYTliODA0NjNmZTg4M2U2NGY3NzRjOTMyYjI2ZGM3NWEzMGQ5ZmUwMTJkMzE2NDk3NzYifQ"
-        },
-        {
-          "resource": "repo://backend/src/app/agents/drafting.py#L29-L84",
-          "version": "repo-lines-v1:sha256:e3a981903319d2ddad6cffb59f76ec9b71fc909e1879bdf884fbd01a5434f46d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZmI2MzUzZmMwYzc4MjUwYmUyNjkwYjQ0Y2VlZmZiNWU0NjhkMGQwMTA5ZGRkYjNiYmE3NjIzNTk0MGQ3MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiZmU4YzhjOTEwNjM2YmRiMzZmYzNkODAwNDdjMzNmZTU4Mzc2Njg5ZThiOTczZjBmOTYwNDM3ZWE4NzJkMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkZTY4ZWVmMTNiZTFhMjU5ZTZmMmRmNDI0MzQ5ODdjMzljOTVkODkzOWE0NTg3NDUyMWFkOWE5NDU0MjUyNWYifQ"
-        },
-        {
-          "resource": "repo://backend/tests/test_v03_backend.py#L25-L69",
-          "version": "repo-lines-v1:sha256:925a3311ac7bf121b0f3bbd336bc7d2b9448074c6159cfe4a2cfa89a3e471d10:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjZTg4YjBlMjE2NGViYWViNWRkY2VlOWJiMWYwODAzNWUxODA3MTkyZGVmMDU1NDI5MmNjNmY4YzI5NWJmNDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1YWRhOTNkMWE2YmY2YTYyZDk5MDkxNGFmY2VjNjM0NTc5YzYwMGVjMzI1YjFkZWM0ZTIzZjk3ZGMxNmYwZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiNzlkOTQ0YzZiZmIxZWY5ZmUzNmUwOTNmMzI3YzY4YmQwNDdkMzNiOTYzNGRiMDFjMmJlYjY0NTcyY2U5NjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4OTQ4MmM3OTk0OWZkZDhkOTAzYjZlYjM0Zjc4YzAzNDNjNzU3ZjZiZDlhY2FkOWZjYzUzOGY3NjA1ZThlMjcifQ"
+          "resource": "repo://backend/tests/test_v03_backend.py",
+          "version": "repo-file-v1:sha256:d8885607070608c7f1e931879fb59ca5e017c0edf8594764c124699f165db013"
         }
       ]
     },
@@ -211,20 +187,12 @@
       "statement": "The evaluator scores Excellence, Impact and Implementation in half-point increments from 0 to 5, checks call Expected Outcomes and supplies strengths and owner-specific weaknesses; proceeding is recommended only when every criterion is at least 3 and the total is at least 10.",
       "evidence": [
         {
-          "resource": "repo://backend/src/app/agents/drafting.py#L134-L142",
-          "version": "repo-lines-v1:sha256:d93237c80469890d73644edceda5e5b0db70fc3a75ef4deae4fafc35f3658abc:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ViNzAyNTc1OTNkYTA2ZjY4MmEzZGRkYTU0YTlkMjYwZDRmYzUxNGY2NDUyMzdmNWNhNzRiMDhmOGRhNjFhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNhYjUzZTE2Zjg1ZWM1NjIxMzZmMTAzOTQ3Y2Q4MmIxYWMxNzRlN2U4YTc2OTlhYmU5MWViMzE2NjFiZGIyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQyNzQxYzBhOWNiNzlkYTliMDE0NjRkZjE2MGVkN2Y5MDcyOTA0ZTA1M2RjMmVmODkyZWM2NzNkMzFjZWQ5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTVmYTdhZjEyZWM0MjVjNmQ4NTZmZmJiODk2N2I0ZDU5ZmZiMWU2ZmRjMWViOWU0ZmVjNTQyYzdlMWUxZGZmYiJ9"
+          "resource": "repo://backend/src/app/agents/drafting.py",
+          "version": "repo-file-v1:sha256:d58f559a7d9ac75e7cb4ba19b0011cd8a51ca4f3f8caf750ec19ea66103c8856"
         },
         {
-          "resource": "repo://backend/src/app/agents/drafting.py#L323-L359",
-          "version": "repo-lines-v1:sha256:d6323a34398199f4e108239edbbb59889ccbb8659398efb9d4e7f0690d415f28:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4OGJhNjZmODYwZDg5NWVjMjJkNjMzMzUzZTU3MjQzZDNkNmNmNDRlNmUyNTBjYzk0ZjVlYTBlNjA2YmE0YjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4ZGRhYTRhODM2OTg5NTg5ODZmZTJhZTY5NDkxNTZlMjZlMThiZjkwZWFhOGQ5YjQ2NmRlMzY2ZDNiODMxYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjZjA1ODk0OTVlOTM5OTE3YzAwM2Y0ODYwZTE5ZmZhN2IwZmRhNWViYmQ4NzAwMDM4NjdhZjU3NmE4NzhiNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2MzkwNGRkMDE2ZjA3YmI0NmNlOThjZTZiNzk5NTgzNDdkNmJmYWNkNGEwMzMxYmVlNWQxNGI5ZTE4NGNkNTcifQ"
-        },
-        {
-          "resource": "repo://backend/src/app/agents/drafting.py#L94-L124",
-          "version": "repo-lines-v1:sha256:f3800ddd3de9dfa57cd915000b253d7fe7bbc1217ed521aadc09d85e6f7c38df:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NjJjODYzNGUyYTllMGFmNDg3NDJmNzZiZmIyM2NhY2NiNmYwODk0Y2M5NWJlMmQwZWE4YzVlYmZjOGU4MjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxZTUzYjFhODNhY2M3MGRiNjVmNTJlZGZhMmI3YjZhNDhhMjBhMzlkOWQxYjU1OWYwODY3YzAzMTczOGU3MmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwMzA3N2FkOWUxNzBiOGZmMTM4YjM1YTEwMmJkMTUwZGNmMmMwOWRlYzBkNTc2Mjc5MTgwNTMzZDJlNDRjNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmYWY3NDRlMzQ4MDVjNDc1MWQ5MTA4ZmE0OWQzNWU0M2JlMTMxM2U1YTUyOTcwMDc5ZmY0YzIwYzg5MjFmNjIifQ"
-        },
-        {
-          "resource": "repo://backend/tests/test_v03_backend.py#L36-L42",
-          "version": "repo-lines-v1:sha256:0818c229cf0c5ebf09c2424c99eac161cd8bede38ce752d5e07a6f5f1137f6d6:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFkNjZhY2M2OGFlZGEyNThjN2E2YzQ3ZmM2NWI1NjdjZDg0MGFiNzRhNDVlYzVjY2NiNWY1YTgwYTY2ZTAyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ViNzAyNTc1OTNkYTA2ZjY4MmEzZGRkYTU0YTlkMjYwZDRmYzUxNGY2NDUyMzdmNWNhNzRiMDhmOGRhNjFhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2FmMGU2NDRmYjNlOTI3MmVhOThlMDE0ZTJhOWU5MGUxZjdhNTgzZmQ4OGJmMDEzNDIyOGIxODlmNjVlYTE2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDFkYmI5MGI4NGFiMzEzMmFiYWE0ZmZmODNmMjQwYTUyYmViNjY1MjlkMjBmNjZiYTNmMjk4YzNkYmI5NzdjNSJ9"
+          "resource": "repo://backend/tests/test_v03_backend.py",
+          "version": "repo-file-v1:sha256:d8885607070608c7f1e931879fb59ca5e017c0edf8594764c124699f165db013"
         }
       ]
     },
@@ -234,15 +202,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:8ac00d5fad4c894a4c014a51fed59e77321965d4456095c3f2a494533531a279"
+          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
         },
         {
           "resource": "repo://backend/src/app/agents/drafting.py",
-          "version": "repo-file-v1:sha256:100c6a7980ad146d17660e8195f9bc15598a73085f91cd096c34dd72f921e9a6"
+          "version": "repo-file-v1:sha256:d58f559a7d9ac75e7cb4ba19b0011cd8a51ca4f3f8caf750ec19ea66103c8856"
         },
         {
           "resource": "repo://frontend/src/components/ReviewPanel.tsx",
-          "version": "repo-file-v1:sha256:e4496879ec4e22ad705b7455ae1e3168e07f30773b2f47fb76ed4f3c5abd809e"
+          "version": "repo-file-v1:sha256:c01a91eae8344bd40cca535979478f6ce412768ea9e7dd4d567972f902c1db15"
         }
       ]
     },
@@ -252,15 +220,15 @@
       "evidence": [
         {
           "resource": "repo://frontend/src/components/DraftPage.tsx",
-          "version": "repo-file-v1:sha256:261f189767c92bb8353b1fab794944bd09ab4be495289aed708dc9d930750ec8"
+          "version": "repo-file-v1:sha256:29e38aa05f1f9ff30c269f87166f1651c7d9d29e98681f476a76f76e804d7df1"
         },
         {
           "resource": "repo://frontend/src/lib/actions.ts",
-          "version": "repo-file-v1:sha256:2274e12a21d83a5d9f9cee7d033e3dd4c316c48035e3ced8658befc0afc870e1"
+          "version": "repo-file-v1:sha256:d2fc1e1b30d436e87332797bc929ee6cd929a44650836627245804a0a3e720c5"
         },
         {
           "resource": "repo://frontend/src/lib/useAgent.tsx",
-          "version": "repo-file-v1:sha256:c7f0ee5717bba3507e2d86b58c17a2058f29cc50f6adf269ff98d4ab8031ded0"
+          "version": "repo-file-v1:sha256:b4f8d41b8025d0330d8a7679beb815ba872191e4b492dc9a0445bc6c894a5e3d"
         }
       ]
     },
@@ -269,28 +237,24 @@
       "statement": "Focused tests cover planning, RAG scoping and deduplication, tool-to-structured-result behavior, arXiv gating, work-plan normalization, draft scoring and accepted-Pager reuse, plus browser planning, live generation, Pager acceptance and guard refusal.",
       "evidence": [
         {
-          "resource": "repo://backend/tests/test_v02_backend.py#L132-L256",
-          "version": "repo-lines-v1:sha256:927979ca39b384ebf12734e08d4a517c6c63e44e7a2c67a2c66a771f3a3c3263:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMDExNTNlMmY3MzhiZDBmMjI5NzdhNzk5NDI5MGYzZGI0Zjg4ZjJjYzcxNzk0MTY5MTFkYjM0ZjBiYTVkNGExIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5MjcyMDIyN2UzODcxYWNjZmY3ZGJiM2ZiMGNlMDIwNTJhNTUyY2RmYTJiZWYwMTlmMjNkOTVkN2Y3ZTNjN2FjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://backend/tests/test_v02_backend.py",
+          "version": "repo-file-v1:sha256:dbfedc0a7bae6fc4bb0762be32f8feb191a9bda9fcbf537a05c70526eb182100"
         },
         {
-          "resource": "repo://backend/tests/test_v02_backend.py#L23-L65",
-          "version": "repo-lines-v1:sha256:18432a49bc6fb244b8ad0630c8d45902ca87fc1a745b36154cff14ae1e0c8c28:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNjA5ODU0MTU0ZmFlMDNlMmY3NmU4MWQ1ZThlNTVhYTA3MzFjZWJhZmU1YjVhOTQxYjNjYjZhOGNiNzQwZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4MjY5M2E2NDgzNTBmYjFmNTJiYmU1MGVmM2M5NmZmNWY5OWVlN2VhNzAyYzMyZGNjN2U0MTE3YjBkOGYyMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1Zjk2ODk3N2Y1MWMwYTVkYzk2YzhiMmJiMTQ4MDk0NjhlYzU1NTFiMGIxZWFjMzdiYzA0NzQ0NGE2NzQwY2MifQ"
+          "resource": "repo://backend/tests/test_v03_backend.py",
+          "version": "repo-file-v1:sha256:d8885607070608c7f1e931879fb59ca5e017c0edf8594764c124699f165db013"
         },
         {
-          "resource": "repo://backend/tests/test_v03_backend.py#L25-L86",
-          "version": "repo-lines-v1:sha256:416b1e0789eca417508bec8146963e430b98f178f004dd41273566c340e65e53:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjZTg4YjBlMjE2NGViYWViNWRkY2VlOWJiMWYwODAzNWUxODA3MTkyZGVmMDU1NDI5MmNjNmY4YzI5NWJmNDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2ODA4ZjdjYmFlMTM4ZGJjOGQ2NjEyZGVmZWRiNGRiMDM0NjUwOTEyYzkwNzc4MzZhNTI2NjkwNzUyZjNmMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiNzlkOTQ0YzZiZmIxZWY5ZmUzNmUwOTNmMzI3YzY4YmQwNDdkMzNiOTYzNGRiMDFjMmJlYjY0NTcyY2U5NjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://backend/tests/test_v10_backend.py",
+          "version": "repo-file-v1:sha256:c93b6bf5896546286b1bd682f53bf117bcad3fe614f102eb893186fdeb202226"
         },
         {
-          "resource": "repo://backend/tests/test_v10_backend.py#L43-L77",
-          "version": "repo-lines-v1:sha256:881756a3570692c6a75f08c7ab6e996b782ada579a3e343ec5107b28422ba90a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3YzZjNTM5YjdiOTFmN2YyY2Y5NjhiNzJmNjU3NTRmNmJhNGIzYjAwOTE4ZDAzMGI2ZWFkMTI0ODk1MDgyZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2Yjk3YzI1OTI2Mzg3MzJkNDYwNjQyMGYzNWUyMDhlMjU4NzZiYmUyZDU3NTMzMzU2MjNkNjA0MDQwYjEyNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ZjkzMDgzYzE5NzEyMWI5ODI3MDBiYThhZmFiZDE3MjJjZjFkM2U3NDA0NTA5ZTgwZWZhMjcyNDdmNjJmMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://frontend/e2e/v02.spec.ts",
+          "version": "repo-file-v1:sha256:5dcb35ad39313873b71e4bdae78f47d1bb6f42ef1dc1dd73fc027f0fb1c70050"
         },
         {
-          "resource": "repo://frontend/e2e/v02.spec.ts#L1-L35",
-          "version": "repo-lines-v1:sha256:fae05c23cdf06ef49ca2ee93231ff59cf781346815c8ad020f72c3380312fb57:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NzA4OTE3YTlmMzg4YWMxZTkzZTRhMjBlNDY1Y2I5NWM0NjdlMTg3YzhlMWRhN2JlOWY3NGFiYWM1ZWFiYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        },
-        {
-          "resource": "repo://frontend/e2e/v03.spec.ts#L1-L20",
-          "version": "repo-lines-v1:sha256:ec58ab9fc6148397ed2462df7cb97c835093ad189f781cd1c9f700bc5f649269:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NzA4OTE3YTlmMzg4YWMxZTkzZTRhMjBlNDY1Y2I5NWM0NjdlMTg3YzhlMWRhN2JlOWY3NGFiYWM1ZWFiYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://frontend/e2e/v03.spec.ts",
+          "version": "repo-file-v1:sha256:defdde40bf678d851e5b4360c0d3fd8f3ce380a192c03b92eaa58a797286ba48"
         }
       ]
     },
@@ -300,15 +264,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:8ac00d5fad4c894a4c014a51fed59e77321965d4456095c3f2a494533531a279"
+          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
         },
         {
           "resource": "repo://backend/src/app/agents/preview.py",
-          "version": "repo-file-v1:sha256:69df1484c97150109594f68aea4c957a079e0a7d5492bec85486d7fd84fb4957"
+          "version": "repo-file-v1:sha256:94385a77392ea084cadc13bc1cf3fb449a78260050187fdd00a8b3a82eb83a83"
         },
         {
           "resource": "repo://backend/tests/test_preview.py",
-          "version": "repo-file-v1:sha256:e442688196f12f55a2cd5d588d972a5e707fbe5dfa44040817eda824d0c23d1f"
+          "version": "repo-file-v1:sha256:84871bfa659d061294bc3185a76730d6928eccdfcd950cace6bef908cadeadff"
         }
       ]
     },
@@ -318,11 +282,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/planner.py",
-          "version": "repo-file-v1:sha256:e96d78360b5fff7b59be2efc822d76c497cd44834797fa3045e0f4b030ce1557"
+          "version": "repo-file-v1:sha256:d4c369da22b30d65f35b0e5690ec7d7caba3a7a2ba72e91458059c051d07a246"
         },
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c76f9960d7036add5807ceca2a3f3995c18a7ea12812c87870d04c4fc6b4e124"
+          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
         }
       ]
     },
@@ -332,11 +296,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/drafting.py",
-          "version": "repo-file-v1:sha256:100c6a7980ad146d17660e8195f9bc15598a73085f91cd096c34dd72f921e9a6"
+          "version": "repo-file-v1:sha256:d58f559a7d9ac75e7cb4ba19b0011cd8a51ca4f3f8caf750ec19ea66103c8856"
         },
         {
           "resource": "repo://backend/tests/test_v03_backend.py",
-          "version": "repo-file-v1:sha256:c6d506131438f7bb825798d226c34d9189f4ee81ecbcf38d5a28a18e952eb8a7"
+          "version": "repo-file-v1:sha256:d8885607070608c7f1e931879fb59ca5e017c0edf8594764c124699f165db013"
         }
       ]
     },
@@ -346,19 +310,19 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:8ac00d5fad4c894a4c014a51fed59e77321965d4456095c3f2a494533531a279"
+          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
         },
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c76f9960d7036add5807ceca2a3f3995c18a7ea12812c87870d04c4fc6b4e124"
+          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
         },
         {
           "resource": "repo://backend/src/app/domain/workspace.py",
-          "version": "repo-file-v1:sha256:948c86b5972dff8ba999550d16c1dc0bb1049344548e4edc6a3541ab62d9619d"
+          "version": "repo-file-v1:sha256:1b28f44f598c115b5747c8563c85a581496104d49830e9c25bc10c157e969d68"
         },
         {
           "resource": "repo://frontend/src/app/planning/page.tsx",
-          "version": "repo-file-v1:sha256:228078cb5d0bf6cabbbe5d3889f19528c86fe03f62ffabd53641e5d8d88a1c6d"
+          "version": "repo-file-v1:sha256:79a16719e5385ae9b2409d3eb80e92b1f63c172244cbc95c45defc17f8bde93b"
         }
       ]
     },
@@ -368,17 +332,31 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/drafting.py",
-          "version": "repo-file-v1:sha256:100c6a7980ad146d17660e8195f9bc15598a73085f91cd096c34dd72f921e9a6"
+          "version": "repo-file-v1:sha256:d58f559a7d9ac75e7cb4ba19b0011cd8a51ca4f3f8caf750ec19ea66103c8856"
         },
         {
           "resource": "repo://backend/tests/test_private_guidance.py",
-          "version": "repo-file-v1:sha256:345835d5ef9f491148f38cdedf534bd1581f183b343ec7729b03816c1a66a7e7"
+          "version": "repo-file-v1:sha256:da7b47f93ab3bd967d7db06606d1187022211f8ece064aca529116100b495aa2"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4acf8b9a5a94504b2ba66aa6844d536",
+      "statement": "Agents can explicitly add a requested project or regulation to the selected call's project list; those entries are stored per Workspace and call and indexed as Workspace-scoped knowledge, whereas organisation search returns suggestions without changing the consortium.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/project_list.py",
+          "version": "repo-file-v1:sha256:fac113d43a33a1614c6d9aeccb519dd4d08f3da222713ace7bcde1e6639a71f3"
+        },
+        {
+          "resource": "repo://backend/src/app/tools/agent_tools.py",
+          "version": "repo-file-v1:sha256:9a9b55df2f34c1a62ce060534612a55faa0cfb2d847afdb77b303615b45dc274"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-18T21:41:54.008Z"
+    "at": "2026-12-04T06:22:34.463Z"
   }
 }

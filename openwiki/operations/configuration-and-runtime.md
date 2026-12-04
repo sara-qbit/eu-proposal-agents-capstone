@@ -1,11 +1,11 @@
 ---
 type: operations guide
 title: Configuration, Startup, and Runtime Behavior
-description: Explains backend and frontend configuration, secret ownership, database selection and lifecycle, and the optional services used at runtime. Covers startup dependencies, preview and fallback behavior, health reporting, and operational checks.
+description: Explains backend and frontend configuration, secret ownership, database selection and lifecycle, and optional services used at runtime. Covers startup dependencies, model checks and fallbacks, health reporting, degraded behavior, and operational observability.
 tags: [configuration, startup, runtime, operations, postgres, llm, tracing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-18T21:41:54.008Z
+    at: 2026-12-04T06:22:34.463Z
 sources:
   - id: openwiki-source-8999fd1e3c1a7be3f902f940
     resource: repo://backend/.env.example
@@ -31,6 +31,8 @@ sources:
     resource: repo://backend/src/app/graphs/runtime.py
   - id: openwiki-source-fa18f326a6ee2951d39b394c
     resource: repo://backend/src/app/llm.py
+  - id: openwiki-source-320ce4c1a5c72181a4bd01ca
+    resource: repo://backend/src/app/model_checks.py
   - id: openwiki-source-0b2d3a82a79fd596e4cba727
     resource: repo://backend/src/app/rag.py
   - id: openwiki-source-539ff1e55b1e385204a4bb93
@@ -53,16 +55,16 @@ sources:
     resource: repo://frontend/src/lib/api.ts
   - id: openwiki-source-bf04404809e776f90d2d89b5
     resource: repo://frontend/src/lib/workspace.tsx
-generated: { by: "openwiki/0.9.0", at: "2026-11-18T21:41:54.008Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-04T06:22:34.463Z" }
 ---
 
 # Configuration, Startup, and Runtime Behavior
 
-The application runs as a browser-facing Next.js frontend and a separate FastAPI backend. The frontend calls the backend over JSON HTTP; provider keys and database access remain backend-side. Start and configure both processes independently. For the broader ownership split, see [System Boundaries](../architecture/system-boundaries.md); workspace persistence is described in [Workspace and Persistence](../concepts/workspace-and-persistence.md).
+The application has a browser-facing Next.js frontend and a FastAPI backend. In the normal setup, the browser calls same-origin `/api/*` paths and Next.js rewrites them to the backend; the provider credentials and database access remain server-side. Run and configure the two processes independently. For the broader ownership split, see [System Boundaries](../architecture/system-boundaries.md); workspace persistence is described in [Workspace and Persistence](../concepts/workspace-and-persistence.md).
 
 ## Local setup and process startup
 
-The backend requires Python 3.12 or newer. Its declared runtime dependencies include FastAPI/Uvicorn, Pydantic Settings, psycopg, pgserver, pgvector, and the LangChain/OpenAI integrations. From the repository's `backend/` directory, install the project with `uv sync`, copy `.env.example` to `.env`, then start the API:
+The backend requires Python 3.12 or newer. Its runtime dependencies include FastAPI/Uvicorn, Pydantic Settings, psycopg, pgserver, pgvector, and LangChain integrations. From the repository's `backend/` directory, install the project with `uv sync`, copy `.env.example` to `.env`, then start the API:
 
 ```bash
 cd backend
@@ -71,21 +73,21 @@ cp .env.example .env
 uv run python -m app
 ```
 
-The module entry point starts Uvicorn on `127.0.0.1:8000`. On Windows, it selects a selector event loop for psycopg compatibility. FastAPI's lifespan configures optional tracing, initializes the application database, then initializes LangGraph's persistence runtime before yielding to serve requests. A required database, schema, or graph persistence initialization failure prevents the app from reaching normal request service. On normal shutdown, the graph runtime and application pool are closed.
+The module entry point starts Uvicorn on `127.0.0.1:8000`. On Windows, it selects a selector event loop for psycopg compatibility. FastAPI lifespan configures optional tracing, initializes the application database, then initializes LangGraph's PostgreSQL runtime before yielding to serve requests. A required database, schema, or graph-persistence initialization failure prevents normal request service. During startup, a separate model-check task is launched but does not delay or block service. Normal shutdown cancels that task and closes the graph runtime and application pool.
 
 ```mermaid
 flowchart TD
     Start["Start API process"] --> Trace["Configure optional tracing"]
     Trace --> AppDB["Initialize app database and schema"]
     AppDB --> GraphDB["Initialize LangGraph pool and persistence"]
-    GraphDB --> Serve["Serve requests"]
+    GraphDB --> Serve["Serve requests and check models in background"]
     Serve --> CloseGraph["Close LangGraph runtime"]
     CloseGraph --> CloseApp["Close application pool"]
     AppDB -. "failure prevents serving" .-> Fail["Startup fails"]
     GraphDB -. "failure prevents serving" .-> Fail
 ```
 
-*This shows the lifespan's required initialization order and the normal shutdown order; startup failures occur before request service begins.*
+*This shows the lifespan's required initialization order, non-blocking model check, and normal shutdown order.*
 
 In a second terminal, install frontend dependencies and start Next.js from `frontend/`:
 
@@ -95,82 +97,92 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`. `npm run build`, `npm start`, and `npm run lint` are also provided for production build/start and linting. `next.config.ts` currently adds no proxy or rewrite. The frontend API adapter uses `NEXT_PUBLIC_API_URL` when provided, otherwise it calls `http://127.0.0.1:8000`. This is public frontend configuration, not a secret. Backend credentials and server-only settings must never be placed in `NEXT_PUBLIC_*` variables.
+Open `http://localhost:3000`. `npm run build`, `npm start`, and `npm run lint` are also provided for production build/start and linting. `next.config.ts` rewrites `/api/:path*` to `BACKEND_URL`, which is read by the Next.js server and defaults to `http://127.0.0.1:8000`. This proxy keeps the backend address out of browser configuration and makes the session cookie first-party. Set `BACKEND_URL` in the frontend server environment when the backend is elsewhere; it is not a `NEXT_PUBLIC_*` setting. The backend CORS default, `http://localhost:3000`, applies to direct cross-origin browser requests; the standard same-origin rewrite path does not require the browser to call the backend origin directly.
 
-On initial load, the shared workspace provider reads the `ws` query parameter or the stored workspace id, asks the API to load it, and creates a new workspace if none exists or the id is invalid. It stores the active workspace id and model selection in local storage; edits are applied locally and sent as debounced backend patches. The share URL includes the workspace id as `?ws=...`. Backend CORS allows `http://localhost:3000` by default; configure `CORS_ORIGINS` if the browser is served from another origin. The middleware allows all methods and headers. See [Workspace and Persistence](../concepts/workspace-and-persistence.md) for the persistence model.
+The workspace provider requests the signed-in user's workspaces and opens the most recently opened one; if there are none, it creates the first workspace. It stores the selected model and any unsaved edits in local storage. Workspace edits are debounced before PATCH requests, and failed unsaved edits remain in a browser backup for retry. The workspace model and lifecycle are covered in [Workspace and Persistence](../concepts/workspace-and-persistence.md).
 
 ```mermaid
 sequenceDiagram
     participant Browser
-    participant Frontend as Next.js frontend
+    participant Next as Next.js frontend and proxy
     participant API as FastAPI backend
     participant DB as PostgreSQL
     participant Provider as Optional providers
-    Frontend->>API: Load or create workspace
-    API->>DB: Read or write workspace
-    Frontend->>API: Search or eligibility request
-    API->>DB: Cache, rules, vectors, usage
+    Browser->>Next: Request same-origin /api path
+    Next->>API: Rewrite request to BACKEND_URL
+    API->>DB: Read or write workspace and application data
+    Next->>API: Forward search or eligibility request
+    API->>DB: Read cache, rules, vectors, and usage
     opt AI configured and needed
         API->>Provider: OpenRouter chat or embeddings
     end
     opt Portal or research data requested
         API->>Provider: External data API request
     end
-    API-->>Frontend: JSON result or structured error
-    Frontend-->>Browser: Render result and notices
+    API-->>Next: JSON result or structured error
+    Next-->>Browser: Proxied response
 ```
 
-*This shows the startup-dependent storage boundary and optional remote work triggered by later user requests; an individual action need not call every provider.*
+*This shows the same-origin Next.js proxy and the backend's database and optional provider boundaries for user requests.*
 
 ## Environment configuration and secrets
 
-Settings are loaded by Pydantic Settings from `backend/.env`, with environment variables available to override them. `get_settings()` caches one settings object in-process, so restart the backend after changing settings. Unknown settings are ignored. The template and defaults are in [`backend/.env.example`](../../backend/.env.example) and [`backend/src/app/config.py`](../../backend/src/app/config.py).
+Backend settings use Pydantic Settings, load `backend/.env`, allow environment-variable overrides, ignore unknown settings, and are cached by `get_settings()` for the process. Restart the backend after changing them. The template and defaults are in [`backend/.env.example`](../../backend/.env.example) and [`backend/src/app/config.py`](../../backend/src/app/config.py).
 
 | Setting | Purpose and behavior |
 | --- | --- |
-| `OPENROUTER_API_KEY` | Enables OpenRouter chat and embedding calls when non-empty. Keep it in backend configuration; the frontend never receives it. |
+| `OPENROUTER_API_KEY` | Enables OpenRouter chat and embedding calls when non-empty. Keep it in backend configuration; it is never sent to the browser. |
 | `OPENROUTER_BASE_URL` | OpenAI-compatible API endpoint, default `https://openrouter.ai/api/v1`. |
+| `FALLBACK_MODELS` | JSON list of model keys attempted when the selected model is unavailable; the default is `gemini-2.5-flash-lite` followed by `claude-haiku-5.5`. Set `[]` to disable configured fallbacks. |
 | `DATABASE_URL` | Optional PostgreSQL connection URI. Empty selects the local embedded server described below. |
-| `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` | Optional tracing. Tracing setup occurs only when the boolean setting is true and the key is non-empty; the project defaults to `eu-proposal-agents`. |
+| `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` | Optional tracing. Setup occurs only when tracing is true and the key is non-empty; the project defaults to `eu-proposal-agents`. |
 | `LANGSMITH_ENDPOINT`, `LANGSMITH_WORKSPACE_ID` | Optional tracing endpoint and workspace context; unset values are not copied into the process environment. |
-| `CORS_ORIGINS` | Allowed browser origins; defaults to `http://localhost:3000`. |
+| `CORS_ORIGINS` | Allowed browser origins for direct cross-origin requests; defaults to `http://localhost:3000`. |
 | `SEDIA_API_KEY` | EU Funding & Tenders Portal search API key; defaults to `SEDIA`. |
 | `OPENALEX_API_KEY` | Optional OpenAlex key. Without one, requests use the public anonymous quota. |
 | `PORTAL_SEARCH_URL`, `PORTAL_TOPIC_URL` | Configurable Portal API endpoints, with production service URLs as defaults. |
 | `PGDATA_DIR` | Embedded PostgreSQL data directory, default `backend/.pgdata`. |
+| `INVITE_CODE`, `COOKIE_SECURE` | Account registration gate and HTTPS-only session-cookie option; see `.env.example` for local versus public-demo guidance. |
+| `BACKEND_URL` | Frontend server-only Next.js rewrite destination; defaults to `http://127.0.0.1:8000`. |
 
-The example file sets `LANGSMITH_TRACING=true`, but tracing is configured only when `LANGSMITH_API_KEY` is also present. At startup, the app writes tracing variables into the process environment only if both conditions hold, using `setdefault` so pre-existing environment values are preserved. Keep backend credentials in the ignored local `.env` or a deployment secret manager, separate from public frontend settings.
+The example sets `LANGSMITH_TRACING=true`, but tracing is configured only when `LANGSMITH_API_KEY` is also present. At startup, tracing variables are copied into the process environment with `setdefault`, preserving values already present there. Store backend credentials in the ignored local `.env` or a deployment secret manager, never in public frontend variables.
 
 ## PostgreSQL lifecycle and persistence
 
-PostgreSQL with the `vector` extension is required. With `DATABASE_URL` empty, `resolve_database_url()` launches a local `pgserver` using `PGDATA_DIR` (default `backend/.pgdata`); its data persists across restarts. This local mode is not the test database. A managed or separately operated PostgreSQL service can be selected with `DATABASE_URL` and must support pgvector.
+PostgreSQL with the `vector` extension is required. With `DATABASE_URL` empty, `resolve_database_url()` launches a local `pgserver` using `PGDATA_DIR` (default `backend/.pgdata`); its data persists across backend restarts. A managed or separately operated PostgreSQL service can be selected with `DATABASE_URL` and must support pgvector.
 
-The FastAPI lifespan initializes persistence before serving. `init_db()` connects, creates the vector extension and application schema idempotently, then opens an async pool (1–8 connections) whose connections register pgvector support. LangGraph then initializes against the same resolved URL using a separate pool (1–6 connections), with a PostgreSQL checkpointer for paused graph runs and a PostgreSQL Store for long-term memory. Both pools close on normal shutdown; the embedded server is configured with `cleanup_mode="stop"`. The application schema holds workspace JSON, API response cache, calls and embeddings, extracted call rules, documents and embeddings, and usage records. Accessing the app pool or graph facilities before initialization raises an explicit runtime error rather than silently operating without persistence.
+The FastAPI lifespan initializes persistence before serving. `init_db()` connects, creates the vector extension and application schema idempotently, then opens an async application pool (1–8 connections) whose connections register pgvector support. LangGraph initializes separately against the same resolved URL with a 1–6 connection pool, a PostgreSQL checkpointer for paused graph runs, and a PostgreSQL Store for long-term memory. Both pools close on normal shutdown. Accessing the application pool or graph facilities before initialization raises a runtime error rather than silently operating without persistence.
 
-## Optional AI and model selection
+The application schema stores workspaces as JSONB; users, sessions, memberships, and share tokens; API cache; calls and call embeddings; extracted call rules; documents and document embeddings/full-text vectors; and token/cost usage. Workspace JSON is read and saved through repository operations. The embedded server's `cleanup_mode="stop"` preserves its configured data directory; it is distinct from the temporary database used by tests.
 
-OpenRouter is the shared boundary for chat completions and embeddings. A missing `OPENROUTER_API_KEY` makes `llm_available` false; the app still exposes health and model metadata and can serve rule-based or preview behavior, but operations requiring chat or embeddings cannot complete normally. The fixed catalogue in `config.py` provides `gpt-6-luna` as default, plus Opus 5.5, Gemini, and Llama, mapped to OpenRouter model ids. Embeddings use `openai/text-embedding-3-small` with 1536 dimensions. Model prices estimate chat cost from reported token usage; embedding cost is estimated from text length.
+## Optional AI, model selection, and health
 
-`GET /api/models` returns the default, selectable model keys/labels, and `llm_available`; `/api/health` reports `ok` and whether the LLM key is configured, not readiness of every provider. It does not probe remote services; because database initialization is required before serving, a successful health response does imply the API completed startup, but it is not an end-to-end dependency check. The Overview model selector retrieves model metadata, displays a warning in preview mode, and persists the selected key in local storage. Search and eligibility requests pass the selected model; agent actions use it too. Unknown model keys are rejected as user-input errors. Chat uses structured JSON-schema output, a 90-second timeout, and up to two provider retries; malformed output is retried once by default before becoming an `LLMOutputError`. See [External Data Sources](../integrations/external-data-sources.md) for the other remote integrations.
+OpenRouter is the shared chat and embedding boundary. A missing `OPENROUTER_API_KEY` makes `llm_available` false; health and model metadata remain available, but operations requiring chat or embeddings cannot complete as normal AI work. Embeddings use `openai/text-embedding-3-small` with 1536 dimensions. The current selectable chat catalogue exposes `gpt-6-luna` as default and Gemini. Additional configured model keys are fallback-only and are not listed as user-selectable models. Model prices estimate chat cost from token usage when OpenRouter does not report cost; embedding cost is estimated from text length.
 
-### Degraded behavior when dependencies fail
+`GET /api/models` returns the default key, selectable model keys and labels, and whether the OpenRouter key is configured. The frontend persists the chosen key locally and sends it with model-aware search, eligibility, and agent requests. The backend resolves keys against its configured catalogue and rejects unknown keys as user-input errors.
 
-- **No OpenRouter key:** Search skips embedding ranking and AI-generated explanations. With live Portal results, it ranks by keyword overlap and returns a preview notice. If the Portal is unavailable, search filters bundled example calls by query keywords and marks the response as fallback. Agent actions use templates built from workspace inputs and emit a preview event rather than running normal model-backed graphs. Document insertion can retain text without embeddings, and hybrid retrieval still returns full-text matches; vector-based ranking is unavailable.
-- **OpenRouter failure after configuration:** Provider API errors become HTTP 502 `external_api_error` responses with user-safe messages; invalid structured output becomes HTTP 502 `llm_output_error`. Some flows explicitly skip or fall back on optional enrichment (for example, rule extraction can leave call-specific rules unchecked, and RAG can continue with keyword search if vector work fails). Required AI operations return an error rather than silently claiming an AI answer.
-- **Funding Portal failure:** Search substitutes example data and marks its response as fallback; the frontend identifies example calls. Other external data clients have their own boundaries and should not be assumed to share this search fallback. See [External Data Sources](../integrations/external-data-sources.md).
-- **Backend unreachable:** The frontend API adapter translates fetch/network failures into a visible message instructing the operator to start `uv run python -m app` in `backend/`.
-- **Database unavailable:** Schema setup or pool opening fails, so the API cannot provide its normal workspace-backed service. PostgreSQL is not optional.
+The `model_checks` background task reads OpenRouter's chat and embedding model lists and compares configured IDs and prices with the advertised catalogue. It logs problems and reports them through health; a missing chat model is excluded from runtime fallback choices. A successful check repeats after 24 hours; an unreadable list is retried after five minutes. The check never blocks startup. `GET /api/health` pings the database and returns HTTP 503 only when that database check fails. It separately reports whether the LLM key is configured, the last model-check reachability/status, configured fallback models, and model-check problems. Thus a model-list check failure or model mismatch is visible but does not make the API unhealthy; health is not an end-to-end probe of every provider.
 
-Backend application errors use `{ "error": ..., "message": ... }`, with `field` added for user-input errors. User-input errors use HTTP 422; external API and invalid model-output errors use HTTP 502. The handler logs diagnostic detail server-side while returning the safe user message to the client.
+Chat calls use structured JSON-schema output, a 90-second timeout, and configured retry/fallback behavior. Transient connection and selected HTTP failures are retried against the same model first; unavailable-model/provider failures can pass to the fallback chain. When another model was selected, the default model is tried first, followed by configured fallback keys, excluding models reported missing by the latest model check. Fallback notices are returned to users for supported flows. A malformed answer from the selected model raises a structured-output error; an unusable fallback can pass on to the next candidate.
 
-## Usage and status presentation
+### Degraded behavior and operational failures
 
-The backend records usage against a workspace and summarizes input tokens, output tokens, estimated cost, and record count at `GET /api/workspaces/{workspace_id}/usage`. Search and eligibility log usage when they report input tokens; agent action stages and chat guards write usage records as well. The frontend `UsageBadge` in the shared header polls this endpoint every ten seconds and, once there are records, displays cumulative tokens, cost, and the number of recorded calls for that workspace. Search can also display per-request usage. The shared status bar renders workspace/API errors as an alert; it does not claim that the health endpoint verifies every dependency.
+- **No OpenRouter key:** Search skips embedding ranking and AI-generated explanations. With live Portal results it ranks by keyword overlap and returns a preview notice. If Portal retrieval fails, search filters bundled example calls by query keywords and marks the response as fallback. Agent Actions use templates and emit preview results rather than running model-backed graphs. Document text can be inserted without embeddings, and RAG retains full-text matches; vector ranking is unavailable.
+- **OpenRouter failure after configuration:** Required structured chat or embedding operations raise an external API error rather than presenting an AI answer as successful. Search, RAG, call-rule extraction, and other optional enrichment paths can retain keyword or other fallback behavior where implemented. Provider failures are reported as safe HTTP 502 errors unless the calling flow handles them as a fallback.
+- **Funding Portal failure:** Search substitutes bundled example calls and marks its response as fallback. Do not assume unrelated external data clients share this fallback. See [External Data Sources](../integrations/external-data-sources.md).
+- **Backend unreachable:** The frontend API client shows a message instructing the operator to start `uv run python -m app` in `backend/`. The Next.js rewrite returns a non-JSON server error when its backend is down, which the client also maps to this message.
+- **Database unavailable:** Required schema setup or pool opening fails startup; a database failure after startup makes the health route return 503. PostgreSQL is not optional.
+
+The API exception handler returns application errors as `{ "error": ..., "message": ... }`, adding `field` for user-input errors when supplied. User-input errors use HTTP 422; external API and invalid structured-output errors use HTTP 502. The handler logs diagnostic detail server-side while returning the safe user message. Other typed errors include authentication and authorization failures (401 and 403).
+
+## Usage and server-side observability
+
+The backend records per-workspace usage including input tokens, output tokens, estimated cost, action/model, and timestamps. `GET /api/workspaces/{workspace_id}/usage` aggregates token totals, cost, and record count. The shared-header `UsageBadge` polls every ten seconds and displays cumulative tokens, cost, and recorded agent-call count when usage exists; search can also report per-request usage. Backend logs include application error details, provider/model-check issues, and fallback transitions; health exposes current database and model-check status without exposing provider credentials.
 
 ## Validation and operational checks
 
-Run backend tests from `backend/` with `uv run pytest`. Session-scoped test settings clear the OpenRouter and LangSmith keys and force `DATABASE_URL` empty; the database fixture starts a temporary embedded PostgreSQL server in a temporary data directory, then closes the pools and removes the directory. Tests mock LLM/HTTP integrations rather than calling real services. The `clean_db` fixture truncates workspace and related tables between tests, and `llm_on` enables a test key only for tests that need to exercise configured-AI paths. On Windows, the test event-loop policy also selects a selector loop for psycopg.
+Run backend tests from `backend/` with `uv run pytest`. Session-scoped test settings clear OpenRouter and LangSmith keys and force `DATABASE_URL` empty. The database fixture starts a temporary embedded PostgreSQL server in a temporary directory, then closes pools and removes that directory at teardown. Tests mock provider and HTTP integrations rather than calling real services. The `clean_db` fixture truncates application tables between tests, while `llm_on` enables a test key only for tests of configured-AI paths. Windows tests select a selector event loop for psycopg.
 
-`test_api.py` verifies model metadata, workspace create/patch and eligibility behavior, missing workspaces, and the structured validation-error response. `test_preview.py` verifies template action results and preview events; `test_search_and_rules.py` checks keyword search in preview mode and example-call fallback. Search/rule, Portal, eligibility, preview, and versioned backend tests cover their focused behavior. Frontend package scripts provide `npm run lint` and `npm run build`.
+`test_api.py` verifies model metadata, workspace and eligibility behavior, missing workspaces, and structured validation-error responses. `test_model_checks.py` exercises health reporting, missing and price-mismatched models, unreadable model lists, rechecking, and model fallback behavior with mocked OpenRouter catalogues. Focused search, rule, Portal, eligibility, preview, and versioned backend tests cover their respective behavior. Frontend package scripts provide `npm run lint` and `npm run build`.
 
 For a concise architectural overview follow [System Boundaries](../architecture/system-boundaries.md); for test strategy see [Validation Strategy](../testing/validation-strategy.md).

@@ -1,11 +1,11 @@
 ---
 type: workflow
-title: Call Search and Eligibility Workflow
+title: Call Search and Eligibility
 description: Traces how persisted workspace search inputs become Portal or example call results, filtered and ranked cards with cached eligibility badges, and how a separate call-specific check resolves and evaluates eligibility rules. Covers preview behavior, failure paths, persistence, and focused tests.
 tags: [call-search, eligibility, workflow, funding-portal, ranking]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-18T21:41:54.008Z
+    at: 2026-12-04T06:22:34.463Z
 sources:
   - id: openwiki-source-965cc6f8f01a0788709d401a
     resource: repo://backend/src/app/agents/call_rules.py
@@ -35,7 +35,7 @@ sources:
     resource: repo://backend/tests/test_search_and_rules.py
   - id: openwiki-source-4e786608e5eeb4e68dec0cef
     resource: repo://frontend/src/app/search/page.tsx
-generated: { by: "openwiki/0.9.0", at: "2026-11-18T21:41:54.008Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-04T06:22:34.463Z" }
 ---
 
 # Call Search and Eligibility Workflow
@@ -90,7 +90,9 @@ sequenceDiagram
 
 ### Inputs and retrieval
 
-The search screen sends its current workspace state to `POST /api/workspaces/{workspace_id}/search`; the frontend explicitly flushes the search inputs and partners first. Initial page entry runs a search once. Programme, action type, cluster, and only-eligible filter changes trigger a debounced rerun; pressing Enter or the search button reruns after query or expertise text changes. Search actions are protected against stale responses in the UI: only the latest request may replace the displayed results, although older requests are not cancelled at the API. After a successful search, the API overwrites `agent_data.last_search` with the returned (top-20) card IDs, titles, and programmes, which feeds the eligibility target picker; it does not make every fetched or filtered-out Portal result a target option. The target picker also includes a resolvable current target. See [Workspace and Persistence](../concepts/workspace-and-persistence.md) for workspace ownership and [External Data Sources](../integrations/external-data-sources.md) for the Portal boundary.
+The search screen sends its current workspace state to `POST /api/workspaces/{workspace_id}/search`; the frontend explicitly saves the search inputs and partners first. Initial page entry runs a search once. Programme, action type, cluster, and only-eligible filter changes trigger a debounced rerun; pressing Enter or the search button reruns after query or expertise text changes. Search actions are protected against stale responses in the UI: only the latest request may replace the displayed results, although older requests are not cancelled at the API. After a successful search, the API overwrites `agent_data.last_search` with the returned (top-20) card IDs, titles, and programmes, which feeds the eligibility target picker; it does not make every fetched or filtered-out Portal result a target option. The target picker also includes a resolvable current target. See [Workspace and Persistence](../concepts/workspace-and-persistence.md) for workspace ownership and [External Data Sources](../integrations/external-data-sources.md) for the Portal boundary.
+
+Saved-call flags are distinct from `last_search`: the UI toggles `Workspace.saved[call_id]`, the workspace autosave persists that map, and each returned card reads its own flag. Saving a call does not pin it into search results or make it an eligibility target; the target options come from general rules, the last returned cards, and a resolvable current target.
 
 `FundingTendersClient.current_calls()` requests open and forthcoming Horizon Europe, Digital Europe, and CEF topics. It pages in batches of 100, up to eight pages, and accepts records only when at least one of the expected-outcome or scope sections is nonempty. Portal responses are cached by request for 24 hours. If H2020 is enabled, search also requests up to 30 closed H2020 topics, using up to eight query words, and includes them for learning. Successfully fetched calls are upserted before workspace filters are applied. A content-hash change to a call's matching text invalidates its stored embedding; unchanged matching text preserves it.
 
@@ -165,6 +167,6 @@ These are rule-based checks, not a guarantee of legal eligibility: conditions ou
 
 ## Tests and change guidance
 
-The focused tests in `backend/tests/test_search_and_rules.py` cover query tokenization and overlap, semantic ranking and generated explanations, keyword-only preview scoring, Portal-failure fallback, programme/action/cluster filters, condition merging, cached one-time condition extraction, and the no-LLM unchecked-rules path. `backend/tests/test_eligibility.py` exercises default composition, Member-State-only failures, named partners, required types, GEP failures, closed calls, warnings, and missing-country warnings. `backend/tests/test_api.py` checks persisted workspace updates, eligibility endpoint behavior, missing workspaces, and general target options.
+The focused tests in `backend/tests/test_search_and_rules.py` cover query tokenization and overlap, semantic ranking and generated explanations, keyword-only preview scoring, Portal-failure fallback, programme/action/cluster filters, condition merging, cached one-time condition extraction, and the no-LLM unchecked-rules path. `backend/tests/test_portal.py` checks topic parsing, stale records, pagination, Portal response caching, and the external-error message. `backend/tests/test_eligibility.py` exercises default composition, Member-State-only failures, named partners, required types, GEP failures, closed calls, warnings, and missing-country warnings. `backend/tests/test_api.py` checks persisted workspace updates, eligibility endpoint behavior, missing workspaces, and general target options; the UI flow and saved call interactions are implemented in `frontend/src/app/search/page.tsx`.
 
 When changing the search card badge, preserve the boundary that search uses only cached/default rules; changing extraction policy belongs in the separate target-resolution path. When changing retrieval, keep Portal response caching, call upserts, and embedding invalidation coherent. When changing eligibility semantics, update the evaluator and its focused tests, and keep the distinction between failed checks and warnings visible in both the search badge and detailed result.

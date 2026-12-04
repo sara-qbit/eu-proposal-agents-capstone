@@ -1,11 +1,11 @@
 ---
 type: integration concept
 title: External Data Sources, Models, and Retrieval
-description: Documents how Search and agent Actions use the Funding & Tenders Portal, OpenRouter, OpenAlex/CORDIS, arXiv, and PostgreSQL RAG, including source-specific failures, caching, consent, and persistence. Distinguishes whole-Action template preview from degradation within a live source or model path.
+description: Documents how Search and agent Actions use the Funding & Tenders Portal, OpenRouter, OpenAlex/CORDIS, arXiv, PostgreSQL caching, and hybrid RAG. Explains caller boundaries, source-specific failures, indexing and persistence choices, consent and resume behavior, configuration, and the limits of focused test coverage.
 tags: [integrations, external-data, caching, retrieval, rag, rate-limits, consent]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-18T21:41:54.008Z
+    at: 2026-12-04T06:51:15.176Z
 sources:
   - id: openwiki-source-f924408b63f89024bfd24aab
     resource: repo://backend/src/app/agents/actions.py
@@ -41,97 +41,135 @@ sources:
     resource: repo://backend/src/app/rag.py
   - id: openwiki-source-80d02c0fb9359984aa961b68
     resource: repo://backend/src/app/tools/agent_tools.py
+  - id: openwiki-source-a94c890f49af6c006888b518
+    resource: repo://backend/tests/test_call_scope.py
   - id: openwiki-source-6ded07fc21ef1795168a844f
     resource: repo://backend/tests/test_portal.py
   - id: openwiki-source-68438fb3ab831d26580ff285
     resource: repo://backend/tests/test_preview.py
   - id: openwiki-source-4dc09bbaca244759f710e7bc
     resource: repo://backend/tests/test_search_and_rules.py
-generated: { by: "openwiki/0.9.0", at: "2026-11-18T21:41:54.008Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-04T06:51:15.176Z" }
 ---
 
 # External Data Sources, Models, and Retrieval
 
-Backend integrations live at distinct boundaries: HTTP clients parse outside data, agent tools decide when research retrieval is appropriate, PostgreSQL repositories cache responses and persist domain records, and the RAG module indexes retrievable text. The workspace Search action uses the EU Funding & Tenders Portal; the SSE agent Actions also have OpenAlex/CORDIS and arXiv tools, plus knowledge-base search. OpenRouter supplies chat and embeddings, not external project or literature records.
+The integrations are separated by responsibility: HTTP clients fetch and parse external data, Search and agent tools decide when to call them, PostgreSQL repositories own shared caches and structured records, and RAG stores searchable text. The workspace Search endpoint retrieves calls from the EU Funding & Tenders Portal. SSE agent Actions can retrieve OpenAlex papers and CORDIS awards, and use arXiv and knowledge-base tools where their run context permits. OpenRouter is the chat and embedding boundary, not a source of project or literature records.
 
 ## Entry points and caller paths
 
-`POST /api/workspaces/{workspace_id}/search` calls `run_search`, which fetches current Portal calls and may request closed H2020 topics as learning material if that programme is selected. It filters, scores, evaluates, sorts, and limits results; successful Portal calls are upserted, and the returned cards are indexed to RAG when the live search has LLM functionality enabled. The `/actions/{action}` SSE endpoint instead enters `run_action`: actions build an `AgentContext`, compile/use SEA or PM agent stages with tool lists, and stream progress, tool results, interrupts, and completion. SEA can search OpenAlex papers and CORDIS awards, and search RAG; PM can find organisations and CORDIS awards, and search RAG. The SEA graphs bind the arXiv tools, but each tool checks the context gate and returns a restriction message rather than querying arXiv when the target is not eligible. These are agent-tool paths, not direct OpenAlex/arXiv search API endpoints. An agent tool's source results are returned as tool content to the model; successful paper, CORDIS, and arXiv retrieval also indexes documents in RAG, while organisation suggestions are only returned. Source results are not automatically written into the Workspace's structured `agent_data`: completed Action results are applied there, and the public Action result exposes that data while excluding pending-run metadata. Graph conversation/checkpoint state and the shared cache/RAG store have their own persistence lifecycles.
+`POST /api/workspaces/{workspace_id}/search` calls `run_search`. It fetches Portal calls, optionally includes matching closed H2020 topics as learning material, filters and ranks results, evaluates eligibility, and stores a compact `last_search` reference in workspace `agent_data`. Successful Portal calls are upserted into the calls table. The returned top cards are indexed into RAG only for a live search with LLM functionality enabled. This API does not expose OpenAlex or arXiv search as direct endpoints.
 
-When a workspace action constructs context, it may resolve an OpenAlex topic for a Horizon target outside clusters 4/5 to identify its field. `arxiv_gate` enables arXiv for DIGITAL, CEF calls with DIGITAL in their ID, Horizon clusters 4/5, or a topic field in the configured technical disciplines. The resulting `use_arxiv` flag is checked by both arXiv tools. If topic resolution fails, the field is empty and the deterministic call rules still apply. An agent Action runs only when an OpenRouter key is configured; otherwise it emits a preview event and uses template-derived results without invoking its live agent stages or research tools. That whole-Action preview is distinct from a live Action in which an individual external source fails and its tool reports a safe source error while the agent can continue.
+The `/actions/{action}` SSE endpoint calls `run_action`, which constructs an `AgentContext` and executes the requested SEA or PM stage pipeline. SEA tools include OpenAlex paper search, CORDIS award search, and RAG search; PM can search CORDIS, find organisations, and search RAG. The SEA graph binds arXiv tools, which check `AgentContext.use_arxiv` before making arXiv requests. Retrieved source text is returned as tool content to the agent. OpenAlex papers, CORDIS projects, and arXiv abstracts/full texts are also indexed in RAG; organisation suggestions are returned but not indexed. Research-tool retrieval does not itself update structured Workspace `agent_data`: completed stage results do that separately. The workspace data, API response cache, graph checkpoint state, and RAG documents are distinct persistence domains.
+
+When building context, `make_context` may resolve an OpenAlex topic for a Horizon call outside clusters 4 and 5. A failed topic lookup leaves the topic field empty; deterministic `arxiv_gate` rules still allow DIGITAL, CEF calls whose ID contains DIGITAL, and Horizon clusters 4/5, or a topic field in the configured technical disciplines. The tools check the resulting flag before source access.
+
+If no OpenRouter key is configured, `run_action` executes template-based preview for the whole requested Action, saves the generated Workspace data, and returns a preview-marked result without running live agent stages or research tools. That differs from an individual source tool failing during a live Action: the tool generally returns a user-safe error as tool content and the agent may continue. A model failure in a live run is also not a request to switch to template preview; configured model fallback may be attempted, and an error is streamed if the run still fails.
 
 <!-- openwiki: mermaid parse failed and this diagram was converted to a text fence so it does not break rendering. Fix the diagram source and restore the mermaid fence. Parser error: Heuristic: a semicolon inside a label breaks rendering; rephrase the label. -->
 ```text
 flowchart TD
-    Request["Workspace request"] --> Kind{"Search API or Action?"}
-    Kind -->|Search API| Portal["Fetch Portal calls"]
-    Portal --> PortalOK{"Portal available?"}
-    PortalOK -->|No| Examples["Filter example calls and mark fallback"]
-    PortalOK -->|Yes| LLMSearch{"LLM key and source path available?"}
-    LLMSearch -->|No| Keywords["Keyword-only ranking"]
-    LLMSearch -->|Yes| Semantic["Embedding ranking and optional explanations"]
-    Kind -->|Action| Key{"OpenRouter key configured?"}
-    Key -->|No| Preview["Template preview without live research tools"]
-    Key -->|Yes| Live["Run live agent stage and tools"]
-    Live --> ToolFail{"External tool source failed?"}
-    ToolFail -->|Yes| ToolText["Return safe tool message; agent may continue"]
-    ToolFail -->|No| ToolData["Return retrieved source data"]
+    Req["Workspace request"] --> Kind{"Search endpoint or Action?"}
+    Kind -->|"Search endpoint"| Portal["Fetch Portal calls"]
+    Portal --> PortalUp{"Portal succeeded?"}
+    PortalUp -->|"No"| Examples["Filter example calls and mark fallback"]
+    PortalUp -->|"Yes"| ModelOn{"OpenRouter configured?"}
+    ModelOn -->|"No"| Keywords["Keyword ranking"]
+    ModelOn -->|"Yes"| Semantic["Embedding ranking and optional explanations"]
+    Kind -->|"Action"| Key{"OpenRouter configured?"}
+    Key -->|"No"| Preview["Template preview without live research tools"]
+    Key -->|"Yes"| Live["Run live agent stage and tools"]
+    Live --> ToolFail{"A source tool failed?"}
+    ToolFail -->|"Yes"| ToolMessage["Return safe tool content; agent may continue"]
+    ToolFail -->|"No"| ToolData["Return retrieved source data"]
 ```
 
-*Search has Portal-example and keyword-ranking fallbacks; Actions use template preview only when model access is unavailable, while source errors inside live tools are handled locally.*
+*Search has Portal-example and keyword-ranking fallbacks; Actions use whole-Action preview only when model access is unavailable, while source failures inside live tools are handled locally.*
 
 ## Funding & Tenders Portal
 
-`FundingTendersClient` builds Portal search requests and converts indexed metadata into domain `Call` records. It requests English results in pages of 100 and scans at most eight pages. It recognizes Horizon Europe, Digital Europe, CEF, and H2020 programme IDs; current-call queries select open or forthcoming Horizon Europe, Digital Europe, and CEF topics. H2020 is a separate, one-page matching query used as closed-call learning material.
+`FundingTendersClient` searches indexed Portal metadata and maps it to domain `Call` records. Current-call queries request English results in pages of 100 and scan at most eight pages for open or forthcoming Horizon Europe, Digital Europe, and CEF topics. H2020 is a separate matching query, limited to one page and at most 30 returned calls, used as closed-call learning material when H2020 is selected.
 
-The parser derives status from opening and deadline dates rather than trusting the Portal status flag. Records without an identifier, recognized programme, or usable expected-outcome/scope description are omitted. Topic descriptions are split at headings, HTML is converted to text, and expected outcomes, scope, conditions, dates, and budget are mapped into `Call`. Parsing is therefore a boundary where incomplete or unfamiliar upstream metadata may omit a topic or leave fields empty.
+The parser derives status from opening and deadline dates rather than trusting the Portal's status field. It recognizes programme IDs for Horizon Europe, Digital Europe, CEF, and H2020; extracts expected outcome, scope/objective, conditions, budget, TRL text, and other metadata; and converts description HTML to text. Results without an identifier or recognized programme are unusable. The search loop also omits results without an expected-outcome or scope description. Consequently, incomplete or unfamiliar indexed records can disappear rather than being presented as complete calls. Although `portal_topic_url` is configured, this client does not fetch topicDetails to repair missing indexed descriptions.
 
-Portal POST responses are cached in PostgreSQL for 24 hours. The cache key hashes method, URL, and serialized request data; the request sends the configured `sedia_api_key` as `apiKey`. `CLOSED_TTL` is declared but not used by the request path: closed H2020 pages also use the 24-hour `_search_page` cache. `portal_topic_url` exists in settings, but the client searches and parses indexed metadata rather than fetching topicDetails.
+Portal POST responses are cached in PostgreSQL for 24 hours. The request includes the configured `sedia_api_key` as `apiKey`; the cache key hashes method, URL, and request payload, including the request parameters used by this path. `CLOSED_TTL` is declared but not used: closed H2020 search pages go through the same 24-hour `_search_page` cache.
 
-After a successful fetch, `run_search` persists calls by ID. The repository retains a call embedding only if its matching-text hash is unchanged; changed matching text clears that vector. Search computes embeddings/similarities and indexes returned call cards only when the OpenRouter key is configured and the Portal fetch is live. On Portal outage, it substitutes copied example calls, marks the response `fallback: true`, skips live-call persistence and semantic scoring/indexing, and filters examples by keyword overlap with example scores. This source fallback remains distinct from keyword-only Search preview when the Portal is up but no OpenRouter key is configured.
+After a successful fetch, `run_search` upserts calls by ID. A call embedding is retained only when its matching-text hash is unchanged; changed matching text clears the old vector. When live semantic Search is enabled, missing call vectors and the query vector are embedded, similarities contribute to the score, and the selected cards are indexed in RAG. On Portal `ExternalAPIError`, Search instead copies example calls, marks the response `fallback: true`, filters examples by keyword overlap, and uses example scores; it skips live-call upserts, semantic scoring, and indexing. If Portal is available but OpenRouter is not, Search ranks by keywords instead. These two Search degradations are separate from agent Action preview.
 
 ## OpenAlex and CORDIS
 
-`OpenAlexClient` resolves topics, searches recent papers, finds CORDIS-provenance award records, and ranks organisations from grouped award and paper counts. Paper search uses recent articles, a resolved topic when available (or title/abstract terms otherwise), and can constrain to the European Commission funder. Abstracts are rebuilt from OpenAlex's inverted index. Award search maps funding, dates, coordinator, URL, and outputs into project records. Organisation search tries four then two keywords, combines CORDIS-project and paper counts (with CORDIS weighted more heavily), fetches institution details, and filters by country.
+`OpenAlexClient` resolves topics, searches recent papers, finds CORDIS-provenance award records, and ranks organisations using grouped award and paper counts. Paper search selects recent articles, uses a resolved topic when available or title/abstract terms otherwise, and can constrain results to the European Commission funder. Abstracts are rebuilt from OpenAlex's inverted index. Award search maps funding, dates, coordinator, URL, and outputs into project records. Organisation search tries four and then two keywords, combines CORDIS counts weighted more heavily than paper counts, fetches institution details, and filters to the configured eligible-country set.
 
-The caller tools are `search_papers`, `find_cordis_projects`, and `find_organisations`; they return source-labelled, linked/cited results to the agent. The paper and CORDIS tools add fetched records to RAG. Organisation suggestions are returned to PM without being indexed. Topic resolution in `make_context` is a separate OpenAlex request used in the arXiv gate. OpenAlex JSON responses use `cached_get` with a 30-day TTL. If an OpenAlex request raises `ExternalAPIError`, the tool returns the user-safe message instead of propagating that integration error as an API failure.
+The caller tools are `search_papers`, `find_cordis_projects`, and `find_organisations`. They return source-labelled, linked or cited results to the agent. Paper and CORDIS tools index fetched records into RAG; organisation suggestions are not indexed. Topic resolution in `make_context` is a separate OpenAlex request used by the arXiv eligibility gate. OpenAlex JSON responses use `cached_get` with a 30-day TTL. If an OpenAlex request raises `ExternalAPIError`, the tool returns its safe message as tool content instead of propagating the integration failure as an API error.
 
 ## arXiv search and consent-gated full text
 
-`ArxivClient.search` queries the Atom API: it reduces the query to at most eight words longer than two characters, combines them as `abs:` terms, and caps the result count at 25. Feed parsing creates typed preprint records with title, summary, authors, year, ID, and abstract URL. SEA's `search_arxiv` tool checks the context gate, catches upstream errors as a tool result, and indexes the returned summaries as `arxiv` documents.
+`ArxivClient.search` queries the Atom API. It reduces the query to at most eight words longer than two characters, combines them as `abs:` terms, and caps results at 25. Feed parsing produces preprint records with title, summary, authors, year, ID, and abstract URL. The `search_arxiv` tool checks `use_arxiv`, catches upstream errors as tool content, and indexes returned summaries as `arxiv` documents.
 
-Full text is a separate, gated tool call. `fetch_arxiv_fulltext` deduplicates and caps IDs at ten. It checks which full texts already have a fresh cache entry; if any requested text is uncached, it raises a LangGraph interrupt with paper IDs/titles, estimated wait, excerpt token count, estimated cost, and model. A skip decision fetches nothing; otherwise only approved IDs (from the requested list) are processed. Fully cached requests do not interrupt. Each fetched text is indexed with an arXiv citation and URL, while the agent receives excerpts capped at 2,500 characters per item. Per-paper `ExternalAPIError` is included in that tool's output and does not abort other IDs. The interrupt is persisted as pending workspace action state; the `/runs/{thread_id}/resume` endpoint resumes the paused stage with the user's decision. This consent prompt applies to uncached full-text retrieval, not ordinary abstract search.
+Full-text retrieval is a separate tool call. `fetch_arxiv_fulltext` deduplicates requested IDs and caps the list at ten. It checks freshness for each requested full-text cache entry; if any are uncached it interrupts the graph with paper IDs/titles, cache status, estimated wait, excerpt-token count, estimated cost, and model. A skip decision fetches nothing. Otherwise, only approved IDs that were in the original request are processed. If all requested full texts are cached, it does not interrupt. Per-paper `ExternalAPIError` is returned for that item while other approved IDs continue. Successful texts are cached, indexed with citation/URL metadata, and returned to the agent as excerpts capped at 2,500 characters per item.
 
-The client caches search responses for seven days and extracted full text for 90 days. Cache misses pass through `_polite_get`, which serializes requests and spaces them at least three seconds apart, even after failures. The lock and timing state are process-local, not a cluster-wide rate limit. Malformed Atom XML is translated to `ExternalAPIError`; HTTP failures receive the same application error type.
+The interrupt pauses the Action stage. The pending action, stage, model, parameters, and target are saved to workspace agent data; the resume endpoint resumes the graph with the user's decision. Resume refuses a missing pending run or one attached to a different selected call. Pending metadata is excluded from the public `agent_data` response. This consent boundary applies to uncached full-text retrieval, not ordinary abstract search.
+
+The arXiv client caches Atom responses for seven days and extracted HTML full text for 90 days. Cache misses pass through `_polite_get`, which serializes requests and spaces them at least three seconds apart, including after request failures. The async lock and timing state are process-local, not a cluster-wide rate limit. HTTP failures and malformed Atom XML are translated to `ExternalAPIError`.
+
+```mermaid
+sequenceDiagram
+    participant Agent as SEA agent
+    participant Tool as Full-text tool
+    participant Cache as PostgreSQL cache
+    participant User as User and resume endpoint
+    participant Arxiv as arXiv
+    Agent->>Tool: Request paper IDs
+    Tool->>Cache: Check fresh full-text entries
+    alt Every text is cached
+        Tool->>Cache: Read requested texts
+        Tool-->>Agent: Return indexed excerpts
+    else At least one text is uncached
+        Tool-->>User: Interrupt for consent
+        User->>Tool: Resume with skip or approved IDs
+        alt User skips
+            Tool-->>Agent: Abstracts only notice
+        else IDs approved
+            Tool->>Arxiv: Fetch approved IDs
+            Arxiv-->>Tool: Full text or per-paper error
+            Tool->>Cache: Cache successful texts
+            Tool-->>Agent: Return excerpts and errors
+        end
+    end
+```
+
+*Only an Action with an uncached requested full text pauses for consent; the saved graph run can resume with a skip or a restricted set of requested IDs.*
 
 ## OpenRouter: model and embedding boundary
 
-`config.py` defines the allowed model selector and default, maps application keys to OpenRouter model IDs and prices, and configures the OpenRouter base URL and API key. `llm.py` uses the OpenAI-compatible `ChatOpenAI` and `OpenAIEmbeddings` clients with that base URL. Structured agent/search calls use schema-constrained output; `embed_texts` supplies vectors to call scoring and RAG. The OpenRouter API key is also the `llm_available` switch: missing key routes agent Actions to whole-Action template preview and triggers keyword-only ranking in Search when the Portal responds successfully. OpenRouter failures are converted to `ExternalAPIError`; the error boundary differs by caller. In Search, embedding failure disables semantic scoring and falls through to keyword ranking with a notice, while failure generating optional explanations only adds a notice after cards have been ranked. In a live Action, an uncaught model or structured-output error reaches `safe_stream` as an SSE error; that does not convert the run to template preview. Failures in optional RAG embedding/vector search are logged and skipped, preserving keyword retrieval.
+`config.py` defines the allowed model selector and default, maps application model keys to OpenRouter model IDs and prices, and configures the OpenRouter base URL and API key. `llm.py` uses OpenAI-compatible `ChatOpenAI` and `OpenAIEmbeddings` clients. Structured calls provide schema-constrained output; `embed_texts` supplies vectors for call scoring and RAG. The OpenRouter API key is also the `llm_available` switch: missing key routes Actions to whole-Action template preview and Search to keyword ranking when Portal is available.
 
-Model usage is accumulated and persisted by the agent action/search paths. The token costs for chat use configured per-model rates; embedding cost uses its configured rate and an approximate token count. OpenRouter credentials are distinct from SEDIA and OpenAlex keys and are not returned in model metadata. Configure secrets in backend environment/settings, never in client requests or published logs.
+OpenRouter API failures become `ExternalAPIError`; malformed structured output has its own `LLMOutputError`. Model calls can retry passing failures on the same model before trying configured fallback models for model/provider failures or unusable fallback answers. The selected model's unusable structured answer is not automatically passed on. Fallback behavior and error handling depend on the caller: Search embedding failure disables semantic scoring and falls through to keyword ranking with a notice; optional explanation failure leaves ranked cards and adds a notice; RAG skips failed embedding/vector search and keeps full-text retrieval. A live Action can emit an SSE error if model execution ultimately fails; it does not silently become template preview.
+
+Usage is accumulated and persisted by Action and Search paths. Chat usage uses configured per-model token prices when a provider does not report actual cost; embedding cost uses its configured rate and approximate token count. OpenRouter credentials are distinct from SEDIA and OpenAlex keys and are not returned in model metadata. Configure secrets in backend environment/settings, not client requests or published logs.
 
 ## Shared response cache and persistent data
 
-The `api_cache` PostgreSQL table stores JSONB bodies keyed by a SHA-256 digest of HTTP method, URL, and serialized payload. `cache_get` enforces the caller's maximum age; `cache_put` upserts the body and refreshes `fetched_at`. This cache is shared by application processes using the database. `cached_get` supports JSON and text, includes OpenAlex credentials only in the outgoing request and not in the cache key, and translates HTTP/decoding failures into `ExternalAPIError`. Portal uses its POST path and arXiv calls repository cache primitives directly, with their own parameters and policies. A cache hit avoids an upstream request but does not itself create domain records or guarantee RAG indexing.
+The `api_cache` PostgreSQL table stores JSONB response bodies keyed by a SHA-256 digest of HTTP method, URL, and serialized payload. `cache_get` enforces the caller-provided maximum age; `cache_put` upserts the body and refreshes `fetched_at`. The table is shared across application processes using the database. `cached_get` supports JSON and text, adds OpenAlex credentials only to the outgoing request and excludes those secret parameters from cache-key construction; HTTP and decoding failures become `ExternalAPIError`. Portal uses its POST path and arXiv calls repository cache primitives directly, each with its own parameters and freshness policy. A cache hit prevents an upstream request but does not itself create domain records or guarantee RAG indexing.
 
-Retrieved material and cached responses have different persistence roles: Portal `Call` rows live in the calls table; response bodies live in `api_cache`; documents and chunks live in `documents`; call rules and embeddings have their own repositories/tables. Do not infer that every cached response is indexed or that every RAG document is workspace-private.
+Persistence roles are separate: Portal `Call` records live in the calls table; HTTP response bodies live in `api_cache`; RAG documents/chunks and their vectors live in `documents`; call rules and call embeddings have separate storage. Do not infer that every cached response is indexed or that all RAG documents are workspace-private.
 
 ## RAG indexing, visibility, and retrieval
 
-`rag.py` accepts labelled `DocIn` records for calls, papers, arXiv texts, CORDIS, funded projects, and publications. Long text is split into chunks of at most 3,200 characters with 400-character overlap. `add_documents` inserts chunks with a content hash over source, reference, and chunk; uniqueness is scoped by workspace ID, so repeat insertion for the same scope/content does not create duplicate chunks. New rows are embedded in batches only when the OpenRouter LLM connection is available. Embedding errors are logged and skipped, leaving those documents searchable by full text.
+`rag.py` accepts labelled `DocIn` records for calls, papers, arXiv texts, CORDIS, funded projects, publications, and project-list items. Text is split into chunks of at most 3,200 characters with 400-character overlap. New rows use a content hash over source, reference, and chunk, and uniqueness is scoped by workspace ID; repeating the same scoped content does not create duplicate chunks. New chunks are embedded in batches only when OpenRouter is available. Embedding errors are logged and skipped, leaving the inserted documents searchable by PostgreSQL full-text search.
 
-`search_knowledge` first retrieves the top 20 PostgreSQL English full-text matches and, when LLM is available, up to 20 pgvector matches; it merges ranks using reciprocal rank fusion and returns the top `k` hits. Queries include documents global to the workspace (`workspace_id = ''`) and documents for the current workspace; an optional source filter narrows the search. Thus shared call/paper/CORDIS documents may be visible across workspaces, while workspace-scoped funded-project/publication content is not exposed to another workspace. SEA and PM expose the `search_knowledge` tool; it returns citations and chunk excerpts, it does not itself call an external source.
+`search_knowledge` retrieves up to 20 English PostgreSQL full-text matches and, when OpenRouter is available, up to 20 pgvector matches. It merges ranks by reciprocal rank fusion and returns the top `k`. Vector-search errors are logged and do not discard the keyword results. Visibility includes global documents (`workspace_id = ''`) and documents for the current workspace. The optional source filter narrows results; agent calls also pass the selected call ID so call-text matches are limited to the active call (an empty call ID excludes call documents). Shared call/paper/CORDIS documents can therefore be visible across workspaces, while workspace-scoped consortium projects and publications are not visible to another workspace.
 
-Portal search indexes selected returned call cards only when the search run has live LLM scoring enabled. OpenAlex paper and CORDIS retrieval tools index their results; arXiv search indexes summaries and the separately consented full-text tool indexes full text. Organisations are not indexed. These caller choices, not the RAG store, determine what external material enters the knowledge base.
+The source callers—not the RAG store—choose what enters the knowledge base. Search indexes selected live call cards only when LLM-backed scoring is active. OpenAlex paper and CORDIS retrieval tools index their results; arXiv search indexes summaries and the separately consented full-text tool indexes successful full texts. Organisation suggestions are not indexed. The SEA and PM `search_knowledge` tool searches stored content and does not call an external source.
 
-## Failure behavior and operations
+## Failure behavior and configuration
 
-Portal and OpenAlex HTTP/JSON errors become `ExternalAPIError`, an `AppError` with status 502, source, user-safe message, and diagnostic detail; arXiv also translates malformed XML. The FastAPI handler serializes application errors as a code and user-safe message while logging details. Integration tools for OpenAlex/arXiv generally catch source errors and return the safe message in tool content. In Search, Portal errors are caught earlier: filtered example calls are returned with `fallback: true` and a notice; they are not persisted or semantically scored. If the Portal is available but OpenRouter is not, Search returns keyword-ranked calls with a preview notice. Embedding or generated explanation failures can also degrade independently. RAG tolerates embedding errors by retaining keyword-searchable documents.
+`ExternalAPIError` is an application error with HTTP status 502, a source, a user-safe message, and optional diagnostic detail. The FastAPI application handler serializes application errors as a code and safe message and logs diagnostic detail. Portal failures are caught in Search and produce filtered example calls with `fallback: true`; OpenAlex and arXiv tools generally catch source errors and return the safe message as tool content. Failures from uncaught Action/model execution pass through the SSE safe-stream boundary and become an error event without leaking a stack trace. RAG embedding failures do not prevent full-text insertion or keyword search.
 
-`SEDIA_API_KEY` defaults to `SEDIA`; `PORTAL_SEARCH_URL` and `PORTAL_TOPIC_URL` have defaults, though topic details are not fetched in the present client. `OPENALEX_API_KEY` is optional. `OPENROUTER_API_KEY` enables model use, and `OPENROUTER_BASE_URL` selects its OpenAI-compatible endpoint. The arXiv three-second delay only coordinates requests in one process, so multiple workers can exceed a global service policy unless deployment adds shared coordination.
+Settings load from `backend/.env` with environment overrides. `SEDIA_API_KEY` defaults to `SEDIA`; `PORTAL_SEARCH_URL` and `PORTAL_TOPIC_URL` have defaults, though topic details are not fetched in the current client. `OPENALEX_API_KEY` is optional and is sent only on outgoing OpenAlex requests. `OPENROUTER_API_KEY` enables model use, and `OPENROUTER_BASE_URL` selects its OpenAI-compatible endpoint. `/api/models` returns model metadata and LLM availability, not external-service credentials. The arXiv three-second delay coordinates a single process only; multiple workers may exceed a global service policy unless deployment adds shared coordination.
 
 ## Focused tests and safe changes
 
-`backend/tests/test_portal.py` covers Portal metadata parsing/date-derived status, HTML and description helpers, cached pagination, and upstream errors. `backend/tests/test_search_and_rules.py` verifies Search's example-call fallback, keyword-only Search preview, and live embedding-ranking behavior. `backend/tests/test_preview.py` checks whole-Action template preview events and representative results. `backend/tests/test_v02_backend.py` covers the deterministic arXiv gate, OpenAlex mapping/ranking helpers, Atom parsing, RAG chunking/deduplication/workspace visibility, and agent tool/graph behavior. The current focused tests do not exercise the arXiv full-text consent/resume path end-to-end; add caller, cache, source-failure, and consent/resume coverage when changing it.
+`backend/tests/test_portal.py` covers Portal metadata parsing, date-derived status, HTML and description helpers, cached pagination, and upstream errors. `backend/tests/test_search_and_rules.py` covers example-call fallback, keyword-only preview, live embedding ranking, and supporting call-rule behavior. `backend/tests/test_preview.py` checks whole-Action template preview events and representative generated results. `backend/tests/test_v02_backend.py` covers arXiv gate rules and Atom parsing, OpenAlex helper/ranking behavior, RAG chunking/deduplication/workspace visibility, and agent-tool/graph behavior. `backend/tests/test_call_scope.py` checks active-call filtering in knowledge search. `backend/tests/test_agent_context.py` exercises an arXiv consent interrupt followed by a skipped resume, and checks that request context is isolated and removed across pauses; it does not exercise the approved full-text fetch path end-to-end. Selected tests support these cases, not a guarantee that all upstream error variants, cache concurrency, or consent decisions are covered.
 
-When adding or modifying a source, keep transport and parsing in a client, make cache freshness and secret handling explicit, translate upstream errors consistently, and decide independently which domain records and RAG documents to persist. Wire the tool into the relevant SEA/PM tool list and context gates deliberately; user-consent requirements belong at the call site before a costly or expansive fetch. Test the actual action/caller path rather than inferring availability from a client class alone. See [Agent Runtime](../architecture/agent-runtime.md), [Workspace and Persistence](../concepts/workspace-and-persistence.md), [Configuration and Runtime](../operations/configuration-and-runtime.md), and [Agent Actions and Proposal Drafting](../workflows/agent-actions-and-proposal-drafting.md).
+When adding or modifying a source, keep transport and parsing in a client, make cache freshness and secret handling explicit, translate upstream errors consistently, and decide independently which domain records and RAG documents to persist. Wire a tool into the appropriate SEA/PM list and context gates deliberately; put user-consent requirements at the call site before a costly or expansive fetch. Test the actual caller/action path rather than inferring availability from a client class alone. See [Agent Runtime](../architecture/agent-runtime.md), [Workspace and Persistence](../concepts/workspace-and-persistence.md), [Configuration and Runtime](../operations/configuration-and-runtime.md), and [Agent Actions and Proposal Drafting](../workflows/agent-actions-and-proposal-drafting.md).

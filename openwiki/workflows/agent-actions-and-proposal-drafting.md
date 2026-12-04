@@ -1,11 +1,11 @@
 ---
 type: workflow
-title: Planning, Agent Actions, and Proposal Drafting
-description: Explains how Workspace planning data feeds deterministic checks and SEA/PM Actions, how tool-using agents and retrieval produce typed updates, and how proposal drafts are evaluated, interrupted for human decisions, and resumed through SSE and the browser.
-tags: [agents, planning, proposals, workflows, drafting]
+title: Agent Actions and Proposal Drafting
+description: Traces frontend-triggered Actions through Workspace context, permitted tools and retrieval, agent stages, streamed progress, and persisted results. Explains proposal drafting, evaluator feedback, human review and resume, preview templates, and failure behavior.
+tags: [agents, actions, proposals, workflows, drafting]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-18T21:41:54.008Z
+    at: 2026-12-04T06:22:34.463Z
 sources:
   - id: openwiki-source-f924408b63f89024bfd24aab
     resource: repo://backend/src/app/agents/actions.py
@@ -59,10 +59,10 @@ sources:
     resource: repo://frontend/src/lib/actions.ts
   - id: openwiki-source-565f14ed581b35eb127faed4
     resource: repo://frontend/src/lib/useAgent.tsx
-generated: { by: "openwiki/0.9.0", at: "2026-11-18T21:41:54.008Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-04T06:22:34.463Z" }
 ---
 
-# Planning, Agent Actions, and Proposal Drafting
+# Agent Actions and Proposal Drafting
 
 Actions are explicit user-selected workflows, not requests routed by a supervisor agent. The backend owns the Workspace and compiles reusable graphs for supported Actions. Planning combines model-generated suggestions with a deterministic Planner; proposal drafting adds a joint SEA/PM writing pipeline, a separate evaluator pass and a human decision interrupt. For the runtime/checkpointer boundary, see [Agent Runtime](../architecture/agent-runtime.md); for Workspace persistence, see [Workspace and Persistence](../concepts/workspace-and-persistence.md).
 
@@ -116,7 +116,7 @@ The Workspace is the persistence boundary for editable project inputs and Action
 
 ## Tools, retrieval, and arXiv consent
 
-SEA can search OpenAlex papers, CORDIS-related projects and the Workspace knowledge base, and save a memory. arXiv search/full-text tools are bound only when the target passes a deterministic gate. PM tools include organisation and CORDIS searches, knowledge search, rule-based eligibility checking and memory. External results are suggestions or evidence, not partner-list changes. Tool progress uses the graph's custom stream channel; external API failures are returned as readable tool failures so the agent can continue where possible.
+SEA can search OpenAlex papers, CORDIS-related projects and the Workspace knowledge base, and save a memory. Its graph has the arXiv tools in its allowlist, but each tool checks a deterministic target/topic gate before doing work; ineligible calls get a readable refusal. PM tools include organisation and CORDIS searches, knowledge search, rule-based eligibility checking and memory. External organisation suggestions do not change the consortium; the separate project-list tool can add a user-requested reference to the selected call's list. Tool progress uses the graph's custom stream channel; external API failures are returned as readable tool failures so the agent can continue where possible.
 
 Fetched paper, project and arXiv material enters the PostgreSQL RAG corpus. Knowledge search combines full-text top-20 and, when embeddings are available, vector top-20 using reciprocal-rank fusion, then returns the highest-ranked hits (default six), subject to global-versus-Workspace visibility and optional source filters. Draft writers also query this corpus for evidence. Keyword retrieval continues when embeddings or the LLM are unavailable; duplicate chunks are skipped by content hash. See [External Data Sources](../integrations/external-data-sources.md) for connector and source boundaries.
 
@@ -126,7 +126,7 @@ The arXiv gate allows arXiv for Digital Europe, CEF calls marked DIGITAL, Horizo
 
 `POST /api/workspaces/{id}/actions/{action}` starts an Action as Server-Sent Events; `POST /api/workspaces/{id}/runs/{thread_id}/resume` resumes an interruption. Events include `progress`, chat `token`/`message`, `interrupt`, `preview`, `result` and `error`. The browser parser reads SSE `data` payloads and dispatches by event type, ignoring unknown or incomplete keep-alive lines. It displays progress/chat output, opens arXiv consent or draft review, and posts the thread ID and decision when resuming.
 
-On live LLM-backed runs, the runner applies a per-Workspace hourly Action limit. Live chats additionally require a nonempty message of at most 2,000 characters and use an on-topic/prompt-injection guard; guard usage is logged. Guard model/application errors fail open, while the prompt still treats user text as untrusted data. When no LLM connection is configured, Actions use preview templates instead of graphs: this path still validates chat length but bypasses the live rate limit and chat topic guard. Typed application failures become user-facing `error` events; unexpected failures are logged and replaced with a generic error rather than a stack trace.
+On live LLM-backed runs, the runner applies a per-Workspace hourly Action limit. Chat and idea-assessment messages must be nonempty and at most 2,000 characters; those guarded Actions use an on-topic/prompt-injection check. If the check explicitly rejects, the Action is refused. If guard execution or parsing fails, chats run restricted with no tools, while idea assessment is refused. Checked user text remains untrusted input in the prompt. When no LLM connection is configured, Actions use preview templates instead of graphs: this path still validates chat length but bypasses the live rate limit and topic guard. Typed application failures become user-facing `error` events; unexpected failures are logged and replaced with a generic error rather than a stack trace.
 
 After a completed stage the runner aggregates and logs usage, removes its pending marker, applies the typed result, saves the Workspace and refreshes context. On interruption it saves an `agent_data.pending[thread_id]` descriptor containing the Action, stage index, model and parameters, saves the Workspace, and emits the checkpoint thread ID. Resume looks up that descriptor and resumes the same graph thread; a missing descriptor yields a user-input error asking the user to start again. The descriptor is removed when the resumed stage completes. Public `agent-data` responses omit pending metadata. LangGraph checkpoints and long-term memory use the PostgreSQL runtime; editable Action results and pending descriptors are durably owned by the Workspace.
 
@@ -160,7 +160,7 @@ At a draft review interrupt, the runner immediately saves a visible snapshot und
 
 ## Focused validation
 
-Backend tests cover deterministic Planner countdown/funding and work-plan/impact checks; arXiv gating; RAG visibility and deduplication; tool-to-structured-output behavior; work-plan partner mapping and month clamping; Pager structure/order and auto-generated values; evaluator score rounding/recommendation; accepted-Pager target matching; and chat guard/rate-limit behavior. `test_preview.py` exercises input-derived ideas/chat, Pager template content and selective key-question answers. Browser coverage includes live Pager review and acceptance, chat-guard refusal and later version-specific planning smoke tests; live model/browser cases require configured external services. See [Validation Strategy](../testing/validation-strategy.md).
+Backend tests cover deterministic Planner countdown/funding and work-plan/impact checks; arXiv gating; RAG visibility and deduplication; tool-to-structured-output behavior; work-plan partner mapping and month clamping; Pager structure/order and auto-generated values; evaluator score rounding/recommendation; accepted-Pager target matching; and chat guard/rate-limit behavior. `test_preview.py` exercises input-derived ideas/chat, Pager template content and selective key-question answers. Browser coverage includes live Pager review and acceptance, chat-guard refusal, Planning screen behavior and live idea/impact/work-plan generation; live model/browser cases require configured external services. See [Validation Strategy](../testing/validation-strategy.md).
 
 ## Related workflow
 

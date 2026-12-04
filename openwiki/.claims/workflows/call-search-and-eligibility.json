@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:80eebe6b01875974586b2a422f3c2580cc3eca7b87cb5e37733c81489fb4b7d7",
+  "pageVersion": "sha256:f275e9f600934b21d2267b3292fd4c533a06e37219ef9cd0a404511869343377",
   "claims": [
     {
       "id": "claim_e2e0da546c5c484fa584a82bf14f8d05",
@@ -8,25 +8,25 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c76f9960d7036add5807ceca2a3f3995c18a7ea12812c87870d04c4fc6b4e124"
+          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
         },
         {
           "resource": "repo://backend/src/app/domain/workspace.py",
-          "version": "repo-file-v1:sha256:948c86b5972dff8ba999550d16c1dc0bb1049344548e4edc6a3541ab62d9619d"
+          "version": "repo-file-v1:sha256:1b28f44f598c115b5747c8563c85a581496104d49830e9c25bc10c157e969d68"
         },
         {
           "resource": "repo://frontend/src/app/search/page.tsx",
-          "version": "repo-file-v1:sha256:73f2c37b26cd57a5dd67a5e7ab03872c94d979e6ccc86b7770cbc8b0841285b2"
+          "version": "repo-file-v1:sha256:37879417d414546f8da44d76535b88c11f6d7c539068fee6753fe88e4db882a7"
         }
       ]
     },
     {
       "id": "claim_4625caaae0804241a71ff04a0290f3ca",
-      "statement": "Live search retrieves open and forthcoming Horizon Europe, Digital Europe, and CEF topics, paginating up to eight pages of 100 records, and discards records only when both expected-outcome and scope text are empty; Portal response bodies are cached for 24 hours.",
+      "statement": "The Portal client retrieves open and forthcoming Horizon Europe, Digital Europe, and CEF topics in pages of 100, up to eight pages; it discards records whose parsed expected-outcome and scope are both empty, and caches each response for 24 hours.",
       "evidence": [
         {
-          "resource": "repo://backend/src/app/clients/funding_tenders.py#L154-L198",
-          "version": "repo-lines-v1:sha256:7e2f3fe61c4f6d01eed0a07ca89faeb56e621d96c3dfba0ad65f85ff8e7efbee:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YTVmZmEzZTA5NWRmMDViNmIzMzMzODcxYWJhMWMxYjNlMjVhYjNkYmYxZDQ5MmYxNTRjMmNjMmIxMjJmNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwMjVkZjI4MmI2NTk1ZjE5ZmRiMjg1MzE3OGM2NjkzNDNhZWU5ZDY4MjMyYzk3NzBkNjgzNGU1ZjU5M2RhMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjZjRmYTZkYzBkNzQxNGVlYzk2YmVhZmU3ODc0YmRiNjliZTI3MjY4ZWJiYmQwMzU1NWFjMGZiODNmY2IwMTgifQ"
+          "resource": "repo://backend/src/app/clients/funding_tenders.py",
+          "version": "repo-file-v1:sha256:0e9230888fd2ced67d4ae104f18d383b303f8d1182cbefb15d3371faa2021acf"
         }
       ]
     },
@@ -36,11 +36,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/search.py",
-          "version": "repo-file-v1:sha256:ea5bfdd6f0e1df4c5bc95b3a5842c99d4690a5785972e31a85a83df2317ac482"
+          "version": "repo-file-v1:sha256:8758d4eec7c727b5cf7aa052eee90d75749e41cd238a3772b3b4d5ebd625cd1a"
         },
         {
           "resource": "repo://backend/src/app/clients/funding_tenders.py",
-          "version": "repo-file-v1:sha256:a757f1a1f46955246b81569ad8f045863a00da357dc551978d7ea7b45080a725"
+          "version": "repo-file-v1:sha256:0e9230888fd2ced67d4ae104f18d383b303f8d1182cbefb15d3371faa2021acf"
         }
       ]
     },
@@ -50,11 +50,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/search.py",
-          "version": "repo-file-v1:sha256:ea5bfdd6f0e1df4c5bc95b3a5842c99d4690a5785972e31a85a83df2317ac482"
+          "version": "repo-file-v1:sha256:8758d4eec7c727b5cf7aa052eee90d75749e41cd238a3772b3b4d5ebd625cd1a"
         },
         {
           "resource": "repo://backend/src/app/db/repositories.py",
-          "version": "repo-file-v1:sha256:5f712202edddd7bca51f5756c337c6176cdc7dfdfde6bf8c96ecd97136aa21b3"
+          "version": "repo-file-v1:sha256:72d7711b2005c69780fd3d4b38f3c0b6aeadcdc47c1cfc50abcd8ec390279ca5"
         }
       ]
     },
@@ -64,11 +64,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/search.py",
-          "version": "repo-file-v1:sha256:ea5bfdd6f0e1df4c5bc95b3a5842c99d4690a5785972e31a85a83df2317ac482"
+          "version": "repo-file-v1:sha256:8758d4eec7c727b5cf7aa052eee90d75749e41cd238a3772b3b4d5ebd625cd1a"
         },
         {
           "resource": "repo://backend/src/app/domain/workspace.py",
-          "version": "repo-file-v1:sha256:948c86b5972dff8ba999550d16c1dc0bb1049344548e4edc6a3541ab62d9619d"
+          "version": "repo-file-v1:sha256:1b28f44f598c115b5747c8563c85a581496104d49830e9c25bc10c157e969d68"
         }
       ]
     },
@@ -78,11 +78,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/search.py",
-          "version": "repo-file-v1:sha256:ea5bfdd6f0e1df4c5bc95b3a5842c99d4690a5785972e31a85a83df2317ac482"
+          "version": "repo-file-v1:sha256:8758d4eec7c727b5cf7aa052eee90d75749e41cd238a3772b3b4d5ebd625cd1a"
         },
         {
           "resource": "repo://backend/src/app/config.py",
-          "version": "repo-file-v1:sha256:8c5a8b578c8e9b21fdae69faad80fa644e6ac2ff64a5929f5f2d8c6f8415ea29"
+          "version": "repo-file-v1:sha256:2c80499471bcd37898c5843214813cc33a6bb475534a8ab5d1815ddab31cd79c"
         }
       ]
     },
@@ -92,11 +92,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/search.py",
-          "version": "repo-file-v1:sha256:ea5bfdd6f0e1df4c5bc95b3a5842c99d4690a5785972e31a85a83df2317ac482"
+          "version": "repo-file-v1:sha256:8758d4eec7c727b5cf7aa052eee90d75749e41cd238a3772b3b4d5ebd625cd1a"
         },
         {
           "resource": "repo://backend/src/app/domain/rules_table.py",
-          "version": "repo-file-v1:sha256:35c0dbabb3d79da13f2025f49ca14d9dd397ad49a629f18a0412b65baa5daee2"
+          "version": "repo-file-v1:sha256:f8355b022d7985e47c61081a30fef7d017403007ae183f5e3f053afb5f4c2131"
         }
       ]
     },
@@ -106,15 +106,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/call_rules.py",
-          "version": "repo-file-v1:sha256:d0c68eeabd89df25a000ba564dd200dd1dfaded37d0de9a4753c4f18ca882d82"
+          "version": "repo-file-v1:sha256:3c44a49e85efdec5467ae83e752ac51739576dd70632a78afd7253d9cfa2b418"
         },
         {
           "resource": "repo://backend/src/app/agents/search.py",
-          "version": "repo-file-v1:sha256:ea5bfdd6f0e1df4c5bc95b3a5842c99d4690a5785972e31a85a83df2317ac482"
+          "version": "repo-file-v1:sha256:8758d4eec7c727b5cf7aa052eee90d75749e41cd238a3772b3b4d5ebd625cd1a"
         },
         {
           "resource": "repo://backend/src/app/domain/rules_table.py",
-          "version": "repo-file-v1:sha256:35c0dbabb3d79da13f2025f49ca14d9dd397ad49a629f18a0412b65baa5daee2"
+          "version": "repo-file-v1:sha256:f8355b022d7985e47c61081a30fef7d017403007ae183f5e3f053afb5f4c2131"
         }
       ]
     },
@@ -124,21 +124,21 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/search.py",
-          "version": "repo-file-v1:sha256:ea5bfdd6f0e1df4c5bc95b3a5842c99d4690a5785972e31a85a83df2317ac482"
+          "version": "repo-file-v1:sha256:8758d4eec7c727b5cf7aa052eee90d75749e41cd238a3772b3b4d5ebd625cd1a"
         }
       ]
     },
     {
       "id": "claim_d9065dc418cd464888666efc35c66ba2",
-      "statement": "Eligibility target options include built-in general targets, calls recorded in the workspace's `last_search`, and the current target when it is not already listed and resolves to a stored Portal call or built-in example; selecting a search card sets its ID as the workspace target before opening the eligibility view.",
+      "statement": "Eligibility target options include the general built-in targets, calls recorded in the workspace's `last_search`, and the current target if it is not listed and resolves to a stored Portal call or built-in example. Choosing a search card sets its ID as the workspace target and opens eligibility.",
       "evidence": [
         {
-          "resource": "repo://backend/src/app/api/main.py#L143-L173",
-          "version": "repo-lines-v1:sha256:bc6c0d306dd41ff275a864f0f6d4e03718589b4464e62058a17e600793e9984e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1ZTYxYmE3ZjQ5ZTdiMDIwNjE0NGQxZWFkYzE1MWVhZjYxYWYwZTJiMGZkOGQ0NGY1NzBlNWEwMmEyNjg2MTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwOWI4YTUwYzZlN2FlYjRiMzE1MWE5YTk4MDAwOWUzODU4OWQ3MjM0ZWZmMzAzMzUzY2YxNmZjYmI4ZWI5MTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5ZTBiNGQ1MjNjYWU2NDcwMDNkNzAwMzA4ZDVkZjZiNDM4Njk2MDZiYjk1Nzk4YzUyOTU0MzBiODZmMDM3NjIifQ"
+          "resource": "repo://backend/src/app/api/main.py",
+          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
         },
         {
-          "resource": "repo://frontend/src/app/search/page.tsx#L103-L110",
-          "version": "repo-lines-v1:sha256:9695ee80b51325d03b120d8de932786b5fc77d6e9ff038ed8fdccb2f5fe11344:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFiZDRlYTYwODUzZTYwNmE5ZTgwMjI5YzhmMjA4ZGY1ZDE0OThiMDFkMTE4MjAyN2U1ODIyZmUxY2ExYjMxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGFjYTM0MTA3MDVkM2FiYThhZWE4YmMyNTkzNmVlYTk0MDg3NjNlYmQ3MzQ3MzM3ZmMwMzQ4MDdjMGUwZGNiZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTJjNzU2NWExNzZiZTEyMTQzM2VlZmRjOWJjYjdhYjU5OTNkZDZmZDQ4ZDZiOGEwZDc3ZGUzOTFmZDYxZDAxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQwODNlNDc2YjBkYmNhYWY5MGZmYTU5NGQwOTA4MTU2YzM1ZjQwODYxYzBkZjM2Y2YxYjg3YTViMzI5MTYyNyJ9"
+          "resource": "repo://frontend/src/app/search/page.tsx#L133-L138",
+          "version": "repo-lines-v1:sha256:29b9acdc66c6a55ec44c2a8fd984c702e770c1cbb05d1688b87a0041bb8da75a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTViYTI0NWE4ZThlNWI2M2RhNWJhYzg0NDExMDczMzliNTczOTI5YzU1NmVmY2YxNTUyYzZhM2M5OTJlMDliMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWY5OTBkNTdiNjBhYzA3NzQyZmM1OTQ3ZDk4NWRlOWQzMWEzZjljZmY4ODM5MmEwMGYxOWM3MjUzNDE1YjU3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmJjODhjMjBlZDU4Y2Y4NTAyZDRjZDcwOTViYTA1ZjkxMDBjOTQ5MzQ2MGRhMTFiYmU0ZmQwNzg0ZGIxYTY5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWIxMDE3OTRmNjc1ODBjN2E3Nzc2ZjNlNzAwZDY3MDcwMTFjNjI4MzkxMWM0M2JjZTBkNGRiMDQ2MzRiNDQyNCJ9"
         }
       ]
     },
@@ -148,15 +148,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/call_rules.py",
-          "version": "repo-file-v1:sha256:d0c68eeabd89df25a000ba564dd200dd1dfaded37d0de9a4753c4f18ca882d82"
+          "version": "repo-file-v1:sha256:3c44a49e85efdec5467ae83e752ac51739576dd70632a78afd7253d9cfa2b418"
         },
         {
           "resource": "repo://backend/src/app/db/repositories.py",
-          "version": "repo-file-v1:sha256:5f712202edddd7bca51f5756c337c6176cdc7dfdfde6bf8c96ecd97136aa21b3"
+          "version": "repo-file-v1:sha256:72d7711b2005c69780fd3d4b38f3c0b6aeadcdc47c1cfc50abcd8ec390279ca5"
         },
         {
           "resource": "repo://backend/src/app/domain/rules_table.py",
-          "version": "repo-file-v1:sha256:35c0dbabb3d79da13f2025f49ca14d9dd397ad49a629f18a0412b65baa5daee2"
+          "version": "repo-file-v1:sha256:f8355b022d7985e47c61081a30fef7d017403007ae183f5e3f053afb5f4c2131"
         }
       ]
     },
@@ -166,11 +166,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/call_rules.py",
-          "version": "repo-file-v1:sha256:d0c68eeabd89df25a000ba564dd200dd1dfaded37d0de9a4753c4f18ca882d82"
+          "version": "repo-file-v1:sha256:3c44a49e85efdec5467ae83e752ac51739576dd70632a78afd7253d9cfa2b418"
         },
         {
           "resource": "repo://backend/src/app/domain/calls.py",
-          "version": "repo-file-v1:sha256:641cf023947697a25106a2505bba769fd4b67f39dfb2c76879ac12c2bbd702cc"
+          "version": "repo-file-v1:sha256:65e06171c4f746a265f93a2e08d409e40f1784ec392aad24a30e3d5897b465f9"
         }
       ]
     },
@@ -180,11 +180,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/call_rules.py",
-          "version": "repo-file-v1:sha256:d0c68eeabd89df25a000ba564dd200dd1dfaded37d0de9a4753c4f18ca882d82"
+          "version": "repo-file-v1:sha256:3c44a49e85efdec5467ae83e752ac51739576dd70632a78afd7253d9cfa2b418"
         },
         {
           "resource": "repo://backend/src/app/agents/eligibility.py",
-          "version": "repo-file-v1:sha256:6d0f112b66ec981e8ee806dac84e13de1d53724d5330fa359b35050e2875ede8"
+          "version": "repo-file-v1:sha256:53038e800183aee01f35d8a64c62796875f53e37acfff902c5fa22cb6e404ea5"
         }
       ]
     },
@@ -194,11 +194,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/eligibility.py",
-          "version": "repo-file-v1:sha256:6d0f112b66ec981e8ee806dac84e13de1d53724d5330fa359b35050e2875ede8"
+          "version": "repo-file-v1:sha256:53038e800183aee01f35d8a64c62796875f53e37acfff902c5fa22cb6e404ea5"
         },
         {
           "resource": "repo://backend/src/app/domain/calls.py",
-          "version": "repo-file-v1:sha256:641cf023947697a25106a2505bba769fd4b67f39dfb2c76879ac12c2bbd702cc"
+          "version": "repo-file-v1:sha256:65e06171c4f746a265f93a2e08d409e40f1784ec392aad24a30e3d5897b465f9"
         }
       ]
     },
@@ -208,11 +208,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/eligibility.py",
-          "version": "repo-file-v1:sha256:6d0f112b66ec981e8ee806dac84e13de1d53724d5330fa359b35050e2875ede8"
+          "version": "repo-file-v1:sha256:53038e800183aee01f35d8a64c62796875f53e37acfff902c5fa22cb6e404ea5"
         },
         {
           "resource": "repo://backend/src/app/agents/search.py",
-          "version": "repo-file-v1:sha256:ea5bfdd6f0e1df4c5bc95b3a5842c99d4690a5785972e31a85a83df2317ac482"
+          "version": "repo-file-v1:sha256:8758d4eec7c727b5cf7aa052eee90d75749e41cd238a3772b3b4d5ebd625cd1a"
         }
       ]
     },
@@ -222,15 +222,15 @@
       "evidence": [
         {
           "resource": "repo://backend/tests/test_api.py",
-          "version": "repo-file-v1:sha256:f686bcb6a2c2ecae423e132be249629c38772a6da75955370a93f3d1bebd4485"
+          "version": "repo-file-v1:sha256:f57ecf4e5b1c5b082a9ad6c6c6d9db3bbe1e142a1681e8d8bb8a465f9c3c726e"
         },
         {
           "resource": "repo://backend/tests/test_eligibility.py",
-          "version": "repo-file-v1:sha256:3a19c21743d5e75a61c692c6921853c1e235509bf63a91a125347f1c5afae7c6"
+          "version": "repo-file-v1:sha256:051a542a756e278c034e5a3f305a880db62926bc770399900cff03dee5bc0fdc"
         },
         {
           "resource": "repo://backend/tests/test_search_and_rules.py",
-          "version": "repo-file-v1:sha256:345667c0b6345ad88aa8db3a7afdcc44bfdb3979ec4a149b6a13fd2a1a34a401"
+          "version": "repo-file-v1:sha256:2db8648e11a21f5a2e52518cd10b1bfa234a8c59653143dd0852bd27384a2ab5"
         }
       ]
     },
@@ -250,21 +250,49 @@
     },
     {
       "id": "claim_4a7ef8b0314e4b5cbb7bb0b9c1c0ff9c",
-      "statement": "A call-specific extraction failure returns general programme rules marked as unchecked but does not cache that fallback, so later eligibility requests may retry; successfully merged extracted rules are saved by call ID and reused.",
+      "statement": "If call-rule extraction raises `AppError`, eligibility uses general programme rules marked unchecked and does not cache that fallback, allowing a later request to retry; successfully merged extracted rules are saved by call ID and reused.",
       "evidence": [
         {
-          "resource": "repo://backend/src/app/agents/call_rules.py#L82-L109",
-          "version": "repo-lines-v1:sha256:ceeac49570c0207bf91a11974e91d3162bde451a94f2405368311046ba7a4a6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZWRlMzI2MjkxMmM1NGM4OTlhODMwMTJjZDdhZjUzYjQ3MWJlNTNiYjZmMmRhODI2NDk0NDM4ZDA0MGU0OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMjUyNGQ0YWE1YzI3ODFlZTM1YzBhMjlkY2E2NzhmODE3MDNmMWU2MDdjOTUwMTQ4NDE0MGUwYmJhMjdiMTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkYmQxODIyNTRkZDA2ZjFmZTYzZDM5Yzc3YmE3Yzk5ZTNmY2Q1NDQ4MDIwYWIyNDY5NWVhZmZlZTJiMThlNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhNmExMjQ0MmEzMzcxMTVmNGVhNDU3ZTljNWJjMmMzZjcyZDIzMmNlZjYzMzY3ZGU2MTc4ZDliZmZlMTMzMzEifQ"
+          "resource": "repo://backend/src/app/agents/call_rules.py",
+          "version": "repo-file-v1:sha256:3c44a49e85efdec5467ae83e752ac51739576dd70632a78afd7253d9cfa2b418"
         },
         {
-          "resource": "repo://backend/src/app/db/repositories.py#L137-L148",
-          "version": "repo-lines-v1:sha256:a59d9248f23eefdf53db57e9fd353c9a69656dc4693a35cf29f06152e3c90eb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwNjliNjlmYzc4NTliNzdiZDhkZTZlMzBhN2IwYzA0MGViOGRiYmIyZjQ0NmE0YjM5OGQyMGIyNjI4ZGNmY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwMGQ1ZTA0MDg4NzlmNTE1NzVjMzM5OTc3NWQ0OWY2NmI1ZTJmNzlmMmQyYzNhNjhjZGZmMDEwZTFiYjhiYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjOTdhNjI1ZGI4ODBmODUwY2FmZGExNTEzMjI5NjgyNjU5NDdmN2JkNjBhOGRjYjE3ZWI4NzU2NDYzN2U2ZDkifQ"
+          "resource": "repo://backend/src/app/db/repositories.py",
+          "version": "repo-file-v1:sha256:72d7711b2005c69780fd3d4b38f3c0b6aeadcdc47c1cfc50abcd8ec390279ca5"
+        }
+      ]
+    },
+    {
+      "id": "claim_c45e927c458d40f1892b4d5d1d24b709",
+      "statement": "Call save state is separate from search-result membership and eligibility targeting: the search UI toggles a workspace `saved` flag keyed by call ID, persists it through workspace updates, and renders cards using that flag; the API's eligibility target options are derived from general targets, `last_search`, and a resolvable current target, not saved flags.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/api/main.py",
+          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+        },
+        {
+          "resource": "repo://backend/src/app/domain/workspace.py",
+          "version": "repo-file-v1:sha256:1b28f44f598c115b5747c8563c85a581496104d49830e9c25bc10c157e969d68"
+        },
+        {
+          "resource": "repo://frontend/src/app/search/page.tsx#L135-L138",
+          "version": "repo-lines-v1:sha256:ec04f8edea66fc3c768ee80f1a7aecf6453773bc7f3a10611125707886cb0404:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIyOGNlYzZkZTJmZmQ2ZGQ2MTU4Mzc4MzhlY2RkYWRlYTYzNDc4NjNlNjkwZDQxOTg5M2U5ZTg0Mjk1ZGNhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWY5OTBkNTdiNjBhYzA3NzQyZmM1OTQ3ZDk4NWRlOWQzMWEzZjljZmY4ODM5MmEwMGYxOWM3MjUzNDE1YjU3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTE0M2FhYjgwN2M1ZTJmYmUxYTdkYjg1ODJmODU1MjVkODYwYmUyY2Q0NTJhODc4NDg1NjA2NDM0MWFhNzI0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWIxMDE3OTRmNjc1ODBjN2E3Nzc2ZjNlNzAwZDY3MDcwMTFjNjI4MzkxMWM0M2JjZTBkNGRiMDQ2MzRiNDQyNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8a455a90a1047e4bfce1a527b179386",
+      "statement": "The search UI prevents an older overlapping request from replacing a newer result set by accepting result and loading-state updates only from the latest request ID; it does not cancel older API requests.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/search/page.tsx",
+          "version": "repo-file-v1:sha256:37879417d414546f8da44d76535b88c11f6d7c539068fee6753fe88e4db882a7"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-18T21:41:54.008Z"
+    "at": "2026-12-04T06:22:34.463Z"
   }
 }

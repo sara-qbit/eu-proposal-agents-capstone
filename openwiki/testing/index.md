@@ -1,3 +1,3 @@
 # Files
 
-- [Testing and Validation Strategy](validation-strategy.md) - Maps isolated backend tests, preview-mode coverage, frontend static checks, browser journeys, and AI evaluation to the contracts they protect. Distinguishes deterministic or mocked checks from tests that require a running application, credentials, or live external services.
+- [Validation and Test Strategy](validation-strategy.md) - Explains how isolated backend tests, static checks, browser journeys, and live model evaluation protect different contracts. Shows where fixtures and mocks isolate external services, which end-to-end checks require running services or credentials, and how to select focused validation for changes across agent, workspace, API, and integration boundaries.

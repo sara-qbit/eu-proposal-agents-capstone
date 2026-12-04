@@ -1,11 +1,11 @@
 ---
 type: system architecture
-title: System Boundaries and Request Architecture
-description: Maps ownership and request flow across the browser, FastAPI, domain services, PostgreSQL, LangGraph runtime, and external providers. Explains JSON and SSE paths, persistence and error boundaries, and why the health endpoint is not a readiness check.
-tags: [architecture, backend, api, frontend, workspace, persistence]
+title: System Boundaries and Request Ownership
+description: Maps ownership and request flow across the Next.js browser, authenticated FastAPI routes, domain services, PostgreSQL, LangGraph, and external providers. Explains Workspace role enforcement, persistence and streaming boundaries, error handling, and operational readiness.
+tags: [architecture, backend, api, frontend, authentication, workspace, persistence]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-18T21:41:54.008Z
+    at: 2026-12-04T06:22:34.463Z
 sources:
   - id: openwiki-source-f924408b63f89024bfd24aab
     resource: repo://backend/src/app/agents/actions.py
@@ -17,16 +17,26 @@ sources:
     resource: repo://backend/src/app/agents/preview.py
   - id: openwiki-source-43d476f5b6f4556d014f2d1e
     resource: repo://backend/src/app/agents/search.py
+  - id: openwiki-source-63a0772d331a29946f3e8799
+    resource: repo://backend/src/app/api/auth.py
   - id: openwiki-source-8db0559f9fb0e0f6bea60bec
     resource: repo://backend/src/app/api/main.py
+  - id: openwiki-source-0ca965c1b29ace25d0838450
+    resource: repo://backend/src/app/api/members.py
+  - id: openwiki-source-9dc8e454a2e1d4790ef79daf
+    resource: repo://backend/src/app/api/share_links.py
   - id: openwiki-source-8188e61ce9e428cb78ccd979
     resource: repo://backend/src/app/clients/funding_tenders.py
   - id: openwiki-source-85526c1d693c21261a52df39
     resource: repo://backend/src/app/config.py
+  - id: openwiki-source-f76f4860192f0e43637b05be
+    resource: repo://backend/src/app/db/accounts.py
   - id: openwiki-source-5f5b5d674da5ea4076e7b870
     resource: repo://backend/src/app/db/database.py
   - id: openwiki-source-5eadff611e4405686296ded0
     resource: repo://backend/src/app/db/repositories.py
+  - id: openwiki-source-0e62744e20fc61e146d04b07
+    resource: repo://backend/src/app/domain/accounts.py
   - id: openwiki-source-1c52d61998c9b54a7735287a
     resource: repo://backend/src/app/domain/workspace.py
   - id: openwiki-source-f376052837ac81b622f2b0e5
@@ -39,18 +49,20 @@ sources:
     resource: repo://backend/tests/conftest.py
   - id: openwiki-source-40f949c3f222d1556e9549b3
     resource: repo://backend/tests/test_api.py
-  - id: openwiki-source-68438fb3ab831d26580ff285
-    resource: repo://backend/tests/test_preview.py
+  - id: openwiki-source-dd7a135a26071a6fb3344e22
+    resource: repo://backend/tests/test_roles.py
+  - id: openwiki-source-b1262f0a8fcf9c43104410df
+    resource: repo://backend/tests/test_share_tokens.py
   - id: openwiki-source-932b292ebb1a78b38a2e9f16
     resource: repo://frontend/e2e/v11.spec.ts
+  - id: openwiki-source-a67a61b15a799417aa411956
+    resource: repo://frontend/next.config.ts
   - id: openwiki-source-aee2431709c5b31c539b4abe
     resource: repo://frontend/src/app/eligibility/page.tsx
-  - id: openwiki-source-5174365eeb57ccabff28f37e
-    resource: repo://frontend/src/app/four-page/page.tsx
   - id: openwiki-source-d4b92f1d765f5ddc2eac0b9a
     resource: repo://frontend/src/app/full-proposal/page.tsx
-  - id: openwiki-source-29575dcd676d721266d3f3f1
-    resource: repo://frontend/src/app/pager/page.tsx
+  - id: openwiki-source-d9317300f3abccda298f8edd
+    resource: repo://frontend/src/app/join/page.tsx
   - id: openwiki-source-22cc25acc12440a3cdc3b4a6
     resource: repo://frontend/src/app/planning/page.tsx
   - id: openwiki-source-4e786608e5eeb4e68dec0cef
@@ -61,110 +73,114 @@ sources:
     resource: repo://frontend/src/lib/actions.ts
   - id: openwiki-source-4735c40fd9ffe1e0754310f9
     resource: repo://frontend/src/lib/api.ts
+  - id: openwiki-source-e9ff539c396bb7e834439c24
+    resource: repo://frontend/src/lib/auth.tsx
   - id: openwiki-source-bf04404809e776f90d2d89b5
     resource: repo://frontend/src/lib/workspace.tsx
-generated: { by: "openwiki/0.9.0", at: "2026-11-18T21:41:54.008Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-04T06:22:34.463Z" }
 ---
 
-# System Boundaries and Request Architecture
+# System Boundaries and Request Ownership
 
-## Ownership at a glance
+## Ownership and trust boundaries
 
-The Next.js browser renders the UI and keeps an optimistic local view of the active Workspace. The Python FastAPI service owns Workspace validation, domain operations, provider credentials and calls, and persistence. PostgreSQL stores shared Workspace and application data; a separately initialized LangGraph PostgreSQL runtime owns graph checkpoints and the long-term-memory Store. The backend exposes explicit HTTP routes and service calls: requests are not routed by an LLM supervisor graph.
+The Next.js application owns presentation, browser-local preferences, and an optimistic Workspace view. Its same-origin `/api/*` requests are proxied by Next.js to FastAPI; the browser does not learn `BACKEND_URL`. FastAPI owns authentication and authorization, validates and orchestrates requests, invokes domain operations, and coordinates persistence and external integrations. Domain modules own operation-specific decisions: Search retrieves and ranks calls, Eligibility evaluates rules, Planner computes planning output, and named agent Actions run fixed LangGraph stage pipelines. PostgreSQL is the durable application store. A separate pool and LangGraph PostgreSQL objects own graph checkpoints and long-term memory. No supervisor graph chooses arbitrary operations: the UI-selected route or Action determines the work.
 
-Workspace IDs locate shared records; there is no user authentication or per-user authorization. Anyone who obtains a `?ws=` link can read and change that Workspace. The selected model is a browser preference, not Workspace data. The browser sends model choices, never provider keys.
-
-Search and Eligibility are synchronous JSON operations. Agent Actions use a separate SSE path. Provider access is conditional on each operation: Funding & Tenders Portal calls support Search, OpenRouter supports model calls and embeddings, and Actions can use OpenAlex, arXiv, or other backend tools. Without an OpenRouter key, Actions use template previews; Search can still use keyword ranking and Portal example calls when the Portal fails.
+A Workspace ID is an identifier, not a credential. All Workspace routes require a valid signed-in session and a membership check. Roles are `viewer`, `editor`, and `owner`: viewers can read, editors can also write and run Actions, and owners can manage members and share links. The server enforces the minimum role on each route; hiding controls in the browser is only a usability measure. A share link is a time-limited invitation to join a single Workspace with viewer or editor role, not an anonymous read URL. After joining, the user accesses Workspace data through their own session and membership.
 
 ```mermaid
 sequenceDiagram
     participant Browser as Next.js browser
-    participant Client as Workspace and request clients
-    participant API as FastAPI routes
-    participant Domain as Search, rules, and Planner
-    participant Runner as Action runner
-    participant DB as PostgreSQL
-    participant Provider as Portal and model services
-    Browser->>Client: Edit Workspace or request work
-    Client->>API: JSON or Action POST
-    API->>DB: Load Workspace
+    participant Proxy as Next.js API proxy
+    participant API as FastAPI routes and role dependencies
+    participant Domain as Domain services or Action runner
+    participant DB as Application PostgreSQL
+    participant Graph as LangGraph PostgreSQL runtime
+    participant External as Portal and model providers
+    Browser->>Proxy: Same-origin JSON or Action request with session cookie
+    Proxy->>API: Forward /api request
+    API->>DB: Resolve session, membership, role, and Workspace
     alt JSON operation
-        API->>Domain: Search, resolve rules, or plan
-        Domain->>Provider: Optional external request
+        API->>Domain: Search, eligibility, Planner, or other service
+        Domain->>External: Optional provider request
         Domain-->>API: Domain result
-        API->>DB: Persist applicable state or usage
-        API-->>Client: JSON response or AppError JSON
-    else SSE Action
-        API->>Runner: Run named stage pipeline
-        Runner->>Provider: Model or optional data-source calls
-        Runner->>DB: Save stage result and usage
-        Runner-->>Client: Progress, content, interrupt, result, or error events
-        Client-->>Browser: Apply events and render state
+        API->>DB: Save applicable Workspace data or usage
+        API-->>Proxy: JSON result or typed error response
+    else SSE Action or resume
+        API->>Domain: Run named Action pipeline
+        Domain->>Graph: Checkpoint or resume thread state
+        Domain->>External: Model or optional data-source call
+        Domain->>DB: Persist stage results, pending metadata, and usage
+        Domain-->>Proxy: SSE event stream
     end
+    Proxy-->>Browser: JSON response or forwarded stream
 ```
-*The diagram separates the JSON route boundary from streamed Actions; provider calls and writes vary by operation.*
+*The browser crosses a same-origin proxy and authenticated API boundary; JSON and Action requests share identity checks but have different response and execution lifecycles.*
 
-## Browser and Workspace synchronization
+## Authentication, membership, and invitations
 
-The root layout uses `WorkspaceProvider`. On startup, the provider selects the `ws` query parameter before the browser's `eu-agents.workspace` local-storage entry. It loads that ID or creates a Workspace if none is present. If the backend reports an invalid/missing ID as a `UserInputError` with field `ws`, the provider creates a replacement. It stores the resolved ID locally and forms a share URL from it. This is a locator-only share mechanism, not access control.
+`AuthProvider` checks `/api/auth/me` to establish browser sign-in state. Registration and sign-in create an `eu_session` cookie marked `httpOnly` and `SameSite=Lax`, with `Secure` controlled by `cookie_secure`; the browser JavaScript cannot read the token. The database stores a SHA-256 digest of a random session token, not the bearer token. Sessions expire after 14 days. Passwords are Argon2id hashes; sign-in checks a stand-in hash for unknown emails to avoid making unknown accounts a fast timing distinction. If auth checking returns 401, the frontend shows the signed-out state; an unavailable API is reported separately.
 
-The model preference is kept under a separate local-storage key, `eu-agents.model`, and is sent with model-backed requests. Ordinary edits update local React state immediately, accumulate a partial Workspace patch, and are sent after a 500 ms debounce. A change of target is flushed without the ordinary delay. Save errors are surfaced by the provider. For operations that must see pending edits, callers can use `saveNow`; it is a separate HTTP PATCH, not a transaction with the later request, so either request may fail independently. Switching targets also has backend behavior: the API shelves call-scoped agent results, key answers, and work packages under the old call and restores any saved state for the new call.
+Every Workspace route depends on `CurrentUser` and a role-specific dependency. The dependency first looks up membership and checks the minimum role, then loads the Workspace. Missing membership and a nonexistent Workspace both return 403, so the ID alone does not distinguish another person's Workspace from a missing one. Viewer dependencies protect reads; editor dependencies protect mutations and Action execution; member/share-link management is owner-only except that any member may leave. Membership updates lock the Workspace's membership rows, and a Workspace cannot be left without an owner.
 
-`frontend/src/lib/api.ts` wraps JSON `fetch` calls. `NEXT_PUBLIC_API_URL` overrides `http://127.0.0.1:8000`; a network failure becomes an `ApiError` with code `network`, while a non-2xx JSON response becomes an `ApiError` carrying backend `error`, `message`, and optional `field`. `frontend/src/lib/actions.ts` is a different adapter: it posts JSON, parses SSE `data:` frames, and passes parsed events to UI callbacks. A transport failure or non-OK response is surfaced as an `error` event before streaming. These adapters do not send provider secrets.
+Owners can add an existing account by email, change roles, remove members, and create or revoke share links. Link roles are only viewer or editor; allowed expiry is 1, 7, or 30 days. The random token is displayed once and only its digest is stored. A signed-in recipient submits it to `/api/share-links/join`; unknown, revoked, and expired links share the same refusal. The token is carried in the fragment of `/join#<token>`, removed from the address bar as soon as read, and is not sent in the initial HTTP request. Joining adds membership in only the link's Workspace and never lowers an existing role. See [Workspace and Persistence](../concepts/workspace-and-persistence.md) for the shared data model.
 
-## Backend lifecycle, readiness, and failure boundaries
+## Browser state and request adapters
 
-Run the API with `uv run python -m app` from `backend/`; Uvicorn binds to `127.0.0.1:8000`. The entrypoint selects a selector event loop on Windows for psycopg. During FastAPI lifespan startup, optional LangSmith tracing is configured, the application database schema and general connection pool are initialized, and then a separate LangGraph connection pool, checkpointer, and Store are initialized against the resolved database URL. Shutdown closes the graph runtime pool and then the general database pool. The general pool is capped at eight connections; the runtime pool at six. Runtime accessors raise if the checkpointer or Store has not been initialized.
+After sign-in, `WorkspaceProvider` loads the user's most recently opened Workspace from `/api/workspaces`; when the account has none, it creates the first one. It does not choose a Workspace from a `?ws=` query parameter; legacy `ws` query values are removed. The model choice is stored separately as `eu-agents.model`, not persisted in the Workspace, and is sent as a model identifier when relevant. Provider secrets remain on the backend.
 
-Do not treat `/api/health` as a readiness probe. It returns `{"ok": true, "llm_available": ...}` and reports whether an OpenRouter key is configured; it does not query PostgreSQL or call `runtime.ready()`. The runtime readiness helper exists internally but is not part of that endpoint. Database and graph-runtime initialization happen as startup work before the app lifespan serves requests; their failure is not reported by a richer health payload. `/api/models` similarly exposes the configured model menu and the `llm_available` flag, not a provider connectivity test.
+Workspace edits update local UI state immediately. Ordinary Workspace patches are debounced for 500 ms; target changes are flushed immediately. Failed saves remain in a per-Workspace browser backup and can be retried; invalid fields are set aside so a refused edit does not indefinitely block other changes. Agent-result edits have their own PATCH path. `saveNow` sends the relevant fields before Search and Eligibility read server state, but this is a separate request, not a transaction with the subsequent operation. On sign-out, app-local storage is cleared. Viewers are read-only in the UI and do not queue edits; route authorization remains authoritative if a role changes while a page is open.
 
-Route handlers own transport orchestration: they load Workspace records, invoke a domain operation or Action service, construct response data, and persist applicable state and usage. `AppError` subclasses are translated to JSON `{error, message, field?}` with their status code; input errors use 422, external-service and invalid model-output errors use 502, and an input `field` is included when supplied. The SSE wrapper has its own boundary: typed application errors become `error` events with safe user messages, while unexpected exceptions are logged and become a generic `app_error` event without a traceback. A JSON request's unexpected exception is not converted by this `AppError` handler and remains a server error. CORS origins are configured by `cors_origins`; CORS is a browser policy, not identity or authorization.
+`frontend/src/lib/api.ts` sends JSON through same-origin fetch and raises `ApiError` for network failures and non-2xx responses. It dispatches signed-out and forbidden browser events for corresponding API errors. The separate `frontend/src/lib/actions.ts` adapter posts JSON, parses SSE `data:` frames, and reports initial transport/non-OK, stream-read, or parse failures to the event callback as `error` events. These distinct adapters explain why JSON callers catch exceptions while Action UIs consume typed stream events.
 
-## JSON routes and domain ownership
+## Backend lifecycle, persistence, and health
 
-The API currently includes:
+Run the API with `uv run python -m app` from `backend/`; it binds Uvicorn to `127.0.0.1:8000` and selects a selector event loop on Windows for psycopg. FastAPI lifespan configures optional LangSmith tracing, initializes the application database, initializes the separate LangGraph runtime against the same resolved database URL, and starts model checks as a background task that does not delay startup. Shutdown cancels the checker and closes both runtime and application pools. The application pool has a maximum of eight connections; the graph pool has a maximum of six. LangGraph initialization sets up the PostgreSQL checkpointer and Store; runtime accessors fail if they have not been initialized.
 
-- Workspace create, get, and patch routes. Workspaces are Pydantic objects serialized as JSONB. PATCH loads current state, ignores `id` and `agent_data`, rejects unknown top-level fields, merges the rest, validates the merged model, and persists it. When `target` changes, call-scoped state is switched before the rest of the patch is applied; `key_answers` in that patch is discarded so the old call's answers are not carried across. Changes to `projects`, `pubs`, or `target` also trigger project-list reindexing.
-- `POST /api/workspaces/{id}/search` runs fixed `run_search`, stores compact recent result identifiers in Workspace `agent_data`, and logs usage when input-token usage is nonzero. The pipeline fetches Portal calls, filters by programme/action/cluster, scores, applies eligibility badges, sorts and caps results at 20, and optionally explains up to ten results. Portal failure returns example calls. Embedding/model failure falls back to keyword scoring; explanation failure does not discard results.
-- `GET /api/workspaces/{id}/eligibility` resolves a general or call-specific target and evaluates the resolved rules against Workspace partners using deterministic code. Call-specific rule extraction may use a structured model call; when unavailable or unsuccessful, the response can use baseline rules marked as unchecked. Search badges use example, cached, or general rules rather than performing this extraction. Usage is logged when rule resolution incurred it.
-- Target options, deterministic `/planner`, usage summary, call brief, and project-list routes. The call brief is extracted and cached; project-list changes are persisted/reindexed separately from Workspace JSON.
-- `/chat/{agent}`, `/agent-data`, and `/memories` routes expose chat history, selected public state and allowed user edits, and long-term memories. These JSON routes do not make generation/resume a JSON operation: generation and resume use SSE.
-- `/api/health` and `/api/models` expose the limited status and model-menu metadata described above.
+The application PostgreSQL schema stores Workspace JSONB, users, session digests, memberships, share-token digests, API cache entries, calls and vector embeddings, call rules, document chunks and vectors, and usage records. `DATABASE_URL` selects the database; when it is empty, the database module starts an embedded `pgserver` in the configured data directory. Repositories own SQL access and Pydantic Workspace reconstruction. Workspace saves merge only fields and `agent_data` keys changed since the copy was loaded, under a row lock, so concurrent updates to different fields are not blindly overwritten. LangGraph checkpoint and memory operations use the separate runtime pool rather than the application repository pool.
 
-The Search domain owns retrieval/scoring and fallback behavior; the Eligibility domain owns deterministic rule evaluation. The Planner computes rule-based planning output. The API composes those services but does not itself contain a universal domain router. External API caching, calls, call rules, usage, documents and vector data are repository-backed; operation-specific fallback behavior should not be mistaken for guaranteed external-service availability.
+`/api/health` probes the application database with `SELECT 1` and returns 503 if that probe fails. It reports whether LLM access is configured and the most recent background OpenRouter model-check report; reachability is unknown until a check runs. The model check verifies configured model IDs and prices against provider model lists, runs at startup in the background and repeats daily when successful or every few minutes while unchecked. `/api/models` is a model-menu/configuration endpoint, not a live provider probe. CORS origins are backend-configured; they are browser cross-origin policy and do not authenticate users. Settings also control database location, secure cookies, invite requirement, model fallbacks, Portal/OpenAlex settings, LangSmith tracing, and Action rate limits. See [Configuration and Runtime](../operations/configuration-and-runtime.md).
 
-## SSE Actions and paused runs
+## JSON operations and domain ownership
 
-`POST /api/workspaces/{id}/actions/{action}` and `POST /api/workspaces/{id}/runs/{thread_id}/resume` return EventSource responses. The action name selects an explicit pipeline in `agents/actions.py`—for example `best_partners` runs SEA then PM. Stage graphs are built lazily and cached, with graph checkpointing provided by the LangGraph runtime. There is no supervisor selecting an arbitrary graph from a prompt.
+API route handlers own HTTP concerns: authentication dependencies, input checks, loading Workspace state, calling a service, shaping the response, and persisting applicable state or usage. They do not implement a general-purpose LLM router. Workspace PATCH merges known top-level fields into a validated Pydantic Workspace; `id` and `agent_data` are ignored, unknown fields are rejected, and the validated changes are saved. When a target changes, the API shelves call-scoped results, answers, and work packages for the old call and restores saved state for the new call; accompanying `key_answers` are discarded to prevent old-call answers carrying across. Changes to project inputs also trigger project-list reindexing.
 
-Model-backed stages build context from Workspace, the selected call, available memories, and relevant project/call information; tools may call backend data sources. The runner emits progress, chat token/message, interrupt, result, and error events. A completed stage applies only its owned result fields, logs stage usage, and saves the Workspace before a subsequent stage constructs fresh context. Chat message validation and guards run before model work, and `actions_per_hour` is enforced per Workspace.
+Representative synchronous operations show the boundary:
 
-If there is no OpenRouter key, the runner takes the preview path: it emits a preview notice, generates supported template responses from Workspace inputs, saves applicable results, reports zero usage, and does not run model-backed graphs. Draft preview state is explicitly not an Evaluator score. In model-backed runs, an interrupt saves pending action/stage/model/parameter metadata in Workspace `agent_data` and returns a `thread_id`; LangGraph checkpoint state is keyed by that thread ID. Resume requires both the pending Workspace metadata and the matching checkpoint, and a pending run cannot resume under a different target. A missing pending record is a user-input error. The API stream wrapper then converts errors into safe SSE events.
+- Search calls the fixed `run_search` pipeline. The pipeline fetches Portal calls, filters and ranks them, adds eligibility badges, and returns up to 20 cards with optional explanations. Portal failure selects example calls; unavailable embedding/model access allows keyword ranking, and explanation failure does not discard results. The route stores compact recent result identifiers in Workspace `agent_data` and records nonzero usage.
+- Eligibility resolves general/example rules directly or resolves call-specific rules before applying deterministic `evaluate` logic to Workspace partners. Live-call conditions can be extracted once and cached; failed/unavailable extraction falls back to general rules marked unchecked, and uncertain extracted conditions are warnings. Search badges use cached/example/general rules rather than triggering extraction. The route records usage when resolution incurred it.
+- Planner is deterministic. Other JSON routes expose target options, usage, call briefs, project lists, chat history, agent data, and memories. Generation/resume is not a JSON chat route: those Actions use SSE.
+
+The Funding & Tenders Portal client, OpenRouter model/embedding client, OpenAlex/arXiv tools, and RAG integrations are called by backend services and tools, never by the browser with provider keys. OpenRouter availability means a key is configured, not that a live call will succeed. Model identifiers are checked against the configured menu; model-call fallback and operation-specific fallbacks are distinct from guaranteed provider health. More on the operation pipelines: [Call Search and Eligibility](../workflows/call-search-and-eligibility.md).
+
+## SSE Actions, persistence, and resume
+
+`POST /api/workspaces/{id}/actions/{action}` and `/runs/{thread_id}/resume` are editor-only EventSource responses. The route adapts runner events to SSE frames. `agents/actions.py` maps an explicit action name to a fixed pipeline; graphs are compiled lazily after the runtime is ready and cached. Stages construct context from the current Workspace and relevant call/memory/project data. When a stage finishes, its owned result and usage are saved before a later stage builds fresh context. Events include progress, tokens, messages, interruptions, results, preview notices, and errors. A per-Workspace rate limit and input/message guards run before eligible model work.
+
+A graph interrupt records pending action, stage, model, parameters, and target in Workspace `agent_data`; LangGraph checkpoint state is keyed by thread ID. Resume requires both that pending metadata and the matching graph checkpoint, and refuses if the selected target differs. Missing pending metadata is a user-input failure. If no OpenRouter key is configured, the runner uses a template preview path, saves applicable results, and reports zero usage rather than running model-backed stages. Preview drafts do not receive an Evaluator score. See [Agent Runtime](agent-runtime.md) and [Agent Actions and Proposal Drafting](../workflows/agent-actions-and-proposal-drafting.md).
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Running: Action POST with model configured
-    [*] --> Preview: Action POST without model key
-    Running --> Running: Stage result saved before next stage
+    [*] --> Running: Editor starts named Action
+    [*] --> Preview: Action without OpenRouter key
+    Running --> Running: Save finished stage before next stage
     Running --> Paused: Graph emits interrupt
-    Paused --> Running: Resume with thread id and pending metadata
+    Paused --> Running: Resume with pending metadata and checkpoint
     Running --> Completed: Result event
     Running --> Failed: Error event
-    Paused --> Failed: Pending metadata missing or target changed
+    Paused --> Failed: Pending run missing or target changed
     Preview --> Completed: Template result saved
     Completed --> [*]
     Failed --> [*]
 ```
-*Model-backed Actions may pause and resume through checkpoint state; no-key Actions complete through template preview behavior.*
+*Model-backed Actions may pause and resume from checkpoint state; no-key Actions complete by saving applicable template output.*
 
-## Persistence and external-service boundary
+## Error and validation contracts
 
-PostgreSQL with `pgvector` is the durable application store. The schema includes Workspace JSONB, keyed API cache, calls and embeddings, extracted call rules, document chunks for text/vector retrieval, and usage records. `DATABASE_URL` selects an external database; if empty, the database module starts an embedded `pgserver` under the configured data directory. Workspace repository methods serialize and reconstruct the Pydantic model. Application queries use the general pool; LangGraph checkpoint and memory operations use the separate runtime pool and objects.
+`AppError` subclasses carry a user-safe message, code, and status. The FastAPI handler serializes them as `{error, message, field?}` using the exception status; input errors are 422 and may identify a field, authentication failures are 401, authorization failures are 403, and provider/model-output failures are generally 502. Unexpected exceptions are not transformed by this `AppError` handler and remain server errors. The SSE wrapper is a separate boundary: typed application exceptions become safe `error` events, while unexpected exceptions are logged and emitted as a generic `app_error` event without leaking a traceback. The JSON and SSE frontend adapters preserve their corresponding error styles.
 
-Provider credentials and integration logic stay on the backend. The configured Funding & Tenders Portal client caches responses and converts service failures to an `ExternalAPIError`; Search uses example calls on Portal failure. OpenRouter supplies model calls and embeddings, while OpenAlex and arXiv tools are available to applicable Action stages. The OpenRouter key determines configured LLM availability, not live service health. Model identifiers are validated against the backend model menu. Settings also control database location, CORS origins, Portal/OpenAlex configuration, LangSmith tracing, and the per-Workspace Action rate limit. See [Configuration and Runtime](../operations/configuration-and-runtime.md).
+## Feature boundaries and representative tests
 
-## Feature status and validation limits
+Search and Eligibility pages use synchronous JSON APIs; Planning combines deterministic Planner output with SEA/PM Actions; Pager and Four Page drafting use streamed Actions and human review; Full-Proposal is still a coming-soon placeholder. Tests run with provider keys cleared and mocked/offline service behavior against an isolated temporary embedded PostgreSQL database. The `clean_db` fixture truncates application tables between tests. API tests cover Workspace creation/patching and input errors; focused Search/Eligibility, Action preview, graph, role, and share-token tests cover their respective boundaries. The current `frontend/e2e/v11.spec.ts` checks Planning impact-chat availability, not end-to-end provider behavior or Workspace access control.
 
-Search and Eligibility are connected to JSON routes; Planning uses the deterministic Planner plus SEA/PM Actions; Pager and Four Page use streamed drafting and human review, with template drafts in no-key mode. Full-Proposal remains a coming-soon placeholder. See [Agent Runtime](agent-runtime.md), [Workspace and Persistence](../concepts/workspace-and-persistence.md), [Agent Actions and Proposal Drafting](../workflows/agent-actions-and-proposal-drafting.md), and [Call Search and Eligibility](../workflows/call-search-and-eligibility.md) for deeper feature-specific behavior. Historic roadmap statements in the [agents specification](../../docs/SPEC-agents.md) should not override observed current routes; the [one-graph-per-Action ADR](../../docs/adr/0001-one-graph-per-action.md) records rationale rather than serving as runtime evidence.
-
-`backend/tests/test_api.py` covers representative Workspace creation and patching, unknown-field errors, missing workspaces, model metadata, target options, and Eligibility behavior through an in-process ASGI client. `test_preview.py` checks template Action behavior without an LLM; focused Search, Eligibility, and graph tests cover their respective domain behavior. Shared test setup clears provider credentials and uses an isolated temporary embedded PostgreSQL database; this establishes offline behavior, not live provider availability. The Playwright `frontend/e2e/v11.spec.ts` checks selected share-link and Planning UI affordances, not every browser-to-provider workflow or access control.
+Use [Workspace and Persistence](../concepts/workspace-and-persistence.md) for the domain state lifecycle, and consult tests such as `backend/tests/test_api.py`, `backend/tests/test_roles.py`, `backend/tests/test_share_tokens.py`, and `backend/tests/test_preview.py` when changing API, authorization, invitation, or preview boundaries.
