@@ -45,6 +45,7 @@ ticket leaves, always with an owner ticket.
 | C32 | Share-link joins are not rate-limited | 26 |  | open |
 | C33 | A guest invited by share link still needs the invite code to register | 26 | 27 | open |
 | C34 | The share-link lengths (1, 7, 30 days) are written in the frontend and the backend | 21 |  | open |
+| C35 | The OpenWiki pages must describe the final code at submission | 27 | 10-26 | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -544,5 +545,22 @@ or say on the sign-in screen that the owner also has to send the invite code (an
 
 **Solve in 21:** with the typed views, send the offered lengths and the default with the share-link list
 (or from `/api/auth/config`), and build the select from them.
+
+**Status:** open
+
+## C35: The OpenWiki pages must describe the final code at submission
+
+**Found in:** 09: Share tokens (OpenWiki regenerated after ticket 09, commit 5eb52e6)
+
+**Problem:** `openwiki/` now matches the code up to 1d3de37 (tickets 01-09). Tickets 10-26 change the code
+again, so the pages drift until they are regenerated. Agents read the wiki for orientation (AGENTS.md), and
+reviewers may read it as evidence of agentic coding practice.
+
+**Solve in 27:** run `openwiki --update --print` in the repo root (no setup needed: OpenRouter,
+`openai/gpt-6-luna`, LangSmith off are saved in `~/.openwiki/.env`). Do not edit or commit files while it
+runs, or it does not advance its checkpoint. If a page is "restored after its worker exited without
+submitting", run it again. Check `openwiki/.last-update.json` says `complete` at the current commit,
+spot-check pages against the code, then commit. Related tickets 10-26 may refresh it earlier if the outdated
+pages mislead an agent.
 
 **Status:** open
