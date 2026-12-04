@@ -1,10 +1,11 @@
 "use client";
 
 // Ticket 07: sign in or create an account, in the app's design (the Overview's writing robot).
-// Shown on every app page while signed out. An old `?ws=` link lands here with its own notice.
+// Shown on every app page while signed out. An old `?ws=` link lands here with its own notice;
+// so does a share link (ticket 09), which joins its Workspace once the user is signed in.
 
 import { useEffect, useState } from "react";
-import { api } from "@/lib/api";
+import { api, JOIN_PATH } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { describeError } from "@/lib/errors";
 
@@ -46,9 +47,11 @@ export default function SignInScreen() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [oldLink, setOldLink] = useState(false);
+  const [shareLink, setShareLink] = useState(false);
 
   useEffect(() => {
     setOldLink(new URLSearchParams(window.location.search).has("ws"));
+    setShareLink(window.location.pathname === JOIN_PATH);
     api<{ invite_required: boolean }>("/api/auth/config")
       .then((c) => setInviteRequired(c.invite_required))
       .catch(() => setInviteRequired(true)); // unknown: show the field; the backend decides
@@ -79,6 +82,11 @@ export default function SignInScreen() {
           <p role="status" style={{ margin: "0 0 20px", padding: "12px 14px", borderRadius: "12px", background: "#fffbeb", border: "1px solid #fde68a", color: "#92400e", fontSize: "14px", lineHeight: 1.5 }}>  {/* prettier-ignore */}
             Workspace links no longer open a Workspace. Please sign in. The owner can add you as a
             member.
+          </p>
+        )}
+        {shareLink && (
+          <p role="status" style={{ margin: "0 0 20px", padding: "12px 14px", borderRadius: "12px", background: "#eff6ff", border: "1px solid #c7d2fe", color: "#1e3a8a", fontSize: "14px", lineHeight: 1.5 }}>  {/* prettier-ignore */}
+            You were invited to a shared Workspace. Sign in, or create an account, to join it.
           </p>
         )}
         <h1 style={{ margin: 0, fontSize: "32px", fontWeight: 600, letterSpacing: "-0.02em", display: "flex", alignItems: "center", gap: "14px" }}>  {/* prettier-ignore */}

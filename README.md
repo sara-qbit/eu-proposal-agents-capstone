@@ -410,7 +410,9 @@ Open http://localhost:3000 and create an account ("No account yet? Create one").
 a signed-in user; your Workspaces belong to you. The header menu (📁) lists them, renames the current
 one and creates new ones. Its **Members** page shows who is in the Workspace: an owner adds an
 existing account by email as owner, editor or viewer, changes roles and removes members; anyone may
-leave. A viewer sees every screen read-only.
+leave. A viewer sees every screen read-only. An owner can also invite partners with a **share link**
+(viewer or editor, valid for 1, 7 or 30 days): it is shown once, can be revoked at any time, and
+whoever opens it signs in or creates an account and joins with that role.
 
 The first start creates a local PostgreSQL with pgvector in `backend/.pgdata` (or uses `DATABASE_URL`).
 
@@ -516,11 +518,12 @@ a larger reference set reviewed by partners, and a second judge model to reduce 
 | Signed out, or the session expired | The sign-in screen: "Sign in to open your Workspaces." |
 | An old `?ws=` link | "Workspace links no longer open a Workspace. Please sign in. The owner can add you as a member." |
 | A Workspace you are not a member of | "You are not a member of this Workspace." (403) |
+| An expired, revoked or unknown share link | "This share link is not valid. It may have expired or been revoked." |
 | A configured model ID or price is wrong | Logged and listed under `models.problems` in `GET /api/health`; the app still starts |
 
 ## Known limits
 
-- Workspaces cannot be shared yet: members, roles and share links come in the next capstone tickets. Workspaces created before accounts have no member and stay closed.
+- Workspaces created before accounts have no member and stay closed.
 - `institution_awarded` in CORDIS data usually names only the coordinator, so organisation evidence is partial.
 - Agent answers can be wrong: check every claim, citation and eligibility condition against the call text.
 - The TRL is read from each topic's own Work Programme text; most RIA (88%) and CSA topics state none, and then the app says so instead of guessing.

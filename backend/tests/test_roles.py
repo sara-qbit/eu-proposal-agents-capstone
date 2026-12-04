@@ -47,7 +47,8 @@ async def team(clean_db):
 
 
 def member_route(path: str) -> bool:
-    return "/members" in path
+    """Members and share links are managed by owners (tested below and in test_share_tokens)."""
+    return "/members" in path or "/share-links" in path
 
 
 async def test_a_viewer_reads_but_cannot_write_or_run_an_action(team):

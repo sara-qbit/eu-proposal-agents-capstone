@@ -4,12 +4,12 @@ email, change roles and remove members; any member may leave. A Workspace keeps 
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-from app.api.auth import CurrentMembership
+from app.api.auth import CurrentMembership, require_owner
 from app.db import accounts
 from app.db.accounts import Member
 from app.domain import accounts as rules
 from app.domain.accounts import Role
-from app.errors import OWNER_ONLY, ForbiddenError, UserInputError
+from app.errors import UserInputError
 
 router = APIRouter(prefix="/api/workspaces/{workspace_id}/members")
 
@@ -29,11 +29,6 @@ class RoleChange(BaseModel):
     role: Role
 
 
-def _require_owner(me: CurrentMembership) -> None:
-    if not rules.role_allows(me.role, "owner"):
-        raise ForbiddenError(OWNER_ONLY)
-
-
 async def _view(workspace_id: str, me: CurrentMembership) -> MembersView:
     members = await accounts.members_of(workspace_id)
     role = next((m.role for m in members if m.user_id == me.user.id), me.role)
@@ -48,7 +43,7 @@ async def list_members(workspace_id: str, me: CurrentMembership) -> MembersView:
 @router.post("")
 async def add_member(workspace_id: str, body: NewMember, me: CurrentMembership) -> MembersView:
     """Add someone who already has an account, by their email."""
-    _require_owner(me)
+    require_owner(me)
     user = await accounts.find_user(rules.normalise_email(body.email))
     if user is None:
         raise UserInputError(

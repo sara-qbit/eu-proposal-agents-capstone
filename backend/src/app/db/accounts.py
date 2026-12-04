@@ -7,7 +7,9 @@ import psycopg
 from pydantic import BaseModel
 
 from app.db.database import get_pool
-from app.domain.accounts import Role, check_member_change
+from app.domain.accounts import Role, ShareRole, check_member_change, share_usable
+
+_RANKED = ["viewer", "editor", "owner"]  # lowest role first, for comparisons in SQL
 
 
 class User(BaseModel):
@@ -190,3 +192,102 @@ async def change_member(
                 "UPDATE memberships SET role = %s WHERE workspace_id = %s AND user_id = %s",
                 (new_role, workspace_id, user_id),
             )
+
+
+# --- share tokens (ticket 09) -----------------------------------------------------------
+
+
+class ShareLink(BaseModel):
+    """A share link as its owners see it: never the token itself (only its hash is stored)."""
+
+    id: str
+    role: ShareRole
+    expires_at: datetime
+    revoked: bool
+    created_by: str  # email, "" when that account was deleted
+    created_at: datetime
+
+
+_LINK_COLUMNS = "t.id, t.role, t.expires_at, t.revoked, COALESCE(u.email, ''), t.created_at"
+
+
+def _link(row: tuple) -> ShareLink:
+    return ShareLink(
+        id=row[0],
+        role=row[1],
+        expires_at=row[2],
+        revoked=row[3],
+        created_by=row[4],
+        created_at=row[5],
+    )
+
+
+async def create_share_token(
+    workspace_id: str, token_hash: str, role: ShareRole, expires_at: datetime, user_id: str
+) -> ShareLink:
+    async with get_pool().connection() as conn:
+        cur = await conn.execute(
+            f"""WITH t AS (
+                  INSERT INTO share_tokens
+                    (id, token_hash, workspace_id, role, expires_at, created_by)
+                  VALUES (%s, %s, %s, %s, %s, %s) RETURNING *)
+                SELECT {_LINK_COLUMNS} FROM t LEFT JOIN users u ON u.id = t.created_by""",
+            (uuid.uuid4().hex, token_hash, workspace_id, role, expires_at, user_id),
+        )
+        return _link(await cur.fetchone())
+
+
+async def share_links_of(workspace_id: str) -> list[ShareLink]:
+    """Newest first."""
+    async with get_pool().connection() as conn:
+        cur = await conn.execute(
+            f"""SELECT {_LINK_COLUMNS} FROM share_tokens t LEFT JOIN users u ON u.id = t.created_by
+               WHERE t.workspace_id = %s ORDER BY t.created_at DESC, t.id""",
+            (workspace_id,),
+        )
+        rows = await cur.fetchall()
+    return [_link(r) for r in rows]
+
+
+async def revoke_share_token(workspace_id: str, link_id: str) -> bool:
+    """False when the Workspace has no such link."""
+    async with get_pool().connection() as conn:
+        cur = await conn.execute(
+            "UPDATE share_tokens SET revoked = true WHERE id = %s AND workspace_id = %s",
+            (link_id, workspace_id),
+        )
+        return cur.rowcount == 1
+
+
+class Joined(BaseModel):
+    workspace_id: str
+    role: Role
+
+
+async def join_by_share_token(token_hash: str, user_id: str) -> Joined | None:
+    """Add the user to the link's Workspace with the link's role; a role is never lowered.
+
+    None when no usable link has this hash. The token row is share-locked, so a revoke waits for
+    a join in progress and every later join sees it revoked. Choosing the role inside the upsert
+    keeps "never lower" true when two joins (or a join and an owner's change) meet.
+    """
+    async with get_pool().connection() as conn, conn.transaction():
+        cur = await conn.execute(
+            """SELECT workspace_id, role, expires_at, revoked FROM share_tokens
+               WHERE token_hash = %s FOR SHARE""",
+            (token_hash,),
+        )
+        row = await cur.fetchone()
+        if row is None or not share_usable(row[2], row[3], datetime.now(UTC)):
+            return None
+        cur = await conn.execute(
+            """INSERT INTO memberships (workspace_id, user_id, role) VALUES (%s, %s, %s)
+               ON CONFLICT (workspace_id, user_id) DO UPDATE SET opened_at = now(),
+                 role = CASE WHEN array_position(%s, memberships.role)
+                                  >= array_position(%s, EXCLUDED.role)
+                             THEN memberships.role ELSE EXCLUDED.role END
+               RETURNING role""",
+            (row[0], user_id, row[1], _RANKED, _RANKED),
+        )
+        role = (await cur.fetchone())[0]
+    return Joined(workspace_id=row[0], role=role)

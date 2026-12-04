@@ -105,14 +105,14 @@ async def test_short_password_and_bad_email_are_refused(anon):
 
 def workspace_routes() -> list[tuple[str, str]]:
     """(method, path) of every Workspace route, with sample values for the other path parts."""
-    found = []
-    for route in app.routes:
-        path = getattr(route, "path", "")
-        if "{workspace_id}" not in path:
-            continue
-        for method in sorted(route.methods - {"HEAD"}):
-            found.append((method, path))
-    return found
+    # read from the OpenAPI schema: `app.routes` hides the routes of included routers
+    # (members, share links) behind one entry without a path
+    return [
+        (method.upper(), path)
+        for path, operations in app.openapi()["paths"].items()
+        if "{workspace_id}" in path
+        for method in sorted(operations)
+    ]
 
 
 def fill(path: str, ws_id: str) -> str:
@@ -124,6 +124,7 @@ def fill(path: str, ws_id: str) -> str:
         .replace("{item_id}", "i1")
         .replace("{memory_id}", "m1")
         .replace("{user_id}", "u1")
+        .replace("{link_id}", "l1")
     )
 
 
@@ -152,6 +153,9 @@ async def test_the_route_list_covers_read_write_and_actions():
     paths = {p for _, p in workspace_routes()}
     assert {"GET", "PATCH", "POST", "DELETE"} <= methods
     assert "/api/workspaces/{workspace_id}/actions/{action}" in paths
+    # routes from included routers count too
+    assert "/api/workspaces/{workspace_id}/members/{user_id}" in paths
+    assert "/api/workspaces/{workspace_id}/share-links/{link_id}" in paths
 
 
 async def test_signed_out_requests_get_401(owner_and_stranger, anon):

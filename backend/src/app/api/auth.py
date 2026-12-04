@@ -63,7 +63,7 @@ async def _start_session(request: Request, response: Response, user: User) -> No
     """A new session for this browser; the one it had before ends (and expired ones go)."""
     old = request.cookies.get(rules.SESSION_COOKIE)
     await accounts.delete_session(rules.token_digest(old) if old else "")
-    token = rules.new_session_token()
+    token = rules.new_secret_token()
     await accounts.create_session(user.id, rules.token_digest(token), rules.SESSION_DAYS)
     _set_session_cookie(response, token)
 
@@ -177,3 +177,9 @@ MemberWorkspace = Annotated[Workspace, Depends(_workspace_for("viewer"))]
 EditorWorkspace = Annotated[Workspace, Depends(_workspace_for("editor"))]
 """Write and run Actions: editors and owners."""
 CurrentMembership = Annotated[Membership, Depends(membership)]
+
+
+def require_owner(me: Membership) -> None:
+    """Members and share links are managed by owners only."""
+    if not rules.role_allows(me.role, "owner"):
+        raise ForbiddenError(OWNER_ONLY)

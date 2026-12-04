@@ -7,7 +7,7 @@
 // Ticket 08: a viewer's edits are never queued or sent (the screens are read-only too).
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { api, ApiError, type Role, type Workspace, type WorkspaceEntry } from "./api";
+import { api, ApiError, FORBIDDEN_EVENT, JOIN_PATH, type Role, type Workspace, type WorkspaceEntry } from "./api";
 import { ERROR_KEYS, type ErrorKey } from "./errorKeys";
 import { describeError, useErrors } from "./errors";
 import { useLatest } from "./useReportedLoad";
@@ -189,7 +189,7 @@ function myWorkspaces(): Promise<WorkspaceEntry[]> {
 }
 
 export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
-  const { report } = useErrors();
+  const { report, dismiss } = useErrors();
   const [ws, setWs] = useState<Workspace | null>(null);
   const [error, setError] = useState("");
   const [model, setModelState] = useState(DEFAULT_MODEL);
@@ -221,7 +221,8 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const { queue: queueAgent, forget: forgetAgent, flush: flushAgent } = agentSaver;
   const latestWs = useLatest(ws);
   const role = workspaces.find((w) => w.id === ws?.id)?.role ?? null;
-  const readOnly = role === "viewer";
+  // a viewer, or a member removed while the Workspace was open (no role any more)
+  const readOnly = role === "viewer" || (!!ws && role === null);
   const latestReadOnly = useLatest(readOnly);
 
   useEffect(() => {
@@ -244,6 +245,9 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     if (new URLSearchParams(window.location.search).has("ws")) {
       window.history.replaceState(null, "", window.location.pathname);
     }
+    // a share link (ticket 09) joins and then opens its Workspace: load none before (a new user
+    // would otherwise get an empty first Workspace that could open instead of the shared one)
+    if (window.location.pathname === JOIN_PATH) return;
     (async () => {
       try {
         const list = await myWorkspaces();
@@ -330,6 +334,39 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     },
     [saveAll],
   );
+
+  // C28: the role can change while the Workspace is open (an owner changes it, a share link
+  // raises it). Reload the list, and with it the role, when the backend refuses a request and
+  // when the user comes back to this tab, so the screens follow the new role without a reload.
+  useEffect(() => {
+    let loading = false;
+    const refresh = async () => {
+      if (loading || !wsId.current) return;
+      loading = true;
+      try {
+        const list = await api<WorkspaceEntry[]>("/api/workspaces");
+        const current = latestWs.current?.name;
+        // keep the name typed here (it may not be saved yet)
+        setWorkspaces(list.map((w) => (w.id === wsId.current && current !== undefined ? { ...w, name: current } : w)));  // prettier-ignore
+        dismiss(ERROR_KEYS.role);
+      } catch (e) {
+        report(ERROR_KEYS.role, "Your role in this Workspace could not be checked", e, refresh);
+      } finally {
+        loading = false;
+      }
+    };
+    const onVisible = () => {
+      if (document.visibilityState === "visible") refresh();
+    };
+    window.addEventListener(FORBIDDEN_EVENT, refresh);
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.removeEventListener(FORBIDDEN_EVENT, refresh);
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [latestWs, report, dismiss]);
 
   // a renamed Workspace shows its new name in the menu at once
   const name = ws?.name;

@@ -8,6 +8,7 @@ import hashlib
 import hmac
 import re
 import secrets
+from datetime import datetime, timedelta
 from typing import Literal
 
 from argon2 import PasswordHasher
@@ -65,7 +66,8 @@ def needs_rehash(stored_hash: str) -> bool:
     return _hasher.check_needs_rehash(stored_hash)
 
 
-def new_session_token() -> str:
+def new_secret_token() -> str:
+    """A random secret for a session or a share link (only its digest is stored)."""
     return secrets.token_urlsafe(32)
 
 
@@ -101,3 +103,23 @@ def check_member_change(
             "A Workspace needs at least one owner. Make another member an owner first.",
             field="role",
         )
+
+
+# --- share tokens (ticket 09) --------------------------------------------------------------
+
+ShareRole = Literal["editor", "viewer"]  # owner is given only from the members list
+SHARE_DAYS = (1, 7, 30)
+SHARE_DAYS_DEFAULT = 7
+SHARE_TOKEN_MAX = 200  # longer input is never a token: refused before hashing
+SHARE_INVALID = "This share link is not valid. It may have expired or been revoked."
+
+
+def share_expiry(days: int, now: datetime) -> datetime:
+    """When a link made now for `days` days stops working; only the offered lengths are allowed."""
+    if days not in SHARE_DAYS:
+        raise UserInputError("A share link lasts 1, 7 or 30 days.", field="days")
+    return now + timedelta(days=days)
+
+
+def share_usable(expires_at: datetime, revoked: bool, now: datetime) -> bool:
+    return not revoked and now < expires_at

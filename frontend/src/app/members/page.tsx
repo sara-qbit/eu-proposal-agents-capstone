@@ -3,8 +3,10 @@
 // Ticket 08: who is in the Workspace and their role. Every member sees the list; owners add
 // members by the email of an existing account, change roles and remove members. Any member may
 // leave. The backend keeps at least one owner and says so when a change would remove the last.
+// Ticket 09: owners also make, see and revoke share links here.
 
 import { useState } from "react";
+import ShareLinks from "@/components/ShareLinks";
 import { api, type MembersView, type Role } from "@/lib/api";
 import { ERROR_KEYS } from "@/lib/errorKeys";
 import { useReportedLoad, useReportedStep } from "@/lib/useReportedLoad";
@@ -138,6 +140,7 @@ export default function MembersPage() {
             </button>
           </form>
         )}
+        {isOwner && <ShareLinks workspaceId={ws.id} />}
       </div>
     </main>
   );

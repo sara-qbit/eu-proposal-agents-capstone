@@ -24,6 +24,10 @@ export const ERROR_KEYS = {
   signOut: "sign-out",
   members: "members",
   membersEdit: "members-edit",
+  shareLinks: "share-links",
+  shareLinksEdit: "share-links-edit",
+  join: "join",
+  role: "role",
 } as const;
 
 export type ErrorKey =

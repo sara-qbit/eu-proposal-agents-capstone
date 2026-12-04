@@ -7,6 +7,10 @@ const UNREACHABLE =
 
 /** Sent when the backend says the session is gone (signed out elsewhere, or expired). */
 export const SIGNED_OUT_EVENT = "eu-agents:signed-out";
+/** Sent when the backend refuses a Workspace request (ticket 09, C28): the role may have changed. */
+export const FORBIDDEN_EVENT = "eu-agents:forbidden";
+/** Ticket 09: the page a share link opens (`/join#<token>`). */
+export const JOIN_PATH = "/join";
 
 export class ApiError extends Error {
   constructor(
@@ -29,6 +33,9 @@ export async function responseError(resp: Response): Promise<ApiError> {
   if (!body && resp.status >= 500) return new ApiError("network", UNREACHABLE);
   if (resp.status === 401 && body?.error === "not_signed_in" && typeof window !== "undefined") {
     window.dispatchEvent(new Event(SIGNED_OUT_EVENT));
+  }
+  if (resp.status === 403 && body?.error === "forbidden" && typeof window !== "undefined") {
+    window.dispatchEvent(new Event(FORBIDDEN_EVENT));
   }
   return new ApiError(
     body?.error || "error",
@@ -153,3 +160,15 @@ export function formatUsage(u: Usage | undefined): string {
   const tokens = (u.input_tokens + u.output_tokens).toLocaleString("en-US");
   return `${tokens} tokens · $${u.cost_usd.toFixed(4)}`;
 }
+
+/** Ticket 09: a share link as owners see it (the token itself is shown only once, on creation). */
+export type ShareLink = {
+  id: string;
+  role: "editor" | "viewer";
+  expires_at: string;
+  revoked: boolean;
+  created_by: string;
+  created_at: string;
+};
+export type CreatedShareLink = ShareLink & { token: string };
+export type Joined = { workspace_id: string; role: Role };

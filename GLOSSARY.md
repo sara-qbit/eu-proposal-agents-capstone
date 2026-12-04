@@ -35,8 +35,14 @@ _Avoid_: Access, permission (for the stored link)
 
 **Role**:
 What a member may do in one Workspace. A viewer reads; an editor also changes the Workspace and runs
-Actions; an owner also manages members. A Workspace always keeps at least one owner.
+Actions; an owner also manages members and share links. A Workspace always keeps at least one owner.
 _Avoid_: Permission level, admin
+
+**Share token**:
+The random secret in a share link (`/join#<token>`; the UI says "share link") that adds whoever opens it, signed in, to one
+Workspace with one role (viewer or editor) until it expires (1, 7 or 30 days) or an owner revokes it.
+Shown once; only its hash is stored. Joining raises a member's role to the link's, never lowers it.
+_Avoid_: Invite, Workspace link (the old `?ws=` bearer link)
 
 **Pager-Proposal**:
 The short first proposal in 8 parts, from the call topic to costs and duration.

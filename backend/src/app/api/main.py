@@ -24,6 +24,7 @@ from app.agents.search import SearchResponse, run_search
 from app.api.auth import CurrentUser, EditorWorkspace, MemberWorkspace
 from app.api.auth import router as auth_router
 from app.api.members import router as members_router
+from app.api.share_links import router as share_links_router
 from app.config import DEFAULT_MODEL, MODELS, get_settings
 from app.db import accounts
 from app.db import repositories as repo
@@ -86,6 +87,7 @@ app.add_middleware(
 
 app.include_router(auth_router)
 app.include_router(members_router)
+app.include_router(share_links_router)
 
 
 @app.exception_handler(AppError)

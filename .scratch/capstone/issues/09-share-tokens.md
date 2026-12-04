@@ -6,9 +6,9 @@
 
 **Blocked by:** 08: Roles and members
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Test: expired or revoked tokens are refused
-- [ ] Test: a token never grants more than its role, nor access to another Workspace
-- [ ] Test: tokens are stored only hashed
-- [ ] Playwright: owner shares as viewer, a second user joins and is read-only, owner revokes
+- [x] Test: expired or revoked tokens are refused
+- [x] Test: a token never grants more than its role, nor access to another Workspace
+- [x] Test: tokens are stored only hashed
+- [x] Playwright: owner shares as viewer, a second user joins and is read-only, owner revokes
