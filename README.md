@@ -35,6 +35,7 @@ of every decision.
 | Pager-Proposal | ⚛️🤖 + 🧭🤖, 🧑‍⚖️ Evaluator | 8-part one-page proposal, scored 0–5 per criterion; you revise with the feedback or accept |
 | Four Page Proposal | ⚛️🤖 + 🧭🤖, 🧑‍⚖️ Evaluator | Abstract + B1 Excellence + B2 Impact + B3 Implementation; Proceed / Revise / Terminate |
 | Full-Proposal | – | Coming soon (Capstone Project) |
+| EU Funding for Startups | – (pure rules) | For startups with deep expertise that want to join a consortium: why consortia need startups, gains and costs, a Startup Profile saved to the account, and eligibility at a glance (EU SME definition, funding rate per action type, Member State / Associated Country / Widening country, register a PIC first). Readable signed out; the profile needs sign-in |
 
 ### After the Four Page Proposal: the partners decide
 
@@ -62,6 +63,10 @@ flowchart TD
    **Generate Pager-Proposal**. The Evaluator scores it (e.g. 8.0/15, below the threshold), lists the
    weaknesses with their owner and a fix; edit the fixes, click **Revise with this feedback**, watch the
    score improve (8.0 → 8.5), then **Accept**. The Four Page Proposal reuses the accepted Pager.
+4. **A startup checks whether it can join.** Open **EU Funding for Startups** from the Overview. Fill in
+   the Startup Profile (e.g. Estonia, 8 people, €0.9M turnover, technology provider and pilot site) and
+   save. Eligibility at a glance says: micro enterprise (an SME), 100% funding in research actions and 70%
+   in innovation actions, Estonia is a Widening Member State, and the first step is registering a PIC.
 
 ---
 

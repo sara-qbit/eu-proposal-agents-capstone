@@ -34,6 +34,9 @@ export const ERROR_KEYS = {
   deleteWorkspace: "delete-workspace",
   savedCalls: "saved-calls",
   saveCall: "save-call",
+  startupCountries: "startup-countries",
+  startupProfile: "startup-profile",
+  startupProfileSave: "startup-profile-save",
 } as const;
 
 export type ErrorKey =

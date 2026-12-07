@@ -208,3 +208,31 @@ export type ShareLink = {
 };
 export type CreatedShareLink = ShareLink & { token: string };
 export type Joined = { workspace_id: string; role: Role };
+
+/** Ticket 16: what a startup tells the app about itself (saved per account, apart from Workspaces). */
+export type StartupProfile = {
+  name: string;
+  expertise: string;
+  keywords: string[];
+  country: string;
+  team_size: number | null;
+  founded: number | null;
+  trl: number | null;
+  roles: ("technology" | "pilot" | "data" | "exploitation")[];
+  past_grants: string;
+  available_time: "" | "days" | "quarter" | "half" | "full";
+  turnover: number | null;
+  balance_sheet: number | null;
+};
+
+export type StartupCountry = { country: string; status: "MS" | "AC" | "OTHER"; widening: boolean; text: string };  // prettier-ignore
+
+/** Eligibility at a glance: pure rules computed by the backend from the saved profile. */
+export type Glance = {
+  sme: { size: "micro" | "small" | "medium" | "not_sme" | "check"; text: string };
+  country: StartupCountry | null;
+  rates: { action_type: string; label: string; rate: number }[];
+  first_steps: string[];
+};
+
+export type ProfileView = { profile: StartupProfile | null; glance: Glance | null };

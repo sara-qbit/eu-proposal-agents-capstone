@@ -25,6 +25,17 @@ _Avoid_: Project, session, shared state
 A user who signs in with email and password. Workspaces belong to their members, never to whoever holds an ID or link.
 _Avoid_: Profile (that is the Startup Profile), login (as a noun)
 
+**Startup Profile**:
+What a startup tells the app about itself on the EU Funding for Startups page: expertise, domain keywords, country,
+team size, founding year, optional TRL, possible roles, past grants, available time, and optionally turnover and
+balance-sheet total (for the EU SME definition). One per Account, saved apart from Workspaces; only its owner sees it.
+_Avoid_: Company profile, organisation (that is a partner in a Workspace)
+
+**Eligibility at a glance**:
+The startup's status from pure rules: the EU SME definition, its Horizon Europe funding rate per action type
+(a for-profit company), whether its country is a Member State, an Associated Country or a Widening country, and the first step (register a PIC).
+_Avoid_: Eligibility check (that is the consortium check on the Eligibility page)
+
 **Session** (sign-in session):
 The signed-in state of one browser: an httpOnly cookie, ended by sign-out or after 14 days. Only this meaning; a Workspace is never a session.
 _Avoid_: Token (in the UI)

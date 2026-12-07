@@ -61,6 +61,10 @@ ticket leaves, always with an owner ticket.
 | C48 | An autosave flush did not wait for a save already on its way | 15 | 22 | solved (ticket 15 commit) |
 | C49 | A justified non-personnel cost item can be saved with no work package, without a warning | 21 | 15 | open |
 | C50 | The Pager's "Main costs" line lists every cost category, not only the largest few | 21 | 15 | open |
+| C51 | The startup country lists must match the Portal's list at submission (Egypt, outermost regions) | 27 | 16, 19 | open |
+| C52 | The Startup Profile route takes an untyped body, so it has no OpenAPI schema | 21 | 16 | open |
+| C53 | The Startup Profile's text limits are written in the backend and the frontend | 21 | 16 | open |
+| C54 | "Team size" stands for the SME headcount, which the EU counts in annual work units | 19 | 16 | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -784,5 +788,45 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 **Problem:** the user chose "one 'Main costs' line with the largest categories". `main_costs_text` lists every category above zero, largest first, indirect costs included: at most 7 entries, so the line stays short.
 
 **Solve in 21:** ask the user whether to keep every category or cut the line to the largest three (owner set provisionally to 21; the user may move it).
+
+**Status:** open
+
+## C51: The startup country lists must match the Portal's list at submission (Egypt, outermost regions)
+
+**Found in:** 16: EU Funding for Startups: page, overview and Startup Profile (spec review)
+
+**Problem:** `MEMBER_STATES`, `ASSOCIATED_COUNTRIES`, `PILLAR_II_ONLY` and `WIDENING` in `backend/src/app/domain/startups.py` are written by hand. Association agreements change: Egypt's association (signed around 2025) is not in the list, and the EU's outermost regions (Widening by the Programme Guide) are not covered, because the profile asks only for a country. The page links to the Portal's current list, so a startup can check.
+
+**Solve in 27:** before submission, check the lists against the Portal's "List of participating countries in Horizon Europe" and update them with the test cases in `backend/tests/test_startups.py`; ask the user whether outermost regions need a field.
+
+**Status:** open
+
+## C52: The Startup Profile route takes an untyped body, so it has no OpenAPI schema
+
+**Found in:** 16: EU Funding for Startups: page, overview and Startup Profile (standards review)
+
+**Problem:** `PUT /api/startups/profile` takes `body: Any` and validates it with `parse_profile`, so every field gets its own message (`UserInputError` with `field`). FastAPI's default 422 for a typed body has no such message. The cost: the route has no request schema in OpenAPI and needs a `noqa: B008`.
+
+**Solve in 21:** a shared handler that turns FastAPI's `RequestValidationError` into a `UserInputError` with the field's message, so the route can take `StartupProfile` directly.
+
+**Status:** open
+
+## C53: The Startup Profile's text limits are written in the backend and the frontend
+
+**Found in:** 16: EU Funding for Startups: page, overview and Startup Profile (standards review)
+
+**Problem:** the limits (name 120, expertise 2000, keyword 60, 15 keywords, country 60, grants 1000) are constants in `backend/src/app/domain/startups.py` and literals (`maxLength`, `KEYWORD_MAX`) in `frontend/src/views/StartupsView.tsx`. Changing one side alone lets the browser accept what the backend refuses (the backend's message still shows). Like C34.
+
+**Solve in 21:** serve the limits with the country list (or generate them), as for C34.
+
+**Status:** open
+
+## C54: "Team size" stands for the SME headcount, which the EU counts in annual work units
+
+**Found in:** 16: EU Funding for Startups: page, overview and Startup Profile (spec review)
+
+**Problem:** the SME definition counts staff in annual work units (part-time and seasonal staff count as fractions). The form asks for "People, including founders", so a startup with many part-timers may see a larger size class than the official one.
+
+**Solve in 19:** ask the user whether the knowledge or FAQ section (ticket 19) explains annual work units, or the form's help text says it.
 
 **Status:** open

@@ -55,6 +55,13 @@ CREATE TABLE IF NOT EXISTS share_tokens (
 );
 CREATE INDEX IF NOT EXISTS share_tokens_workspace_idx ON share_tokens (workspace_id);
 
+-- ticket 16: one Startup Profile per user account (EU Funding for Startups), apart from Workspaces
+CREATE TABLE IF NOT EXISTS startup_profiles (
+    user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    data JSONB NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 CREATE TABLE IF NOT EXISTS api_cache (
     key TEXT PRIMARY KEY,
     source TEXT NOT NULL,

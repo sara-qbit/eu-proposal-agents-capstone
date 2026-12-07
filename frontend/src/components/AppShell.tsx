@@ -9,11 +9,14 @@ import { ReadOnlyBanner } from "@/components/ReadOnlyArea";
 import SignInScreen from "@/components/SignInScreen";
 import StatusBar from "@/components/StatusBar";
 import OverviewView from "@/views/OverviewView";
+import StartupsView from "@/views/StartupsView";
+import { usePathname } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import { WorkspaceProvider } from "@/lib/workspace";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const { status, error, retry } = useAuth();
+  const path = usePathname();
   if (status === "signed-in") {
     return (
       <WorkspaceProvider>
@@ -30,7 +33,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       {status === "signed-out" && (
         <div style={{ display: "flex", flexWrap: "wrap", flex: 1, alignItems: "flex-start" }}>
           <main style={{ flex: "999 1 560px", minWidth: 0, padding: "16px 32px 64px" }}>
-            <OverviewView v={{}} />
+            {/* ticket 16: the startups overview is readable signed out; the profile needs sign-in */}
+            {path.startsWith("/startups") ? <StartupsView signedIn={false} /> : <OverviewView v={{}} />}  {/* prettier-ignore */}
           </main>
           <aside aria-label="Sign in" style={{ flex: "1 1 360px", position: "sticky", top: 0 }}>
             <SignInScreen />

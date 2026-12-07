@@ -26,6 +26,7 @@ from app.api.auth import router as auth_router
 from app.api.members import router as members_router
 from app.api.privacy import router as privacy_router
 from app.api.share_links import router as share_links_router
+from app.api.startups import router as startups_router
 from app.config import DEFAULT_MODEL, MODELS, get_settings
 from app.db import accounts
 from app.db import repositories as repo
@@ -79,6 +80,7 @@ app.include_router(auth_router)
 app.include_router(members_router)
 app.include_router(share_links_router)
 app.include_router(privacy_router)
+app.include_router(startups_router)
 
 
 @app.exception_handler(AppError)

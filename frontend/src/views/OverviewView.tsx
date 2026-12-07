@@ -53,6 +53,15 @@ export default function OverviewView({ v }: { v: any }) {
         </section>
 
         <p style={{margin: "32px 0 0", fontSize: "16px", lineHeight: "1.7", color: "#1f2937", fontStyle: "italic"}}>Horizon Europe calls are long, complex, and each has its own rules, so strong ideas often miss out. Our AI agents guide you step by step: the Search Agent 🔭 finds the right call, the Eligibility-Checker Agent ✅ confirms eligibility, Planner 🗺️ maps your work plan, and the Scientific Excellence Agent ⚛️🤖 and Project Manager Agent 🧭🤖 write your Pager and Four Page proposals together.</p>
+
+        {/* ticket 16: the entry to EU Funding for Startups (landing and Overview) */}
+        <section aria-label="EU Funding for Startups" style={{marginTop: "28px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px", border: "1px solid #e5e7eb", borderRadius: "16px", padding: "20px 22px", background: "#f8fafc"}}>
+          <div style={{flex: "1 1 360px"}}>
+            <p style={{margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.08em", textTransform: "uppercase", color: "#0b56cc"}}>New: for startups</p>
+            <p style={{margin: "6px 0 0", fontSize: "16px", lineHeight: "1.6", color: "#1f2937"}}>Are you a startup with deep expertise in a specialised domain? Find out how to join a consortium in an EU-funded project.</p>
+          </div>
+          <a href="/startups" style={{display: "inline-flex", alignItems: "center", height: "44px", padding: "0 20px", borderRadius: "12px", background: "#0b62e8", color: "#ffffff", fontSize: "15px", fontWeight: "600", textDecoration: "none"}}>EU Funding for Startups</a>
+        </section>
         
         
 

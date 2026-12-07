@@ -14,6 +14,7 @@ const MENU = [
   { href: "/planning", label: "Planning & Preparation" },
   { href: "/pager", label: "Pager-Proposal" },
   { href: "/four-page", label: "Four Page Proposal" },
+  { href: "/startups", label: "EU Funding for Startups" },
 ];
 
 const ACTIVE = {
