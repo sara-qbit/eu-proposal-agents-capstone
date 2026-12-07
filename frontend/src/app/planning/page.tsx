@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import MemoryPanel from "@/components/MemoryPanel";
 import ReadOnlyArea from "@/components/ReadOnlyArea";
 import SavePageBar from "@/components/SavePageBar";
+import FinTab from "@/components/planning/FinTab";
 import FundingTab from "@/components/planning/FundingTab";
 import IdeaTab from "@/components/planning/IdeaTab";
 import ImpactTab from "@/components/planning/ImpactTab";
@@ -18,7 +19,6 @@ import PreparationTab from "@/components/planning/PreparationTab";
 import ProjectsTab from "@/components/planning/ProjectsTab";
 import { useWorkspace } from "@/lib/workspace";
 import PlanView from "@/views/PlanView";
-import FinView from "@/views/plan/FinView";
 
 const TABS: Record<Tab, { flag: string; render: () => React.ReactNode }> = {
   partners: { flag: "Partners", render: () => <PartnersTab /> },
@@ -28,7 +28,7 @@ const TABS: Record<Tab, { flag: string; render: () => React.ReactNode }> = {
   management: { flag: "Planning", render: () => <ManagementTab /> },
   preparation: { flag: "Preparation", render: () => <PreparationTab /> },
   funding: { flag: "Funding", render: () => <FundingTab /> },
-  fin: { flag: "Fin", render: () => <FinView v={{}} /> },
+  fin: { flag: "Fin", render: () => <FinTab /> },
 };
 
 export default function PlanningPage() {

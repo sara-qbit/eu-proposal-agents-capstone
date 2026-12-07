@@ -1,7 +1,7 @@
 // Planning & Preparation: shared types and the deterministic rules ported from the mockup
 // (key questions, TRL bands, the TRL line). Used by the tabs in this folder.
 
-import type { Workspace } from "@/lib/api";
+import type { Partner, Workspace } from "@/lib/api";
 
 export type Planner = {
   trl?: { source: "call" | "user" | "none"; start: number | null; target: number | null; quote: string; call_range: [number, number] | null; annex_b: Record<string, string> };  // prettier-ignore
@@ -15,22 +15,45 @@ export type Planner = {
   days_left_label: string;
   deadline_note: string;
   funding: Record<string, string | number | boolean>;
-  budget_rows: {
-    id: number;
-    label: string;
-    kind: string;
-    rate: number;
-    personnel: number;
-    other: number;
-    sub: number;
-    indirectFmt: string;
-    totalFmt: string;
-    euFmt: string;
-  }[];
+  budget: Budget;
   total_costs: number;
   total_eu: number;
   budget_ok: boolean;
   budget_msg: string;
+};
+
+/** The form's money columns (ticket 14): A personnel (a1) ... E indirect (e), total eligible
+ * costs (h), maximum (l) and requested (m) EU contribution, income (o, q, r) and total income (s). */
+export type Money = {
+  a1: number; b: number; c1: number; c2: number; c3: number; d: number; e: number; h: number;
+  l: number; m: number; o: number; q: number; r: number; s: number; own_contribution: number;
+};  // prettier-ignore
+export type BudgetRow = Money & {
+  id: number;
+  no: number | null;
+  name: string;
+  legal_name: string;
+  country: string;
+  role: NonNullable<Partner["role"]>;
+  crossed: boolean;
+  person_months: number;
+  rate: number;
+  other: Record<string, number>;
+  u: number;
+  nonprofit: boolean;
+  sme: boolean;
+  pic: string;
+};
+export type Budget = {
+  general: { topic: string; action: string; call: string; mga: string };
+  closed: boolean;
+  indirect: number;
+  rows: BudgetRow[];
+  total: Money;
+  cap: number | null;
+  within_call: boolean;
+  call_msg: string;
+  warnings: string[];
 };
 
 export type Idea = {

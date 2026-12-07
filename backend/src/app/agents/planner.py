@@ -9,8 +9,8 @@ from datetime import date, timedelta
 from pydantic import BaseModel
 
 from app.domain.agent_data import IMPACT_REPAIRED, StoredWorkPlan, read_agent_data
+from app.domain.budget import Budget, budget, funding_for, personnel_costs
 from app.domain.calls import Call
-from app.domain.money import euro
 from app.domain.trl import ANNEX_B, effective_trl
 from app.domain.work_plan import (
     WORK_PLAN_REPAIRED,
@@ -18,9 +18,8 @@ from app.domain.work_plan import (
     section3_findings,
     staff_and_risk_findings,
 )
-from app.domain.workspace import ORG_KIND, Workspace, partner_label
+from app.domain.workspace import Workspace, partner_label
 
-NONPROFIT = {"HE", "RES", "PUB", "NGO"}
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 STEPS = [
     (
@@ -62,11 +61,6 @@ UNREADABLE = (
     "Some saved {part} rows could not be read ({problem}). "
     "Fix them in the table or ask the agent again; the checks on those rows wait until then."
 )
-HE_INDIRECT = {
-    "indirect": 25,
-    "indirectHeadline": "25%",
-    "indirectText": "Flat rate on eligible direct costs. Not applied to subcontracting or financial support to third parties.",  # noqa: E501
-}
 
 
 class PlannerOutput(BaseModel):
@@ -80,7 +74,7 @@ class PlannerOutput(BaseModel):
     days_left_label: str
     deadline_note: str
     funding: dict
-    budget_rows: list[dict]
+    budget: Budget  # ticket 14: the 🧾 Financial Administration/Budget tab
     total_costs: float
     total_eu: float
     budget_ok: bool
@@ -123,7 +117,7 @@ def work_plan_tips(ws: Workspace) -> list[str]:
     return tips
 
 
-def work_plan_detail_checks(ws: Workspace, personnel_eur: float) -> list[str]:
+def work_plan_detail_checks(ws: Workspace) -> list[str]:
     """Checks on the 🗓️ Management and Implementation details (deliverables, effort...)."""
     plan_data, problem = read_agent_data("work_plan", ws.agent_data.get("work_plan") or None)
     if problem:
@@ -138,21 +132,7 @@ def work_plan_detail_checks(ws: Workspace, personnel_eur: float) -> list[str]:
     names = [partner_label(ws.partners, p) for p in ws.partners]
     leads = [ids.index(w.lead) + 1 if w.lead in ids else None for w in ws.wps]
     tips += staff_and_risk_findings(names, leads, plan)
-    staff = {p.id: c.personnel for p in ws.partners if (c := ws.costs.get(str(p.id)))}
-    tips += purchase_findings(list(zip(ids, names, strict=True)), staff, plan)
-    months_total = sum(
-        pm
-        for i in range(len(ws.wps))
-        for num, pm in plan.effort.get(f"WP{i + 1}", {}).items()
-        if num.isdigit() and 1 <= int(num) <= len(ids)
-    )
-    if months_total and personnel_eur:
-        per_month = personnel_eur / months_total
-        if per_month < 3000 or per_month > 15000:
-            tips.append(
-                f"Check the effort against the budget: {months_total:g} person-months for "
-                f"{euro(personnel_eur)} of personnel costs is {euro(per_month)} per person-month."
-            )
+    tips += purchase_findings(list(zip(ids, names, strict=True)), personnel_costs(ws), plan)
     return tips
 
 
@@ -176,55 +156,6 @@ def impact_checks(ws: Workspace) -> list[str]:
             "Your impact plan needs a dissemination, exploitation and communication work package."
         )
     return tips
-
-
-def funding_for(call: Call | None, target_id: str) -> dict:
-    prog = call.programme if call else "HORIZON"
-    action = call.action_type if call else target_id.removeprefix("gen-")
-    if call and call.closed:
-        return {
-            "closed": True,
-            "rateHeadline": "—",
-            "rateText": "Horizon 2020 used 100% for RIA/CSA and 70% (100% non-profit) for IA.",
-            "indirectHeadline": "25%",
-            "indirectText": "Horizon 2020 also used a 25% flat rate.",
-            "note": "",
-        }
-    if prog == "DIGITAL":
-        return {
-            "rate": {"all": 50},
-            "rateHeadline": "50%",
-            "rateText": "Example for a Digital Europe Simple Grant. Other Digital Europe action types use other rates, such as 100% for coordination and support actions.",  # noqa: E501
-            "indirect": 7,
-            "indirectHeadline": "7%",
-            "indirectText": "Flat rate on eligible direct costs in this example, not on subcontracting.",  # noqa: E501
-            "note": "Digital Europe has its own funding rules, different from Horizon Europe. Check the call document.",  # noqa: E501
-        }
-    if prog == "CEF":
-        return {
-            "rate": {"all": 50},
-            "rateHeadline": "up to 50%",
-            "rateText": "Example rate. CEF rates depend on the sector and the kind of project, and are set in each call.",  # noqa: E501
-            "indirect": 7,
-            "indirectHeadline": "7%",
-            "indirectText": "Example flat rate; check what your CEF call allows.",
-            "note": "CEF has its own funding rules, different from Horizon Europe. Check the call document.",  # noqa: E501
-        }
-    if action == "IA":
-        return {
-            "rate": {"nonprofit": 100, "forprofit": 70},
-            "rateHeadline": "70% · 100%",
-            "rateText": "70% for companies and other for-profit organisations, 100% for non-profit ones such as universities and research organisations.",  # noqa: E501
-            "note": "",
-            **HE_INDIRECT,
-        }
-    return {
-        "rate": {"all": 100},
-        "rateHeadline": "100%",
-        "rateText": "Of eligible costs, for every type of organisation.",
-        "note": "",
-        **HE_INDIRECT,
-    }
 
 
 def plan(ws: Workspace, call: Call | None, today: date | None = None) -> PlannerOutput:
@@ -279,58 +210,13 @@ def plan(ws: Workspace, call: Call | None, today: date | None = None) -> Planner
         note = "Pick a call above or enter your deadline."
     # --- Funding rules and budget
     fr = funding_for(call, ws.target)
-    rows, tot_cost, tot_eu = [], 0.0, 0.0
-    if not fr.get("closed"):
-        for i, p in enumerate(ws.partners):
-            c = ws.costs.get(str(p.id))
-            personnel, other, sub = (c.personnel, c.other, c.sub) if c else (0, 0, 0)
-            direct = personnel + other + sub
-            indirect = (personnel + other) * fr["indirect"] / 100
-            total = direct + indirect
-            rate_map = fr["rate"]
-            if "all" in rate_map:
-                rate = rate_map["all"]
-            else:
-                rate = rate_map["nonprofit" if p.type in NONPROFIT else "forprofit"]
-            eu = total * rate / 100
-            tot_cost += total
-            tot_eu += eu
-            kind = ORG_KIND.get(p.type, "") + (
-                " · non-profit" if p.type in NONPROFIT else " · for-profit"
-            )
-            rows.append(
-                {
-                    "id": p.id,
-                    "label": partner_label(ws.partners, p) if i >= 0 else "",
-                    "kind": kind,
-                    "rate": rate,
-                    "personnel": personnel,
-                    "other": other,
-                    "sub": sub,
-                    "indirectFmt": euro(indirect),
-                    "totalFmt": euro(total),
-                    "euFmt": euro(eu),
-                }
-            )
-    cap = call.budget_max if call and call.budget_max else 0
-    over = bool(cap) and tot_eu > cap
-    budget = call.budget_text if call else ""
-    if cap:
-        msg = (
-            f"Your EU contribution ({euro(tot_eu)}) is above this call’s {budget} per project. "
-            "Reduce costs or check the topic text."
-            if over
-            else f"Your EU contribution fits this call’s {budget} per project."
-        )
-    else:
-        msg = "Pick a specific call to compare with its budget per project."
     fr_public = {k: v for k, v in fr.items() if k != "rate"}
-    personnel = sum(c.personnel for c in ws.costs.values())
+    money = budget(ws, call)
     t = effective_trl(ws, call)
     trl = {**t.model_dump(), "annex_b": {str(k): v for k, v in ANNEX_B.items()}}
     return PlannerOutput(
         trl=trl,
-        tips=work_plan_tips(ws) + work_plan_detail_checks(ws, personnel),
+        tips=work_plan_tips(ws) + work_plan_detail_checks(ws),
         impact_tips=impact_checks(ws),
         steps=steps,
         prep_done=done_count,
@@ -340,9 +226,9 @@ def plan(ws: Workspace, call: Call | None, today: date | None = None) -> Planner
         days_left_label=days_label,
         deadline_note=note,
         funding=fr_public,
-        budget_rows=rows,
-        total_costs=tot_cost,
-        total_eu=tot_eu,
-        budget_ok=not over,
-        budget_msg=msg,
+        budget=money,
+        total_costs=money.total.h,
+        total_eu=money.total.m,
+        budget_ok=money.within_call,
+        budget_msg=money.call_msg,
     )

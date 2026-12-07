@@ -45,8 +45,8 @@ def test_planner_countdown_and_budget_for_ia_call():
     assert out.deadline_iso == "2027-02-22"
     assert out.steps[0]["when"] == "By 30 Nov 2026"
     assert out.days_left_label == "97 days left"
-    sme = next(r for r in out.budget_rows if r["kind"].startswith("SME"))
-    assert sme["rate"] == 70  # IA: for-profit 70%
+    sme = next(r for r in out.budget.rows if r.sme)
+    assert sme.u == 70  # IA: for-profit 70%
     assert out.funding["rateHeadline"] == "70% · 100%"
     assert out.budget_ok  # well under €12M
 
@@ -54,7 +54,7 @@ def test_planner_countdown_and_budget_for_ia_call():
 def test_planner_closed_call_has_no_budget():
     c9 = next(c for c in EXAMPLE_CALLS if c.id == "c9")
     out = plan(Workspace(target="c9"), c9)
-    assert out.budget_rows == [] and out.funding["closed"]
+    assert out.budget.closed and out.budget.rows == [] and out.funding["closed"]
     assert out.deadline_note == "This call is closed."
 
 

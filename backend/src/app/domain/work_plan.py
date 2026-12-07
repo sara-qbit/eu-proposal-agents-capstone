@@ -24,6 +24,7 @@ from app.domain.agent_data import (
     read_agent_data,
     repair_impact_plan,
 )
+from app.domain.budget import migrate_costs
 from app.domain.money import euro
 from app.domain.workspace import Workspace, partner_label
 
@@ -286,7 +287,8 @@ def section3_findings(wp_count: int, duration: int, plan: StoredWorkPlan) -> lis
 
 def repair_on_load(ws: Workspace) -> bool:
     """Repair the Impact table and migrate the work plan of the selected call and of every call
-    shelved in "by_call" (C5). Returns True if anything changed (the caller saves)."""
+    shelved in "by_call" (C5), then the old budget planner's costs (ticket 14). Returns True if
+    anything changed (the caller saves)."""
     changed = repair_impact_plan(ws.agent_data)
     changed = migrate_work_plan(ws.agent_data, [w.lead for w in ws.wps]) or changed
     shelf = ws.agent_data.get("by_call")
@@ -297,7 +299,56 @@ def repair_on_load(ws: Workspace) -> bool:
         leads = [w.get("lead") if isinstance(w, dict) else None for w in wps]
         changed = repair_impact_plan(saved) or changed
         changed = migrate_work_plan(saved, leads) or changed
-    return changed
+    return migrate_costs(ws) or changed  # after the work plan: its effort gives the rates
+
+
+def _renumber(plan: dict, moves: dict[str, str | None], names: dict[str, str]) -> list[dict]:
+    """Table 3.1f with partner numbers moved (`moves`: old -> new number, None: removed)."""
+    aside = []
+    effort = plan.get("effort") if isinstance(plan.get("effort"), dict) else {}
+    for code, row in effort.items():
+        if not isinstance(row, dict):
+            continue
+        new = {}
+        for num, pm in row.items():
+            if num not in moves:
+                new[num] = pm  # not a partner number of the old list: left as it is
+            elif moves[num] is None:
+                aside.append(
+                    {"where": f"effort › {code} › removed partner {names[num]}", "value": pm}
+                )
+            else:
+                new[moves[num]] = pm
+        effort[code] = new
+    return aside
+
+
+def renumber_effort(ws: Workspace, new_ids: list[int]) -> bool:
+    """C42: staff effort (3.1f) is keyed by partner number. When the partner list changes, the
+    effort follows each partner to its new number, in the selected call and in every shelved
+    call; a removed partner's effort is set aside, never lost. Returns True if anything moved."""
+    old_ids = [p.id for p in ws.partners]
+    if old_ids == new_ids:
+        return False
+    position = {pid: str(i + 1) for i, pid in enumerate(new_ids)}
+    moves = {str(i + 1): position.get(pid) for i, pid in enumerate(old_ids)}
+    names = {str(i + 1): partner_label(ws.partners, p) for i, p in enumerate(ws.partners)}
+    if all(old == new for old, new in moves.items()):
+        return False  # only partners added at the end
+    shelf = ws.agent_data.get("by_call")
+    holders = [ws.agent_data] + [d for d in (shelf or {}).values() if isinstance(d, dict)]
+    for data in holders:
+        plan = data.get("work_plan")
+        if not isinstance(plan, dict):
+            continue
+        aside = _renumber(plan, moves, names)
+        if aside:
+            data.setdefault(WORK_PLAN_SET_ASIDE, []).extend(aside)
+            data[WORK_PLAN_REPAIRED] = (
+                "The staff effort of a removed partner was set aside; the other partners "
+                "keep their own effort in table 3.1f."
+            )
+    return True
 
 
 def staff_and_risk_findings(

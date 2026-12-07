@@ -56,6 +56,29 @@ export function withoutWp(plan: WorkPlanData, n: number): WorkPlanData {
   };
 }
 
+/** C42: staff effort (3.1f) is keyed by partner number. When the partner list changes from
+ * `oldIds` to `newIds`, each partner's effort moves to its new number; a removed partner's
+ * effort leaves the table (the backend sets it aside). */
+export function renumberEffort(
+  effort: WorkPlanData["effort"],
+  oldIds: number[],
+  newIds: number[],
+): WorkPlanData["effort"] {
+  const moves = new Map(oldIds.map((id, i) => [String(i + 1), newIds.indexOf(id)]));
+  return Object.fromEntries(
+    Object.entries(effort).map(([code, row]) => [
+      code,
+      Object.fromEntries(
+        Object.entries(row).flatMap(([num, pm]) => {
+          const to = moves.get(num);
+          if (to === undefined) return [[num, pm]];
+          return to < 0 ? [] : [[String(to + 1), pm]];
+        }),
+      ),
+    ]),
+  );
+}
+
 /** Person-months of one work package: the total of its staff effort (3.1f) for partner numbers
  * 1..partnerCount (effort of a removed partner is not counted, C42). */
 export function wpPersonMonths(plan: WorkPlanData, code: string, partnerCount: number): number {

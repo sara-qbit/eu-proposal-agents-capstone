@@ -13,7 +13,7 @@ from app.agents.drafting import (
 )
 from app.db import repositories as repo
 from app.domain.rules_table import EXAMPLE_CALLS, GENERAL
-from app.domain.workspace import Workspace
+from app.domain.workspace import PartnerBudget, Workspace
 from app.errors import UserInputError
 from app.llm import Usage
 
@@ -43,11 +43,12 @@ def test_scores_and_recommendation():
 
 def test_auto_parts_use_call_and_planner_numbers_without_llm():
     c1 = next(c for c in EXAMPLE_CALLS if c.id == "c1")
-    ws = Workspace(target="c1")
+    ws = Workspace(target="c1", budget={"1": PartnerBudget(rate=5000)})
+    ws.agent_data["work_plan"] = {"effort": {"WP1": {"1": 100}}}  # 500,000 + 25% indirect
     target = Target(id="c1", title=c1.title, meta="", rules=c1.example_rules, call=c1)
     parts = auto_parts("pager", ws, c1, target)
     assert parts["topic"][0].startswith("c1: AI-driven grid flexibility")
-    assert "Requested EU contribution: €2,187,500" in parts["costs"][0]
+    assert "Total costs: €625,000. Requested EU contribution: €625,000" in parts["costs"][0]
     assert "€6–8M" in parts["costs"][0]
 
 

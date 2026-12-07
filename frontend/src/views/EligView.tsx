@@ -84,6 +84,21 @@ export default function EligView({ v }: { v: any }) {
                       <option value="NGO">NGO / association</option>
                     </select>
                   </label>
+                  <label style={{flex: "1 1 190px", display: "flex", flexDirection: "column", gap: "4px", fontSize: "13px", fontWeight: "600", color: "#374151"}}>Role in the proposal
+                    <select value={p.role} onChange={p.onRole} style={{height: "40px", border: "1px solid #d1d5db", borderRadius: "8px", padding: "0 8px", font: "inherit", fontSize: "15px", fontWeight: "400", color: "#111827", background: "#ffffff"}}>
+                      <option value="beneficiary">Beneficiary</option>
+                      <option value="affiliated">Affiliated entity</option>
+                      <option value="associated">Associated partner (no EU funding)</option>
+                    </select>
+                  </label>
+                  {p.isAffiliated && (
+                    <label style={{flex: "1 1 190px", display: "flex", flexDirection: "column", gap: "4px", fontSize: "13px", fontWeight: "600", color: "#374151"}}>Affiliated to
+                      <select value={p.affiliatedTo} onChange={p.onAffiliatedTo} style={{height: "40px", border: "1px solid #d1d5db", borderRadius: "8px", padding: "0 8px", font: "inherit", fontSize: "15px", fontWeight: "400", color: "#111827", background: "#ffffff"}}>
+                        <option value="">Pick a beneficiary</option>
+                        {p.beneficiaries.map((b: any) => (<option key={b.id} value={b.id}>{b.label}</option>))}
+                      </select>
+                    </label>
+                  )}
                 </div>
                 {p.needsGep && (<>
                   <label style={{marginTop: "10px", display: "flex", alignItems: "center", gap: "10px", minHeight: "36px", fontSize: "14px", color: "#374151", cursor: "pointer"}}>

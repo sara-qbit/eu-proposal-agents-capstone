@@ -30,6 +30,9 @@ WORKSPACE_TEXT: dict[tuple[str, ...], tuple[str, int]] = {
     ("projects", "*", "results"): ("Funded Project results", 2000),
     ("wps", "*", "name"): ("Work package name", 200),
     ("deadline_override", "*"): ("Deadline", 40),
+    ("acronym",): ("The acronym", 50),
+    ("title",): ("The proposal title", 200),
+    ("budget", "*", "pic"): ("PIC", 20),
 }
 
 

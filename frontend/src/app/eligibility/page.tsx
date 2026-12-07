@@ -6,13 +6,14 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { api, type EligibilityResponse, type Partner, type Workspace } from "@/lib/api";
+import { api, loadCall, type Partner, type Workspace } from "@/lib/api";
 import { ERROR_KEYS } from "@/lib/errorKeys";
 import { useReportedLoad, useReportedStep } from "@/lib/useReportedLoad";
 import ReadOnlyArea from "@/components/ReadOnlyArea";
 import SaveCallBar from "@/components/SaveCallBar";
 import { partnerLabel, useWorkspace } from "@/lib/workspace";
 import EligView from "@/views/EligView";
+import { renumberEffort, type WorkPlanData } from "@/components/WorkPlanPanel";
 
 const GEP_TYPES = new Set(["HE", "RES", "PUB"]);
 
@@ -27,7 +28,6 @@ export default function EligibilityPage() {
     if (call) setChosen(call); // read the address once, after the first render
   }, []);
   const target = chosen ?? ws?.target ?? "";
-  const ask = `call=${encodeURIComponent(target)}`;
 
   const key = ws ? JSON.stringify([target, ws.partners]) : "";
   const check = useReportedLoad(
@@ -36,17 +36,13 @@ export default function EligibilityPage() {
     async () => {
       const w = ws!;
       await saveNow(w, { partners: w.partners });
-      const [elig, opts] = await Promise.all([
-        api<EligibilityResponse>(`/api/workspaces/${w.id}/eligibility?model=${encodeURIComponent(model)}&${ask}`),  // prettier-ignore
-        api<{ id: string; label: string }[]>(`/api/workspaces/${w.id}/targets?${ask}`),
-      ]);
-      return { elig, opts };
+      return loadCall(w.id, model, target);
     },
     [key, model],
     { delay: 350, enabled: !!ws },
   );
   const data = check.data?.elig ?? null;
-  const options = check.data?.opts ?? [];
+  const options = check.data?.options ?? [];
   const { loading, error } = check;
 
   if (!ws) return <main style={{ flex: 1, padding: "40px 32px" }}>Loading…</main>;
@@ -67,7 +63,29 @@ export default function EligibilityPage() {
     onStatus: (e: React.ChangeEvent<HTMLSelectElement>) => upd(p.id, "status", e.target.value),
     onType: (e: React.ChangeEvent<HTMLSelectElement>) => upd(p.id, "type", e.target.value),
     onGep: (e: React.ChangeEvent<HTMLInputElement>) => upd(p.id, "gep", e.target.checked),
-    remove: () => setPartners(partners.filter((x) => x.id !== p.id)),
+    role: p.role || "beneficiary",
+    isAffiliated: p.role === "affiliated",
+    affiliatedTo: p.affiliated_to ?? "",
+    beneficiaries: partners
+      .map((x, j) => ({ id: x.id, label: partnerLabel(partners, j), role: x.role || "beneficiary" }))
+      .filter((x) => x.id !== p.id && x.role === "beneficiary"),
+    onRole: (e: React.ChangeEvent<HTMLSelectElement>) => {
+      const role = e.target.value as Partner["role"];
+      setPartners(partners.map((x) => (x.id === p.id ? { ...x, role, affiliated_to: role === "affiliated" ? x.affiliated_to ?? null : null } : x)));  // prettier-ignore
+    },
+    onAffiliatedTo: (e: React.ChangeEvent<HTMLSelectElement>) =>
+      upd(p.id, "affiliated_to", e.target.value ? Number(e.target.value) : null),
+    remove: () => {
+      const rest = partners.filter((x) => x.id !== p.id);
+      setPartners(rest);
+      // C42: staff effort (3.1f) follows each partner to its new number, as the backend does
+      // when it saves the partners; the removed partner's effort is set aside there
+      const plan = ws.agent_data.work_plan as WorkPlanData | undefined;
+      if (plan?.effort) {
+        const effort = renumberEffort(plan.effort, partners.map((x) => x.id), rest.map((x) => x.id));  // prettier-ignore
+        setLocal((w) => w && { ...w, partners: rest, agent_data: { ...w.agent_data, work_plan: { ...plan, effort } } });  // prettier-ignore
+      }
+    },
   }));
 
   const save = async (name: string) => {

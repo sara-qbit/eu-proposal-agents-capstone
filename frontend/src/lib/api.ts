@@ -65,6 +65,23 @@ export type Partner = {
   status: "MS" | "AC" | "OTHER";
   type: "HE" | "RES" | "PUB" | "SME" | "COMP" | "NGO";
   gep: boolean;
+  /** Ticket 14: a row of the form's budget table (affiliated entities sit under their beneficiary). */
+  role?: "beneficiary" | "affiliated" | "associated";
+  affiliated_to?: number | null;
+};
+
+/** Ticket 14: one partner's own budget figures and administrative data. Personnel,
+ * subcontracting and purchase costs come from the section 3 tables. */
+export type PartnerBudget = {
+  rate?: number;
+  other?: Partial<Record<"d1" | "d2" | "d3" | "d4" | "d5" | "d6" | "d7" | "d8", number>>;
+  requested?: number | null;
+  income?: number;
+  contributions?: number;
+  own?: number | null;
+  pic?: string;
+  sme?: boolean | null;
+  nonprofit?: boolean | null;
 };
 
 export type Workspace = {
@@ -91,7 +108,9 @@ export type Workspace = {
   wps: { id: number; name: string; start: number; end: number; lead: number | null }[];
   steps_done: Record<string, boolean>;
   deadline_override: Record<string, string>;
-  costs: Record<string, { personnel: number; other: number; sub: number }>;
+  acronym: string;
+  title: string;
+  budget: Record<string, PartnerBudget>;
   agent_data: Record<string, unknown>;
 };
 
@@ -156,6 +175,21 @@ export type EligibilityResponse = {
   usage: Usage;
   model_notice?: string; // the fallback model read the call's conditions
 };
+
+/** A call the Workspace can select (the targets list). */
+export type CallOption = { id: string; label: string };
+
+/** C11: the call with its eligibility check and the list of calls to choose from. `call` checks
+ * another call than the Workspace's own (the Eligibility page before Save). The caller saves the
+ * edits the check depends on first. */
+export async function loadCall(wsId: string, model: string, call?: string) {
+  const ask = call === undefined ? "" : `call=${encodeURIComponent(call)}`;
+  const [elig, options] = await Promise.all([
+    api<EligibilityResponse>(`/api/workspaces/${wsId}/eligibility?model=${encodeURIComponent(model)}${ask ? "&" + ask : ""}`),  // prettier-ignore
+    api<CallOption[]>(`/api/workspaces/${wsId}/targets${ask ? "?" + ask : ""}`),
+  ]);
+  return { elig, options };
+}
 
 export function formatUsage(u: Usage | undefined): string {
   if (!u || !u.input_tokens) return "";

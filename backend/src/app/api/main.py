@@ -32,6 +32,7 @@ from app.db import repositories as repo
 from app.db.accounts import WorkspaceEntry
 from app.db.database import close_db, init_db, resolve_database_url
 from app.domain.agent_data import IMPACT_REPAIRED, validate_patch
+from app.domain.budget import BUDGET_REPAIRED
 from app.domain.calls import Call
 from app.domain.limits import (
     KEYS_MAX,
@@ -42,7 +43,7 @@ from app.domain.limits import (
     check_workspace_text,
 )
 from app.domain.rules_table import EXAMPLE_CALLS, GENERAL
-from app.domain.work_plan import WORK_PLAN_REPAIRED
+from app.domain.work_plan import WORK_PLAN_REPAIRED, renumber_effort
 from app.domain.workspace import Workspace, active_call, switch_call
 from app.errors import AppError, UserInputError
 from app.graphs import runtime
@@ -175,9 +176,13 @@ async def patch_workspace(ws: EditorWorkspace, patch: dict[str, Any]) -> Workspa
         checked = Workspace.model_validate(data)
     except ValueError as exc:
         raise UserInputError("Some values are not valid.", detail=str(exc)) from exc
+    if "partners" in patch:
+        renumber_effort(ws, [p.id for p in checked.partners])  # C42: effort follows its partner
     for key in patch.keys() - {"id", "agent_data"}:
         setattr(ws, key, getattr(checked, key))  # the same copy saves only what changed (C24)
     check_workspace_text(ws, set(patch))
+    if "budget" in patch:
+        ws.agent_data.pop(BUDGET_REPAIRED, None)  # the migration note shows until the next edit
     await repo.save_workspace(ws)
     if {"projects", "pubs", "target"} & patch.keys():
         await plist.reindex(ws)  # the knowledge base follows the consortium's own work

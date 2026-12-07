@@ -19,7 +19,10 @@ test("planning: planner, preparation and funding rules work without AI", async (
     .click();
   await expect(page.getByText(/of 10 done/)).toBeVisible();
   await page.getByRole("button", { name: /Funding Rules/ }).click();
-  await expect(page.getByText(/Total project costs/i)).toBeVisible();
+  await expect(page.getByText(/Funding rate/i).first()).toBeVisible();
+  // ticket 14: the budget planner moved to 🧾 Financial Administration/Budget
+  await page.getByRole("button", { name: "Open the budget" }).click();
+  await expect(page.getByText(/Total project costs/i)).toBeVisible({ timeout: 30_000 });
   await page.screenshot({
     path: "e2e-report/planning-funding.png",
     fullPage: true,

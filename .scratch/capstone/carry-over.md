@@ -21,7 +21,7 @@ ticket leaves, always with an owner ticket.
 | C8 | A refused edit's toast does not name the refused field | 11 | 12 | solved (30b2bf4; 3.1e-3.2 in ticket 12) |
 | C9 | The no-silent-catch lint rule misses a comment-only `catch` block | 06 | | solved (0e463a6) |
 | C10 | Refs are updated during render (`useAgent`, Search page) | 06 | | solved (0e463a6) |
-| C11 | Loading the call (save, eligibility, targets) is written three times | 14 | 21 | open |
+| C11 | Loading the call (save, eligibility, targets) is written three times | 14 | 21 | solved (ticket 14 commit) |
 | C12 | Search page and the saved-model check still report errors by hand | 21 |  | open |
 | C13 | The planning context is one wide object every tab reads | 11 | 12, 14 | solved (30b2bf4) |
 | C14 | The shared frontend hooks are tested only through Playwright | 22 |  | open |
@@ -51,11 +51,13 @@ ticket leaves, always with an owner ticket.
 | C38 | The agent still writes the old work plan shape and non-form deliverable types | 13 | | solved (bd0d95a) |
 | C39 | The leave warning for unkept edits has no Playwright check | 22 | | open |
 | C40 | Section 3 table names are written in the backend and the frontend | 12 | 21 | solved (ticket 12 commit) |
-| C41 | The 3.1h flag reads personnel costs from the old `Costs` model | 14 | | open |
-| C42 | Staff effort is keyed by partner position: removing a partner shifts it | 14 | 21 | open |
+| C41 | The 3.1h flag reads personnel costs from the old `Costs` model | 14 | | solved (ticket 14 commit) |
+| C42 | Staff effort is keyed by partner position: removing a partner shifts it | 14 | 21 | solved (ticket 14 commit) |
 | C43 | A run dropped for a changed call keeps its LangGraph checkpoint | 22 | 17 | open |
 | C44 | B3 naming the section 3 tables is checked only in the prompt, not in a draft | 23 | | open |
 | C45 | The C21 journey checks a Workspace field, not another agent result's unsaved edit | 22 | | open |
+| C46 | Table 3.1f numbers partners by list position, the budget table only beneficiaries | 21 | 14 | open |
+| C47 | Eligibility still counts affiliated entities and associated partners | 21 | 14 | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -225,7 +227,7 @@ is written out four times. A change to how a call loads must be made in three pl
 
 **Solve in 14:** before the budget tab adds a fourth copy, write one `loadCall(ws, model)` helper and a `CallOption` type in `frontend/src/lib/api.ts`, and use them in all three places and in the budget tab.
 
-**Status:** open (moved into ticket 14 after ticket 06)
+**Status:** solved in ticket 14: `loadCall(wsId, model, call?)` and `CallOption` in `frontend/src/lib/api.ts`, used by the Eligibility page, `DraftPage.tsx` and `usePlanningData.ts`; the budget tab reads the call through the planning data, so it needs no copy. Each caller still saves its own edits first. Proved by e2e v01, v02, v24 and v28.
 
 ## C12: Search page and the saved-model check still report errors by hand
 
@@ -262,6 +264,8 @@ has no unit test runner, so only the Playwright journeys (v23 and others) cover 
 pytest; adding a frontend test runner is a scope decision.
 
 **Solve in 22:** add Vitest with React Testing Library to the frontend and test `useReportedLoad` (debounce, polling, Retry, overtaken loads, Retry after unmount), `useReportedStep` and `useLatest` with fake timers. Add the frontend tests to the checks in the README.
+
+**Seen again in 14:** in the full run with 8 workers, 7 journeys on screens ticket 14 does not touch (v07, v08, v09, v10, v14, v24, v02 live) failed on 5 s waits; all 7 passed when re-run with 2 workers (v08 alone). The new journey v28 passed in every run. Total: 32/32 green across the runs.
 
 **Status:** open (moved into ticket 22 after ticket 06)
 
@@ -676,7 +680,7 @@ costs. `purchase_findings` (`backend/src/app/domain/work_plan.py`) is pure, but 
 
 **Solve in 14:** pass personnel = person-months (3.1f) x monthly rate from the new per-partner budget.
 
-**Status:** open
+**Status:** solved in ticket 14: the Planner passes `budget.personnel_costs(ws)` (person-months x monthly rate, 0 for associated partners) to `purchase_findings`. Tests: `test_the_planner_serves_the_budget_totals_and_the_call_check`, `test_an_associated_partner_has_no_personnel_costs_for_the_purchase_table_check`.
 
 ## C42: Staff effort is keyed by partner position: removing a partner shifts it
 
@@ -689,7 +693,7 @@ rows use the partner id and show "removed partner" instead.
 **Solve in 14:** when personnel costs are computed from effort, key effort by partner id (migrate on load)
 or renumber it when a partner is removed.
 
-**Status:** open
+**Status:** solved in ticket 14 by renumbering (keying by id could not tell old number keys from id keys): when a PATCH changes the partner list, `renumber_effort` moves each partner's effort to its new number in the selected and every shelved call; a removed partner's effort is set aside with a note. The Eligibility page does the same on its local copy. Test: `test_removing_a_partner_keeps_every_other_partners_effort`.
 
 ## C43: A run dropped for a changed call keeps its LangGraph checkpoint
 
@@ -727,3 +731,23 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Status:** open
 
+
+## C46: Table 3.1f numbers partners by list position, the budget table only beneficiaries
+
+**Found in:** 14: Financial Administration/Budget tab (spec review)
+
+**Problem:** staff effort (3.1f) is keyed and shown by the partner's position in the list (1, 2, 3...), affiliated entities and associated partners included. The budget table numbers only beneficiaries, as the form does. With an affiliated entity at position 2, "3" in table 3.1f is "No 2" in the budget. The amounts are right (the budget links effort to the right partner); only the labels differ.
+
+**Solve in 21:** while typing the views, show partner names (not numbers) in the 3.1f column headers, and check it with a Playwright step that uses an affiliated entity. Decided by the user on 2026-12-07.
+
+**Status:** open
+
+## C47: Eligibility still counts affiliated entities and associated partners
+
+**Found in:** 14: Financial Administration/Budget tab (spec review)
+
+**Problem:** ticket 14 added partner roles. Under Horizon Europe rules only beneficiaries count towards the minimum of independent organisations, but the Eligibility-Checker counts every partner. Ticket 14 tried the stricter count; the user chose to revert it because the ticket did not ask for it.
+
+**Solve in 21:** ask the user whether Eligibility should count only beneficiaries; if yes, change `evaluate` in `backend/src/app/agents/eligibility.py` with a test (owner set provisionally to 21, the ticket that next touches the Eligibility view; the user may move it).
+
+**Status:** open

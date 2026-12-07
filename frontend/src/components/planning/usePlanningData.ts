@@ -3,13 +3,13 @@
 // The data every planning tab reads: the call (target) with its rules, and the rule-based
 // Planner 🗺️, rerun after every change. Each load saves the edits it depends on first.
 
-import { api, type EligibilityResponse, type Workspace } from "@/lib/api";
+import { api, loadCall, type CallOption, type EligibilityResponse, type Workspace } from "@/lib/api";
 import { ERROR_KEYS } from "@/lib/errorKeys";
 import { useReportedLoad } from "@/lib/useReportedLoad";
 import type { SaveNow } from "@/lib/workspace";
 import type { Planner } from "./model";
 
-type CallData = { elig: EligibilityResponse; options: { id: string; label: string }[] };
+type CallData = { elig: EligibilityResponse; options: CallOption[] };
 
 export function usePlanningData(
   ws: Workspace | null,
@@ -24,18 +24,14 @@ export function usePlanningData(
     async () => {
       const w = ws!;
       await saveNow(w, { target: w.target, partners: w.partners });
-      const [elig, options] = await Promise.all([
-        api<EligibilityResponse>(`/api/workspaces/${w.id}/eligibility?model=${encodeURIComponent(model)}`),  // prettier-ignore
-        api<{ id: string; label: string }[]>(`/api/workspaces/${w.id}/targets`),
-      ]);
-      return { elig, options };
+      return loadCall(w.id, model);
     },
     [targetKey],
     { delay: 300, enabled: !!ws },
   );
 
   const planKey = ws
-    ? JSON.stringify([ws.target, ws.partners, ws.wps, ws.duration, ws.costs, ws.steps_done, ws.deadline_override, ws.agent_data.impact_plan, ws.agent_data.work_plan])  // prettier-ignore
+    ? JSON.stringify([ws.target, ws.partners, ws.wps, ws.duration, ws.budget, ws.steps_done, ws.deadline_override, ws.agent_data.impact_plan, ws.agent_data.work_plan])  // prettier-ignore
     : "";
   const planner = useReportedLoad<Planner>(
     ERROR_KEYS.planner,
@@ -45,7 +41,7 @@ export function usePlanningData(
       await saveNow(w, {
         wps: w.wps,
         duration: w.duration,
-        costs: w.costs,
+        budget: w.budget,
         steps_done: w.steps_done,
         deadline_override: w.deadline_override,
       });

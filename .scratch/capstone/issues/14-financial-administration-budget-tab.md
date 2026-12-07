@@ -6,16 +6,16 @@
 
 **Blocked by:** 12: Management and Implementation in Part B section 3, part 2
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Tests (pure rules): RIA 100%, IA for-profit 70% and non-profit 100%, indirect excludes subcontracting, Digital Europe and CEF rates from the rules table
-- [ ] Test: totals and call-budget check through the API
-- [ ] Test: old Workspace cost data migrated
-- [ ] Playwright: enter a rate, see personnel and totals update, see the call check
+- [x] Tests (pure rules): RIA 100%, IA for-profit 70% and non-profit 100%, indirect excludes subcontracting, Digital Europe and CEF rates from the rules table
+- [x] Test: totals and call-budget check through the API
+- [x] Test: old Workspace cost data migrated
+- [x] Playwright: enter a rate, see personnel and totals update, see the call check
 
 ## Carried over (see `.scratch/capstone/carry-over.md`)
 
-- [ ] C11: one `loadCall(ws, model)` helper and a `CallOption` type, used by Eligibility, drafts, planning and the budget tab
+- [x] C11: one `loadCall(ws, model)` helper and a `CallOption` type, used by Eligibility, drafts, planning and the budget tab
 
 ## User's layout (2026-12-07): follow the official proposal form, in this order
 
@@ -37,3 +37,17 @@ Pictures: `.scratch/capstone/grant-form/grant-1.png`, `grant-2.png`, `grant-3.pn
    goods and services, D.3 Transnational access to research infrastructures, D.4 Virtual access to research
    infrastructures, D.5 PCP/PPI procurement costs, D.6 Euratom Cofund staff mobility costs, D.7 ERC additional
    funding, D.8 ERC additional funding (subcontracting, FSTP and internally invoiced goods and services).
+
+## Decisions taken with the user (2026-12-07)
+
+- Partners get a role: beneficiary (numbered), affiliated entity (under its beneficiary, own costs and rate),
+  associated partner (no EU funding: crossed cells, only income columns).
+- Old cost data migrates on load: monthly rate = old personnel / person-months (no effort: kept aside with a
+  note), old "other direct" becomes a C.3 row in 3.1h, old subcontracting a 3.1g row; a note says what moved.
+- (m) defaults to (l), may be lowered, never above it (a warning names a higher request); (o), (q), (r) typed,
+  (r) empty = the rest of the costs; (s) = m + o + q + r, warned when it differs from (h).
+- Digital Europe and CEF use the funding rules table (50%, 7% indirect); Horizon Europe 25%.
+- Indirect costs leave out subcontracting and D.1 financial support to third parties only.
+- Warnings: effort vs rate, unbalanced shares (one partner above 50%), rate outside €3,000-€15,000, missing
+  PIC, missing acronym.
+- Eligibility keeps counting every partner (C47); the 3.1f numbering labels go to ticket 21 (C46).

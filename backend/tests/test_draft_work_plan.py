@@ -59,9 +59,7 @@ PARTNERS = [
     {"id": 12, "name": "", "country": "Spain", "status": "MS", "type": "SME", "gep": False},
     {"id": 13, "name": "", "country": "Norway", "status": "AC", "type": "RES", "gep": True},
 ]
-COSTS = {"11": {"personnel": 600000, "other": 0, "sub": 0},
-         "12": {"personnel": 400000, "other": 0, "sub": 0},
-         "13": {"personnel": 500000, "other": 0, "sub": 0}}  # fmt: skip
+BUDGET = {"11": {"rate": 5000}, "12": {"rate": 5000}, "13": {"rate": 5000}}  # monthly rates
 
 
 class RecordedPM:
@@ -121,7 +119,7 @@ async def run(client, ws_id: str, action: str, **body) -> list[dict]:
 
 async def consortium(client) -> str:
     ws = (await client.post("/api/workspaces")).json()["id"]
-    r = await client.patch(f"/api/workspaces/{ws}", json={"partners": PARTNERS, "costs": COSTS})
+    r = await client.patch(f"/api/workspaces/{ws}", json={"partners": PARTNERS, "budget": BUDGET})
     assert r.status_code == 200, r.text
     return ws
 

@@ -6,7 +6,7 @@
 import { useState } from "react";
 import ReviewPanel, { type Evaluation, type Weakness } from "@/components/ReviewPanel";
 import { doneStatus, resumeAction, type AgentEvent } from "@/lib/actions";
-import { api, type EligibilityResponse } from "@/lib/api";
+import { api, loadCall } from "@/lib/api";
 import { decideKey, ERROR_KEYS } from "@/lib/errorKeys";
 import { useErrors } from "@/lib/errors";
 import { AGENT_ERROR_TITLE, useAgent } from "@/lib/useAgent";
@@ -44,9 +44,8 @@ export function useDraftValues(kind: "pager" | "four") {
     async () => {
       const w = ws!;
       await saveNow(w, { target: w.target });
-      const [elig, options, plan] = await Promise.all([
-        api<EligibilityResponse>(`/api/workspaces/${w.id}/eligibility?model=${encodeURIComponent(model)}`),  // prettier-ignore
-        api<{ id: string; label: string }[]>(`/api/workspaces/${w.id}/targets`),
+      const [{ elig, options }, plan] = await Promise.all([
+        loadCall(w.id, model),
         api<{ total_eu: number }>(`/api/workspaces/${w.id}/planner`),
       ]);
       return { elig, options, budget: plan.total_eu };

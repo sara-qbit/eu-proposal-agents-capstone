@@ -66,12 +66,12 @@ def test_apply_work_plan_maps_partner_numbers_and_clamps_months():
 def test_work_plan_detail_checks():
     ws = Workspace(duration=36)
     apply_work_plan(ws, WORK_PLAN)
-    tips = work_plan_detail_checks(ws, personnel_eur=1_500_000)
+    tips = work_plan_detail_checks(ws)
     assert "WP2 has no deliverable yet. Every work package needs at least one." in tips
     assert "The leader of WP2 has no person-months in it." in tips
     assert any(t.startswith("Partner 3 (Norway) has no effort") for t in tips)
-    assert any(t.startswith("Check the effort against the budget") for t in tips)  # €46,875/PM
-    assert work_plan_detail_checks(Workspace(), 1) == []  # no work plan yet: no checks
+    # the effort-against-budget check is the budget tab's monthly-rate warning (ticket 14)
+    assert work_plan_detail_checks(Workspace()) == []  # no work plan yet: no checks
 
 
 def test_impact_checks():
