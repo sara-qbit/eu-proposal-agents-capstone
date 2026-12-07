@@ -38,6 +38,8 @@ export const ERROR_KEYS = {
   startupProfile: "startup-profile",
   startupProfileSave: "startup-profile-save",
   startupMatches: "startup-matches",
+  startupOutreach: "startup-outreach",
+  startupCopy: "startup-copy",
 } as const;
 
 export type ErrorKey =

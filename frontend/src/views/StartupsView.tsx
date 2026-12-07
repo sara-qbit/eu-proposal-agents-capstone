@@ -7,7 +7,7 @@
 // Signed out, the overview is readable and the profile asks to sign in (the sign-in box is beside).
 
 import { useEffect, useRef, useState } from "react";
-import { api, ApiError, type Glance, type Matches, type MatchedCall, type PMOrganisation, type ProfileView, type StartupCountry, type StartupProfile } from "@/lib/api";  // prettier-ignore
+import { api, ApiError, type Glance, type Matches, type MatchedCall, type Outreach, type PMOrganisation, type ProfileView, type StartupCountry, type StartupProfile } from "@/lib/api";  // prettier-ignore
 import { ERROR_KEYS } from "@/lib/errorKeys";
 import { useReportedLoad, useReportedStep } from "@/lib/useReportedLoad";
 import { useWorkspace } from "@/lib/workspace";
@@ -17,6 +17,7 @@ const CARD = { border: "1px solid #e5e7eb", borderRadius: "16px", padding: "20px
 const INPUT = { border: "1px solid #d1d5db", borderRadius: "10px", padding: "9px 12px", font: "inherit", fontSize: "15px", color: "#111827", background: "#ffffff" } as const;  // prettier-ignore
 const LABEL = { display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: 600, color: "#374151" } as const;  // prettier-ignore
 const HELP = { fontWeight: 400, fontSize: "13px", color: "#6b7280" } as const;
+const H3 = { margin: "20px 0 0", fontSize: "18px", fontWeight: 600, color: "#111827" } as const;
 const BUTTON = { minHeight: "44px", padding: "0 20px", borderRadius: "12px", border: "none", background: "#0b62e8", color: "#ffffff", font: "inherit", fontSize: "15px", fontWeight: 600, cursor: "pointer" } as const;  // prettier-ignore
 
 const ROLES: { id: StartupProfile["roles"][number]; label: string; help: string }[] = [
@@ -209,6 +210,7 @@ function ProfileSection() {
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
   const [matches, setMatches] = useState<Matches | null>(null);
+  const [outreach, setOutreach] = useState<Outreach | null>(null);
 
   const countries = useReportedLoad<StartupCountry[]>(
     ERROR_KEYS.startupCountries,
@@ -231,6 +233,7 @@ function ProfileSection() {
     if (view.profile) setForm(toForm(view.profile));
     setGlance(view.glance);
     setMatches(view.matches ?? null);
+    setOutreach(view.outreach ?? null);
   }, [view]);
   // a saved country that is not in the list was typed in "Another country": show that field
   const savedCountry = view?.profile?.country || "";
@@ -376,6 +379,7 @@ function ProfileSection() {
       </section>
       <GlanceBox glance={glance} />
       <MatchesSection matches={matches} onFound={setMatches} canSearch={!!glance} />
+      <OutreachSection key={matches?.found_at ?? ""} matches={matches} outreach={outreach} onDrafted={setOutreach} />
     </>
   );
 }
@@ -551,5 +555,160 @@ function OrganisationsSection({ organisations }: { organisations: PMOrganisation
         </ol>
       )}
     </section>
+  );
+}
+
+// Ticket 18: "Get ready to reach out". For one matching call and up to 5 PM Organisations, the
+// "Draft outreach" Action writes a pitch email per organisation and a one-page Capability
+// Statement from the profile. The startup copies them and sends them itself: nothing is sent from
+// here. The checklist says what PM Organisations ask partners for.
+
+const MAX_ORGANISATIONS = 5;
+const DISCLAIMER = "Suggestions only: this organisation is not affiliated with this website and has not asked to be listed.";  // prettier-ignore
+const SMALL_BUTTON = { minHeight: "36px", padding: "0 14px", borderRadius: "10px", border: "1px solid #0b62e8", background: "#ffffff", color: "#0b56cc", font: "inherit", fontSize: "14px", fontWeight: 600, cursor: "pointer" } as const;  // prettier-ignore
+
+const CHECKLIST: { item: string; help: string }[] = [
+  { item: "Your PIC number", help: "The Participant Identification Code from the EU Participant Register. Coordinators need it to add you to the proposal." },  // prettier-ignore
+  { item: "Legal and financial data", help: "Legal name, registration and VAT numbers, address, legal form, your last approved accounts (turnover, balance-sheet total) and your SME status." },  // prettier-ignore
+  { item: "Team CVs", help: "Short CVs of the people who would work on the project: their role and their relevant experience, publications or products." },  // prettier-ignore
+  { item: "Time commitment", help: "How many person-months a year you can put in, who would do the work, and your monthly personnel cost for the budget." },  // prettier-ignore
+  { item: "References", help: "Past projects, pilots, customers or grants that prove you can deliver your part." },  // prettier-ignore
+];
+
+function OutreachSection({ matches, outreach, onDrafted }: { matches: Matches | null; outreach: Outreach | null; onDrafted: (o: Outreach) => void }) {  // prettier-ignore
+  const attempt = useReportedStep();
+  const { model } = useWorkspace();
+  const calls = matches?.calls ?? [];
+  const organisations = matches?.organisations ?? [];
+  const [callId, setCallId] = useState("");
+  const [chosen, setChosen] = useState<string[] | null>(null);
+  const [busy, setBusy] = useState(false);
+  // defaults follow the latest matches: the best call, the top 3 organisations
+  const call = calls.some((c) => c.id === callId) ? callId : (calls[0]?.id ?? "");
+  const ticked = (chosen ?? organisations.slice(0, 3).map((o) => o.name)).filter((n) => organisations.some((o) => o.name === n));  // prettier-ignore
+  const toggle = (name: string) => setChosen(ticked.includes(name) ? ticked.filter((n) => n !== name) : [...ticked, name]);  // prettier-ignore
+  const canDraft = !!call && ticked.length > 0 && ticked.length <= MAX_ORGANISATIONS;
+  const draft = async () => {
+    setBusy(true);
+    const result = await attempt(ERROR_KEYS.startupOutreach, "Your outreach could not be drafted", () =>  // prettier-ignore
+      api<Outreach>("/api/startups/outreach", { method: "POST", body: JSON.stringify({ call_id: call, organisations: ticked, model }) }),  // prettier-ignore
+    );
+    setBusy(false);
+    if (result) onDrafted(result);
+  };
+  const notices = outreach ? [...outreach.notices, ...(outreach.model_notice ? [outreach.model_notice] : [])] : [];  // prettier-ignore
+  return (
+    <section aria-labelledby="reach-out" style={CARD}>
+      <h2 id="reach-out" style={H2}>Get ready to reach out</h2>
+      <p style={{ margin: "6px 0 0", fontSize: "15px", color: "#4b5563" }}>
+        Draft a pitch email to the PM Organisations you choose and a one-page Capability Statement for one of your matching calls. Copy them and send them yourself: this page never contacts anyone for you.  {/* prettier-ignore */}
+      </p>
+      {calls.length === 0 || organisations.length === 0 ? (
+        <p style={{ margin: "12px 0 0", color: "#6b7280" }}>Find matches first: the outreach is drafted for one of your matching calls and its PM Organisations.</p>  /* prettier-ignore */
+      ) : (
+        <div style={{ display: "flex", flexDirection: "column", gap: "14px", marginTop: "14px" }}>
+          <label style={LABEL}>
+            Call to pitch for
+            <select style={INPUT} value={call} onChange={(e) => setCallId(e.target.value)}>
+              {calls.map((c) => <option key={c.id} value={c.id}>{c.title} ({c.id})</option>)}  {/* prettier-ignore */}
+            </select>
+          </label>
+          <fieldset style={{ border: "none", padding: 0, margin: 0 }}>
+            <legend style={{ fontSize: "14px", fontWeight: 600, color: "#374151", padding: 0 }}>
+              PM Organisations to write to <span style={HELP}>At most {MAX_ORGANISATIONS} per draft.</span>  {/* prettier-ignore */}
+            </legend>
+            <div style={{ display: "flex", flexDirection: "column", gap: "4px", marginTop: "6px" }}>
+              {organisations.map((o) => (
+                <label key={o.name} style={{ display: "flex", gap: "8px", alignItems: "center", fontSize: "14px" }}>  {/* prettier-ignore */}
+                  <input type="checkbox" checked={ticked.includes(o.name)} disabled={!ticked.includes(o.name) && ticked.length >= MAX_ORGANISATIONS} onChange={() => toggle(o.name)} />  {/* prettier-ignore */}
+                  {o.name}{o.country ? ` (${o.country})` : ""}
+                </label>
+              ))}
+            </div>
+            <p style={{ ...HELP, margin: "6px 0 0" }}>{DISCLAIMER}</p>
+          </fieldset>
+          <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
+            <button type="button" style={{ ...BUTTON, opacity: busy || !canDraft ? 0.6 : 1 }} disabled={busy || !canDraft} onClick={draft}>  {/* prettier-ignore */}
+              {busy ? "Drafting…" : outreach ? "Draft outreach again" : "Draft outreach"}
+            </button>
+            {ticked.length === 0 && <span style={HELP}>Tick at least one PM Organisation.</span>}
+            {busy && <span role="status" style={HELP}>🔭 Writing your emails and Capability Statement. This can take a minute.</span>}  {/* prettier-ignore */}
+          </div>
+        </div>
+      )}
+      {outreach && (
+        <div style={{ display: "flex", flexDirection: "column", gap: "14px", marginTop: "16px" }}>
+          {notices.map((n) => (
+            <p key={n} role="note" style={{ margin: 0, padding: "8px 12px", borderRadius: "10px", background: "#fffbeb", color: "#92400e", fontSize: "14px" }}>{n}</p>  /* prettier-ignore */
+          ))}
+          <p role="note" style={{ margin: 0, alignSelf: "flex-start", fontSize: "12px", fontWeight: 700, padding: "4px 10px", borderRadius: "999px", background: "#fef3c7", color: "#92400e" }}>⚠️ AI-generated draft, check before sending</p>  {/* prettier-ignore */}
+          <p style={{ ...HELP, margin: 0 }}>Drafted on {new Date(outreach.drafted_at).toLocaleString()} for {outreach.call_title} ({outreach.call_id}). Draft outreach again after you change your profile.</p>  {/* prettier-ignore */}
+          {calls.length > 0 && !calls.some((c) => c.id === outreach.call_id) && (
+            <p role="note" style={{ margin: 0, padding: "8px 12px", borderRadius: "10px", background: "#fffbeb", color: "#92400e", fontSize: "14px" }}>These drafts are for a call that is no longer among your matches.</p>  /* prettier-ignore */
+          )}
+          <StatementCard outreach={outreach} />
+          <ol aria-label="Pitch emails" style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "12px" }}>  {/* prettier-ignore */}
+            {outreach.emails.map((e) => (
+              <li key={e.organisation} style={{ border: "1px solid #e5e7eb", borderRadius: "12px", padding: "14px 16px" }}>  {/* prettier-ignore */}
+                <div style={{ display: "flex", justifyContent: "space-between", gap: "12px", alignItems: "center" }}>  {/* prettier-ignore */}
+                  <strong>Email to {e.organisation}</strong>
+                  <CopyButton text={e.text} label={`Copy email to ${e.organisation}`} />
+                </div>
+                <p style={{ margin: "6px 0 0", fontSize: "14px" }}><strong>Subject:</strong> {e.subject}</p>
+                <p style={{ margin: "6px 0 0", whiteSpace: "pre-wrap", fontSize: "15px" }}>{e.body}</p>
+                <p style={{ margin: "6px 0 0", fontSize: "13px", color: "#6b7280" }}>{DISCLAIMER}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+      <h3 style={H3}>What PM Organisations will ask you</h3>  {/* prettier-ignore */}
+      <p style={{ margin: "4px 0 0", fontSize: "15px", color: "#4b5563" }}>Have these ready before they reply, so you can join the proposal quickly.</p>  {/* prettier-ignore */}
+      <ul aria-label="What PM Organisations will ask you" style={{ margin: "8px 0 0", paddingLeft: "20px" }}>  {/* prettier-ignore */}
+        {CHECKLIST.map((c) => (
+          <li key={c.item} style={{ marginTop: "4px" }}><strong>{c.item}:</strong> {c.help}</li>
+        ))}
+      </ul>
+      <a href={PARTICIPANT_REGISTER} target="_blank" rel="noreferrer" style={{ color: "#0b56cc", fontSize: "15px" }}>Register your PIC in the Participant Register</a>  {/* prettier-ignore */}
+    </section>
+  );
+}
+
+function StatementCard({ outreach }: { outreach: Outreach }) {
+  const s = outreach.statement;
+  return (
+    <article aria-label="Capability Statement" style={{ border: "1px solid #e5e7eb", borderRadius: "12px", padding: "14px 16px", background: "#f8fafc" }}>  {/* prettier-ignore */}
+      <div style={{ display: "flex", justifyContent: "space-between", gap: "12px", alignItems: "center" }}>  {/* prettier-ignore */}
+        <strong>Capability Statement</strong>
+        <CopyButton text={s.text} label="Copy Capability Statement" />
+      </div>
+      <h3 style={{ ...H3, margin: "8px 0 0" }}>{s.headline}</h3>  {/* prettier-ignore */}
+      <p style={{ margin: "2px 0 0", fontSize: "14px", color: "#4b5563" }}>For the call {s.call}</p>
+      <p style={{ margin: "8px 0 0" }}>{s.summary}</p>
+      <strong style={{ display: "block", marginTop: "8px" }}>Core capabilities</strong>
+      <ul style={{ margin: "2px 0 0", paddingLeft: "20px" }}>{s.capabilities.map((c) => <li key={c}>{c}</li>)}</ul>  {/* prettier-ignore */}
+      <p style={{ margin: "8px 0 0" }}><strong>Our role in the project:</strong> {s.role}</p>
+      <p style={{ margin: "4px 0 0" }}><strong>Why this call:</strong> {s.why_this_call}</p>
+      {s.track_record && <p style={{ margin: "4px 0 0" }}><strong>Track record:</strong> {s.track_record}</p>}  {/* prettier-ignore */}
+      <strong style={{ display: "block", marginTop: "8px" }}>Key facts</strong>
+      <ul style={{ margin: "2px 0 0", paddingLeft: "20px" }}>{s.key_facts.map((f) => <li key={f}>{f}</li>)}</ul>  {/* prettier-ignore */}
+    </article>
+  );
+}
+
+function CopyButton({ text, label }: { text: string; label: string }) {
+  const attempt = useReportedStep();
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    const ok = await attempt(ERROR_KEYS.startupCopy, "The text could not be copied; select it and copy it by hand", () =>  // prettier-ignore
+      navigator.clipboard.writeText(text).then(() => true),
+    );
+    setCopied(ok === true);
+  };
+  return (
+    <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+      {copied && <span role="status" style={{ fontSize: "13px", color: "#047857" }}>Copied.</span>}
+      <button type="button" aria-label={label} style={SMALL_BUTTON} onClick={copy}>Copy</button>
+    </span>
   );
 }

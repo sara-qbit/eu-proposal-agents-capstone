@@ -67,8 +67,12 @@ ticket leaves, always with an owner ticket.
 | C54 | "Team size" stands for the SME headcount, which the EU counts in annual work units | 19 | 16 | open |
 | C55 | Find matches answers in one request, with no progress events | 21 | 17 | open |
 | C56 | Scope items the model paraphrased are dropped, so a call can show none | 23 | 17 | open |
-| C57 | The Find matches limit counts finished runs only | 26 | 17 | open |
+| C57 | The Find matches limit counts finished runs only | 26 | 17, 18 | open |
 | C58 | A rank-only run (guard down, model failed) replaces fuller saved matches | 21 | 17 | open |
+| C59 | Startup labels, the outreach limit and the disclaimer are written in the backend and the frontend | 21 | 16, 18 | open |
+| C60 | Find matches and Draft outreach repeat the same run steps (limit, run, usage log) | 21 | 17, 18 | open |
+| C61 | Removing contact data misses phone numbers without "+" | 24 | 17, 18 | open |
+| C62 | A guard refusal's token use is not logged (Find matches, Draft outreach) | 22 | 17, 18 | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -869,6 +873,8 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Solve in 26:** with the other rate limits (C25, C32), count a run when it starts (or lock per user), and test parallel requests.
 
+**Seen again in 18:** the "Draft outreach" limit (`draft_outreach` rows, `actions_per_hour` per account and hour) counts the same way; solve both together.
+
 **Status:** open
 
 ## C58: A rank-only run (guard down, model failed) replaces fuller saved matches
@@ -878,5 +884,45 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 **Problem:** the latest result is always saved with the profile. A run whose explanations are missing (guard down, or the model failed) replaces saved matches that had why it fits, the role and the Scope items; the notice says why.
 
 **Solve in 21:** ask the user whether such a run should keep the earlier explanations for calls that are still matched, or be saved as it is.
+
+**Status:** open
+
+## C59: Startup labels, the outreach limit and the disclaimer are written in the backend and the frontend
+
+**Found in:** 18: EU Funding for Startups: outreach (standards review)
+
+**Problem:** the role labels ("Technology provider", ...) and the available-time labels are in `ROLE_LABELS` / `TIME_LABELS` (`backend/src/app/domain/startups.py`) and again in `ROLES` / `TIMES` (`frontend/src/views/StartupsView.tsx`); the role labels are also written in the prompts `startup_matches.md` and `startup_outreach.md`. The country status texts and the SME labels have a backend and a frontend copy, the outreach limit (5 PM Organisations) is `MAX_ORGANISATIONS` on both sides, and the "suggestions only" disclaimer is `DISCLAIMER` on both sides. A renamed label must be changed in several places.
+
+**Solve in 21:** with the typed views (and C53), serve the labels, the limit and the disclaimer from the backend (or generate them into the frontend types), and pass the role labels to the prompts as a variable.
+
+**Status:** open
+
+## C60: Find matches and Draft outreach repeat the same run steps (limit, run, usage log)
+
+**Found in:** 18: EU Funding for Startups: outreach (standards review)
+
+**Problem:** `find_matches` (`agents/startup_matches.py`) and `draft_outreach` (`agents/startup_outreach.py`) both check the per-user limit, run their graph inside `track_fallbacks`, log the guard's and the run's usage and stamp the time, in near-copied code. The `/outreach` route also reads the profile row twice (profile, then matches). A change to one Action's run steps can miss the other.
+
+**Solve in 21:** one helper for an Action without a Workspace (limit, run, usage log), used by both; read the profile and its saved results in one query.
+
+**Status:** open
+
+## C61: Removing contact data misses phone numbers without "+"
+
+**Found in:** 18: EU Funding for Startups: outreach (spec review)
+
+**Problem:** `without_contacts` (`agents/startup_matches.py`), used by Find matches and Draft outreach, removes email addresses and phone numbers that start with "+". A number the model writes in national form ("030 1234 567") stays. The prompts forbid contact details, and the recorded tests show the "+" form removed. Organisation websites are public and allowed.
+
+**Solve in 24:** the grounding audit checks live outputs for national phone numbers; if any appear, widen the pattern without removing call IDs, years or budgets, and add a recorded case.
+
+**Status:** open
+
+## C62: A guard refusal's token use is not logged (Find matches, Draft outreach)
+
+**Found in:** 18: EU Funding for Startups: outreach (spec review)
+
+**Problem:** when the guard refuses a profile, `check_message` raises before the caller logs the guard call's usage, so `usage_log` (and the user's usage figures) miss that one cheap call. Allowed checks are logged. Older than ticket 18: Find matches does the same.
+
+**Solve in 22:** with the failure-path tests, return the usage with the refusal (or log it in `check_message`), and test that a refused run still logs the guard call.
 
 **Status:** open

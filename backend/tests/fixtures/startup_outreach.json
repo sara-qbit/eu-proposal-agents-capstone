@@ -1,0 +1,32 @@
+{
+  "_note": "Ticket 18: a structured 'Draft outreach' answer in the OutreachDraft shape, for the Quantum Sensors profile, the call HORIZON-CL4-2027-DIGITAL-EMERGING-01-41 and the PM Organisations Tecnalia and VTT from startup_matches.json. The VTT email leaves the call out and the Tecnalia email carries a contact address and phone number: the Action must add the call and remove the contact data. The email to 'Thales (France)' was not asked for.",
+  "statement": {
+    "headline": "Quantum Sensors: low-power quantum magnetometers for medical imaging",
+    "summary": "We build low-power quantum magnetometers that make heart and brain imaging cheaper and portable, and we have run two hospital pilots.",
+    "capabilities": [
+      "Low-power quantum magnetometer design and manufacturing",
+      "Signal processing for magnetic imaging of the heart and brain",
+      "Running pilots in hospitals with clinical partners"
+    ],
+    "role": "Technology provider: we build the magnetometers and support the hospital pilots of the project.",
+    "track_record": "Two hospital pilots run with our magnetometers.",
+    "why_this_call": "The call Quantum sensing for medical imaging (HORIZON-CL4-2027-DIGITAL-EMERGING-01-41) asks to develop low-power quantum magnetometers for imaging of the heart and brain and to involve SMEs that bring the sensors to market: this is what we do. Write to ceo@quantum-sensors.example for details."
+  },
+  "emails": [
+    {
+      "organisation": "Tecnalia",
+      "subject": "Quantum magnetometers for HORIZON-CL4-2027-DIGITAL-EMERGING-01-41",
+      "body": "Dear Tecnalia team,\n\nWe saw that you coordinated a Horizon Europe project on quantum magnetometers in 2025. We are Quantum Sensors, an Estonian startup that builds low-power quantum magnetometers for medical imaging. For the call Quantum sensing for medical imaging (HORIZON-CL4-2027-DIGITAL-EMERGING-01-41) we could join your consortium as Technology provider: we build the magnetometers and support the hospital pilots.\n\nWould you be open to a short call? You can reach me at founder@quantum-sensors.example or +372 5555 1234.\n\nKind regards,\n[Your name]\nQuantum Sensors"
+    },
+    {
+      "organisation": "VTT Technical Research Centre of Finland",
+      "subject": "A quantum sensing startup for your next consortium",
+      "body": "Dear VTT team,\n\nYour work on magnetometers matches ours. We are Quantum Sensors, a startup that builds low-power quantum magnetometers, and we would like to join your consortium as Technology provider for the hospital pilots.\n\nCould we talk briefly?\n\nKind regards,\n[Your name]\nQuantum Sensors"
+    },
+    {
+      "organisation": "Thales (France)",
+      "subject": "Partnership",
+      "body": "Dear Thales team,\n\nWe would like to join your consortium.\n\nKind regards,\n[Your name]"
+    }
+  ]
+}

@@ -262,4 +262,19 @@ export type PMOrganisation = {
 };
 export type Matches = { calls: MatchedCall[]; organisations: PMOrganisation[]; notices: string[]; found_at: string; model_notice: string };  // prettier-ignore
 
-export type ProfileView = { profile: StartupProfile | null; glance: Glance | null; matches?: Matches | null };
+/** Ticket 18: "Draft outreach": a pitch email per chosen PM Organisation and a Capability Statement for one call. */
+export type PitchEmail = { organisation: string; subject: string; body: string; text: string };
+export type CapabilityStatement = {
+  headline: string;
+  summary: string;
+  capabilities: string[];
+  role: string;
+  track_record: string;
+  why_this_call: string;
+  call: string;
+  key_facts: string[];
+  text: string;
+};
+export type Outreach = { call_id: string; call_title: string; statement: CapabilityStatement; emails: PitchEmail[]; notices: string[]; drafted_at: string; model_notice: string };  // prettier-ignore
+
+export type ProfileView = { profile: StartupProfile | null; glance: Glance | null; matches?: Matches | null; outreach?: Outreach | null };  // prettier-ignore

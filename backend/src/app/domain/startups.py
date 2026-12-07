@@ -199,6 +199,19 @@ def funding_rates() -> list[FundingRate]:
 
 StartupRole = Literal["technology", "pilot", "data", "exploitation"]
 AvailableTime = Literal["", "days", "quarter", "half", "full"]
+# the labels the page shows for the roles and the available time (frontend `ROLES`, `TIMES`)
+ROLE_LABELS: dict[StartupRole, str] = {
+    "technology": "Technology provider",
+    "pilot": "Pilot or demonstration site",
+    "data": "Data provider",
+    "exploitation": "Exploitation or market partner",
+}
+TIME_LABELS: dict[AvailableTime, str] = {
+    "days": "a few days a month",
+    "quarter": "about a quarter of one person",
+    "half": "about half of one person",
+    "full": "one person or more",
+}
 NAME_MAX = 120
 EXPERTISE_MAX = 2000
 KEYWORD_MAX = 60

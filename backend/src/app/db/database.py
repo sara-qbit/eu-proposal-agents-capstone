@@ -116,6 +116,8 @@ CREATE TABLE IF NOT EXISTS usage_log (
 ALTER TABLE usage_log ADD COLUMN IF NOT EXISTS user_id TEXT;
 -- ticket 17: the latest matches are saved with the Startup Profile
 ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS matches JSONB;
+-- ticket 18: the latest outreach drafts are saved with the Startup Profile
+ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS outreach JSONB;
 """
 
 _server = None
