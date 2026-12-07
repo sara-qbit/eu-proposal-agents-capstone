@@ -11,7 +11,12 @@ import type { Planner } from "./model";
 
 type CallData = { elig: EligibilityResponse; options: { id: string; label: string }[] };
 
-export function usePlanningData(ws: Workspace | null, model: string, saveNow: SaveNow) {
+export function usePlanningData(
+  ws: Workspace | null,
+  model: string,
+  saveNow: SaveNow,
+  saveAll: () => Promise<boolean>,
+) {
   const targetKey = ws ? JSON.stringify([ws.target, ws.partners]) : "";
   const call = useReportedLoad<CallData>(
     ERROR_KEYS.call,
@@ -44,6 +49,8 @@ export function usePlanningData(ws: Workspace | null, model: string, saveNow: Sa
         steps_done: w.steps_done,
         deadline_override: w.deadline_override,
       });
+      // a table edit waits for its autosave: send it first, or the Planner checks the old plan
+      await saveAll();
       return api<Planner>(`/api/workspaces/${w.id}/planner`);
     },
     [planKey],

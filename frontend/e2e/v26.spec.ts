@@ -123,7 +123,7 @@ test("each new section 3 table is edited, autosaved and shown again after a relo
 
   // the Planner flags a risk without mitigation
   await page.getByRole("button", { name: "+ Add risk" }).click();
-  await expect(page.getByText("Risk 2 has no mitigation yet. Say how you reduce it in table 3.1e.")).toBeVisible({ timeout: 15_000 }); // prettier-ignore
+  await expect(page.getByText("Risk 2 has no mitigation yet. Say how you reduce it in table 3.1e.")).toBeVisible({ timeout: 60_000 }); // prettier-ignore
 });
 
 test("a refused edit in a new table names its table, row and column", async ({

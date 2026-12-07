@@ -17,12 +17,12 @@ import { usePlanningData } from "./usePlanningData";
 export type Tab = "partners" | "idea" | "projects" | "impact" | "management" | "preparation" | "funding" | "fin";  // prettier-ignore
 
 export function usePlanningState() {
-  const { ws, saveAgentData, applyAgentResult, model, saveNow } = useWorkspace();
+  const { ws, saveAgentData, applyAgentResult, model, saveNow, saveAll } = useWorkspace();
   // saves before an Action (also on Retry, later) send the latest edits
   const latestWs = useLatest(ws);
   const agent = useAgent(ws?.id, model);
   const [tab, setTab] = useState<Tab>("partners");
-  const { elig, options, planner } = usePlanningData(ws, model, saveNow);
+  const { elig, options, planner } = usePlanningData(ws, model, saveNow, saveAll);
   const chats = useChats(ws?.id, ws?.target, agent);
   if (!ws) return null;
 
