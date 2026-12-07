@@ -138,9 +138,10 @@ test("a refused edit in a new table names its table, row and column", async ({
     new RegExp(`/api/workspaces/${ws.id}/agent-data$`),
     async (route) => {
       const req = route.request();
-      if (req.method() === "PATCH" && refuse) {
+      const body = req.method() === "PATCH" ? req.postDataJSON() : null;
+      // under load the first click can be saved on its own: wait for the save with row 2
+      if (body && refuse && body.work_plan?.purchases?.length >= 2) {
         // a cost typed as text, as an older page could send it: the backend refuses it
-        const body = req.postDataJSON();
         body.work_plan.purchases[1].cost = "lots";
         return route.continue({ postData: JSON.stringify(body) });
       }

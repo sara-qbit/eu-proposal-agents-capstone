@@ -409,7 +409,7 @@ before calling it failed.
 
 **Status:** open (moved into ticket 22 after ticket 06)
 
-**Seen again in 13:** v26 "a refused edit in a new table" failed once in the full parallel run (2 workers: its route expected both purchase rows in one save) and passed alone; full run 30/31, v26 and v27 green alone.
+**Seen again in 13:** v26 "a refused edit in a new table" failed once in the full parallel run (2 workers: its route expected both purchase rows in one save) and passed alone; full run 30/31, v26 and v27 green alone. Fixed in 13: the route now refuses only a save that holds row 2; full run 31/31.
 
 ## C23: In private browser mode a reload loses unsaved edits without a warning
 
