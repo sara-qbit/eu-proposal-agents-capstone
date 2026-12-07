@@ -1,5 +1,7 @@
 """Pydantic outputs of the Scientific Excellence and Project Manager agents (structured output)."""
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -117,47 +119,102 @@ class ImpactPlan(BaseModel):
     dec: list[DecMeasure]
 
 
-# --- 🗓️ Management and Implementation (PM) ---------------------------------------------------
+# --- 🗓️ Management and Implementation (PM): Part B section 3 (ticket 13) ------------------
+# The agent writes the section 3 tables' own rows (C38); a test keeps the columns equal to the
+# stored rows. Partners are named by number (1, 2...) and work packages by code (WP1, WP2...).
 
 
-class Deliverable(BaseModel):
-    code: str = Field(description="e.g. D1.1")
+class WorkPackageDraft(BaseModel):
+    """Tables 3.1a (title, lead, months) and 3.1b (objectives, tasks, partner roles)."""
+
     title: str
-    month: int
-    type: str = Field(description="Report, Software, Data, Demonstrator, Other")
+    lead_partner: int = Field(description="Partner number (1, 2, 3, ...) leading the work package")
+    start: int = Field(description="Start month")
+    end: int = Field(description="End month, within the project's duration")
+    objectives: str = Field(description="Objectives linked to the project's objectives")
+    tasks: str = Field(description="One task per line: 'T1.1 Title (M1-M12)'")
+    partner_roles: str = Field(description="What each partner does in this work package")
 
 
-class Milestone(BaseModel):
-    code: str = Field(description="e.g. MS1")
-    title: str
-    month: int
+class DeliverableDraft(BaseModel):
+    """Table 3.1c."""
+
+    number: str = Field(description="e.g. D1.1")
+    name: str
+    wp: str = Field(description="Work package code, e.g. WP1")
+    lead: int = Field(description="Partner number leading the deliverable")
+    type: Literal["R", "DEM", "DEC", "DATA", "DMP", "ETHICS", "SECURITY", "OTHER"] = Field(
+        description="R report, DEM demonstrator, DEC websites and videos, DATA data sets, "
+        "DMP data management plan, ETHICS, SECURITY, OTHER"
+    )
+    dissemination: Literal["PU", "SEN"] = Field(
+        description="PU public, SEN sensitive (consortium and Commission only)"
+    )
+    due_month: int
+
+
+class MilestoneDraft(BaseModel):
+    """Table 3.1d."""
+
+    number: str = Field(description="e.g. MS1")
+    name: str
+    wps: list[str] = Field(description="Work package codes, e.g. ['WP2', 'WP3']")
+    due_month: int
     verification: str = Field(description="Means of verification")
 
 
-class WorkPackagePlan(BaseModel):
-    name: str
-    start: int
-    end: int
-    lead_partner: int = Field(description="Partner number (1, 2, 3, ...) leading the work package")
-    objectives: list[str]
-    deliverables: list[Deliverable]
-    milestones: list[Milestone]
-    effort: dict[str, float] = Field(
-        description="Person-months per partner number, e.g. {'1': 24, '2': 12}"
-    )
+class RiskDraft(BaseModel):
+    """Table 3.1e."""
 
-
-class Risk(BaseModel):
-    risk: str
-    likelihood: str = Field(description="low, medium or high")
-    impact: str = Field(description="low, medium or high")
-    work_package: str = Field(description="e.g. WP3")
+    description: str
+    likelihood: Literal["low", "medium", "high"]
+    severity: Literal["low", "medium", "high"]
+    wps: list[str] = Field(description="Work package codes it affects")
     mitigation: str
 
 
+class EffortDraft(BaseModel):
+    """One cell of table 3.1f."""
+
+    wp: str = Field(description="Work package code, e.g. WP1")
+    partner: int = Field(description="Partner number")
+    person_months: float
+
+
+class SubcontractDraft(BaseModel):
+    """Table 3.1g."""
+
+    partner: int = Field(description="Partner number")
+    task: str
+    cost: float = Field(description="Euro")
+    justification: str
+
+
+class PurchaseDraft(BaseModel):
+    """Table 3.1h."""
+
+    partner: int = Field(description="Partner number")
+    category: Literal["travel", "equipment", "goods"] = Field(
+        description="travel and subsistence, equipment, or other goods, works and services"
+    )
+    cost: float = Field(description="Euro")
+    justification: str
+
+
 class WorkPlan(BaseModel):
-    work_packages: list[WorkPackagePlan]
-    risks: list[Risk]
+    work_packages: list[WorkPackageDraft]
+    deliverables: list[DeliverableDraft]
+    milestones: list[MilestoneDraft]
+    risks: list[RiskDraft]
+    effort: list[EffortDraft] = Field(description="Person-months per partner and work package")
+    subcontracting: list[SubcontractDraft] = Field(description="Empty when none is needed")
+    purchases: list[PurchaseDraft] = Field(
+        description="Main travel, equipment and other goods, works and services"
+    )
+    capacity: str = Field(
+        description="Section 3.2: why each partner is needed and how the partners complement "
+        "each other"
+    )
     governance: str = Field(
         description="Coordinator, steering committee, executive board if 9+ partners, "
         "WP leaders, decision-making"

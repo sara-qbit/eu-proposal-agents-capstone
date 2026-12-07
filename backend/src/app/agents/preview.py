@@ -183,43 +183,45 @@ def impact_plan(ws: Workspace, target: Target) -> dict:
 
 
 def work_plan(ws: Workspace) -> dict:
-    wps = []
+    """A template "Draft work plan" answer (the agent's shape): one deliverable per work
+    package, effort for its lead, and the usual risks."""
+    wps, deliverables, effort = [], [], []
     for i, w in enumerate(ws.wps):
         lead = next((n + 1 for n, p in enumerate(ws.partners) if p.id == w.lead), 1)
-        wps.append(
-            {
-                "name": w.name, "start": w.start, "end": w.end, "lead_partner": lead,
-                "objectives": [f"Deliver the results of {w.name.lower()}."],
-                "deliverables": [{"code": f"D{i + 1}.1", "title": f"{w.name} report", "month": w.end, "type": "Report"}],  # noqa: E501
-                "milestones": [],
-                "effort": {str(lead): 6},
-            }
-        )  # fmt: skip
+        wps.append({"title": w.name, "lead_partner": lead, "start": w.start, "end": w.end,
+                    "objectives": f"Deliver the results of {w.name.lower()}.", "tasks": "",
+                    "partner_roles": ""})  # fmt: skip
+        deliverables.append({"number": f"D{i + 1}.1", "name": f"{w.name} report",
+                             "wp": f"WP{i + 1}", "lead": lead, "type": "R",
+                             "dissemination": "PU", "due_month": w.end})  # fmt: skip
+        effort.append({"wp": f"WP{i + 1}", "partner": lead, "person_months": 6})
+    risks = [
+        ("Delays at pilot sites", "medium", "high", "Back-up sites and early agreements."),
+        (
+            "Technical results below target",
+            "medium",
+            "medium",
+            "Stage gates with fallback options.",
+        ),  # noqa: E501
+        (
+            "Partner drop-out",
+            "low",
+            "high",
+            "Clear roles and a consortium agreement with replacement rules.",
+        ),  # noqa: E501
+    ]
     return {
         "work_packages": wps,
+        "deliverables": deliverables,
+        "milestones": [],
         "risks": [
-            {
-                "risk": "Delays at pilot sites",
-                "likelihood": "medium",
-                "impact": "high",
-                "work_package": "",
-                "mitigation": "Back-up sites and early agreements.",
-            },  # noqa: E501
-            {
-                "risk": "Technical results below target",
-                "likelihood": "medium",
-                "impact": "medium",
-                "work_package": "",
-                "mitigation": "Stage gates with fallback options.",
-            },  # noqa: E501
-            {
-                "risk": "Partner drop-out",
-                "likelihood": "low",
-                "impact": "high",
-                "work_package": "",
-                "mitigation": "Clear roles and a consortium agreement with replacement rules.",
-            },  # noqa: E501
-        ],
+            {"description": d, "likelihood": lk, "severity": sv, "wps": [], "mitigation": m}
+            for d, lk, sv, m in risks
+        ],  # fmt: skip
+        "effort": effort,
+        "subcontracting": [],
+        "purchases": [],
+        "capacity": "",
         "governance": "Partner 1 coordinates. A steering committee with one representative per partner takes the main decisions; work package leaders report to it.",  # noqa: E501
     }
 

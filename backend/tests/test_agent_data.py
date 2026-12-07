@@ -193,7 +193,7 @@ def test_reading_returns_the_model_or_the_problem():
         ("PathwayRow", "PathwayStep"),
         ("DecRow", "DecMeasure"),
         ("StoredImpactPlan", "ImpactPlan"),
-        # RiskRow differs from the agent's Risk until ticket 13 (C38): it is migrated on save
+        # the section 3 rows: tests/test_draft_work_plan.py (C38)
     ],
 )
 def test_stored_rows_accept_every_field_the_agents_write(stored, produced):
@@ -204,53 +204,6 @@ def test_stored_rows_accept_every_field_the_agents_write(stored, produced):
 
     stored_fields = set(getattr(agent_data, stored).model_fields)
     assert set(getattr(schemas, produced).model_fields) == stored_fields
-
-
-def test_the_agents_work_plan_is_saved_in_the_section_3_tables():
-    """The agent still writes per work package (until ticket 13); it is stored as the tables."""
-    from app.agents.actions import apply_work_plan
-    from app.agents.schemas import WorkPlan
-    from app.domain.workspace import Workspace
-
-    ws = Workspace(id="w")
-    plan = WorkPlan.model_validate(
-        {"work_packages": [{"name": "WP1 Management", "start": 1, "end": 36, "lead_partner": 2,
-           "objectives": ["Run the project", "Report"],
-           "deliverables": [{"code": "D1.1", "title": "Plan", "month": 6, "type": "Report"}],
-           "milestones": [{"code": "MS1", "title": "Kick-off", "month": 1, "verification": "v"}],
-           "effort": {"1": 6, "2": 12}}],
-         "risks": [{"risk": "Delay", "likelihood": "low", "impact": "high",
-                    "work_package": "WP1, wp 3", "mitigation": "Back-up"}],
-         "governance": "g"}
-    )  # fmt: skip
-    apply_work_plan(ws, plan.model_dump())
-
-    saved = ws.agent_data["work_plan"]
-    assert read_agent_data("work_plan", saved)[1] == ""
-    lead = ws.partners[1].id
-    assert saved["descriptions"]["WP1"]["objectives"] == "Run the project\nReport"
-    assert saved["deliverables"] == [
-        {"number": "D1.1", "name": "Plan", "wp": "WP1", "lead": lead, "type": "Report",
-         "dissemination": "", "due_month": 6}
-    ]  # fmt: skip
-    assert saved["milestones"][0]["wps"] == ["WP1"]
-    assert saved["risks"] == [
-        {"description": "Delay", "likelihood": "low", "severity": "high", "wps": ["WP1", "WP3"],
-         "mitigation": "Back-up"}
-    ]  # fmt: skip
-    assert "work_plan_repaired" not in ws.agent_data
-
-
-def test_negative_effort_from_the_agent_is_saved_as_zero():
-    from app.agents.actions import apply_work_plan
-    from app.domain.workspace import Workspace
-
-    ws = Workspace(id="w")
-    wp = {"name": "Management", "start": 1, "end": 6, "lead_partner": 1, "effort": {"1": -3}}
-    apply_work_plan(ws, {"work_packages": [wp], "risks": [], "governance": ""})
-
-    assert ws.agent_data["work_plan"]["effort"]["WP1"] == {"1": 0.0}
-    assert read_agent_data("work_plan", ws.agent_data["work_plan"])[1] == ""
 
 
 async def test_focus_idea_must_point_at_an_existing_idea(client):
@@ -333,19 +286,3 @@ def test_the_frontend_names_the_section_3_tables_as_the_backend_does():
 
     shared = Path(__file__).parents[2] / "frontend/src/lib/section3-tables.json"
     assert json.loads(shared.read_text(encoding="utf-8")) == TABLES
-
-
-def test_drafting_again_keeps_the_tables_the_agent_does_not_draft():
-    from app.agents.actions import apply_work_plan
-    from app.domain.workspace import Workspace
-
-    ws = Workspace(id="w")
-    ws.agent_data["work_plan"] = {**WORK_PLAN}
-    apply_work_plan(ws, {"work_packages": [], "risks": [], "governance": "new"})
-
-    saved = ws.agent_data["work_plan"]
-    # rows come back with every column (an empty row gets its defaults)
-    assert saved["subcontracting"][0] == WORK_PLAN["subcontracting"][0]
-    assert len(saved["subcontracting"]) == 2
-    assert saved["purchases"] == WORK_PLAN["purchases"]
-    assert saved["capacity"] == WORK_PLAN["capacity"] and saved["governance"] == "new"

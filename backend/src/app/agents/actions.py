@@ -6,7 +6,6 @@ SEA → PM. Events are streamed (progress, token, interrupt, result, error); a p
 """
 
 import logging
-import re
 import uuid
 from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
@@ -14,6 +13,7 @@ from typing import Any
 
 from langchain_core.messages import AIMessage, HumanMessage
 from langgraph.types import Command
+from pydantic import ValidationError
 
 from app.agents import preview
 from app.agents import project_list as plist
@@ -44,7 +44,7 @@ from app.db import repositories as repo
 from app.domain.agent_data import IMPACT_REPAIRED
 from app.domain.limits import FOCUS_MAX, MESSAGE_MAX, check_text
 from app.domain.trl import effective_trl
-from app.domain.work_plan import WORK_PLAN_REPAIRED, migrate_work_plan
+from app.domain.work_plan import WORK_PLAN_REPAIRED, tables_from_draft
 from app.domain.workspace import (
     WorkPackage,
     Workspace,
@@ -307,40 +307,18 @@ def apply_result(ws: Workspace, stage: str, result: dict | None, params: dict) -
         data["kq_answers"] = answers
 
 
-KEPT_ON_DRAFT = ("subcontracting", "purchases", "capacity")
-
-
 def apply_work_plan(ws: Workspace, result: dict) -> None:
-    """PM's work plan replaces the work packages (editable) and keeps the details by WP code."""
-    ids = [p.id for p in ws.partners]
-    wps, details = [], {}
-    for i, wp in enumerate(result.get("work_packages", [])):
-        lead_index = int(wp.get("lead_partner", 1)) - 1
-        lead = ids[lead_index] if 0 <= lead_index < len(ids) else (ids[0] if ids else None)
-        start = max(1, min(int(wp.get("start", 1)), ws.duration))
-        end = max(start, min(int(wp.get("end", start)), ws.duration))
-        name = re.sub(r"^\s*WP\s*\d+\s*[—:–.-]*\s*", "", wp.get("name", ""))
-        wps.append(WorkPackage(id=i + 1, name=name, start=start, end=end, lead=lead))
-        details[f"WP{i + 1}"] = {
-            "objectives": wp.get("objectives", []),
-            "deliverables": wp.get("deliverables", []),
-            "milestones": wp.get("milestones", []),
-            "effort": {k: max(0.0, float(v)) for k, v in (wp.get("effort") or {}).items()},
-        }
-    if wps:
-        ws.wps = wps
-    # the agent writes per work package (ticket 13 drafts the tables directly): the migration
-    # of old plans puts it into the section 3 tables
-    # the tables the agent does not draft yet (3.1g, 3.1h, 3.2) are kept
-    old = ws.agent_data.get("work_plan")
-    kept = {k: old[k] for k in KEPT_ON_DRAFT if k in old} if isinstance(old, dict) else {}
-    ws.agent_data["work_plan"] = {
-        **kept,
-        "details": details,
-        "risks": result.get("risks", []),
-        "governance": result.get("governance", ""),
-    }
-    migrate_work_plan(ws.agent_data, [w.lead for w in ws.wps])
+    """The PM's draft replaces the work packages (3.1a) and every section 3 table; the user
+    edits them afterwards. A draft without work packages, or one the tables refuse, is a failed
+    answer (LLMOutputError)."""
+    if not result.get("work_packages"):
+        raise LLMOutputError(detail="work_plan: no work packages")
+    try:
+        wps, plan = tables_from_draft(result, [p.id for p in ws.partners], ws.duration)
+    except (ValidationError, KeyError, TypeError, ValueError) as e:
+        raise LLMOutputError(detail=f"work_plan: {e}") from e
+    ws.wps = [WorkPackage.model_validate(w) for w in wps]
+    ws.agent_data["work_plan"] = plan
     ws.agent_data.pop(WORK_PLAN_REPAIRED, None)  # the note is about old saves, not a new draft
 
 

@@ -81,6 +81,11 @@ class WpDescription(Row):
     partner_roles: str = ""
 
 
+# The form's codes; the agent writes only these (rows typed by a user may hold other text)
+DELIVERABLE_TYPES = ("R", "DEM", "DEC", "DATA", "DMP", "ETHICS", "SECURITY", "OTHER")
+DISSEMINATION = ("PU", "SEN")
+
+
 class DeliverableRow(Row):
     """Table 3.1c."""
 

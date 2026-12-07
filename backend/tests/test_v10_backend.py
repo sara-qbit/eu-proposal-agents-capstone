@@ -2,40 +2,52 @@ from app.agents.actions import apply_work_plan
 from app.agents.planner import impact_checks, plan, work_plan_detail_checks
 from app.domain.workspace import Workspace
 
+
+def _wp(title, start, end, lead):
+    return {"title": title, "lead_partner": lead, "start": start, "end": end,
+            "objectives": "o", "tasks": "t", "partner_roles": "r"}  # fmt: skip
+
+
 WORK_PLAN = {
-    "work_packages": [
+    "work_packages": [_wp("Management", 1, 40, 1), _wp("Pilots", 6, 30, 3)],
+    "deliverables": [
         {
-            "name": "Management",
-            "start": 1,
-            "end": 40,
-            "lead_partner": 1,
-            "objectives": ["Run the project"],
-            "deliverables": [{"code": "D1.1", "title": "Plan", "month": 3, "type": "Report"}],
-            "milestones": [
-                {"code": "MS1", "title": "Kick-off", "month": 1, "verification": "Minutes"}
-            ],  # noqa: E501
-            "effort": {"1": 10, "2": 2},
-        },
+            "number": "D1.1",
+            "name": "Plan",
+            "wp": "WP1",
+            "lead": 1,
+            "type": "R",
+            "dissemination": "PU",
+            "due_month": 3,
+        }
+    ],  # fmt: skip
+    "milestones": [
         {
-            "name": "Pilots",
-            "start": 6,
-            "end": 30,
-            "lead_partner": 3,
-            "objectives": ["Test"],
-            "deliverables": [],
-            "milestones": [],
-            "effort": {"2": 20},
-        },
-    ],
+            "number": "MS1",
+            "name": "Kick-off",
+            "wps": ["WP1"],
+            "due_month": 1,
+            "verification": "Minutes",
+        }
+    ],  # fmt: skip
     "risks": [
         {
-            "risk": "Delay",
+            "description": "Delay",
             "likelihood": "medium",
-            "impact": "high",
-            "work_package": "WP2",
+            "severity": "high",
+            "wps": ["WP2"],
             "mitigation": "Backup site",
         }
-    ],  # noqa: E501
+    ],  # fmt: skip
+    "effort": [
+        {"wp": "WP1", "partner": 1, "person_months": 10},
+        {"wp": "WP1", "partner": 2, "person_months": 2},
+        {"wp": "WP2", "partner": 2, "person_months": 20},
+        {"wp": "WP2", "partner": 2, "person_months": -4},
+    ],  # fmt: skip
+    "subcontracting": [],
+    "purchases": [],
+    "capacity": "",
     "governance": "Steering committee.",
 }
 
@@ -75,3 +87,12 @@ def test_impact_checks():
     assert "Give every KPI in the pathway to impact a target number." in tips
     out = plan(ws, None)
     assert out.impact_tips == tips
+
+
+def test_negative_effort_from_the_agent_counts_as_zero():
+    ws = Workspace(duration=36)
+    apply_work_plan(ws, WORK_PLAN)
+    assert ws.agent_data["work_plan"]["effort"] == {
+        "WP1": {"1": 10.0, "2": 2.0},
+        "WP2": {"2": 20.0},
+    }

@@ -342,3 +342,71 @@ def purchase_findings(
                 f"over 15% of its personnel costs ({euro(staff)}). Justify each cost there."
             )
     return tips
+
+
+# --- the agent's draft (ticket 13) -------------------------------------------------------------
+
+
+def wp_code(text: str) -> str:
+    """ "wp 2", "WP2 — Pilots" -> "WP2"; anything else stays as written (the Planner flags it)."""
+    m = re.match(r"\s*WP\s*(\d+)", text, re.IGNORECASE)
+    return f"WP{int(m.group(1))}" if m else text.strip()
+
+
+def tables_from_draft(
+    draft: dict, partner_ids: list[int], duration: int
+) -> tuple[list[dict], dict]:
+    """The Project Manager's "Draft work plan" answer as the work packages (table 3.1a) and the
+    section 3 tables. The agent names partners by number (1, 2...); the tables keep partner ids,
+    except staff effort, which is kept by partner number (C42). Months are kept within the
+    project (work packages) or within the form's range (due months: the Planner flags late ones).
+    """
+
+    def pid(number: int) -> int | None:
+        return partner_ids[number - 1] if 1 <= number <= len(partner_ids) else None
+
+    def month(m: int) -> int:
+        return max(0, min(int(m), MAX_MONTH))
+
+    wps, descriptions = [], {}
+    for i, wp in enumerate(draft.get("work_packages", [])):
+        start = max(1, min(int(wp["start"]), duration))
+        end = max(start, min(int(wp["end"]), duration))
+        name = re.sub(r"^\s*WP\s*\d+\s*[—:–.-]*\s*", "", wp["title"], flags=re.IGNORECASE)
+        lead = pid(int(wp["lead_partner"])) or (partner_ids[0] if partner_ids else None)
+        wps.append({"id": i + 1, "name": name, "start": start, "end": end, "lead": lead})
+        descriptions[f"WP{i + 1}"] = {k: wp[k] for k in ("objectives", "tasks", "partner_roles")}
+    effort: dict[str, dict[str, float]] = {}
+    for e in draft.get("effort", []):
+        cell = effort.setdefault(wp_code(e["wp"]), {})
+        key = str(e["partner"])
+        cell[key] = cell.get(key, 0.0) + max(0.0, float(e["person_months"]))
+    plan = {
+        "descriptions": descriptions,
+        "deliverables": [
+            {
+                **d,
+                "wp": wp_code(d["wp"]),
+                "lead": pid(d["lead"]),
+                "due_month": month(d["due_month"]),
+            }
+            for d in draft.get("deliverables", [])
+        ],
+        "milestones": [
+            {**m, "wps": [wp_code(w) for w in m["wps"]], "due_month": month(m["due_month"])}
+            for m in draft.get("milestones", [])
+        ],
+        "risks": [{**r, "wps": [wp_code(w) for w in r["wps"]]} for r in draft.get("risks", [])],
+        "effort": effort,
+        "subcontracting": [
+            {**s, "partner": pid(s["partner"]), "cost": max(0.0, float(s["cost"]))}
+            for s in draft.get("subcontracting", [])
+        ],
+        "purchases": [
+            {**p, "partner": pid(p["partner"]), "cost": max(0.0, float(p["cost"]))}
+            for p in draft.get("purchases", [])
+        ],
+        "capacity": draft.get("capacity", ""),
+        "governance": draft.get("governance", ""),
+    }
+    return wps, StoredWorkPlan.model_validate(plan).model_dump()

@@ -1,0 +1,183 @@
+"""The "Draft work plan" Action (ticket 13): the Project Manager agent fills every Part B
+section 3 table in one structured output; the user edits the result; B3 Implementation and the
+Evaluator read the tables."""
+
+import json
+
+import pytest
+import pytest_asyncio
+from langchain_core.messages import AIMessage
+
+from app.agents import schemas
+from app.domain import agent_data
+from app.graphs import runtime
+from tests.conftest import load_fixture, signed_in_client
+
+# --- the agent writes the tables' own rows (C38) ------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("stored", "produced"),
+    [
+        ("DeliverableRow", "DeliverableDraft"),
+        ("MilestoneRow", "MilestoneDraft"),
+        ("RiskRow", "RiskDraft"),
+        ("SubcontractRow", "SubcontractDraft"),
+        ("PurchaseRow", "PurchaseDraft"),
+    ],
+)
+def test_the_agent_writes_the_same_columns_as_the_section_3_tables(stored, produced):
+    assert set(getattr(schemas, produced).model_fields) == set(
+        getattr(agent_data, stored).model_fields
+    )
+
+
+def test_the_agent_describes_each_work_package_with_the_columns_of_table_3_1b():
+    assert set(agent_data.WpDescription.model_fields) <= set(schemas.WorkPackageDraft.model_fields)
+
+
+def test_the_agent_drafts_every_section_3_table():
+    drafted = set(schemas.WorkPlan.model_fields) - {"work_packages"}
+    assert set(agent_data.TABLES) - {"descriptions"} <= drafted
+
+
+def test_the_agent_uses_the_forms_codes():
+    from typing import get_args
+
+    fields = schemas.DeliverableDraft.model_fields
+    assert set(get_args(fields["type"].annotation)) == set(agent_data.DELIVERABLE_TYPES)
+    assert set(get_args(fields["dissemination"].annotation)) == set(agent_data.DISSEMINATION)
+    category = schemas.PurchaseDraft.model_fields["category"].annotation
+    assert set(get_args(category)) == {"travel", "equipment", "goods"}
+
+
+# --- the Action through the API, with a recorded answer ------------------------------------
+
+RECORDED = load_fixture("pm_work_plan.json")
+PARTNERS = [
+    {"id": 11, "name": "Grid Lab", "country": "Germany", "status": "MS", "type": "HE", "gep": True},
+    {"id": 12, "name": "", "country": "Spain", "status": "MS", "type": "SME", "gep": False},
+    {"id": 13, "name": "", "country": "Norway", "status": "AC", "type": "RES", "gep": True},
+]
+COSTS = {"11": {"personnel": 600000, "other": 0, "sub": 0},
+         "12": {"personnel": 400000, "other": 0, "sub": 0},
+         "13": {"personnel": 500000, "other": 0, "sub": 0}}  # fmt: skip
+
+
+class RecordedPM:
+    """Fake chat model: answers without tools, then gives `answer` as its structured output
+    (`None`: an answer that does not fit the schema, every time)."""
+
+    def __init__(self, answer: dict | None):
+        self.answer = answer
+        self.finals = 0
+
+    def bind_tools(self, tools):
+        return self
+
+    async def ainvoke(self, messages, config=None):
+        return AIMessage("I have drafted the work plan.")
+
+    def with_structured_output(self, schema, **kwargs):
+        outer = self
+
+        class Structured:
+            async def ainvoke(self, messages, config=None):
+                outer.finals += 1
+                if outer.answer is None:
+                    return {"raw": AIMessage("{}"), "parsed": None, "parsing_error": "no JSON"}
+                return {"raw": AIMessage(""), "parsed": schema.model_validate(outer.answer)}
+
+        return Structured()
+
+
+@pytest_asyncio.fixture
+async def client(clean_db, llm_on):
+    from app.db.database import resolve_database_url
+
+    await runtime.init_runtime(resolve_database_url())
+    async with signed_in_client() as c:
+        yield c
+
+
+@pytest.fixture
+def pm(monkeypatch):
+    def use(answer):
+        model = RecordedPM(answer)
+        monkeypatch.setattr("app.graphs.react.get_chat_model", lambda *a, **k: model)
+        return model
+
+    return use
+
+
+async def run(client, ws_id: str, action: str, **body) -> list[dict]:
+    events = []
+    async with client.stream("POST", f"/api/workspaces/{ws_id}/actions/{action}", json=body) as r:
+        async for line in r.aiter_lines():
+            if line.startswith("data:"):
+                events.append(json.loads(line[5:]))
+    return events
+
+
+async def consortium(client) -> str:
+    ws = (await client.post("/api/workspaces")).json()["id"]
+    r = await client.patch(f"/api/workspaces/{ws}", json={"partners": PARTNERS, "costs": COSTS})
+    assert r.status_code == 200, r.text
+    return ws
+
+
+async def test_the_action_fills_every_section_3_table_and_the_planner_checks_it(client, pm):
+    pm(RECORDED)
+    ws = await consortium(client)
+
+    events = await run(client, ws, "work_plan")
+
+    assert events[-1]["type"] == "result", events
+    saved = (await client.get(f"/api/workspaces/{ws}")).json()
+    assert [(w["name"], w["start"], w["end"], w["lead"]) for w in saved["wps"]] == [
+        ("Project management", 1, 36, 11),
+        ("Grid twin research and design", 1, 18, 13),
+        ("Development and pilots", 12, 36, 12),  # M40 is cut to the 36 months
+        ("Dissemination, exploitation and communication", 1, 36, 11),
+    ]
+    plan = saved["agent_data"]["work_plan"]
+    assert plan["descriptions"]["WP2"] == {
+        "objectives": "Design the digital twin of the distribution grid.",
+        "tasks": "T2.1 Requirements (M1-M6)\nT2.2 Twin architecture (M4-M18)",
+        "partner_roles": "Partner 3 leads the research; Partner 2 brings the utility's needs.",
+    }
+    assert plan["deliverables"][2] == {"number": "D2.1", "name": "Twin architecture",
+        "wp": "WP2", "lead": 13, "type": "R", "dissemination": "PU", "due_month": 18}  # fmt: skip
+    assert plan["milestones"][1]["wps"] == ["WP3", "WP4"]
+    assert plan["risks"][0]["severity"] == "high" and plan["risks"][1]["wps"] == ["WP2", "WP3"]
+    assert plan["effort"]["WP2"] == {"3": 30.0, "2": 6.0}  # by partner number, as table 3.1f
+    assert plan["subcontracting"] == [{"partner": 12, "task": "Certification audit of the "
+        "pilot software", "cost": 40000.0, "justification": "An accredited body must certify "
+        "the software; no partner may do it."}]  # fmt: skip
+    assert [(p["partner"], p["category"], p["cost"]) for p in plan["purchases"]] == [
+        (12, "equipment", 70000.0), (11, "travel", 30000.0)]  # fmt: skip
+    assert plan["capacity"].startswith("Partner 1 brings grid research")
+    assert plan["governance"].startswith("Partner 1 coordinates.")
+
+    tips = (await client.get(f"/api/workspaces/{ws}/planner")).json()["tips"]
+    assert any(t.startswith("Table 3.1h is required for Partner 2 (Spain)") for t in tips), tips
+    assert not any("has no deliverable" in t or "no mitigation" in t for t in tips), tips
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [None, {**RECORDED, "work_packages": []}],  # no JSON at all; a plan without work packages
+)
+async def test_an_invalid_answer_is_shown_as_an_incomplete_answer_and_nothing_is_saved(
+    client, pm, answer
+):
+    pm(answer)
+    ws = await consortium(client)
+    before = (await client.get(f"/api/workspaces/{ws}")).json()
+
+    events = await run(client, ws, "work_plan")
+
+    incomplete = "The agent's answer was incomplete, please try again."
+    assert events[-1] == {"type": "error", "code": "llm_output_error", "message": incomplete}
+    after = (await client.get(f"/api/workspaces/{ws}")).json()
+    assert after["wps"] == before["wps"] and "work_plan" not in after["agent_data"]

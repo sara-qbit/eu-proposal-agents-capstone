@@ -1,0 +1,75 @@
+{
+  "work_packages": [
+    {
+      "title": "WP1 — Project management",
+      "lead_partner": 1,
+      "start": 1,
+      "end": 36,
+      "objectives": "Coordinate the consortium and keep the project on time and on budget.",
+      "tasks": "T1.1 Coordination and reporting (M1-M36)\nT1.2 Quality and risk management (M1-M36)",
+      "partner_roles": "Partner 1 coordinates; all partners report every six months."
+    },
+    {
+      "title": "Grid twin research and design",
+      "lead_partner": 3,
+      "start": 1,
+      "end": 18,
+      "objectives": "Design the digital twin of the distribution grid.",
+      "tasks": "T2.1 Requirements (M1-M6)\nT2.2 Twin architecture (M4-M18)",
+      "partner_roles": "Partner 3 leads the research; Partner 2 brings the utility's needs."
+    },
+    {
+      "title": "Development and pilots",
+      "lead_partner": 2,
+      "start": 12,
+      "end": 40,
+      "objectives": "Build the twin and validate it at two pilot sites (TRL 5).",
+      "tasks": "T3.1 Software (M12-M24)\nT3.2 Pilots (M20-M36)",
+      "partner_roles": "Partner 2 runs the pilots; Partner 3 supports the validation."
+    },
+    {
+      "title": "Dissemination, exploitation and communication",
+      "lead_partner": 1,
+      "start": 1,
+      "end": 36,
+      "objectives": "Bring the results to grid operators and the research community.",
+      "tasks": "T4.1 Dissemination (M1-M36)\nT4.2 Exploitation plan (M18-M36)",
+      "partner_roles": "Partner 1 leads; every partner publishes its results."
+    }
+  ],
+  "deliverables": [
+    {"number": "D1.1", "name": "Project handbook", "wp": "WP1", "lead": 1, "type": "R", "dissemination": "SEN", "due_month": 3},
+    {"number": "D1.2", "name": "Data management plan", "wp": "WP1", "lead": 1, "type": "DMP", "dissemination": "PU", "due_month": 6},
+    {"number": "D2.1", "name": "Twin architecture", "wp": "wp 2", "lead": 3, "type": "R", "dissemination": "PU", "due_month": 18},
+    {"number": "D3.1", "name": "Pilot demonstrator", "wp": "WP3", "lead": 2, "type": "DEM", "dissemination": "PU", "due_month": 34},
+    {"number": "D4.1", "name": "Project website", "wp": "WP4", "lead": 1, "type": "DEC", "dissemination": "PU", "due_month": 4}
+  ],
+  "milestones": [
+    {"number": "MS1", "name": "Architecture agreed", "wps": ["WP2"], "due_month": 18, "verification": "D2.1 approved by the steering committee"},
+    {"number": "MS2", "name": "Pilots running", "wps": ["WP3", "WP4"], "due_month": 30, "verification": "Both pilot sites report live data"}
+  ],
+  "risks": [
+    {"description": "A pilot site withdraws", "likelihood": "medium", "severity": "high", "wps": ["WP3"], "mitigation": "A back-up site is named in the consortium agreement."},
+    {"description": "The twin does not reach TRL 5", "likelihood": "low", "severity": "high", "wps": ["WP2", "WP3"], "mitigation": "Stage gate at MS1 with a simpler fallback model."}
+  ],
+  "effort": [
+    {"wp": "WP1", "partner": 1, "person_months": 12},
+    {"wp": "WP1", "partner": 2, "person_months": 2},
+    {"wp": "WP1", "partner": 3, "person_months": 2},
+    {"wp": "WP2", "partner": 3, "person_months": 30},
+    {"wp": "WP2", "partner": 2, "person_months": 6},
+    {"wp": "WP3", "partner": 2, "person_months": 36},
+    {"wp": "WP3", "partner": 3, "person_months": 10},
+    {"wp": "WP4", "partner": 1, "person_months": 10},
+    {"wp": "WP4", "partner": 2, "person_months": 3}
+  ],
+  "subcontracting": [
+    {"partner": 2, "task": "Certification audit of the pilot software", "cost": 40000, "justification": "An accredited body must certify the software; no partner may do it."}
+  ],
+  "purchases": [
+    {"partner": 2, "category": "equipment", "cost": 70000, "justification": "Sensors and edge computers for the two pilot sites."},
+    {"partner": 1, "category": "travel", "cost": 30000, "justification": "Consortium meetings and two conferences a year."}
+  ],
+  "capacity": "Partner 1 brings grid research and coordination experience, Partner 2 runs the pilots as a utility SME, and Partner 3 brings digital twin research. Together they cover research, development and deployment.",
+  "governance": "Partner 1 coordinates. A steering committee with one representative per partner takes the main decisions; work package leaders report to it."
+}
