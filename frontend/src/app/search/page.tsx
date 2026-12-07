@@ -9,6 +9,7 @@ import { ERROR_KEYS } from "@/lib/errorKeys";
 import { useErrors } from "@/lib/errors";
 import ReadOnlyArea from "@/components/ReadOnlyArea";
 import SavedCalls from "@/components/SavedCalls";
+import SavePageBar from "@/components/SavePageBar";
 import { useReportedLoad } from "@/lib/useReportedLoad";
 import { useWorkspace } from "@/lib/workspace";
 import SearchView from "@/views/SearchView";
@@ -238,6 +239,7 @@ export default function SearchPage() {
       <ReadOnlyArea>
         <SearchView v={v} />
       </ReadOnlyArea>
+      <SavePageBar />
     </div>
   );
 }

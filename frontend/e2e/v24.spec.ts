@@ -47,3 +47,15 @@ test("save a call, proceed with it, then save it with the Workspace's name", asy
   await savedList.getByRole("button", { name: `Remove ${TITLE} from saved calls` }).click();
   await expect(savedList.getByText("No saved calls yet. Click Save on a call below to keep it here.")).toBeVisible();  // prettier-ignore
 });
+
+// User request (2026-12-07): a Save button at the bottom of Search, Planning & Preparation,
+// Pager-Proposal and Four Page Proposal; autosave stays on, Save confirms.
+test("each working page has a Save button that confirms", async ({ page }) => {
+  for (const path of ["/search", "/planning", "/pager", "/four-page"]) {
+    await page.goto(path);
+    const save = page.getByRole("button", { name: "Save", exact: true }).last();
+    await expect(save).toBeVisible({ timeout: 30_000 });
+    await save.click();
+    await expect(page.getByText("✓ All changes saved")).toBeVisible({ timeout: 15_000 });
+  }
+});

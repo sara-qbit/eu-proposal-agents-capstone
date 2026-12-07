@@ -7,6 +7,7 @@
 import { useRouter } from "next/navigation";
 import MemoryPanel from "@/components/MemoryPanel";
 import ReadOnlyArea from "@/components/ReadOnlyArea";
+import SavePageBar from "@/components/SavePageBar";
 import FundingTab from "@/components/planning/FundingTab";
 import IdeaTab from "@/components/planning/IdeaTab";
 import ImpactTab from "@/components/planning/ImpactTab";
@@ -76,6 +77,7 @@ export default function PlanningPage() {
             </ReadOnlyArea>
           </div>
         )}
+        <SavePageBar />
         {agent.dialog}
       </div>
     </PlanningProvider>

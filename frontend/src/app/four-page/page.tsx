@@ -2,6 +2,7 @@
 
 import { useDraftValues } from "@/components/DraftPage";
 import ReadOnlyArea from "@/components/ReadOnlyArea";
+import SavePageBar from "@/components/SavePageBar";
 import FourView from "@/views/FourView";
 
 export default function FourPagePage() {
@@ -12,6 +13,7 @@ export default function FourPagePage() {
       <ReadOnlyArea>
         <FourView v={{ isFour: true, ...d.v }} />
       </ReadOnlyArea>
+      <SavePageBar />
       {d.dialog}
     </div>
   );
