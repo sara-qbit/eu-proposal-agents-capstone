@@ -2,13 +2,15 @@
 
 // Ticket 07: the signed-in user's Workspaces. Open one, rename the current one, or create one
 // with a typed name ("Workspace N" when left empty). Ticket 08: a viewer cannot rename it; every
-// member can open the Members page.
+// member can open the Members page. User request (2026-12-07): an owner deletes any of their
+// Workspaces from this list (🗑), after a confirmation.
 
 import Link from "next/link";
 import { useState } from "react";
 import { ERROR_KEYS } from "@/lib/errorKeys";
+import { api } from "@/lib/api";
 import { useErrors } from "@/lib/errors";
-import { useWorkspace } from "@/lib/workspace";
+import { forgetWorkspaceLocally, useWorkspace } from "@/lib/workspace";
 
 const PILL = { minHeight: "32px", padding: "0 12px", borderRadius: "999px", border: "1px solid #c7d2fe", background: "#eff6ff", color: "#0b56cc", font: "inherit", fontSize: "13px", fontWeight: 600, cursor: "pointer" } as const;  // prettier-ignore
 const INPUT = { border: "1px solid #d1d5db", borderRadius: "8px", padding: "6px 10px", font: "inherit", fontSize: "14px", color: "#111827", minWidth: 0, flex: 1 } as const;  // prettier-ignore
@@ -30,6 +32,16 @@ export default function WorkspaceMenu() {
       report(ERROR_KEYS.workspaces, title, e, () => run(step, title));
       setBusy(false);
     }
+  };
+  const remove = (id: string, name: string) => {
+    const question = `Delete ${name} and all its data? Members, share links, agent results, memories, chats and drafts are deleted for everyone. This cannot be undone.`;  // prettier-ignore
+    if (!window.confirm(question)) return;
+    run(async () => {
+      await api<{ ok: boolean }>(`/api/workspaces/${id}`, { method: "DELETE" });
+      forgetWorkspaceLocally(id);
+      if (id === ws.id) window.location.assign("/"); // opens another of your Workspaces
+      else window.location.reload(); // the list without it
+    }, "The workspace could not be deleted");
   };
   const create = (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,7 +68,7 @@ export default function WorkspaceMenu() {
           <span style={SMALL}>Your Workspaces</span>
           <ul style={{ listStyle: "none", margin: "6px 0 0", padding: 0 }}>
             {workspaces.map((w) => (
-              <li key={w.id}>
+              <li key={w.id} style={{ display: "flex", alignItems: "center", gap: "4px" }}>
                 <button
                   type="button"
                   disabled={busy || w.id === ws.id}
@@ -66,6 +78,11 @@ export default function WorkspaceMenu() {
                 >
                   {w.name || "Workspace"}
                 </button>
+                {w.role === "owner" && (
+                  <button type="button" disabled={busy} onClick={() => remove(w.id, w.name || "this Workspace")} aria-label={`Delete ${w.name || "Workspace"}`} title="Delete this Workspace" style={{ border: "none", background: "none", padding: "6px 8px", borderRadius: "8px", fontSize: "15px", cursor: "pointer" }}>  {/* prettier-ignore */}
+                    🗑
+                  </button>
+                )}
               </li>
             ))}
           </ul>

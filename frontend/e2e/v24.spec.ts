@@ -59,3 +59,19 @@ test("each working page has a Save button that confirms", async ({ page }) => {
     await expect(page.getByText("✓ All changes saved")).toBeVisible({ timeout: 15_000 });
   }
 });
+
+// User request (2026-12-07): an owner deletes a Workspace from the 📁 menu.
+test("an owner deletes a named Workspace from the Workspace menu", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText("📁 Workspace 1")).toBeVisible({ timeout: 15_000 });
+  const made = await page.request.post("/api/workspaces", { data: { name: "Spare pilot" } });
+  expect(made.ok(), await made.text()).toBeTruthy();
+  await page.reload(); // the newest Workspace opens
+  await page.getByText("📁 Spare pilot").click();
+  await expect(page.getByRole("button", { name: "Delete Workspace 1" })).toBeVisible();
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Delete Spare pilot" }).click();
+  await expect(page.getByText("📁 Workspace 1")).toBeVisible({ timeout: 15_000 });
+  await page.getByText("📁 Workspace 1").click();
+  await expect(page.getByRole("button", { name: "Delete Spare pilot" })).toHaveCount(0);
+});

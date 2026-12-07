@@ -42,8 +42,8 @@ test("register, sign in, create a Workspace, sign out, sign back in and see it",
   await Promise.all([page.waitForEvent("load"), page.getByRole("button", { name: "New workspace" }).click()]);  // prettier-ignore
   await expect(page.getByText("📁 Wind pilots")).toBeVisible();
   await page.getByText("📁 Wind pilots").click();
-  await expect(page.getByRole("button", { name: "Workspace 1" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Wind pilots" })).toHaveAttribute("aria-current", "true");  // prettier-ignore
+  await expect(page.getByRole("button", { name: "Workspace 1", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Wind pilots", exact: true })).toHaveAttribute("aria-current", "true");  // prettier-ignore
 
   // signed out, the API refuses the Workspace; signed back in, it opens again
   await signOut();
