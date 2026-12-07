@@ -265,8 +265,6 @@ pytest; adding a frontend test runner is a scope decision.
 
 **Status:** open (moved into ticket 22 after ticket 06)
 
-**Seen again in 13:** v26 "a refused edit in a new table" failed once in the full parallel run (2 workers: its route expected both purchase rows in one save) and passed alone; full run 30/31, v26 and v27 green alone.
-
 ## C15: Agent context may stay set when a client disconnects mid-run
 
 **Found in:** 01: Request-scoped agent context (code review)
@@ -282,8 +280,6 @@ handler on disconnect so the reset always runs in its own context. Add a test th
 mid-stream (`aclose()`) and checks that no context remains.
 
 **Status:** open (moved into ticket 22 after ticket 06)
-
-**Seen again in 13:** v26 "a refused edit in a new table" failed once in the full parallel run (2 workers: its route expected both purchase rows in one save) and passed alone; full run 30/31, v26 and v27 green alone.
 
 ## C16: Restricted runs and the tools node rely on implicit assumptions
 
