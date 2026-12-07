@@ -98,8 +98,9 @@ def _effort(value: Any, where: str, aside: _Aside) -> dict[str, float]:
         return {}
     out = {}
     for k, v in value.items():
-        if isinstance(v, str) and v.strip().replace(".", "", 1).isdigit():
-            v = float(v)  # an old effort typed as text (C2)
+        if isinstance(v, str):
+            # an old effort typed as text (C2); ASCII digits only ("²" is a digit to isdigit)
+            v = float(v) if re.fullmatch(r"\s*[0-9]+(\.[0-9]+)?\s*", v) else v
         if isinstance(v, int | float) and not isinstance(v, bool):
             out[str(k)] = max(0.0, float(v))
         else:
@@ -162,12 +163,20 @@ def _risk(row: dict, where: str, aside: _Aside) -> dict:
     """An old risk (risk, impact, one work package) as a row of table 3.1e (C2)."""
     if not OLD_RISK.keys() & row.keys() and "work_package" not in row:
         return row
-    new = {OLD_RISK.get(k, k): v for k, v in row.items() if k != "work_package"}
+    new = {k: v for k, v in row.items() if k not in OLD_RISK and k != "work_package"}
+    for old, key in OLD_RISK.items():
+        if old not in row:
+            continue
+        if key in new:  # a row with both shapes keeps the new value; the old one is set aside
+            aside.keep(f"{where} › {old}", row[old])
+        else:
+            new[key] = row[old]
     wp = row.get("work_package")
-    if isinstance(wp, str):
-        new["wps"] = [w.replace(" ", "") for w in re.findall(r"WP\s*\d+", wp.upper())]
-    elif wp is not None:
-        aside.keep(f"{where} › work_package", wp)
+    codes = re.findall(r"WP\s*\d+", wp.upper()) if isinstance(wp, str) else []
+    if codes:
+        new.setdefault("wps", [c.replace(" ", "") for c in codes])
+    elif wp not in (None, ""):
+        aside.keep(f"{where} › work_package", wp)  # "All work packages" cannot be a code
     return new
 
 
@@ -320,13 +329,14 @@ def purchase_findings(
     partners: list[tuple[int, str]], personnel: dict[int, float], plan: StoredWorkPlan
 ) -> list[str]:
     """Table 3.1h is required for each partner whose purchase costs (travel and subsistence,
-    equipment, other goods, works and services) are over 15% of its personnel costs.
+    equipment, other goods, works and services) are over 15% of its personnel costs. A partner
+    without personnel costs yet is not checked.
     `partners` are (id, name); `personnel` is the personnel cost in euro per partner id."""
     tips = []
     for pid, name in partners:
         bought = sum(p.cost for p in plan.purchases if p.partner == pid)
         staff = personnel.get(pid, 0.0)
-        if bought > PURCHASE_SHARE * staff:
+        if staff > 0 and bought > PURCHASE_SHARE * staff:  # no personnel costs yet: no check
             tips.append(
                 f"Table 3.1h is required for {name}: its purchase costs ({euro(bought)}) are "
                 f"over 15% of its personnel costs ({euro(staff)}). Justify each cost there."

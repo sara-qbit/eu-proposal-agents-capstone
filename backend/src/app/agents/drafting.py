@@ -19,8 +19,9 @@ from langgraph.types import interrupt
 from pydantic import BaseModel, Field
 
 from app.agents.context import current_ctx
-from app.agents.planner import euro, plan
+from app.agents.planner import plan
 from app.config import BACKEND_DIR
+from app.domain.money import euro
 from app.graphs import runtime
 from app.graphs.react import merge_usage
 from app.llm import Usage, structured_call

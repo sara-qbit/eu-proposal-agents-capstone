@@ -207,3 +207,29 @@ def test_the_purchase_table_is_flagged_when_the_form_requires_it():
         "15% of its personnel costs (€100,000). Justify each cost there."
     ]
     assert purchase_findings(partners, {10: 200_000, 20: 100_000}, purchases) == []
+
+
+def test_an_old_risk_is_migrated_without_losing_any_value():
+    from app.domain.work_plan import migrate_work_plan
+
+    data = {"work_plan": {"risks": [
+        {"description": "new", "risk": "old", "severity": "high", "impact": "low"},
+        {"risk": "x", "work_package": "All work packages", "mitigation": "m"},
+    ], "effort": {"WP1": {"1": "²", "2": "4.5"}}}}  # fmt: skip
+    assert migrate_work_plan(data, [])
+    assert data["work_plan"]["risks"] == [
+        {"description": "new", "likelihood": "", "severity": "high", "wps": [], "mitigation": ""},
+        {"description": "x", "likelihood": "", "severity": "", "wps": [], "mitigation": "m"},
+    ]
+    assert data["work_plan"]["effort"] == {"WP1": {"2": 4.5}}
+    assert data["work_plan_set_aside"] == [
+        {"where": "risks › 0 › risk", "value": "old"},
+        {"where": "risks › 0 › impact", "value": "low"},
+        {"where": "risks › 1 › work_package", "value": "All work packages"},
+        {"where": "effort › WP1 › 1", "value": "²"},
+    ]
+
+
+def test_without_personnel_costs_the_purchase_table_is_not_flagged_yet():
+    purchases = plan(purchases=[{"partner": 10, "category": "travel", "cost": 500}])
+    assert purchase_findings([(10, "Partner 1 (Belgium)")], {}, purchases) == []

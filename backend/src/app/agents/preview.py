@@ -5,7 +5,8 @@ Every result carries a yellow note in the UI.
 
 from app.agents.call_rules import Target
 from app.agents.context import KEY_QUESTIONS, chosen_idea
-from app.agents.planner import euro, plan
+from app.agents.planner import plan
+from app.domain.money import euro
 from app.domain.trl import effective_trl
 from app.domain.workspace import ORG_KIND, Workspace, partner_label
 

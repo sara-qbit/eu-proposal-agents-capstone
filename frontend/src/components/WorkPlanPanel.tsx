@@ -11,11 +11,11 @@ import TABLES from "@/lib/section3-tables.json";
 import { partnerLabel } from "@/lib/workspace";
 
 type Description = { objectives: string; tasks: string; partner_roles: string };
-export type Deliverable = { number: string; name: string; wp: string; lead: number | null; type: string; dissemination: string; due_month: number }; // prettier-ignore
-export type Milestone = { number: string; name: string; wps: string[]; due_month: number; verification: string }; // prettier-ignore
-export type Risk = { description: string; likelihood: string; severity: string; wps: string[]; mitigation: string }; // prettier-ignore
-export type Subcontract = { partner: number | null; task: string; cost: number; justification: string }; // prettier-ignore
-export type Purchase = { partner: number | null; category: string; cost: number; justification: string }; // prettier-ignore
+export type Deliverable = { number: string; name: string; wp: string; lead: number | null; type: string; dissemination: string; due_month: number };  // prettier-ignore
+export type Milestone = { number: string; name: string; wps: string[]; due_month: number; verification: string };  // prettier-ignore
+export type Risk = { description: string; likelihood: string; severity: string; wps: string[]; mitigation: string };  // prettier-ignore
+export type Subcontract = { partner: number | null; task: string; cost: number; justification: string };  // prettier-ignore
+export type Purchase = { partner: number | null; category: string; cost: number; justification: string };  // prettier-ignore
 export type WorkPlanData = {
   descriptions: Record<string, Description>;
   deliverables: Deliverable[];
@@ -28,16 +28,14 @@ export type WorkPlanData = {
   governance: string;
 };
 
-export const EMPTY_PLAN: WorkPlanData = { descriptions: {}, deliverables: [], milestones: [], risks: [], effort: {}, subcontracting: [], purchases: [], capacity: "", governance: "" }; // prettier-ignore
+export const EMPTY_PLAN: WorkPlanData = { descriptions: {}, deliverables: [], milestones: [], risks: [], effort: {}, subcontracting: [], purchases: [], capacity: "", governance: "" };  // prettier-ignore
 
 type TableKey = keyof typeof TABLES;
 /** A table's heading from the names the backend also uses in a refused edit (C40). */
-const heading = (key: TableKey) => TABLES[key].replace("(", key === "capacity" ? "(section " : "(table "); // prettier-ignore
+const heading = (key: TableKey) => TABLES[key].replace("(", key === "capacity" ? "(section " : "(table ");  // prettier-ignore
 
 /** A saved plan with every table present (older saves may lack some). */
-export function fullPlan(
-  plan: Partial<WorkPlanData> | null | undefined,
-): WorkPlanData {
+export function fullPlan(plan: Partial<WorkPlanData> | null | undefined): WorkPlanData {
   return { ...EMPTY_PLAN, ...(plan || {}) };
 }
 
@@ -45,29 +43,25 @@ export function fullPlan(
  * packages move up one code (WP3 becomes WP2), as the cards above are numbered by position. */
 export function withoutWp(plan: WorkPlanData, n: number): WorkPlanData {
   const num = (code: string) => Number(code.replace(/^WP/, "")) || 0;
-  const recode = (code: string) =>
-    num(code) > n ? `WP${num(code) - 1}` : code;
+  const recode = (code: string) => (num(code) > n ? `WP${num(code) - 1}` : code);
   const rekey = <T,>(byCode: Record<string, T>) =>
-    Object.fromEntries(Object.entries(byCode).filter(([c]) => num(c) !== n).map(([c, v]) => [recode(c), v])); // prettier-ignore
+    Object.fromEntries(Object.entries(byCode).filter(([c]) => num(c) !== n).map(([c, v]) => [recode(c), v]));  // prettier-ignore
   return {
     ...plan,
     descriptions: rekey(plan.descriptions),
     effort: rekey(plan.effort),
-    deliverables: plan.deliverables.map((d) => ({
-      ...d,
-      wp: num(d.wp) === n ? "" : recode(d.wp),
-    })),
-    milestones: plan.milestones.map((m) => ({ ...m, wps: m.wps.filter((w) => num(w) !== n).map(recode) })), // prettier-ignore
-    risks: plan.risks.map((r) => ({ ...r, wps: r.wps.filter((w) => num(w) !== n).map(recode) })), // prettier-ignore
+    deliverables: plan.deliverables.map((d) => ({ ...d, wp: num(d.wp) === n ? "" : recode(d.wp) })),
+    milestones: plan.milestones.map((m) => ({ ...m, wps: m.wps.filter((w) => num(w) !== n).map(recode) })),  // prettier-ignore
+    risks: plan.risks.map((r) => ({ ...r, wps: r.wps.filter((w) => num(w) !== n).map(recode) })),  // prettier-ignore
   };
 }
 
-/** Person-months of one work package: the total of its staff effort (3.1f). */
-export function wpPersonMonths(plan: WorkPlanData, code: string): number {
-  return Object.values(plan.effort[code] || {}).reduce(
-    (a, b) => a + (Number(b) || 0),
-    0,
-  );
+/** Person-months of one work package: the total of its staff effort (3.1f) for partner numbers
+ * 1..partnerCount (effort of a removed partner is not counted, C42). */
+export function wpPersonMonths(plan: WorkPlanData, code: string, partnerCount: number): number {
+  return Object.entries(plan.effort[code] || {})
+    .filter(([num]) => Number(num) >= 1 && Number(num) <= partnerCount)
+    .reduce((a, [, pm]) => a + (Number(pm) || 0), 0);
 }
 
 const TYPES = ["R", "DEM", "DEC", "DATA", "DMP", "ETHICS", "SECURITY", "OTHER"];
@@ -82,27 +76,14 @@ const LEVELS = [
   { value: "SEN", label: "SEN (sensitive)" },
 ];
 
-const cell: React.CSSProperties = { padding: "5px 8px", borderBottom: "1px solid #eef0f3", textAlign: "left", verticalAlign: "top" }; // prettier-ignore
-const box: React.CSSProperties = { marginTop: "16px", border: "1px solid #e5e7eb", borderRadius: "14px", padding: "14px", overflowX: "auto" }; // prettier-ignore
-const input: React.CSSProperties = { width: "100%", boxSizing: "border-box", minHeight: "34px", border: "1px solid #d1d5db", borderRadius: "6px", padding: "4px 6px", font: "inherit", fontSize: "13px", background: "#ffffff" }; // prettier-ignore
-const area: React.CSSProperties = {
-  ...input,
-  minHeight: "64px",
-  fontSize: "14px",
-  padding: "6px 8px",
-};
-const h3: React.CSSProperties = {
-  margin: 0,
-  fontSize: "16px",
-  fontWeight: 600,
-};
-const hint: React.CSSProperties = {
-  margin: "4px 0 0",
-  fontSize: "13px",
-  color: "#4b5563",
-};
-const addBtn: React.CSSProperties = { marginTop: "10px", minHeight: "38px", padding: "0 14px", borderRadius: "10px", border: "1.5px dashed #0b62e8", background: "#f5f9ff", font: "inherit", fontSize: "14px", fontWeight: 600, color: "#0b56cc", cursor: "pointer" }; // prettier-ignore
-const removeBtn: React.CSSProperties = { minHeight: "34px", padding: "0 6px", background: "none", border: "none", font: "inherit", fontSize: "13px", color: "#b91c1c", cursor: "pointer" }; // prettier-ignore
+const cell: React.CSSProperties = { padding: "5px 8px", borderBottom: "1px solid #eef0f3", textAlign: "left", verticalAlign: "top" };  // prettier-ignore
+const box: React.CSSProperties = { marginTop: "16px", border: "1px solid #e5e7eb", borderRadius: "14px", padding: "14px", overflowX: "auto" };  // prettier-ignore
+const input: React.CSSProperties = { width: "100%", boxSizing: "border-box", minHeight: "34px", border: "1px solid #d1d5db", borderRadius: "6px", padding: "4px 6px", font: "inherit", fontSize: "13px", background: "#ffffff" };  // prettier-ignore
+const area: React.CSSProperties = { ...input, minHeight: "64px", fontSize: "14px", padding: "6px 8px" };
+const h3: React.CSSProperties = { margin: 0, fontSize: "16px", fontWeight: 600 };
+const hint: React.CSSProperties = { margin: "4px 0 0", fontSize: "13px", color: "#4b5563" };
+const addBtn: React.CSSProperties = { marginTop: "10px", minHeight: "38px", padding: "0 14px", borderRadius: "10px", border: "1.5px dashed #0b62e8", background: "#f5f9ff", font: "inherit", fontSize: "14px", fontWeight: 600, color: "#0b56cc", cursor: "pointer" };  // prettier-ignore
+const removeBtn: React.CSSProperties = { minHeight: "34px", padding: "0 6px", background: "none", border: "none", font: "inherit", fontSize: "13px", color: "#b91c1c", cursor: "pointer" };  // prettier-ignore
 
 /** A month typed in a cell, stored as a number (0 = not set yet). */
 const month = (value: string) => Math.max(0, Math.round(Number(value) || 0));
@@ -127,104 +108,47 @@ export default function WorkPlanPanel({
 }) {
   const plan = fullPlan(saved);
   const codes = ws.wps.map((_, i) => `WP${i + 1}`);
-  const partners = ws.partners.map((p, i) => ({
-    id: p.id,
-    name: partnerLabel(ws.partners, i),
-  }));
+  const partners = ws.partners.map((p, i) => ({ id: p.id, name: partnerLabel(ws.partners, i) }));
 
   const setDescription = (code: string, patch: Partial<Description>) => {
-    const d = plan.descriptions[code] || {
-      objectives: "",
-      tasks: "",
-      partner_roles: "",
-    };
-    onChange({
-      ...plan,
-      descriptions: { ...plan.descriptions, [code]: { ...d, ...patch } },
-    });
+    const d = plan.descriptions[code] || { objectives: "", tasks: "", partner_roles: "" };
+    onChange({ ...plan, descriptions: { ...plan.descriptions, [code]: { ...d, ...patch } } });
   };
   const setDeliverable = (i: number, patch: Partial<Deliverable>) =>
-    onChange({ ...plan, deliverables: plan.deliverables.map((x, j) => (j === i ? { ...x, ...patch } : x)) }); // prettier-ignore
+    onChange({ ...plan, deliverables: plan.deliverables.map((x, j) => (j === i ? { ...x, ...patch } : x)) });  // prettier-ignore
   const setMilestone = (i: number, patch: Partial<Milestone>) =>
-    onChange({ ...plan, milestones: plan.milestones.map((x, j) => (j === i ? { ...x, ...patch } : x)) }); // prettier-ignore
+    onChange({ ...plan, milestones: plan.milestones.map((x, j) => (j === i ? { ...x, ...patch } : x)) });  // prettier-ignore
   type RowKey = "risks" | "subcontracting" | "purchases";
-  const setRow = <K extends RowKey>(
-    key: K,
-    i: number,
-    patch: Partial<WorkPlanData[K][number]>,
-  ) =>
-    onChange({
-      ...plan,
-      [key]: plan[key].map((x, j) => (j === i ? { ...x, ...patch } : x)),
-    });
-  const removeRow = (key: RowKey, i: number) => onChange({ ...plan, [key]: plan[key].filter((_, j) => j !== i) }); // prettier-ignore
-  const partnerSelect = (
-    label: string,
-    value: number | null,
-    set: (v: number | null) => void,
-  ) => (
-    <select
-      aria-label={label}
-      value={value ?? ""}
-      onChange={(e) => set(e.target.value ? Number(e.target.value) : null)}
-      style={input}
-    >
-      {" "}
-      {/* prettier-ignore */}
+  const setRow = <K extends RowKey>(key: K, i: number, patch: Partial<WorkPlanData[K][number]>) =>
+    onChange({ ...plan, [key]: plan[key].map((x, j) => (j === i ? { ...x, ...patch } : x)) });
+  const removeRow = (key: RowKey, i: number) => onChange({ ...plan, [key]: plan[key].filter((_, j) => j !== i) });  // prettier-ignore
+  const partnerSelect = (label: string, value: number | null, set: (v: number | null) => void) => (
+    <select aria-label={label} value={value ?? ""} onChange={(e) => set(e.target.value ? Number(e.target.value) : null)} style={input}>  {/* prettier-ignore */}
       <option value="">choose a partner</option>
-      {partners.map((p) => (
-        <option key={p.id} value={p.id}>
-          {p.name}
-        </option>
-      ))}
-      {value !== null && !partners.some((p) => p.id === value) && (
-        <option value={value}>removed partner</option>
-      )}{" "}
-      {/* prettier-ignore */}
+      {partners.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+      {value !== null && !partners.some((p) => p.id === value) && <option value={value}>removed partner</option>}  {/* prettier-ignore */}
     </select>
   );
   const setEffort = (code: string, partnerNum: number, value: string) => {
-    const effort = {
-      ...(plan.effort[code] || {}),
-      [String(partnerNum)]: amount(value),
-    };
+    const effort = { ...(plan.effort[code] || {}), [String(partnerNum)]: amount(value) };
     onChange({ ...plan, effort: { ...plan.effort, [code]: effort } });
   };
   /** The next free number after the highest one used ("D1.2" -> 3, "MS4" -> 5). */
   const next = (numbers: string[], pattern: RegExp) =>
-    numbers.reduce(
-      (m, n) => Math.max(m, Number(pattern.exec(n)?.[1] || 0)),
-      0,
-    ) + 1;
+    numbers.reduce((m, n) => Math.max(m, Number(pattern.exec(n)?.[1] || 0)), 0) + 1;
   const addDeliverable = () => {
     // a new row goes in the work package of the last deliverable (WP1 for the first one)
     const wp = plan.deliverables.at(-1)?.wp || codes[0] || "";
-    const n = next(
-      plan.deliverables.filter((d) => d.wp === wp).map((d) => d.number),
-      /\.(\d+)$/,
-    );
+    const n = next(plan.deliverables.filter((d) => d.wp === wp).map((d) => d.number), /\.(\d+)$/);
     const lead = ws.wps[codes.indexOf(wp)]?.lead ?? null;
-    onChange({ ...plan, deliverables: [...plan.deliverables, { number: wp ? `D${wp.slice(2)}.${n}` : "", name: "", wp, lead, type: "R", dissemination: "PU", due_month: 0 }] }); // prettier-ignore
+    onChange({ ...plan, deliverables: [...plan.deliverables, { number: wp ? `D${wp.slice(2)}.${n}` : "", name: "", wp, lead, type: "R", dissemination: "PU", due_month: 0 }] });  // prettier-ignore
   };
   const addMilestone = () =>
-    onChange({ ...plan, milestones: [...plan.milestones, { number: `MS${next(plan.milestones.map((m) => m.number), /^MS(\d+)$/)}`, name: "", wps: codes.slice(0, 1), due_month: 0, verification: "" }] }); // prettier-ignore
+    onChange({ ...plan, milestones: [...plan.milestones, { number: `MS${next(plan.milestones.map((m) => m.number), /^MS(\d+)$/)}`, name: "", wps: codes.slice(0, 1), due_month: 0, verification: "" }] });  // prettier-ignore
 
   return (
     <div style={{ marginTop: "24px" }}>
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          gap: "12px",
-          borderRadius: "16px",
-          padding: "16px",
-          background: "#ecfeff",
-          border: "1px solid #a5f3fc",
-        }}
-      >
-        {" "}
-        {/* prettier-ignore */}
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", borderRadius: "16px", padding: "16px", background: "#ecfeff", border: "1px solid #a5f3fc" }}>  {/* prettier-ignore */}
         <div style={{ flex: "1 1 360px", minWidth: 0 }}>
           <p style={{ margin: 0, fontSize: "16px", fontWeight: 700 }}>🧭🤖 Project Manager Agent: the full work plan</p>
           <p style={{ margin: "4px 0 0", fontSize: "13px", lineHeight: 1.5, color: "#164e63" }}>
@@ -237,24 +161,13 @@ export default function WorkPlanPanel({
           type="button"
           onClick={onGenerate}
           disabled={busy}
-          style={{ minHeight: "46px", padding: "0 20px", borderRadius: "12px", border: "none", background: "#0e7490", color: "#ffffff", font: "inherit", fontSize: "15px", fontWeight: 600, cursor: "pointer", opacity: busy ? 0.7 : 1 }} // prettier-ignore
+          style={{ minHeight: "46px", padding: "0 20px", borderRadius: "12px", border: "none", background: "#0e7490", color: "#ffffff", font: "inherit", fontSize: "15px", fontWeight: 600, cursor: "pointer", opacity: busy ? 0.7 : 1 }}  // prettier-ignore
         >
-          {busy
-            ? "🧭🤖 Working…"
-            : saved
-              ? "🗓️ Draft the work plan again"
-              : "🗓️ Draft work plan"}
+          {busy ? "🧭🤖 Working…" : saved ? "🗓️ Draft the work plan again" : "🗓️ Draft work plan"}
         </button>
       </div>
-      {status && (
-        <p
-          role="status"
-          style={{ margin: "10px 0 0", fontSize: "14px", color: "#4b5563" }}
-        >
-          {status}
-        </p>
-      )}{" "}
-      {/* prettier-ignore */}
+      {status && <p role="status" style={{ margin: "10px 0 0", fontSize: "14px", color: "#4b5563" }}>{status}</p>}  {/* prettier-ignore */}
+
       <section style={box} aria-label={TABLES.descriptions}>
         <h3 style={h3}>{heading("descriptions")}</h3>
         <p style={hint}>Objectives, the tasks of each work package and the role of each partner, as in the application form.</p>  {/* prettier-ignore */}
@@ -276,19 +189,10 @@ export default function WorkPlanPanel({
         })}
         {!codes.length && <p style={hint}>Add a work package above first.</p>}
       </section>
+
       <section style={box} aria-label={TABLES.deliverables}>
         <h3 style={h3}>{heading("deliverables")}</h3>
-        <table
-          style={{
-            marginTop: "8px",
-            borderCollapse: "collapse",
-            fontSize: "13px",
-            width: "100%",
-            minWidth: "820px",
-          }}
-        >
-          {" "}
-          {/* prettier-ignore */}
+        <table style={{ marginTop: "8px", borderCollapse: "collapse", fontSize: "13px", width: "100%", minWidth: "820px" }}>  {/* prettier-ignore */}
           <thead>
             <tr><th style={cell}>Number</th><th style={cell}>Name</th><th style={cell}>WP</th><th style={cell}>Lead</th><th style={cell}>Type</th><th style={cell}>Dissemination level</th><th style={cell}>Due month</th><th style={cell} /></tr>  {/* prettier-ignore */}
           </thead>
@@ -297,19 +201,8 @@ export default function WorkPlanPanel({
               const row = `Deliverable ${i + 1}`;
               return (
                 <tr key={i}>
-                  <td style={{ ...cell, width: "80px" }}>
-                    <input
-                      aria-label={`${row} number`}
-                      value={x.number}
-                      onChange={(e) =>
-                        setDeliverable(i, { number: e.target.value })
-                      }
-                      style={input}
-                    />
-                  </td>{" "}
-                  {/* prettier-ignore */}
-                  <td style={cell}><input aria-label={`${row} name`} value={x.name} onChange={(e) => setDeliverable(i, { name: e.target.value })} style={input} /></td>{" "}
-                  {/* prettier-ignore */}
+                  <td style={{ ...cell, width: "80px" }}><input aria-label={`${row} number`} value={x.number} onChange={(e) => setDeliverable(i, { number: e.target.value })} style={input} /></td>  {/* prettier-ignore */}
+                  <td style={cell}><input aria-label={`${row} name`} value={x.name} onChange={(e) => setDeliverable(i, { name: e.target.value })} style={input} /></td>  {/* prettier-ignore */}
                   <td style={{ ...cell, width: "90px" }}>
                     <select aria-label={`${row} work package`} value={x.wp} onChange={(e) => setDeliverable(i, { wp: e.target.value })} style={input}>  {/* prettier-ignore */}
                       <option value="">none</option>
@@ -317,113 +210,37 @@ export default function WorkPlanPanel({
                     </select>
                   </td>
                   <td style={{ ...cell, width: "150px" }}>
-                    <select
-                      aria-label={`${row} lead`}
-                      value={x.lead ?? ""}
-                      onChange={(e) =>
-                        setDeliverable(i, {
-                          lead: e.target.value ? Number(e.target.value) : null,
-                        })
-                      }
-                      style={input}
-                    >
-                      {" "}
-                      {/* prettier-ignore */}
+                    <select aria-label={`${row} lead`} value={x.lead ?? ""} onChange={(e) => setDeliverable(i, { lead: e.target.value ? Number(e.target.value) : null })} style={input}>  {/* prettier-ignore */}
                       <option value="">no lead yet</option>
-                      {partners.map((p) => (
-                        <option key={p.id} value={p.id}>
-                          {p.name}
-                        </option>
-                      ))}
+                      {partners.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
                     </select>
                   </td>
                   <td style={{ ...cell, width: "110px" }}>
-                    <select
-                      aria-label={`${row} type`}
-                      value={x.type}
-                      onChange={(e) =>
-                        setDeliverable(i, { type: e.target.value })
-                      }
-                      style={input}
-                    >
-                      {" "}
-                      {/* prettier-ignore */}
-                      {!TYPES.includes(x.type) && (
-                        <option value={x.type}>{x.type || "choose"}</option>
-                      )}
-                      {TYPES.map((t) => (
-                        <option key={t} value={t}>
-                          {t}
-                        </option>
-                      ))}
+                    <select aria-label={`${row} type`} value={x.type} onChange={(e) => setDeliverable(i, { type: e.target.value })} style={input}>  {/* prettier-ignore */}
+                      {!TYPES.includes(x.type) && <option value={x.type}>{x.type || "choose"}</option>}
+                      {TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
                     </select>
                   </td>
                   <td style={{ ...cell, width: "140px" }}>
-                    <select
-                      aria-label={`${row} dissemination level`}
-                      value={x.dissemination}
-                      onChange={(e) =>
-                        setDeliverable(i, { dissemination: e.target.value })
-                      }
-                      style={input}
-                    >
-                      {" "}
-                      {/* prettier-ignore */}
-                      {!LEVELS.some((l) => l.value === x.dissemination) && (
-                        <option value={x.dissemination}>
-                          {x.dissemination || "choose"}
-                        </option>
-                      )}{" "}
-                      {/* prettier-ignore */}
-                      {LEVELS.map((l) => (
-                        <option key={l.value} value={l.value}>
-                          {l.label}
-                        </option>
-                      ))}
+                    <select aria-label={`${row} dissemination level`} value={x.dissemination} onChange={(e) => setDeliverable(i, { dissemination: e.target.value })} style={input}>  {/* prettier-ignore */}
+                      {!LEVELS.some((l) => l.value === x.dissemination) && <option value={x.dissemination}>{x.dissemination || "choose"}</option>}  {/* prettier-ignore */}
+                      {LEVELS.map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}
                     </select>
                   </td>
-                  <td style={{ ...cell, width: "80px" }}>
-                    <input
-                      type="number"
-                      min={1}
-                      max={ws.duration}
-                      aria-label={`${row} due month`}
-                      value={x.due_month || ""}
-                      onChange={(e) =>
-                        setDeliverable(i, { due_month: month(e.target.value) })
-                      }
-                      style={input}
-                    />
-                  </td>{" "}
-                  {/* prettier-ignore */}
-                  <td style={cell}><button type="button" aria-label={`Remove ${row}`} onClick={() => onChange({ ...plan, deliverables: plan.deliverables.filter((_, j) => j !== i) })} style={removeBtn}>Remove</button></td>{" "}
-                  {/* prettier-ignore */}
+                  <td style={{ ...cell, width: "80px" }}><input type="number" min={1} max={ws.duration} aria-label={`${row} due month`} value={x.due_month || ""} onChange={(e) => setDeliverable(i, { due_month: month(e.target.value) })} style={input} /></td>  {/* prettier-ignore */}
+                  <td style={cell}><button type="button" aria-label={`Remove ${row}`} onClick={() => onChange({ ...plan, deliverables: plan.deliverables.filter((_, j) => j !== i) })} style={removeBtn}>Remove</button></td>  {/* prettier-ignore */}
                 </tr>
               );
             })}
           </tbody>
         </table>
-        <p style={hint}>
-          Type: R report, DEM demonstrator, DEC websites and videos, DATA data
-          sets, DMP data management plan. PU: fully public; SEN: only for the
-          consortium and the Commission.
-        </p>{" "}
-        {/* prettier-ignore */}
+        <p style={hint}>Type: R report, DEM demonstrator, DEC websites and videos, DATA data sets, DMP data management plan. PU: fully public; SEN: only for the consortium and the Commission.</p>  {/* prettier-ignore */}
         <button type="button" onClick={addDeliverable} style={addBtn}>+ Add deliverable</button>
       </section>
+
       <section style={box} aria-label={TABLES.milestones}>
         <h3 style={h3}>{heading("milestones")}</h3>
-        <table
-          style={{
-            marginTop: "8px",
-            borderCollapse: "collapse",
-            fontSize: "13px",
-            width: "100%",
-            minWidth: "760px",
-          }}
-        >
-          {" "}
-          {/* prettier-ignore */}
+        <table style={{ marginTop: "8px", borderCollapse: "collapse", fontSize: "13px", width: "100%", minWidth: "760px" }}>  {/* prettier-ignore */}
           <thead>
             <tr><th style={cell}>Number</th><th style={cell}>Name</th><th style={cell}>Work packages</th><th style={cell}>Due month</th><th style={cell}>Means of verification</th><th style={cell} /></tr>  {/* prettier-ignore */}
           </thead>
@@ -432,19 +249,8 @@ export default function WorkPlanPanel({
               const row = `Milestone ${i + 1}`;
               return (
                 <tr key={i}>
-                  <td style={{ ...cell, width: "80px" }}>
-                    <input
-                      aria-label={`${row} number`}
-                      value={x.number}
-                      onChange={(e) =>
-                        setMilestone(i, { number: e.target.value })
-                      }
-                      style={input}
-                    />
-                  </td>{" "}
-                  {/* prettier-ignore */}
-                  <td style={cell}><input aria-label={`${row} name`} value={x.name} onChange={(e) => setMilestone(i, { name: e.target.value })} style={input} /></td>{" "}
-                  {/* prettier-ignore */}
+                  <td style={{ ...cell, width: "80px" }}><input aria-label={`${row} number`} value={x.number} onChange={(e) => setMilestone(i, { number: e.target.value })} style={input} /></td>  {/* prettier-ignore */}
+                  <td style={cell}><input aria-label={`${row} name`} value={x.name} onChange={(e) => setMilestone(i, { name: e.target.value })} style={input} /></td>  {/* prettier-ignore */}
                   <td style={{ ...cell, width: "160px" }}>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
                       {codes.map((c) => (
@@ -460,40 +266,20 @@ export default function WorkPlanPanel({
                       ))}
                     </div>
                   </td>
-                  <td style={{ ...cell, width: "80px" }}>
-                    <input
-                      type="number"
-                      min={1}
-                      max={ws.duration}
-                      aria-label={`${row} due month`}
-                      value={x.due_month || ""}
-                      onChange={(e) =>
-                        setMilestone(i, { due_month: month(e.target.value) })
-                      }
-                      style={input}
-                    />
-                  </td>{" "}
-                  {/* prettier-ignore */}
-                  <td style={cell}><input aria-label={`${row} means of verification`} value={x.verification} onChange={(e) => setMilestone(i, { verification: e.target.value })} style={input} /></td>{" "}
-                  {/* prettier-ignore */}
-                  <td style={cell}><button type="button" aria-label={`Remove ${row}`} onClick={() => onChange({ ...plan, milestones: plan.milestones.filter((_, j) => j !== i) })} style={removeBtn}>Remove</button></td>{" "}
-                  {/* prettier-ignore */}
+                  <td style={{ ...cell, width: "80px" }}><input type="number" min={1} max={ws.duration} aria-label={`${row} due month`} value={x.due_month || ""} onChange={(e) => setMilestone(i, { due_month: month(e.target.value) })} style={input} /></td>  {/* prettier-ignore */}
+                  <td style={cell}><input aria-label={`${row} means of verification`} value={x.verification} onChange={(e) => setMilestone(i, { verification: e.target.value })} style={input} /></td>  {/* prettier-ignore */}
+                  <td style={cell}><button type="button" aria-label={`Remove ${row}`} onClick={() => onChange({ ...plan, milestones: plan.milestones.filter((_, j) => j !== i) })} style={removeBtn}>Remove</button></td>  {/* prettier-ignore */}
                 </tr>
               );
             })}
           </tbody>
         </table>
-        <button type="button" onClick={addMilestone} style={addBtn}>
-          + Add milestone
-        </button>
+        <button type="button" onClick={addMilestone} style={addBtn}>+ Add milestone</button>
       </section>
+
       <section style={box} aria-label={TABLES.risks}>
         <h3 style={h3}>{heading("risks")}</h3>
-        <p style={hint}>
-          Critical risks for implementation, how likely and how severe they are,
-          the work packages involved and how you reduce them.
-        </p>{" "}
-        {/* prettier-ignore */}
+        <p style={hint}>Critical risks for implementation, how likely and how severe they are, the work packages involved and how you reduce them.</p>  {/* prettier-ignore */}
         <table style={{ marginTop: "8px", borderCollapse: "collapse", fontSize: "13px", width: "100%", minWidth: "820px" }}>  {/* prettier-ignore */}
           <thead>
             <tr><th style={cell}>Description of risk</th><th style={cell}>Likelihood</th><th style={cell}>Severity</th><th style={cell}>Work packages</th><th style={cell}>Proposed risk-mitigation measures</th><th style={cell} /></tr>  {/* prettier-ignore */}
@@ -529,36 +315,12 @@ export default function WorkPlanPanel({
             })}
           </tbody>
         </table>
-        <button
-          type="button"
-          onClick={() =>
-            onChange({
-              ...plan,
-              risks: [
-                ...plan.risks,
-                {
-                  description: "",
-                  likelihood: "medium",
-                  severity: "medium",
-                  wps: [],
-                  mitigation: "",
-                },
-              ],
-            })
-          }
-          style={addBtn}
-        >
-          + Add risk
-        </button>{" "}
-        {/* prettier-ignore */}
+        <button type="button" onClick={() => onChange({ ...plan, risks: [...plan.risks, { description: "", likelihood: "medium", severity: "medium", wps: [], mitigation: "" }] })} style={addBtn}>+ Add risk</button>  {/* prettier-ignore */}
       </section>
+
       <section style={box} aria-label={TABLES.effort}>
         <h3 style={h3}>{heading("effort")}</h3>
-        <p style={hint}>
-          Person-months per partner in each work package. They feed the
-          personnel costs of the budget.
-        </p>{" "}
-        {/* prettier-ignore */}
+        <p style={hint}>Person-months per partner in each work package. They feed the personnel costs of the budget.</p>  {/* prettier-ignore */}
         <table style={{ marginTop: "8px", borderCollapse: "collapse", fontSize: "13px" }}>
           <thead>
             <tr>
@@ -591,19 +353,16 @@ export default function WorkPlanPanel({
             })}
             <tr>
               <td style={{ ...cell, fontWeight: 700 }}>Total person-months</td>
-              {codes.map((c) => <td key={c} style={{ ...cell, fontWeight: 700 }} data-testid={`effort-total-${c}`}>{wpPersonMonths(plan, c)}</td>)}  {/* prettier-ignore */}
-              <td style={{ ...cell, fontWeight: 700 }} data-testid="effort-total">{codes.reduce((a, c) => a + wpPersonMonths(plan, c), 0)}</td>  {/* prettier-ignore */}
+              {codes.map((c) => <td key={c} style={{ ...cell, fontWeight: 700 }} data-testid={`effort-total-${c}`}>{wpPersonMonths(plan, c, ws.partners.length)}</td>)}  {/* prettier-ignore */}
+              <td style={{ ...cell, fontWeight: 700 }} data-testid="effort-total">{codes.reduce((a, c) => a + wpPersonMonths(plan, c, ws.partners.length), 0)}</td>  {/* prettier-ignore */}
             </tr>
           </tbody>
         </table>
       </section>
+
       <section style={box} aria-label={TABLES.subcontracting}>
         <h3 style={h3}>{heading("subcontracting")}</h3>
-        <p style={hint}>
-          Only for tasks a partner does not do itself; core tasks of the project
-          cannot be subcontracted. The costs go to the budget.
-        </p>{" "}
-        {/* prettier-ignore */}
+        <p style={hint}>Only for tasks a partner does not do itself; core tasks of the project cannot be subcontracted. The costs go to the budget.</p>  {/* prettier-ignore */}
         <table style={{ marginTop: "8px", borderCollapse: "collapse", fontSize: "13px", width: "100%", minWidth: "760px" }}>  {/* prettier-ignore */}
           <thead>
             <tr><th style={cell}>Partner</th><th style={cell}>Task</th><th style={cell}>Cost (€)</th><th style={cell}>Justification</th><th style={cell} /></tr>  {/* prettier-ignore */}
@@ -623,37 +382,12 @@ export default function WorkPlanPanel({
             })}
           </tbody>
         </table>
-        <button
-          type="button"
-          onClick={() =>
-            onChange({
-              ...plan,
-              subcontracting: [
-                ...plan.subcontracting,
-                {
-                  partner: partners[0]?.id ?? null,
-                  task: "",
-                  cost: 0,
-                  justification: "",
-                },
-              ],
-            })
-          }
-          style={addBtn}
-        >
-          + Add subcontract
-        </button>{" "}
-        {/* prettier-ignore */}
+        <button type="button" onClick={() => onChange({ ...plan, subcontracting: [...plan.subcontracting, { partner: partners[0]?.id ?? null, task: "", cost: 0, justification: "" }] })} style={addBtn}>+ Add subcontract</button>  {/* prettier-ignore */}
       </section>
+
       <section style={box} aria-label={TABLES.purchases}>
         <h3 style={h3}>{heading("purchases")}</h3>
-        <p style={hint}>
-          Travel and subsistence, equipment, and other goods, works and
-          services. The form requires this table for each partner whose purchase
-          costs are over 15% of its personnel costs; the Planner flags it. The
-          costs go to the budget.
-        </p>{" "}
-        {/* prettier-ignore */}
+        <p style={hint}>Travel and subsistence, equipment, and other goods, works and services. The form requires this table for each partner whose purchase costs are over 15% of its personnel costs; the Planner flags it. The costs go to the budget.</p>  {/* prettier-ignore */}
         <table style={{ marginTop: "8px", borderCollapse: "collapse", fontSize: "13px", width: "100%", minWidth: "820px" }}>  {/* prettier-ignore */}
           <thead>
             <tr><th style={cell}>Partner</th><th style={cell}>Category</th><th style={cell}>Cost (€)</th><th style={cell}>Justification</th><th style={cell} /></tr>  {/* prettier-ignore */}
@@ -678,37 +412,13 @@ export default function WorkPlanPanel({
             })}
           </tbody>
         </table>
-        <button
-          type="button"
-          onClick={() =>
-            onChange({
-              ...plan,
-              purchases: [
-                ...plan.purchases,
-                {
-                  partner: partners[0]?.id ?? null,
-                  category: "travel",
-                  cost: 0,
-                  justification: "",
-                },
-              ],
-            })
-          }
-          style={addBtn}
-        >
-          + Add purchase cost
-        </button>{" "}
-        {/* prettier-ignore */}
+        <button type="button" onClick={() => onChange({ ...plan, purchases: [...plan.purchases, { partner: partners[0]?.id ?? null, category: "travel", cost: 0, justification: "" }] })} style={addBtn}>+ Add purchase cost</button>  {/* prettier-ignore */}
       </section>
+
       <section style={box} aria-label={TABLES.capacity}>
         <h3 style={h3}>{heading("capacity")}</h3>
-        <p style={hint}>
-          Why each partner is needed, what it brings and how the partners
-          complement each other.
-        </p>{" "}
-        {/* prettier-ignore */}
-        <textarea aria-label="Consortium capacity" rows={5} value={plan.capacity} onChange={(e) => onChange({ ...plan, capacity: e.target.value })} style={{ ...area, marginTop: "8px", minHeight: "110px" }} />{" "}
-        {/* prettier-ignore */}
+        <p style={hint}>Why each partner is needed, what it brings and how the partners complement each other.</p>  {/* prettier-ignore */}
+        <textarea aria-label="Consortium capacity" rows={5} value={plan.capacity} onChange={(e) => onChange({ ...plan, capacity: e.target.value })} style={{ ...area, marginTop: "8px", minHeight: "110px" }} />  {/* prettier-ignore */}
       </section>
       <section style={box}>
         <h3 style={h3}>Governance</h3>
@@ -717,7 +427,7 @@ export default function WorkPlanPanel({
           rows={4}
           value={plan.governance}
           onChange={(e) => onChange({ ...plan, governance: e.target.value })}
-          style={{ marginTop: "8px", width: "100%", boxSizing: "border-box", border: "1px solid #d1d5db", borderRadius: "10px", padding: "8px 10px", font: "inherit", fontSize: "14px" }} // prettier-ignore
+          style={{ marginTop: "8px", width: "100%", boxSizing: "border-box", border: "1px solid #d1d5db", borderRadius: "10px", padding: "8px 10px", font: "inherit", fontSize: "14px" }}  // prettier-ignore
         />
       </section>
     </div>

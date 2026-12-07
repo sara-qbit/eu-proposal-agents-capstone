@@ -307,6 +307,9 @@ def apply_result(ws: Workspace, stage: str, result: dict | None, params: dict) -
         data["kq_answers"] = answers
 
 
+KEPT_ON_DRAFT = ("subcontracting", "purchases", "capacity")
+
+
 def apply_work_plan(ws: Workspace, result: dict) -> None:
     """PM's work plan replaces the work packages (editable) and keeps the details by WP code."""
     ids = [p.id for p in ws.partners]
@@ -328,7 +331,11 @@ def apply_work_plan(ws: Workspace, result: dict) -> None:
         ws.wps = wps
     # the agent writes per work package (ticket 13 drafts the tables directly): the migration
     # of old plans puts it into the section 3 tables
+    # the tables the agent does not draft yet (3.1g, 3.1h, 3.2) are kept
+    old = ws.agent_data.get("work_plan")
+    kept = {k: old[k] for k in KEPT_ON_DRAFT if k in old} if isinstance(old, dict) else {}
     ws.agent_data["work_plan"] = {
+        **kept,
         "details": details,
         "risks": result.get("risks", []),
         "governance": result.get("governance", ""),

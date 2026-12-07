@@ -32,7 +32,7 @@ export default function ManagementTab() {
     return {
       id: w.id,
       code: "WP" + (i + 1),
-      pm: wpPersonMonths(plan, "WP" + (i + 1)),
+      pm: wpPersonMonths(plan, "WP" + (i + 1), ws.partners.length),
       name: w.name,
       start: st,
       end: en,

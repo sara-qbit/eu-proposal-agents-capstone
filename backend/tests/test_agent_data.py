@@ -333,3 +333,19 @@ def test_the_frontend_names_the_section_3_tables_as_the_backend_does():
 
     shared = Path(__file__).parents[2] / "frontend/src/lib/section3-tables.json"
     assert json.loads(shared.read_text(encoding="utf-8")) == TABLES
+
+
+def test_drafting_again_keeps_the_tables_the_agent_does_not_draft():
+    from app.agents.actions import apply_work_plan
+    from app.domain.workspace import Workspace
+
+    ws = Workspace(id="w")
+    ws.agent_data["work_plan"] = {**WORK_PLAN}
+    apply_work_plan(ws, {"work_packages": [], "risks": [], "governance": "new"})
+
+    saved = ws.agent_data["work_plan"]
+    # rows come back with every column (an empty row gets its defaults)
+    assert saved["subcontracting"][0] == WORK_PLAN["subcontracting"][0]
+    assert len(saved["subcontracting"]) == 2
+    assert saved["purchases"] == WORK_PLAN["purchases"]
+    assert saved["capacity"] == WORK_PLAN["capacity"] and saved["governance"] == "new"
