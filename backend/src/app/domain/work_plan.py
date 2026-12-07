@@ -25,7 +25,7 @@ from app.domain.agent_data import (
     repair_impact_plan,
 )
 from app.domain.money import euro
-from app.domain.workspace import Workspace
+from app.domain.workspace import Workspace, partner_label
 
 WORK_PLAN_REPAIRED = "work_plan_repaired"  # the note shown by the Planner until the next save
 WORK_PLAN_SET_ASIDE = "work_plan_set_aside"  # removed items, kept so nothing is lost
@@ -410,3 +410,49 @@ def tables_from_draft(
         "governance": draft.get("governance", ""),
     }
     return wps, StoredWorkPlan.model_validate(plan).model_dump()
+
+
+def section3_text(ws: Workspace) -> str:
+    """The section 3 tables as plain lines, for B3 Implementation and the Evaluator. Empty when
+    there is no readable work plan."""
+    stored, problem = read_agent_data("work_plan", ws.agent_data.get("work_plan") or None)
+    if stored is None or problem:
+        return ""
+    plan: StoredWorkPlan = stored
+    names = {p.id: partner_label(ws.partners, p) for p in ws.partners}
+    by_number = {str(i + 1): names[p.id] for i, p in enumerate(ws.partners)}
+
+    def who(pid: int | None) -> str:
+        return names.get(pid, "no lead") if pid is not None else "no lead"
+
+    lines = ["Work plan (Part B section 3 tables):", "3.1a/3.1b Work packages:"]
+    for i, w in enumerate(ws.wps):
+        code = f"WP{i + 1}"
+        pm = sum(plan.effort.get(code, {}).values())
+        d = plan.descriptions.get(code)
+        lines.append(f"- {code} {w.name} (lead {who(w.lead)}, M{w.start}-M{w.end}, {pm:g} PM)")
+        if d:
+            lines += [f"  {k}: {v}" for k, v in d.model_dump().items() if v.strip()]
+    lines.append("3.1c Deliverables:")
+    lines += [f"- {d.number} {d.name} ({d.wp}, {d.type}, {d.dissemination}, M{d.due_month})"
+              for d in plan.deliverables]  # fmt: skip
+    lines.append("3.1d Milestones:")
+    lines += [f"- {m.number} {m.name} ({', '.join(m.wps)}, M{m.due_month}): {m.verification}"
+              for m in plan.milestones]  # fmt: skip
+    lines.append("3.1e Critical risks:")
+    lines += [f"- {r.description} (likelihood {r.likelihood}, severity {r.severity}, "
+              f"{', '.join(r.wps)}): {r.mitigation}" for r in plan.risks]  # fmt: skip
+    totals: dict[str, float] = {}
+    for cells in plan.effort.values():
+        for num, pm in cells.items():
+            totals[num] = totals.get(num, 0.0) + pm
+    lines.append("3.1f Staff effort (person-months): "
+                 + "; ".join(f"{by_number.get(n, 'Partner ' + n)} {pm:g}"
+                             for n, pm in totals.items()))  # fmt: skip
+    subs = [f"{who(s.partner)}: {s.task} ({euro(s.cost)})" for s in plan.subcontracting]
+    buys = [f"{who(p.partner)}: {p.category} ({euro(p.cost)})" for p in plan.purchases]
+    lines.append("3.1g Subcontracting: " + ("; ".join(subs) or "none"))
+    lines.append("3.1h Purchase costs: " + ("; ".join(buys) or "none"))
+    lines.append(f"3.2 Consortium capacity: {plan.capacity or 'not written yet'}")
+    lines.append(f"Governance: {plan.governance or 'not written yet'}")
+    return "\n".join(lines)

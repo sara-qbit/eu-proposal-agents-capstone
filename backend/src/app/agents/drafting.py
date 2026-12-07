@@ -22,6 +22,7 @@ from app.agents.context import current_ctx
 from app.agents.planner import plan
 from app.config import BACKEND_DIR
 from app.domain.money import euro
+from app.domain.work_plan import section3_text
 from app.graphs import runtime
 from app.graphs.react import merge_usage
 from app.llm import Usage, structured_call
@@ -279,8 +280,15 @@ async def _write(owner: str, keys: list[str], kind: str, state: DraftState, conf
     if method:
         task += f"\n\n{method}"
     pager_text = accepted_pager_text(ws) if kind == "four" and "abstract" in keys else ""
+    tables = section3_text(ws) if "b3" in keys and ws else ""
+    if tables:
+        task += (
+            "\n\nB3 Implementation follows the Part B section 3 tables given: name their work "
+            "packages, deliverables, milestones and risks by code, and invent no others."
+        )
     user = (
         (data_block("accepted Pager-Proposal", pager_text[:12000]) + "\n\n" if pager_text else "")
+        + (data_block("Part B section 3 tables", tables) + "\n\n" if tables else "")
         + data_block("always fed", ctx.context_text)
         + "\n\n"
         + data_block("parts already written", written or "none")
@@ -328,6 +336,13 @@ def build_draft_graph():
             else f"{ctx.target.title} (general rules, no specific call)"
         )
         owners = ", ".join(f"{k}={o}" for k, _, o, _ in spec if o != "auto")
+        tables = section3_text(ws) if state["kind"] == "four" and ws else ""
+        rule = (
+            "\n\nScore Implementation against the Part B section 3 tables given: B3 must match "
+            "their work packages, deliverables, milestones, effort and risks; name any gap."
+            if tables
+            else ""
+        )
         ev, usage = await structured_call(
             Evaluation,
             render(
@@ -337,8 +352,12 @@ def build_draft_graph():
                 else "Four Page Proposal",
                 owners=owners,
             )
-            + (f"\n\nAlso check:\n{checks}" if (checks := evaluator_checks()) else ""),
-            data_block("call", call_text) + "\n\n" + data_block("draft", draft),
+            + (f"\n\nAlso check:\n{checks}" if (checks := evaluator_checks()) else "")
+            + rule,
+            data_block("call", call_text)
+            + "\n\n"
+            + (data_block("Part B section 3 tables", tables) + "\n\n" if tables else "")
+            + data_block("draft", draft),
             model_key=ctx.model,
         )
         d = ev.model_dump()

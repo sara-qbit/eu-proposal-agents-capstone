@@ -181,3 +181,42 @@ async def test_an_invalid_answer_is_shown_as_an_incomplete_answer_and_nothing_is
     assert events[-1] == {"type": "error", "code": "llm_output_error", "message": incomplete}
     after = (await client.get(f"/api/workspaces/{ws}")).json()
     assert after["wps"] == before["wps"] and "work_plan" not in after["agent_data"]
+
+
+# --- B3 Implementation and the Evaluator read the section 3 tables -------------------------
+
+
+async def test_b3_and_the_evaluator_are_given_the_section_3_tables(client, pm, monkeypatch):
+    from app.agents import drafting
+    from app.llm import Usage
+
+    pm(RECORDED)
+    ws = await consortium(client)
+    await run(client, ws, "work_plan")
+    seen: dict[str, str] = {}
+
+    async def fake_structured_call(schema, system, user, model_key=None, **kwargs):
+        if schema is drafting.Evaluation:
+            seen["evaluator"] = system + user
+            return schema(excellence=4, impact=4, implementation=4, outcomes=[], strengths=[],
+                          weaknesses=[], summary="Good."), Usage()  # fmt: skip
+        if "`b3`" in user:
+            seen["b3"] = user
+        return schema(parts=[]), Usage()
+
+    async def no_hits(*args, **kwargs):
+        return [], Usage()
+
+    monkeypatch.setattr(drafting, "structured_call", fake_structured_call)
+    monkeypatch.setattr(drafting, "search_knowledge", no_hits)
+
+    events = await run(client, ws, "four")
+
+    assert any(e["type"] == "interrupt" for e in events), events
+    for who in ("b3", "evaluator"):
+        text = seen[who]
+        assert "Part B section 3" in text, who
+        assert "WP2 Grid twin research and design (lead Partner 3 (Norway), M1-M18" in text, who
+        assert "D2.1 Twin architecture (WP2, R, PU, M18)" in text, who
+        assert "MS2 Pilots running (WP3, WP4, M30)" in text, who
+        assert "A pilot site withdraws" in text, who
