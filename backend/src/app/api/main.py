@@ -3,6 +3,7 @@
 import asyncio
 import logging
 from contextlib import asynccontextmanager
+from datetime import date
 from typing import Any
 
 import psycopg
@@ -238,8 +239,23 @@ class EligibilityResponse(BaseModel):
     model_notice: str = ""  # the fallback model read the call's conditions
 
 
+async def _find_call(call_id: str) -> Call | None:
+    """A stored Portal call, or an example call (offline fallback)."""
+    return await repo.get_call(call_id) or next((c for c in EXAMPLE_CALLS if c.id == call_id), None)
+
+
+@app.get("/api/workspaces/{workspace_id}/saved-calls")
+async def saved_calls(ws: MemberWorkspace) -> list[Call]:
+    """The calls saved on Search, the nearest deadline first (unknown IDs are left out)."""
+    found = [await _find_call(call_id) for call_id, on in ws.saved.items() if on]
+    calls = [c for c in found if c is not None]
+    return sorted(calls, key=lambda c: (c.deadline is None, c.deadline or date.max, c.title))
+
+
 @app.get("/api/workspaces/{workspace_id}/targets")
-async def targets(ws: MemberWorkspace) -> list[TargetOption]:
+async def targets(ws: MemberWorkspace, call: str | None = None) -> list[TargetOption]:
+    """The calls to check against: general rules, the last search, the Workspace's call and the
+    call the user proceeds with (`call`, not saved to the Workspace yet)."""
     options = [
         TargetOption(id=k, label=f"General rules · {k.removeprefix('gen-')}") for k in GENERAL
     ]
@@ -248,19 +264,21 @@ async def targets(ws: MemberWorkspace) -> list[TargetOption]:
         if item["id"] not in seen:
             options.append(TargetOption(id=item["id"], label=item["title"]))
             seen.add(item["id"])
-    if ws.target not in seen:
-        call = await repo.get_call(ws.target) or next(
-            (c for c in EXAMPLE_CALLS if c.id == ws.target), None
-        )
-        if call:
-            options.append(TargetOption(id=call.id, label=call.title))
+    for extra in dict.fromkeys(x for x in (ws.target, call) if x and x not in seen):
+        found = await _find_call(extra)
+        if found:
+            options.append(TargetOption(id=found.id, label=found.title))
     return options
 
 
 @app.get("/api/workspaces/{workspace_id}/eligibility")
-async def eligibility(ws: MemberWorkspace, model: str | None = None) -> EligibilityResponse:
+async def eligibility(
+    ws: MemberWorkspace, model: str | None = None, call: str | None = None
+) -> EligibilityResponse:
+    """Check the consortium against `call` (the call the user proceeds with) or, without it, the
+    Workspace's own call. Checking never changes the Workspace: Save does."""
     with await _tracing(ws), track_fallbacks() as fallbacks:
-        target, usage = await resolve_target(ws.target, model)
+        target, usage = await resolve_target(call or ws.target, model)
     if usage.input_tokens:
         await _log_usage(ws.id, "eligibility_rules", fallbacks.answered_by(model), usage)
     return EligibilityResponse(
@@ -287,9 +305,7 @@ async def usage(ws: MemberWorkspace) -> dict:
 async def planner(ws: MemberWorkspace) -> PlannerOutput:
     call = None
     if ws.target not in GENERAL:
-        call = await repo.get_call(ws.target) or next(
-            (c for c in EXAMPLE_CALLS if c.id == ws.target), None
-        )
+        call = await _find_call(ws.target)
     return plan(ws, call)
 
 

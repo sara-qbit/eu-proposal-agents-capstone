@@ -157,6 +157,7 @@ export default function EligView({ v }: { v: any }) {
           <button type="button" onClick={v.goSearch} style={{alignSelf: "flex-start", display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "0 14px", borderRadius: "10px", border: "1px solid #e5e7eb", background: "#ffffff", font: "inherit", fontSize: "14px", color: "#111827", cursor: "pointer"}}>← Back to calls</button>
         </aside>
       </div>
+      {v.saveSection}
     </div>
   </main>
   </>)}

@@ -14,11 +14,11 @@ test("search finds live calls and opens eligibility", async ({ page }) => {
   await expect(page.getByText(/Search Agent is scanning/)).toBeHidden({ timeout: 90_000 });
   await expect(page.getByRole("heading", { name: /calls? match/ })).toBeVisible();
   await expect(page.getByText("match", { exact: true }).first()).toBeVisible();
-  const firstCheck = page.getByRole("button", { name: /Check eligibility/ }).first();
+  const firstCheck = page.getByRole("button", { name: "Proceed", exact: true }).first();
   await expect(firstCheck).toBeVisible({ timeout: 90_000 });
   await page.screenshot({ path: "e2e-report/search.png", fullPage: true });
   await firstCheck.click();
-  await expect(page).toHaveURL(/eligibility/);
+  await expect(page).toHaveURL(/eligibility\?call=/);
   await expect(page.getByText("Checking against")).toBeVisible();
   await expect(page.getByText(/Looks eligible|Not eligible yet|Closed call/)).toBeVisible({ timeout: 90_000 });
   await page.screenshot({ path: "e2e-report/eligibility.png", fullPage: true });

@@ -113,6 +113,7 @@ export default function SearchView({ v }: { v: any }) {
         </aside>
 
         <section id="results" aria-label="Matching calls" style={{flex: "999 1 560px", minWidth: "0"}}>
+          {v.savedSection}
           <div style={{display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", gap: "8px"}}>
             <h2 style={{margin: "0", fontSize: "20px", fontWeight: "600"}} aria-live="polite">{v.countLabel}</h2>
             <span style={{fontSize: "13px", color: "#6b7280"}}>{v.subtitle}</span>
@@ -168,7 +169,7 @@ export default function SearchView({ v }: { v: any }) {
                   {c.unsaved && (<>
                     <button type="button" aria-pressed="false" onClick={c.toggleSave} style={{minHeight: "40px", padding: "0 14px", borderRadius: "10px", border: "1px solid #e5e7eb", background: "#ffffff", font: "inherit", fontSize: "14px", color: "#374151", cursor: "pointer"}}>☆ Save</button>
                   </>)}
-                  <button type="button" onClick={c.check} style={{display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "0 14px", borderRadius: "10px", border: "none", background: "#111827", color: "#ffffff", font: "inherit", fontSize: "14px", fontWeight: "500", cursor: "pointer"}}>Check eligibility →</button>
+                  <button type="button" onClick={c.check} style={{display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "0 14px", borderRadius: "10px", border: "none", background: "#111827", color: "#ffffff", font: "inherit", fontSize: "14px", fontWeight: "500", cursor: "pointer"}}>Proceed</button>
                 </div>
               </article>
             </React.Fragment>))}

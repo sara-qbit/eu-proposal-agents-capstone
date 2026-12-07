@@ -4,10 +4,12 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { api, formatUsage, type SearchResponse, type Workspace } from "@/lib/api";
+import { api, formatUsage, type Call, type SearchResponse, type Workspace } from "@/lib/api";
 import { ERROR_KEYS } from "@/lib/errorKeys";
 import { useErrors } from "@/lib/errors";
 import ReadOnlyArea from "@/components/ReadOnlyArea";
+import SavedCalls from "@/components/SavedCalls";
+import { useReportedLoad } from "@/lib/useReportedLoad";
 import { useWorkspace } from "@/lib/workspace";
 import SearchView from "@/views/SearchView";
 
@@ -97,8 +99,24 @@ export default function SearchPage() {
     return () => clearTimeout(t);
   }, [filterKey, ws, run]);
 
+  // the saved list follows the saves (after they reach the backend)
+  const savedKey = ws ? JSON.stringify(ws.saved) : "";
+  const saved = useReportedLoad<Call[]>(
+    ERROR_KEYS.savedCalls,
+    "The saved calls could not be loaded",
+    async () => {
+      const w = ws!;
+      await saveNow(w, { saved: w.saved });
+      return api<Call[]>(`/api/workspaces/${w.id}/saved-calls`);
+    },
+    [ws?.id, savedKey],
+    { delay: 300, enabled: !!ws },
+  );
+
   if (!ws) return <main style={{ flex: 1, padding: "40px 32px" }}>Loading…</main>;
 
+  /** Check a call on Eligibility Criteria; the Workspace keeps its call until Save there. */
+  const proceed = (id: string) => router.push(`/eligibility?call=${encodeURIComponent(id)}`);
   const s = ws.search;
   const setSearch = (patch: Partial<Workspace["search"]>) =>
     update({ search: { ...s, ...patch } });
@@ -136,15 +154,20 @@ export default function SearchPage() {
       saved: card.saved || !!ws.saved[c.id],
       unsaved: !(card.saved || ws.saved[c.id]),
       toggleSave: () => update({ saved: { ...ws.saved, [c.id]: !ws.saved[c.id] } }),
-      check: () => {
-        update({ target: c.id });
-        router.push("/eligibility");
-      },
+      check: () => proceed(c.id),
     };
   });
 
   const v = {
     isSearch: true,
+    savedSection: (
+      <SavedCalls
+        calls={(saved.data || []).filter((c) => ws.saved[c.id])}
+        note={saved.loading ? "Loading the saved calls…" : saved.error}
+        onProceed={proceed}
+        onRemove={(id) => update({ saved: { ...ws.saved, [id]: false } })}
+      />
+    ),
     query: s.query,
     extra: s.extra,
     cluster: s.cluster,

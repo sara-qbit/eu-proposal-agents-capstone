@@ -31,6 +31,8 @@ export const ERROR_KEYS = {
   privacy: "privacy",
   privacyEdit: "privacy-edit",
   deleteWorkspace: "delete-workspace",
+  savedCalls: "saved-calls",
+  saveCall: "save-call",
 } as const;
 
 export type ErrorKey =

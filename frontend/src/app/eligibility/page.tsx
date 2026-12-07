@@ -1,31 +1,44 @@
 "use client";
 
 // Eligibility Criteria: the Eligibility-Checker Agent ✅ (rule-based) via the backend.
+// The call being checked (from "Proceed" on Search, or chosen here) becomes the Workspace's call
+// only when the user clicks Save at the bottom, with the Workspace's name (user request).
 
 import { useRouter } from "next/navigation";
-import { api, type EligibilityResponse, type Partner } from "@/lib/api";
+import { useEffect, useState } from "react";
+import { api, type EligibilityResponse, type Partner, type Workspace } from "@/lib/api";
 import { ERROR_KEYS } from "@/lib/errorKeys";
-import { useReportedLoad } from "@/lib/useReportedLoad";
+import { useReportedLoad, useReportedStep } from "@/lib/useReportedLoad";
 import ReadOnlyArea from "@/components/ReadOnlyArea";
+import SaveCallBar from "@/components/SaveCallBar";
 import { partnerLabel, useWorkspace } from "@/lib/workspace";
 import EligView from "@/views/EligView";
 
 const GEP_TYPES = new Set(["HE", "RES", "PUB"]);
 
 export default function EligibilityPage() {
-  const { ws, update, model, saveNow } = useWorkspace();
+  const { ws, update, model, saveNow, setLocal } = useWorkspace();
   const router = useRouter();
+  const attempt = useReportedStep();
+  const [chosen, setChosen] = useState<string | null>(null); // null: the Workspace's call
+  const [saving, setSaving] = useState(false);
+  useEffect(() => {
+    const call = new URLSearchParams(window.location.search).get("call");
+    if (call) setChosen(call); // read the address once, after the first render
+  }, []);
+  const target = chosen ?? ws?.target ?? "";
+  const ask = `call=${encodeURIComponent(target)}`;
 
-  const key = ws ? JSON.stringify([ws.target, ws.partners]) : "";
+  const key = ws ? JSON.stringify([target, ws.partners]) : "";
   const check = useReportedLoad(
     ERROR_KEYS.eligibility,
     "The eligibility check did not finish",
     async () => {
       const w = ws!;
-      await saveNow(w, { target: w.target, partners: w.partners });
+      await saveNow(w, { partners: w.partners });
       const [elig, opts] = await Promise.all([
-        api<EligibilityResponse>(`/api/workspaces/${w.id}/eligibility?model=${encodeURIComponent(model)}`),  // prettier-ignore
-        api<{ id: string; label: string }[]>(`/api/workspaces/${w.id}/targets`),
+        api<EligibilityResponse>(`/api/workspaces/${w.id}/eligibility?model=${encodeURIComponent(model)}&${ask}`),  // prettier-ignore
+        api<{ id: string; label: string }[]>(`/api/workspaces/${w.id}/targets?${ask}`),
       ]);
       return { elig, opts };
     },
@@ -57,13 +70,36 @@ export default function EligibilityPage() {
     remove: () => setPartners(partners.filter((x) => x.id !== p.id)),
   }));
 
+  const save = async (name: string) => {
+    setSaving(true);
+    const fresh = await attempt(ERROR_KEYS.saveCall, "The call could not be saved", async () => {
+      await saveNow(ws, { target, name });
+      return api<Workspace>(`/api/workspaces/${ws.id}`); // the call's own agent results
+    });
+    if (fresh) {
+      setLocal(fresh);
+      setChosen(null);
+    }
+    setSaving(false);
+  };
+
   const result = data?.result;
   const callOptions = options.filter((o) => !o.id.startsWith("gen-"));
   const v = {
     isElig: true,
-    target: ws.target,
+    target,
     callOptions,
-    onTarget: (e: React.ChangeEvent<HTMLSelectElement>) => update({ target: e.target.value }),
+    onTarget: (e: React.ChangeEvent<HTMLSelectElement>) => setChosen(e.target.value),
+    saveSection: (
+      <SaveCallBar
+        key={ws.name}
+        workspaceName={ws.name}
+        callTitle={data?.target_id === target ? data.title : ""}
+        saved={target === ws.target}
+        busy={saving}
+        onSave={save}
+      />
+    ),
     targetTitle: data?.title || (loading ? "Reading the call…" : ""),
     targetMeta: error || data?.meta || "",
     modelNotice: data?.model_notice || "",
