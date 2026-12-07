@@ -76,7 +76,7 @@ export default function SignInScreen() {
   };
 
   return (
-    <main style={{ flex: 1, padding: "40px 32px 64px" }}>
+    <section style={{ padding: "40px 32px 64px" }}>
       <div style={{ maxWidth: "420px", margin: "0 auto" }}>
         {oldLink && (
           <p role="status" style={{ margin: "0 0 20px", padding: "12px 14px", borderRadius: "12px", background: "#fffbeb", border: "1px solid #fde68a", color: "#92400e", fontSize: "14px", lineHeight: 1.5 }}>  {/* prettier-ignore */}
@@ -141,6 +141,6 @@ export default function SignInScreen() {
           )}
         </p>
       </div>
-    </main>
+    </section>
   );
 }

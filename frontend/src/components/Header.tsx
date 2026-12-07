@@ -26,7 +26,8 @@ const ACTIVE = {
 } as const;
 const IDLE = { color: "#374151", textDecoration: "none", padding: "8px 0 12px" } as const;
 
-/** `signedIn`: show the usage, the Workspace menu and the account (they need a Workspace). */
+/** `signedIn`: show the menu, the usage, the Workspace menu and the account. Signed out, the
+ *  Overview and the sign-in box are the only page. The logo is the same either way. */
 export default function Header({ signedIn }: { signedIn: boolean }) {
   const path = usePathname();
   return (
@@ -65,6 +66,7 @@ export default function Header({ signedIn }: { signedIn: boolean }) {
           )}
         </span>
       </div>
+      {signedIn && (
       <nav
         aria-label="Main"
         style={{ display: "flex", flexWrap: "wrap", gap: "8px 24px", padding: "0 40px", fontSize: "15px" }}
@@ -83,6 +85,7 @@ export default function Header({ signedIn }: { signedIn: boolean }) {
           );
         })}
       </nav>
+      )}
     </header>
   );
 }
