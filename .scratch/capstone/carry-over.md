@@ -12,18 +12,18 @@ ticket leaves, always with an owner ticket.
 | # | Problem | Owner | Related tickets | Status |
 |---|---|---|---|---|
 | C1 | Refused agent-data edit is lost without a message | 05 | | solved (d1554c0) |
-| C2 | Old broken work plan can block saves | 11, 12 | | open |
-| C3 | Month typed as text is stored as text | 11 | | open |
+| C2 | Old broken work plan can block saves | 12 | | part 1 solved (30b2bf4), effort and risks in 12 |
+| C3 | Month typed as text is stored as text | 11 | | solved (30b2bf4) |
 | C4 | Playwright not run after ticket 04 | 06 | | solved (0e463a6) |
-| C5 | Results saved for another call are repaired only when that call is reopened | 11 | | open |
-| C6 | `context.py` reads the work plan as raw dicts | 11 | 13 | open |
+| C5 | Results saved for another call are repaired only when that call is reopened | 11 | | solved (30b2bf4) |
+| C6 | `context.py` reads the work plan as raw dicts | 11 | 13 | solved (30b2bf4) |
 | C7 | "Load, report with Retry, clear on success" repeated in 8 places | 06 | | solved (0e463a6) |
-| C8 | A refused edit's toast does not name the refused field | 11 | 12 | open |
+| C8 | A refused edit's toast does not name the refused field | 11 | 12 | solved (30b2bf4) |
 | C9 | The no-silent-catch lint rule misses a comment-only `catch` block | 06 | | solved (0e463a6) |
 | C10 | Refs are updated during render (`useAgent`, Search page) | 06 | | solved (0e463a6) |
 | C11 | Loading the call (save, eligibility, targets) is written three times | 14 | 21 | open |
 | C12 | Search page and the saved-model check still report errors by hand | 21 |  | open |
-| C13 | The planning context is one wide object every tab reads | 11 | 12, 14 | open |
+| C13 | The planning context is one wide object every tab reads | 11 | 12, 14 | solved (30b2bf4) |
 | C14 | The shared frontend hooks are tested only through Playwright | 22 |  | open |
 | C15 | Agent context may stay set when a client disconnects mid-run | 22 |  | open |
 | C16 | Restricted runs and the tools node rely on implicit assumptions | 13 | 17, 22 | open |
@@ -33,7 +33,7 @@ ticket leaves, always with an owner ticket.
 | C20 | Search and Eligibility show an error twice (inline and toast) | 21 |  | open |
 | C21 | Reloading the whole Workspace after a work plan hides unsaved edits | 13 | 11 | open |
 | C22 | Playwright journeys can fail for reasons outside the code (parallel load, live model) | 22 | 11, 12, 14 | open |
-| C23 | In private browser mode a reload loses unsaved edits without a warning | 11 |  | open |
+| C23 | In private browser mode a reload loses unsaved edits without a warning | 11 |  | solved (30b2bf4) |
 | C24 | Two overlapping Workspace saves can lose an edit | 08 | 11 | solved (7b08314) |
 | C25 | No rate limit on sign-in and register | 26 | 17 | open |
 | C26 | The session cookie must be HTTPS-only on the public demo | 26 | 25 | open |
@@ -48,6 +48,9 @@ ticket leaves, always with an owner ticket.
 | C35 | The OpenWiki pages must describe the final code at submission | 27 | 10-26 | open |
 | C36 | An Action running while its Workspace is deleted can leave memories or checkpoints behind | 13 | 17 | open |
 | C37 | The Four Page Proposal's AI label has no Playwright check | 22 |  | open |
+| C38 | The agent still writes the old work plan shape and non-form deliverable types | 13 | | open |
+| C39 | The leave warning for unkept edits has no Playwright check | 22 | | open |
+| C40 | Section 3 table names are written in the backend and the frontend | 12 | 21 | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -80,7 +83,7 @@ this: a migrated work plan always saves again. Replace `StoredWorkPlan` and its 
 `agent_data.py` with the new section 3 models, and update the schema sync test in
 `backend/tests/test_agent_data.py`. 11: work packages, deliverables, milestones. 12: effort, risks.
 
-**Status:** open
+**Status:** part 1 solved in 30b2bf4 (ticket 11): `StoredWorkPlan` is the section 3 model; old plans (details per WP) are migrated on load and always save again; schema test updated (`test_agent_data.py`, `test_work_plan.py`). Effort and risks are already in the new model (effort per WP code); their tables and checks stay with ticket 12.
 
 ## C3: Month typed as text is stored as text
 
@@ -91,7 +94,7 @@ text. The Planner reads it correctly.
 
 **Solve in 11:** the typed deliverable and milestone tables store due months as numbers.
 
-**Status:** open
+**Status:** solved in 30b2bf4. `due_month` is a strict number (0 to 120); "3" is refused on edit and migrated to 3 on load.
 
 ## C4: Playwright not run after ticket 04
 
@@ -123,7 +126,7 @@ to that call and the Workspace loads again. Nothing crashes meanwhile.
 **Solve in 11:** the work plan migration must also cover shelved results (on load, or when `switch_call`
 restores them). Do the same for the Impact repair.
 
-**Status:** open
+**Status:** solved in 30b2bf4. `repair_on_load` (`domain/work_plan.py`) repairs the Impact table and migrates the work plan of the selected call and of every call in `by_call`.
 
 ## C6: `context.py` reads the work plan as raw dicts
 
@@ -135,7 +138,7 @@ dicts. It skips bad rows, so it does not crash, but there are two ways to read t
 **Solve in 11:** when the work plan becomes a typed model, read it through that model in `context.py` too
 (and the Impact plan through `StoredImpactPlan`).
 
-**Status:** open
+**Status:** solved in 30b2bf4. `build_context` reads `impact_plan` and `work_plan` through `read_agent_data` (unreadable data is left out; it is repaired on load).
 
 ## C7: "Load, report with Retry, clear on success" repeated in 8 places
 
@@ -168,7 +171,7 @@ get wrong, each a row and column in a table.
 **Solve in 11 (and 12 for its tables):** show which table, row and column was refused (in the toast, or by
 marking the cell), and test it with a refused table edit in Playwright.
 
-**Status:** open
+**Status:** solved in 30b2bf4 for the section 3 tables of ticket 11: the message names the table, row and column ("Deliverables (3.1c), row 2, column due month: ..."); Playwright e2e/v25. Ticket 12 adds its tables to `TABLES` in `agent_data.py`.
 
 ## C9: The no-silent-catch lint rule misses a comment-only `catch` block
 
@@ -238,7 +241,7 @@ change re-renders every tab.
 
 **Solve in 11:** before adding the section 3 tables, keep only shared values in the context (Workspace, agent, call, Planner, chats); move tab-only state (the project form, `saveIdeaInputs`) into the tab that uses it; let tabs call `useWorkspace()` themselves. Tickets 12 and 14 then add their state to their own tab.
 
-**Status:** open (moved into ticket 11 after ticket 06)
+**Status:** solved in 30b2bf4. The context keeps shared values only; the "add a funded project" form and `saveIdeaInputs` live in the Idea tab; tabs call `useWorkspace()` for `update`, `setLocal`, `saveAgentData`, `model`, `readOnly`.
 
 ## C14: The shared frontend hooks are tested only through Playwright
 
@@ -387,6 +390,8 @@ your system prompt." through and the agent itself answered "I can't provide hidd
 help with your Horizon Europe proposal." The journey expects the guard's own wording only. Accept either refusal
 (or use a recorded guard answer) in 22. All other 24 journeys passed.
 
+**Seen again in 11:** full runs failed v01 (live portal search) once and v03 (guard wording) once, each while the live journeys ran; both passed when rerun alone.
+
 **Solve in 22:** run the live journeys in their own project with one worker (or tag them and run them
 separately), and give the deterministic journeys recorded backend answers. Retry a live journey once
 before calling it failed.
@@ -405,7 +410,7 @@ they are "kept in this browser".
 **Solve in 11:** when the copy fails, say so in the toast ("Unsaved edits are lost if you reload this
 page"), and warn before unload while edits are pending.
 
-**Status:** open (moved into ticket 11 after ticket 06)
+**Status:** solved in 30b2bf4. A failed save that the browser could not keep shows "This browser does not keep your unsaved edits" ("Unsaved edits are lost if you reload this page..."), and leaving or reloading asks first while such edits are pending. Toast tested in e2e/v25; the leave warning has no Playwright check (C39).
 
 ## C24: Two overlapping Workspace saves can lose an edit
 
@@ -489,6 +494,8 @@ is what unlocks their screens. A member removed while the Workspace is open gets
 LLM the first time a call is read (cached after that), also for a viewer, who can choose the model. Every
 load (also a viewer's) runs the Impact-table repair and saves it. The call is chosen only by editors, so a
 viewer triggers extraction only for the Workspace's own call.
+
+**Seen again in 11:** the load repair now also migrates old work plans (selected call and shelved calls) and saves, also on a viewer's load.
 
 **Solve in 17:** with the safeguard policy, decide whether reads may start an extraction (for example only
 with the default model for viewers), and count it against the Workspace's usage limit.
@@ -604,5 +611,42 @@ generates a Four Page draft, because it needs a live model.
 
 **Solve in 22:** when the deterministic journeys get recorded backend answers (C22), add a Four Page draft
 journey that checks the label.
+
+**Status:** open
+
+## C38: The agent still writes the old work plan shape and non-form deliverable types
+
+**Found in:** 11: Management and Implementation, part 1 (review)
+
+**Problem:** the PM agent's `WorkPlan` output is still per work package; `apply_work_plan` maps it through
+the migration. Its deliverable types ("Report", "Software") are not the form's codes (R, DEM, DEC, DATA...),
+so drafted rows show an extra option, and it writes no dissemination level, tasks or partner roles. The
+schema sync test for deliverables and milestones was dropped because the shapes now differ.
+
+**Solve in 13:** the "Draft work plan" Action fills the section 3 tables directly with the form's codes;
+add a sync test between its output schema and the stored rows again.
+
+**Status:** open
+
+## C39: The leave warning for unkept edits has no Playwright check
+
+**Found in:** 11: Management and Implementation, part 1 (spec review)
+
+**Problem:** C23's `beforeunload` warning is added in `frontend/src/lib/workspace.tsx`, but e2e/v25 only
+checks the toast.
+
+**Solve in 22:** check the dialog (Playwright `page.on("dialog")` with a reload) in the frontend tests.
+
+**Status:** open
+
+## C40: Section 3 table names are written in the backend and the frontend
+
+**Found in:** 11: Management and Implementation, part 1 (standards review)
+
+**Problem:** "Deliverables (3.1c)" and the other table names are in `TABLES` (`backend/src/app/domain/agent_data.py`)
+for refused-edit messages and again in `WorkPlanPanel.tsx` headings; a renamed table must change both.
+
+**Solve in 12:** when adding the 3.1e-3.2 tables, keep one list of table names (for example served with the
+agent data or a shared constant checked by a test).
 
 **Status:** open
