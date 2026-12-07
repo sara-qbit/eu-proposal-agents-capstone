@@ -398,6 +398,8 @@ help with your Horizon Europe proposal." The journey expects the guard's own wor
 
 **Seen again in 11:** full runs failed v01 (live portal search) once and v03 (guard wording) once, each while the live journeys ran; both passed when rerun alone.
 
+**Seen again in 12:** a default-worker run failed 8 journeys (v01, v02, v07, v14, v24...) while the live ones ran; 7 passed alone, v02 waited for a renamed heading (fixed in c3eba0a). With 2 workers: v15 (live model error) and v26 (Planner tip wait) failed once; after c3eba0a the full suite passed 30/30 with 2 workers.
+
 **Solve in 22:** run the live journeys in their own project with one worker (or tag them and run them
 separately), and give the deterministic journeys recorded backend answers. Retry a live journey once
 before calling it failed.
