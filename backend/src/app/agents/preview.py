@@ -136,14 +136,14 @@ def key_answers(ws: Workspace, target: Target, keys: list[str]) -> dict:
             f"What is new: {idea.get('beyond')}"
             if idea
             else "Describe what exists and what is still missing."
-        ),  # noqa: E501
+        ),
         "now": "Make the cost of waiting concrete: if this work doesn’t happen now, Europe falls behind competitors, the policy targets in the call are missed, and the results of your earlier projects "  # noqa: E501
         f"({', '.join(k['projects']) or 'your previous work'}) lose their momentum."
         + (
             f" The call itself closes on {target.call.deadline_text}."
             if target.call and target.call.deadline_text
             else ""
-        ),  # noqa: E501
+        ),
         "you": f"Your {len(ws.partners)} partners from {cs} cover the core roles: {roles}."
         + (f" You already have results from {', '.join(k['projects'])}." if k["projects"] else ""),
     }
@@ -202,13 +202,13 @@ def work_plan(ws: Workspace) -> dict:
             "medium",
             "medium",
             "Stage gates with fallback options.",
-        ),  # noqa: E501
+        ),
         (
             "Partner drop-out",
             "low",
             "high",
             "Clear roles and a consortium agreement with replacement rules.",
-        ),  # noqa: E501
+        ),
     ]
     return {
         "work_packages": wps,

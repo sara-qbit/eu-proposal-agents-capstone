@@ -4,6 +4,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from app.domain.agent_data import DELIVERABLE_TYPES, DISSEMINATION
+
 
 class ExpertiseNeed(BaseModel):
     skill: str = Field(description="Discipline or expertise the call scope demands")
@@ -143,11 +145,11 @@ class DeliverableDraft(BaseModel):
     name: str
     wp: str = Field(description="Work package code, e.g. WP1")
     lead: int = Field(description="Partner number leading the deliverable")
-    type: Literal["R", "DEM", "DEC", "DATA", "DMP", "ETHICS", "SECURITY", "OTHER"] = Field(
+    type: Literal[DELIVERABLE_TYPES] = Field(  # type: ignore[valid-type]
         description="R report, DEM demonstrator, DEC websites and videos, DATA data sets, "
         "DMP data management plan, ETHICS, SECURITY, OTHER"
     )
-    dissemination: Literal["PU", "SEN"] = Field(
+    dissemination: Literal[DISSEMINATION] = Field(  # type: ignore[valid-type]
         description="PU public, SEN sensitive (consortium and Commission only)"
     )
     due_month: int

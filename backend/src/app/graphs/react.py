@@ -28,6 +28,7 @@ from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode
+from langgraph.types import Command
 from pydantic import BaseModel
 
 from app.agents.context import current_ctx
@@ -60,6 +61,20 @@ def _without_tool_calls(response: AIMessage) -> AIMessage:
     """The same answer with its tool calls dropped (they are never run)."""
     content = response.content or NO_ANSWER
     return AIMessage(content=content, id=response.id, usage_metadata=response.usage_metadata)
+
+
+def _tool_replies(out: Any) -> list[ToolMessage]:
+    """The ToolMessages in a ToolNode output: a state update, or a list that may hold Commands
+    (a tool that answers with a Command carries its reply in the Command's update)."""
+    items = out.get("messages", []) if isinstance(out, dict) else list(out or [])
+    found = []
+    for item in items:
+        if isinstance(item, Command):
+            update = item.update if isinstance(item.update, dict) else {}
+            found += [m for m in update.get("messages", []) if isinstance(m, ToolMessage)]
+        elif isinstance(item, ToolMessage):
+            found.append(item)
+    return found
 
 
 def merge_usage(a: dict | None, b: dict | None) -> dict:
@@ -167,9 +182,8 @@ def build_agent_graph(
             out = await executor.ainvoke(
                 {"messages": [AIMessage("", tool_calls=to_run, id=last.id)]}, config
             )
-            for message in out.get("messages", []) if isinstance(out, dict) else []:
-                if isinstance(message, ToolMessage):
-                    replies[message.tool_call_id] = message
+            for message in _tool_replies(out):
+                replies[message.tool_call_id] = message
         # a tool that answered with something else (a Command, no id) still gets a reply (C16)
         for call in last.tool_calls:
             if call["id"] not in replies:

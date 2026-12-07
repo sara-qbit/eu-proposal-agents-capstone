@@ -349,3 +349,51 @@ async def test_a_paused_restricted_run_stays_restricted_when_resumed(client, mon
     text = next(e for e in events if e["type"] == "message")["text"]
     assert text.startswith(actions.GUARD_DOWN_NOTE)
     assert "Rejected: 'fetch_arxiv_fulltext' is not one of your tools." in text
+
+
+async def test_a_tool_that_answers_with_a_command_keeps_its_reply(client):
+    """C16: `run_tools` maps replies back by call id; a tool answering with a Command carries
+    its reply inside the Command and it still reaches the model (no KeyError, no lost reply)."""
+    from typing import Annotated
+
+    from langchain_core.messages import ToolMessage
+    from langchain_core.tools import InjectedToolCallId, tool
+    from langgraph.types import Command
+
+    from app.agents.call_rules import Rules, Target
+    from app.agents.context import AgentContext, agent_context
+    from app.graphs.react import build_agent_graph
+
+    @tool
+    def command_tool(call_id: Annotated[str, InjectedToolCallId]) -> Command:
+        """A tool that answers with a graph command."""
+        return Command(update={"messages": [ToolMessage("from the command", tool_call_id=call_id)]})
+
+    seen: list[str] = []
+
+    class Model:
+        def bind_tools(self, tools):
+            return self
+
+        async def ainvoke(self, messages, config=None):
+            replies = [str(m.content) for m in messages if m.type == "tool"]
+            if not replies:
+                return AIMessage("", tool_calls=[{"name": "command_tool", "id": "c1", "args": {}}])
+            seen.extend(replies)
+            return AIMessage("done")
+
+    import app.graphs.react as react
+
+    real = react.get_chat_model
+    react.get_chat_model = lambda *a, **k: Model()
+    try:
+        graph = build_agent_graph("command", "system", [command_tool], chat=True)
+        target = Target(id="gen-RIA", title="t", meta="m", rules=Rules())
+        ctx = AgentContext(workspace_id="w", context_text="", query_text="", target=target)
+        with agent_context(ctx):
+            await graph.ainvoke({"messages": [AIMessage("hi")], "tool_calls": 0},
+                                {"configurable": {"thread_id": "w:command:1"}})  # fmt: skip
+    finally:
+        react.get_chat_model = real
+
+    assert seen == ["from the command"]

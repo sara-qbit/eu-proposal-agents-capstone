@@ -55,7 +55,8 @@ export default function ManagementTab() {
 
   // the agent also rewrites the work packages: show them, and keep every other unsaved edit (C21)
   const onWorkPlan = (r: Record<string, unknown>, _notice: string, newWps?: Workspace["wps"]) => {
-    applyResult(r);
+    // only what the agent wrote: other agent results may hold unsaved edits
+    applyResult({ work_plan: r.work_plan });
     if (newWps) applyWorkspaceResult({ wps: newWps });
   };
   const workPlanPanel = (

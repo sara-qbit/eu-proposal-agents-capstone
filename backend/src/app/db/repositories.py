@@ -11,7 +11,7 @@ from psycopg.types.json import Jsonb
 from app.db.database import get_pool
 from app.domain.calls import Call, Rules
 from app.domain.workspace import Workspace
-from app.errors import ForbiddenError
+from app.errors import ForbiddenError, UserInputError
 
 
 def content_hash(text: str) -> str:
@@ -45,6 +45,10 @@ async def get_workspace(workspace_id: str) -> Workspace | None:
 
 
 _MISSING = object()
+CALL_CHANGED = (
+    "The call changed while the agent worked, so its result was not saved. "
+    "Run it again for the selected call."
+)
 
 
 def _merge(current: dict, base: dict, mine: dict) -> dict:
@@ -80,17 +84,21 @@ def _merge_keys(current: dict, base: dict, mine: dict) -> dict:
     return out
 
 
-async def save_workspace(ws: Workspace) -> None:
+async def save_workspace(ws: Workspace, *, for_call: str | None = None) -> None:
     """Write this copy's changes. The row stays locked from read to write, so two overlapping
     saves of different fields both land; a copy that was never loaded is written whole.
 
-    A loaded copy whose row is gone was deleted meanwhile (ticket 10): it is not written back."""
+    A loaded copy whose row is gone was deleted meanwhile (ticket 10): it is not written back.
+    With `for_call`, an Action's result is saved only while the row still has that call (C27):
+    checked under the same lock as the write."""
     base, mine = ws.stored_as(), ws.model_dump(mode="json")
     async with get_pool().connection() as conn, conn.transaction():
         cur = await conn.execute("SELECT data FROM workspaces WHERE id = %s FOR UPDATE", (ws.id,))
         row = await cur.fetchone()
         if row is None and base is not None:
             raise ForbiddenError("This Workspace was deleted.")
+        if row and for_call is not None and row[0].get("target") != for_call:
+            raise UserInputError(CALL_CHANGED)
         data = _merge(row[0], base, mine) if row and base is not None else mine
         await conn.execute(
             """INSERT INTO workspaces (id, data) VALUES (%s, %s)

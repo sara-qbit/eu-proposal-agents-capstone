@@ -26,18 +26,18 @@ ticket leaves, always with an owner ticket.
 | C13 | The planning context is one wide object every tab reads | 11 | 12, 14 | solved (30b2bf4) |
 | C14 | The shared frontend hooks are tested only through Playwright | 22 |  | open |
 | C15 | Agent context may stay set when a client disconnects mid-run | 22 |  | open |
-| C16 | Restricted runs and the tools node rely on implicit assumptions | 13 | 17, 22 | open |
+| C16 | Restricted runs and the tools node rely on implicit assumptions | 13 | 17, 22 | solved (7ad3d18) |
 | C17 | Safeguard policy is spread over name sets and a path table | 17 | 13, 15 | open |
 | C18 | Fallback model gaps (streamed errors, silent paths, retries first) | 03 |  | solved (03 follow-up) |
 | C19 | Model check runs once and blocks startup up to 20 s | 03 |  | solved (03 follow-up) |
 | C20 | Search and Eligibility show an error twice (inline and toast) | 21 |  | open |
-| C21 | Reloading the whole Workspace after a work plan hides unsaved edits | 13 | 11 | open |
+| C21 | Reloading the whole Workspace after a work plan hides unsaved edits | 13 | 11 | solved (557221b) |
 | C22 | Playwright journeys can fail for reasons outside the code (parallel load, live model) | 22 | 11, 12, 14 | open |
 | C23 | In private browser mode a reload loses unsaved edits without a warning | 11 |  | solved (30b2bf4) |
 | C24 | Two overlapping Workspace saves can lose an edit | 08 | 11 | solved (7b08314) |
 | C25 | No rate limit on sign-in and register | 26 | 17 | open |
 | C26 | The session cookie must be HTTPS-only on the public demo | 26 | 25 | open |
-| C27 | Overlapping saves of the same agent-data key still lose one side | 13 | 11 | open |
+| C27 | Overlapping saves of the same agent-data key still lose one side | 13 | 11 | solved (7ad3d18) |
 | C28 | A changed role shows only after a reload | 09 | 21 | solved (227b876) |
 | C29 | A viewer's reads can spend LLM credit and write a repair | 17 | 26 | open |
 | C30 | Adding a member by email tells an owner whether an account exists | 26 | 09 | open |
@@ -46,13 +46,16 @@ ticket leaves, always with an owner ticket.
 | C33 | A guest invited by share link still needs the invite code to register | 26 | 27 | open |
 | C34 | The share-link lengths (1, 7, 30 days) are written in the frontend and the backend | 21 |  | open |
 | C35 | The OpenWiki pages must describe the final code at submission | 27 | 10-26 | open |
-| C36 | An Action running while its Workspace is deleted can leave memories or checkpoints behind | 13 | 17 | open |
+| C36 | An Action running while its Workspace is deleted can leave memories or checkpoints behind | 13 | 17 | solved (7ad3d18) |
 | C37 | The Four Page Proposal's AI label has no Playwright check | 22 |  | open |
-| C38 | The agent still writes the old work plan shape and non-form deliverable types | 13 | | open |
+| C38 | The agent still writes the old work plan shape and non-form deliverable types | 13 | | solved (bd0d95a) |
 | C39 | The leave warning for unkept edits has no Playwright check | 22 | | open |
 | C40 | Section 3 table names are written in the backend and the frontend | 12 | 21 | solved (ticket 12 commit) |
 | C41 | The 3.1h flag reads personnel costs from the old `Costs` model | 14 | | open |
 | C42 | Staff effort is keyed by partner position: removing a partner shifts it | 14 | 21 | open |
+| C43 | A run dropped for a changed call keeps its LangGraph checkpoint | 22 | 17 | open |
+| C44 | B3 naming the section 3 tables is checked only in the prompt, not in a draft | 23 | | open |
+| C45 | The C21 journey checks a Workspace field, not another agent result's unsaved edit | 22 | | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -262,6 +265,8 @@ pytest; adding a frontend test runner is a scope decision.
 
 **Status:** open (moved into ticket 22 after ticket 06)
 
+**Seen again in 13:** v26 "a refused edit in a new table" failed once in the full parallel run (2 workers: its route expected both purchase rows in one save) and passed alone; full run 30/31, v26 and v27 green alone.
+
 ## C15: Agent context may stay set when a client disconnects mid-run
 
 **Found in:** 01: Request-scoped agent context (code review)
@@ -278,6 +283,8 @@ mid-stream (`aclose()`) and checks that no context remains.
 
 **Status:** open (moved into ticket 22 after ticket 06)
 
+**Seen again in 13:** v26 "a refused edit in a new table" failed once in the full parallel run (2 workers: its route expected both purchase rows in one save) and passed alone; full run 30/31, v26 and v27 green alone.
+
 ## C16: Restricted runs and the tools node rely on implicit assumptions
 
 **Found in:** 02: Guard fails closed, tool allowlist and tool budget (code review)
@@ -290,7 +297,7 @@ safe today only because a restricted run has no tools and therefore cannot pause
 **Solve in 13:** save `restricted` in `agent_data["pending"]` and restore it on resume. Give `run_tools`
 a fallback error reply for any call that got no reply.
 
-**Status:** open (moved into ticket 13 after ticket 06)
+**Status:** solved in ticket 13 (7ad3d18): a paused run saves `restricted` and its resume keeps it (`test_a_paused_restricted_run_stays_restricted_when_resumed`); `run_tools` gives an error reply to any call that got none.
 
 ## C17: Safeguard policy is spread over name sets and a path table
 
@@ -365,7 +372,7 @@ behaviour before 05.
 
 **Solve in 13:** lay the pending Workspace edits over the reloaded copy (the provider knows them).
 
-**Status:** open (moved into ticket 13 after ticket 06)
+**Status:** solved in ticket 13 (557221b): the result event carries the `wps` the agent wrote; the page shows only those and the agent data, with no reload, so other unsaved edits stay on screen (e2e/v27).
 
 ## C22: Playwright journeys can fail for reasons outside the code
 
@@ -405,6 +412,8 @@ separately), and give the deterministic journeys recorded backend answers. Retry
 before calling it failed.
 
 **Status:** open (moved into ticket 22 after ticket 06)
+
+**Seen again in 13:** v26 "a refused edit in a new table" failed once in the full parallel run (2 workers: its route expected both purchase rows in one save) and passed alone; full run 30/31, v26 and v27 green alone.
 
 ## C23: In private browser mode a reload loses unsaved edits without a warning
 
@@ -476,7 +485,7 @@ the newly selected call's keys. Both need two overlapping Actions in one Workspa
 result when the Workspace's call changed while it ran (or shelve it under its own call). Test both with the
 forced-overlap fixture in `test_roles.py`.
 
-**Status:** open
+**Status:** solved in ticket 13 (7ad3d18): `pending` is merged per paused run (`test_two_paused_runs_saved_at_once_are_both_kept`); before an Action saves, it checks the stored call and drops a result for a changed call with a message (`test_a_result_is_dropped_when_the_call_changed_while_the_agent_worked`).
 
 ## C28: A changed role shows only after a reload
 
@@ -607,7 +616,7 @@ Workspace's ID. Nobody can reach that data, but it is kept. The Workspace row it
 no longer exists (check before each Store or checkpoint write, or delete the LangGraph data again once
 the running Actions have ended), and test it with a forced overlap.
 
-**Status:** open
+**Status:** solved in ticket 13 (7ad3d18): an Action stops before saving when its Workspace is gone, and when a run ends with its Workspace deleted, its memories, checkpoints and usage rows are deleted again (`test_an_action_running_while_its_workspace_is_deleted_leaves_nothing`).
 
 ## C37: The Four Page Proposal's AI label has no Playwright check
 
@@ -636,7 +645,7 @@ add a sync test between its output schema and the stored rows again.
 
 **Seen again in 12:** the agent's `Risk` (risk, impact, work_package) differs from table 3.1e (description, severity, wps) and is migrated; it drafts no subcontracting, purchase costs or consortium capacity. 13 drafts them too and restores the RiskRow/Risk sync test.
 
-**Status:** open
+**Status:** solved in ticket 13 (bd0d95a): the agent's `WorkPlan` is the section 3 rows with the form's codes (Literal types), mapped by `tables_from_draft`; sync tests in `tests/test_draft_work_plan.py` cover deliverables, milestones, risks, subcontracting, purchases and 3.1b.
 
 ## C39: The leave warning for unkept edits has no Playwright check
 
@@ -685,3 +694,40 @@ rows use the partner id and show "removed partner" instead.
 or renumber it when a partner is removed.
 
 **Status:** open
+
+## C43: A run dropped for a changed call keeps its LangGraph checkpoint
+
+**Found in:** 13: "Draft work plan" Action (spec review)
+
+**Problem:** when an Action's result is dropped because the call changed (C27), its thread's
+checkpoint stays in the database for the live Workspace. Nobody can reach it; it is deleted with
+the Workspace.
+
+**Solve in 22:** delete the dropped run's thread (`adelete_thread`) in the failure path, and test it.
+
+**Status:** open
+
+## C44: B3 naming the section 3 tables is checked only in the prompt, not in a draft
+
+**Found in:** 13: "Draft work plan" Action (spec review)
+
+**Problem:** `test_b3_and_the_evaluator_are_given_the_section_3_tables` proves the B3 writer and
+the Evaluator receive the tables and the rule to name them; no test checks that a real draft names
+the work packages and deliverables.
+
+**Solve in 23:** add an eval case: a Four Page draft's B3 names the section 3 WP and deliverable codes.
+
+**Status:** open
+
+## C45: The C21 journey checks a Workspace field, not another agent result's unsaved edit
+
+**Found in:** 13: "Draft work plan" Action (spec review)
+
+**Problem:** a work plan result now applies only `work_plan` and `wps` (an unsaved edit of another
+agent result, such as the Impact table, stays queued). e2e/v27 checks this for a Workspace field
+(publications) only.
+
+**Solve in 22:** extend e2e/v27 with an unsaved Impact table edit kept through a work plan.
+
+**Status:** open
+

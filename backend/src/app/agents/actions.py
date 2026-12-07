@@ -382,8 +382,11 @@ async def run_action(
                     event = {**event, "model_notice": fallbacks.notice}
                 yield event
     finally:
-        if ws.stored_as() is not None and await repo.get_workspace(ws.id) is None:
-            await forget_deleted(ws.id)
+        try:
+            if ws.stored_as() is not None and await repo.get_workspace(ws.id) is None:
+                await forget_deleted(ws.id)
+        except Exception:  # noqa: BLE001 - never hide the run's own error behind a clean-up
+            log.exception("Clean-up after a deleted Workspace failed")
 
 
 async def forget_deleted(workspace_id: str) -> None:
@@ -393,12 +396,6 @@ async def forget_deleted(workspace_id: str) -> None:
     await repo.delete_workspace(workspace_id)
 
 
-CALL_CHANGED = (
-    "The call changed while the agent worked, so its result was not saved. "
-    "Run it again for the selected call."
-)
-
-
 async def check_still_for(ws: Workspace) -> None:
     """Before an Action saves: its Workspace still exists and still has the call the run worked
     for. A result for another call is dropped (C27), never saved into the new call's keys."""
@@ -406,7 +403,7 @@ async def check_still_for(ws: Workspace) -> None:
     if current is None:
         raise ForbiddenError("This Workspace was deleted.")
     if current.target != ws.target:
-        raise UserInputError(CALL_CHANGED)
+        raise UserInputError(repo.CALL_CHANGED)
 
 
 async def _run_action(
@@ -475,7 +472,7 @@ async def _run_action(
                         "options": value["options"],
                     }  # fmt: skip
                 await check_still_for(ws)
-                await repo.save_workspace(ws)
+                await repo.save_workspace(ws, for_call=ws.target)
                 yield {**event, "thread_id": thread_id}
             else:
                 yield event
@@ -504,7 +501,7 @@ async def _run_action(
         else:
             await check_still_for(ws)
             apply_result(ws, stage.key, values.get("result"), params)
-        await repo.save_workspace(ws)
+        await repo.save_workspace(ws, for_call=None if stage.chat else ws.target)
         # later stages read earlier results (e.g. PM reads SEA's partners)
         ctx = await run_context()
     yield {

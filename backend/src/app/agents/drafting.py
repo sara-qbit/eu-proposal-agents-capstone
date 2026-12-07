@@ -282,10 +282,7 @@ async def _write(owner: str, keys: list[str], kind: str, state: DraftState, conf
     pager_text = accepted_pager_text(ws) if kind == "four" and "abstract" in keys else ""
     tables = section3_text(ws) if "b3" in keys and ws else ""
     if tables:
-        task += (
-            "\n\nB3 Implementation follows the Part B section 3 tables given: name their work "
-            "packages, deliverables, milestones and risks by code, and invent no others."
-        )
+        task += "\n\n" + render("b3_section3")
     user = (
         (data_block("accepted Pager-Proposal", pager_text[:12000]) + "\n\n" if pager_text else "")
         + (data_block("Part B section 3 tables", tables) + "\n\n" if tables else "")
@@ -337,12 +334,7 @@ def build_draft_graph():
         )
         owners = ", ".join(f"{k}={o}" for k, _, o, _ in spec if o != "auto")
         tables = section3_text(ws) if state["kind"] == "four" and ws else ""
-        rule = (
-            "\n\nScore Implementation against the Part B section 3 tables given: B3 must match "
-            "their work packages, deliverables, milestones, effort and risks; name any gap."
-            if tables
-            else ""
-        )
+        rule = "\n\n" + render("evaluator_section3") if tables else ""
         ev, usage = await structured_call(
             Evaluation,
             render(
