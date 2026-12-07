@@ -207,6 +207,41 @@ export default function FinView({ v }: { v: any }) {
             </tbody>
           </table>
         </div>
+
+        <h2 style={h2}>5 – Budget justification</h2>
+        <div style={{marginTop: "12px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", borderRadius: "16px", padding: "16px", background: "#ecfeff", border: "1px solid #a5f3fc"}}>
+          <div style={{flex: "1 1 360px", minWidth: "0"}}>
+            <p style={{margin: "0", fontSize: "16px", fontWeight: "700"}}>🧭🤖 Project Manager Agent: why each cost is needed</p>
+            <p style={{margin: "4px 0 0", fontSize: "13px", lineHeight: "1.5", color: "#164e63"}}>One justification per main cost item: each partner’s personnel, subcontracting, purchase and other costs, with the work packages they serve. The amounts come from the budget above; every text stays editable.</p>
+          </div>
+          <button type="button" onClick={v.draftJustification} disabled={v.draftDisabled} style={{minHeight: "46px", padding: "0 20px", borderRadius: "12px", border: "none", background: "#0e7490", color: "#ffffff", font: "inherit", fontSize: "15px", fontWeight: "600", cursor: "pointer", opacity: v.draftDisabled ? "0.7" : "1"}}>{v.draftLabel}</button>
+        </div>
+        {v.agentStatus && (<p role="status" style={{margin: "10px 0 0", fontSize: "14px", color: "#4b5563"}}>{v.agentStatus}</p>)}
+        {!v.hasCosts && (<p style={hint}>No costs to justify yet. Add staff effort in 🗓️ Management and Implementation and a monthly personnel rate above.</p>)}
+        {v.hasCosts && (
+          <div style={{marginTop: "12px", overflowX: "auto"}}>
+            <table aria-label="Budget justification" style={{borderCollapse: "collapse", width: "100%", minWidth: "900px"}}>
+              <thead><tr><th style={th}>Participant</th><th style={th}>Cost item</th><th style={th}>Amount</th><th style={th}>Work packages</th><th style={th}>Justification</th></tr></thead>
+              <tbody>
+                {v.justification.map((j: any) => (
+                  <tr key={j.key} data-testid={`justification-${j.key}`}>
+                    <td style={{...tdText, width: "160px"}}>{j.name}</td>
+                    <td style={{...tdText, width: "170px"}}>{j.label}</td>
+                    <td style={{...td, width: "100px"}}>{j.amountFmt}</td>
+                    <td style={{...tdText, width: "150px"}}>
+                      <div style={{display: "flex", flexWrap: "wrap", gap: "4px"}}>
+                        {j.wps.map((w: any) => (
+                          <button key={w.code} type="button" aria-pressed={w.on} aria-label={w.label} onClick={w.toggle} style={{minHeight: "30px", padding: "0 8px", borderRadius: "8px", border: w.on ? "1.5px solid #0b62e8" : "1px solid #d1d5db", background: w.on ? "#dbe8f8" : "#ffffff", font: "inherit", fontSize: "12px", fontWeight: w.on ? "600" : "400", color: w.on ? "#0b56cc" : "#6b7280", cursor: "pointer"}}>{w.code}</button>
+                        ))}
+                      </div>
+                    </td>
+                    <td style={tdText}><textarea value={j.text} onChange={j.onText} aria-label={j.textLabel} placeholder="What the money pays for, why the work packages need it, and why the amount is reasonable." rows={3} style={{width: "100%", boxSizing: "border-box", border: "1px solid #d1d5db", borderRadius: "6px", padding: "6px 8px", font: "inherit", fontSize: "13px", resize: "vertical"}} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </>)}
       <p style={{margin: "20px 0 0", fontSize: "13px", lineHeight: "1.5", color: "#6b7280"}}>Horizon Europe rates follow the general rules. Digital Europe and CEF figures here are examples; always use the rates in your call documents.</p>
     </>

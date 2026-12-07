@@ -30,6 +30,7 @@ from app.agents.context import (
 from app.agents.drafting import build_draft_graph, impact_method
 from app.agents.guard import check_message, check_rate_limit
 from app.agents.schemas import (
+    BudgetJustification,
     IdeaAssessment,
     Ideas,
     ImpactPlan,
@@ -42,14 +43,18 @@ from app.clients.openalex import OpenAlexClient
 from app.config import get_settings
 from app.db import repositories as repo
 from app.domain.agent_data import IMPACT_REPAIRED
+from app.domain.budget import CostItem, budget
+from app.domain.calls import Call
 from app.domain.limits import FOCUS_MAX, MESSAGE_MAX, check_text
+from app.domain.money import euro
 from app.domain.trl import effective_trl
-from app.domain.work_plan import WORK_PLAN_REPAIRED, tables_from_draft
+from app.domain.work_plan import WORK_PLAN_REPAIRED, section3_text, tables_from_draft
 from app.domain.workspace import (
     WorkPackage,
     Workspace,
     active_call,
     partner_label,
+    partner_numbers,
     switch_call,
 )
 from app.errors import (
@@ -62,7 +67,7 @@ from app.errors import (
 from app.graphs import runtime
 from app.graphs.react import build_agent_graph
 from app.llm import FallbackLog, Usage, fallback_notice, track_fallbacks
-from app.prompts import render
+from app.prompts import data_block, render
 from app.tools import agent_tools as T
 
 log = logging.getLogger(__name__)
@@ -146,6 +151,11 @@ def graphs() -> Graphs:
         g.stages["work_plan"] = Stage(
             "work_plan", "pm", build_agent_graph("pm_work_plan", pm, T.PM_TOOLS, WorkPlan)
         )
+        g.stages["budget_justification"] = Stage(
+            "budget_justification",
+            "pm",
+            build_agent_graph("pm_budget_justification", pm, T.PM_TOOLS, BudgetJustification),
+        )
         drafting = build_draft_graph()
         g.stages["pager"] = Stage("pager", "draft", drafting)
         g.stages["four"] = Stage("four", "draft", drafting)
@@ -183,8 +193,33 @@ PIPELINES = {
     "four": ["four"],
     "impact": ["impact"],
     "work_plan": ["work_plan"],
+    "budget_justification": ["budget_justification"],
     "assess_idea": ["assess_idea"],
 }
+
+NOTHING_TO_JUSTIFY = (
+    "There are no costs to justify yet. Add staff effort in 🗓️ Management and Implementation "
+    "and monthly personnel rates in the budget first."
+)
+CLOSED_BUDGET = "A closed call has no budget planning, so there is nothing to justify."
+
+
+def justification_items(ws: Workspace, call: Call | None) -> list[CostItem]:
+    """The main cost items the budget justification explains; refused (no LLM cost) when the
+    budget has none."""
+    money = budget(ws, call)
+    if money.closed:
+        raise UserInputError(CLOSED_BUDGET)
+    if not money.items:
+        raise UserInputError(NOTHING_TO_JUSTIFY)
+    return money.items
+
+
+def partner_list_text(ws: Workspace) -> str:
+    return ", ".join(
+        f"Partner number {i + 1} = {partner_label(ws.partners, p)}"
+        for i, p in enumerate(ws.partners)
+    )
 
 
 async def make_context(ws: Workspace, model: str | None) -> AgentContext:
@@ -269,16 +304,26 @@ def task_message(stage: str, ws: Workspace, ctx: AgentContext | None, params: di
         method = impact_method()
         return render("task_impact") + (f"\n\n{method}" if method else "")
     if stage == "work_plan":
-        partners = ", ".join(
-            f"Partner number {i + 1} = {partner_label(ws.partners, p)}"
-            for i, p in enumerate(ws.partners)
-        )
         wps = "; ".join(f"WP{i + 1} {w.name} M{w.start}-M{w.end}" for i, w in enumerate(ws.wps))
-        return render("task_work_plan", duration=ws.duration, partners=partners, wps=wps)
+        return render("task_work_plan", duration=ws.duration, partners=partner_list_text(ws),
+                      wps=wps)  # fmt: skip
+    if stage == "budget_justification":
+        number = partner_numbers(ws.partners)
+        items = "\n".join(
+            f"- Partner number {number[i.partner]}, {i.category} ({i.label}): {euro(i.amount)}"
+            + (f", effort in {', '.join(i.wps)}" if i.wps else "")
+            for i in justification_items(ws, ctx.target.call)
+        )
+        task = render("task_budget_justification", duration=ws.duration,
+                      partners=partner_list_text(ws), items=items)  # fmt: skip
+        tables = section3_text(ws)
+        return (data_block("Part B section 3 tables", tables) + "\n\n" if tables else "") + task
     return chat_message(params)
 
 
-def apply_result(ws: Workspace, stage: str, result: dict | None, params: dict) -> None:
+def apply_result(
+    ws: Workspace, stage: str, result: dict | None, params: dict, call: Call | None = None
+) -> None:
     if result is None:
         return
     required = {"ideas": "ideas", "impact": "outcomes"}  # an empty answer is a failed answer
@@ -307,6 +352,8 @@ def apply_result(ws: Workspace, stage: str, result: dict | None, params: dict) -
         data.pop(IMPACT_REPAIRED, None)
     elif stage == "work_plan":
         apply_work_plan(ws, result)
+    elif stage == "budget_justification":
+        apply_justification(ws, result, call)
     elif stage == "key_questions":
         answers = dict(data.get("kq_answers") or {})
         for item in result.get("answers", []):
@@ -327,6 +374,36 @@ def apply_work_plan(ws: Workspace, result: dict) -> None:
     ws.wps = [WorkPackage.model_validate(w) for w in wps]
     ws.agent_data["work_plan"] = plan
     ws.agent_data.pop(WORK_PLAN_REPAIRED, None)  # the note is about old saves, not a new draft
+
+
+def apply_justification(ws: Workspace, result: dict, call: Call | None) -> None:
+    """Keep one justification per main cost item of the budget, in the budget's order: the first
+    text for an item counts and items not in the budget are left out. A saved text the agent did
+    not rewrite stays (the user's own, or one whose cost is gone for now); an item without any
+    text waits for the user (the budget names it). Nothing usable is a failed answer."""
+    items = justification_items(ws, call)
+    by_number = {str(n): pid for pid, n in partner_numbers(ws.partners).items()}
+    codes = {f"WP{i + 1}" for i in range(len(ws.wps))}
+    written: dict[tuple[int, str], dict] = {}
+    for row in result.get("items") or []:
+        key = (by_number.get(str(row.get("partner"))), row.get("category"))
+        if key[0] is not None and str(row.get("justification") or "").strip():
+            written.setdefault(key, row)  # type: ignore[arg-type]
+    rows = []
+    for item in items:
+        row = written.get((item.partner, item.category))
+        if row is None:
+            continue
+        wps = [w for w in row.get("wps") or [] if w in codes] or item.wps
+        rows.append({"partner": item.partner, "category": item.category, "wps": wps,
+                     "justification": str(row["justification"]).strip()})  # fmt: skip
+    if not rows:
+        raise LLMOutputError(detail="budget_justification: no item of the budget justified")
+    new = {(r["partner"], r["category"]) for r in rows}
+    saved = ws.agent_data.get("budget_justification")
+    kept = [r for r in saved if isinstance(r, dict) and (r.get("partner"), r.get("category"))
+            not in new] if isinstance(saved, list) else []  # fmt: skip
+    ws.agent_data["budget_justification"] = rows + kept
 
 
 def thread_for(ws: Workspace, stage: str) -> str:
@@ -415,6 +492,8 @@ async def _run_action(
     if active_call(ws) != ws.target:  # results on the top level must belong to this call
         switch_call(ws, ws.target)
     ws.agent_data["active_call"] = ws.target
+    if action == "budget_justification" and resume is None:  # nothing to justify: no LLM cost
+        justification_items(ws, (await resolve_target(ws.target, model))[0].call)
     if not get_settings().llm_available:
         async for event in run_preview(ws, action, params):
             yield event
@@ -500,7 +579,7 @@ async def _run_action(
             }
         else:
             await check_still_for(ws)
-            apply_result(ws, stage.key, values.get("result"), params)
+            apply_result(ws, stage.key, values.get("result"), params, ctx.target.call)
         await repo.save_workspace(ws, for_call=None if stage.chat else ws.target)
         # later stages read earlier results (e.g. PM reads SEA's partners)
         ctx = await run_context()
@@ -532,6 +611,9 @@ async def run_preview(ws: Workspace, action: str, params: dict) -> AsyncIterator
         apply_result(ws, "impact", preview.impact_plan(ws, target), params)
     elif action == "work_plan":
         apply_result(ws, "work_plan", preview.work_plan(ws), params)
+    elif action == "budget_justification":
+        items = justification_items(ws, target.call)
+        apply_result(ws, action, preview.budget_justification(ws, items), params, target.call)
     elif action in DRAFT_STAGES:
         ws.agent_data[action] = {**preview.draft(action, ws, target), "for_target": ws.target}
     # best_partners: the page already shows the TRL band's default roles in preview mode

@@ -105,6 +105,9 @@ function useSaver(
   const inFlight = useRef<Patch>({});
   const refused = useRef(new Set<string>());
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // the save on its way (it never rejects): a flush waits for it, so whoever reads after a
+  // flush (the Planner, an Action) reads every edit, also one sent a moment before
+  const sending = useRef<Promise<void>>(Promise.resolve());
 
   /** What is not saved yet and may be sent again (kept in the browser). */
   const unsaved = useCallback(() => ({ ...inFlight.current, ...pending.current }), []);
@@ -112,10 +115,13 @@ function useSaver(
   const flush = useCallback(
     async (id: string): Promise<void> => {
       clearTimeout(timer.current);
+      await sending.current;
       const patch = pending.current;
       pending.current = {};
-      if (!Object.keys(patch).length) return;
+      if (!Object.keys(patch).length) return await sending.current; // another flush sent it
       inFlight.current = patch;
+      let finished = () => {};
+      sending.current = new Promise((resolve) => (finished = resolve));
       try {
         await send(id, patch);
         inFlight.current = {};
@@ -140,6 +146,8 @@ function useSaver(
           report(errorKey, title, e, () => flush(id));
           onChange(true); // a reload now loses what the browser could not keep
         }
+      } finally {
+        finished();
       }
     },
     [errorKey, title, send, onChange, report, dismiss],

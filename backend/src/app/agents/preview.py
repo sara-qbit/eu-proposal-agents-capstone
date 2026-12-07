@@ -8,7 +8,7 @@ from app.agents.context import KEY_QUESTIONS, chosen_idea
 from app.agents.planner import plan
 from app.domain.money import euro
 from app.domain.trl import effective_trl
-from app.domain.workspace import ORG_KIND, Workspace, partner_label
+from app.domain.workspace import ORG_KIND, Workspace, partner_label, partner_numbers
 
 NOTE = (
     "Preview mode: no AI connection, so this answer is built from your inputs with a template. "
@@ -224,6 +224,30 @@ def work_plan(ws: Workspace) -> dict:
         "capacity": "",
         "governance": "Partner 1 coordinates. A steering committee with one representative per partner takes the main decisions; work package leaders report to it.",  # noqa: E501
     }
+
+
+WHY = {
+    "a1": "Staff time for the tasks of {wps}.",
+    "b": "A task no partner can do itself; say why, and how the subcontractor was chosen.",
+    "c1": "Meetings, pilot visits and conferences; say how many trips and for whom.",
+    "c2": "Equipment the project needs; say what is bought and what share the project uses.",
+    "c3": "Other goods, works and services; name the main items.",
+    "d": "Other cost categories; say which one and why the project needs it.",
+}
+
+
+def budget_justification(ws: Workspace, items: list) -> dict:
+    """A template "Draft budget justification" answer (the agent's shape): one starting text
+    per main cost item, to complete by hand."""
+    number = partner_numbers(ws.partners)
+    return {
+        "items": [
+            {"partner": number[i.partner], "category": i.category, "wps": i.wps,
+             "justification": f"{i.label}: {euro(i.amount)}. "
+             + WHY[i.category].format(wps=", ".join(i.wps) or "its work packages")}
+            for i in items
+        ]
+    }  # fmt: skip
 
 
 def draft(kind: str, ws: Workspace, target: Target) -> dict:

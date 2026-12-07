@@ -31,7 +31,7 @@ export function usePlanningData(
   );
 
   const planKey = ws
-    ? JSON.stringify([ws.target, ws.partners, ws.wps, ws.duration, ws.budget, ws.steps_done, ws.deadline_override, ws.agent_data.impact_plan, ws.agent_data.work_plan])  // prettier-ignore
+    ? JSON.stringify([ws.target, ws.partners, ws.wps, ws.duration, ws.budget, ws.steps_done, ws.deadline_override, ws.agent_data.impact_plan, ws.agent_data.work_plan, ws.agent_data.budget_justification])  // prettier-ignore
     : "";
   const planner = useReportedLoad<Planner>(
     ERROR_KEYS.planner,

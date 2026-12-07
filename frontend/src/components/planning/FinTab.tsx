@@ -4,11 +4,13 @@
 // order: 1 General information, 2 Participants (with administrative data), 3 Budget for the
 // proposal, 4 D. Other cost categories. The Planner 🗺️ computes every amount (budget.py);
 // personnel, subcontracting and purchase costs come from the section 3 tables.
+// 5 Budget justification (ticket 15): the 🧭🤖 Project Manager Agent explains each main cost item
+// (a partner's cost category); the amounts are the budget's own, the texts stay editable.
 
 import type { Partner, PartnerBudget } from "@/lib/api";
 import { useWorkspace } from "@/lib/workspace";
 import FinView from "@/views/plan/FinView";
-import { euro, type BudgetRow, type Money } from "./model";
+import { euro, type BudgetRow, type CostItem, type Justification, type Money } from "./model";
 import { usePlanning } from "./PlanningContext";
 
 export const OTHER_COSTS = [
@@ -31,8 +33,8 @@ const amount = (value: string) => Math.max(0, Number(value) || 0);
 const optional = (value: string) => (value.trim() === "" ? null : amount(value));
 
 export default function FinTab() {
-  const { ws, planner } = usePlanning();
-  const { update } = useWorkspace();
+  const { ws, planner, agent, applyResult, data, editAgentData, saveLatest } = usePlanning();
+  const { update, saveAll } = useWorkspace();
   const b = planner?.budget;
   const own = (id: number): PartnerBudget => ws.budget[String(id)] || {};
   const setOwn = (id: number, patch: PartnerBudget) =>
@@ -76,6 +78,52 @@ export default function FinTab() {
       })),
     };
   });
+  // --- 5 Budget justification: one row per main cost item, matched by partner and category
+  const items = b?.items || [];
+  const justified = (data.budget_justification as Justification[] | undefined) || [];
+  const same = (r: Justification, i: CostItem) => r.partner === i.partner && r.category === i.category;  // prettier-ignore
+  const savedFor = (i: CostItem) => justified.find((r) => same(r, i));
+  const setJustification = (item: CostItem, patch: Partial<Justification>) => {
+    const next = { partner: item.partner, category: item.category, wps: item.wps, justification: "", ...savedFor(item), ...patch };  // prettier-ignore
+    // budget order; a text whose cost is gone for now (e.g. a rate cleared) is kept, not shown
+    const shown = items.map((i) => (i === item ? next : savedFor(i))).filter((r): r is Justification => !!r);  // prettier-ignore
+    const hidden = justified.filter((r) => !items.some((i) => same(r, i)));
+    editAgentData({ budget_justification: [...shown, ...hidden] });
+  };
+  const codes = ws.wps.map((_, i) => `WP${i + 1}`);
+  const justification = items.map((item) => {
+    const row = savedFor(item);
+    const wps = row ? row.wps : item.wps;
+    const what = `${item.label} of ${item.name}`;
+    return {
+      key: `${item.partner}-${item.category}`,
+      name: item.name,
+      label: item.label,
+      amountFmt: euro(item.amount),
+      text: row?.justification || "",
+      textLabel: `Justification of ${what}`,
+      onText: input((v) => setJustification(item, { justification: v })),
+      wps: codes.map((code) => ({
+        code,
+        on: wps.includes(code),
+        label: `${code} for ${what}`,
+        toggle: () => setJustification(item, { wps: wps.includes(code) ? wps.filter((w) => w !== code) : codes.filter((c) => c === code || wps.includes(c)) }),  // prettier-ignore
+      })),
+    };
+  });
+  const drafting = agent.busy === "budget_justification";
+  const draftJustification = () =>
+    agent.run(
+      "budget_justification",
+      {},
+      { onResult: (r) => applyResult({ budget_justification: r.budget_justification }) },
+      async () => {
+        await saveLatest((w) => ({ budget: w.budget, partners: w.partners, wps: w.wps, duration: w.duration }))();  // prettier-ignore
+        // the agent reads the section 3 tables: never let it justify an older version of them
+        if (!(await saveAll())) throw new Error("Some table edits are not saved yet.");
+      },
+    );
+
   const totalOthers = OTHER_COSTS.map((c) => euro((b?.rows || []).reduce((sum, r) => sum + (r.other[c.key] || 0), 0)));  // prettier-ignore
   const g = b?.general;
   const v = {
@@ -103,6 +151,12 @@ export default function FinTab() {
     budgetOver: b ? !b.within_call : false,
     budgetMsg: b?.call_msg || "",
     warnings: b?.warnings || [],
+    justification,
+    hasCosts: items.length > 0,
+    draftJustification,
+    draftDisabled: drafting || !items.length,
+    draftLabel: drafting ? "🧭🤖 Working…" : justified.length ? "🧾 Draft the budget justification again" : "🧾 Draft budget justification",  // prettier-ignore
+    agentStatus: agent.status,
   };
   return <FinView v={v} />;
 }

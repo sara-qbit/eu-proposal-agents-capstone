@@ -154,12 +154,37 @@ class StoredWorkPlan(Row):
     governance: str = ""
 
 
+# --- 🧾 Budget justification (ticket 15) ----------------------------------------------------
+# One main cost item = one partner x one cost category of the budget form. The amounts are not
+# stored: they are read from the budget, so the text and the budget never disagree.
+
+COST_CATEGORIES = {
+    "a1": "A. Personnel costs",
+    "b": "B. Subcontracting costs",
+    "c1": "C.1 Travel and subsistence",
+    "c2": "C.2 Equipment",
+    "c3": "C.3 Other goods, works and services",
+    "d": "D. Other cost categories",
+}
+CostCategory = Literal["a1", "b", "c1", "c2", "c3", "d"]
+
+
+class JustificationRow(Row):
+    """The justification of one main cost item."""
+
+    partner: int  # partner id
+    category: CostCategory
+    wps: list[str] = []  # the work packages the cost serves
+    justification: str = ""
+
+
 SCHEMAS: dict[str, TypeAdapter] = {
     "ideas": TypeAdapter(list[StoredIdea]),
     "focus_idea": TypeAdapter(Annotated[int, Field(ge=0)]),
     "kq_answers": TypeAdapter(dict[str, str]),
     "impact_plan": TypeAdapter(StoredImpactPlan),
     "work_plan": TypeAdapter(StoredWorkPlan),
+    "budget_justification": TypeAdapter(list[JustificationRow]),
 }
 EDITABLE = frozenset(SCHEMAS)
 
@@ -178,13 +203,17 @@ TABLES = {
 }
 
 
+ROW_LISTS = {"budget_justification": "Budget justification"}  # whole-list keys, by name
+
+
 def _where(loc: tuple) -> str:
     """Where an error is, for a person: the table, its row and its column (C8)."""
     if not loc:
         return "the value"
-    if loc[0] not in TABLES:
+    names = {**TABLES, **ROW_LISTS}
+    if loc[0] not in names:
         return " › ".join(str(x) for x in loc)
-    parts = [TABLES[loc[0]]]
+    parts = [names[loc[0]]]
     if len(loc) >= 2:
         parts.append(f"row {loc[1] + 1}" if isinstance(loc[1], int) else str(loc[1]))
     if len(loc) >= 3:
@@ -192,10 +221,11 @@ def _where(loc: tuple) -> str:
     return ", ".join(parts)
 
 
-def _problem(e: ValidationError) -> str:
+def _problem(e: ValidationError, key: str = "") -> str:
     """The first error in plain words: where it is and what is wrong."""
     err = e.errors()[0]
-    return f"{_where(tuple(err['loc']))}: {err['msg']}"
+    loc = tuple(err["loc"])
+    return f"{_where((key, *loc) if key in ROW_LISTS else loc)}: {err['msg']}"
 
 
 def validate_edit(key: str, value: Any) -> None:
@@ -204,7 +234,7 @@ def validate_edit(key: str, value: Any) -> None:
         SCHEMAS[key].validate_python(value)
     except ValidationError as e:
         raise UserInputError(
-            f"This edit could not be saved: {_problem(e)}.", field=key, detail=str(e)
+            f"This edit could not be saved: {_problem(e, key)}.", field=key, detail=str(e)
         ) from e
 
 

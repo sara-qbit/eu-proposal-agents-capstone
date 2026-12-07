@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "partner": 1,
+      "category": "a1",
+      "wps": ["WP1", "WP4"],
+      "justification": "22 person-months for coordination, reporting and the dissemination work package, at the partner's average monthly rate."
+    },
+    {
+      "partner": 1,
+      "category": "c1",
+      "wps": ["WP1", "WP4"],
+      "justification": "Six consortium meetings and two conferences a year to present the results."
+    },
+    {
+      "partner": 2,
+      "category": "a1",
+      "wps": ["WP1", "WP2", "WP3", "WP4"],
+      "justification": "47 person-months, mostly for building the twin software and running the two pilots."
+    },
+    {
+      "partner": 2,
+      "category": "b",
+      "wps": ["WP3"],
+      "justification": "An accredited body must certify the pilot software; no partner may do it."
+    },
+    {
+      "partner": 2,
+      "category": "c2",
+      "wps": ["WP3"],
+      "justification": "Sensors and edge computers for the two pilot sites, depreciated over the project."
+    },
+    {
+      "partner": 3,
+      "category": "a1",
+      "wps": ["WP1", "WP2", "WP3"],
+      "justification": "42 person-months of research staff for the twin design and the validation."
+    }
+  ]
+}

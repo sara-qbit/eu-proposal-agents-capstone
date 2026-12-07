@@ -32,6 +32,11 @@ class Partner(BaseModel):
     affiliated_to: int | None = None  # the beneficiary's partner id (affiliated entities only)
 
 
+def partner_numbers(partners: list[Partner]) -> dict[int, int]:
+    """Partner id -> partner number (1, 2...), the list position the agents and table 3.1f use."""
+    return {p.id: i + 1 for i, p in enumerate(partners)}
+
+
 def partner_label(partners: list[Partner], partner: Partner) -> str:
     """'Name (country)' when a name is given, else 'Partner N (country)' (decision 2)."""
     country = partner.country.strip()

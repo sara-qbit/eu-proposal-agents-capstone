@@ -58,6 +58,9 @@ ticket leaves, always with an owner ticket.
 | C45 | The C21 journey checks a Workspace field, not another agent result's unsaved edit | 22 | | open |
 | C46 | Table 3.1f numbers partners by list position, the budget table only beneficiaries | 21 | 14 | open |
 | C47 | Eligibility still counts affiliated entities and associated partners | 21 | 14 | open |
+| C48 | An autosave flush did not wait for a save already on its way | 15 | 22 | solved (ticket 15 commit) |
+| C49 | A justified non-personnel cost item can be saved with no work package, without a warning | 21 | 15 | open |
+| C50 | The Pager's "Main costs" line lists every cost category, not only the largest few | 21 | 15 | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -314,6 +317,8 @@ by validating on PATCH only. Keep the fake-model assertions only where no API ou
 fact.
 
 **Status:** open (moved into ticket 17 after ticket 06)
+
+**Checked in 15:** the new "Draft budget justification" Action takes no free text, so it adds no name to `GUARDED` or `RESTRICTED_OK` and no Workspace text cap. Nothing to solve here; still owned by 17.
 
 ## C18: Fallback model gaps (streamed errors, silent paths, retries first)
 
@@ -749,5 +754,35 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 **Problem:** ticket 14 added partner roles. Under Horizon Europe rules only beneficiaries count towards the minimum of independent organisations, but the Eligibility-Checker counts every partner. Ticket 14 tried the stricter count; the user chose to revert it because the ticket did not ask for it.
 
 **Solve in 21:** ask the user whether Eligibility should count only beneficiaries; if yes, change `evaluate` in `backend/src/app/agents/eligibility.py` with a test (owner set provisionally to 21, the ticket that next touches the Eligibility view; the user may move it).
+
+**Status:** open
+
+## C48: An autosave flush did not wait for a save already on its way
+
+**Found in:** 15: Budget justification Action (Playwright journey v29)
+
+**Problem:** `flush` in `useSaver` (`frontend/src/lib/workspace.tsx`) returned at once when nothing was pending, even while the previous save was still being sent. `saveAll()`, which the Planner calls before it reloads, could then read the old data: a justification typed and saved showed its "no justification yet" warning until the next edit. The same race could hit every autosaved table, so it may explain some C22 failures.
+
+**Solved in 15:** `flush` first waits for the save on its way (a promise that never rejects), so whoever reads after a flush sees every edit. v29 passed 3/3 alone, and the full Playwright suite passed 33/33 with 2 workers.
+
+**Status:** solved (ticket 15 commit)
+
+## C49: A justified non-personnel cost item can be saved with no work package, without a warning
+
+**Found in:** 15: Budget justification Action (spec review)
+
+**Problem:** the agent names the work packages each cost serves. When its codes are all unknown, the row falls back to the budget's work packages, and those exist only for personnel (from table 3.1f). A subcontracting or purchase justification can then have no work package, and the budget does not say so. The user can pick them in section 5.
+
+**Solve in 21:** ask the user whether the budget should warn "Pick the work packages …" for a justified item without one; if yes, add it to `justification_warnings` in `backend/src/app/domain/budget.py` with a test (owner set provisionally to 21, the ticket that next types the budget view; the user may move it).
+
+**Status:** open
+
+## C50: The Pager's "Main costs" line lists every cost category, not only the largest few
+
+**Found in:** 15: Budget justification Action (spec review)
+
+**Problem:** the user chose "one 'Main costs' line with the largest categories". `main_costs_text` lists every category above zero, largest first, indirect costs included: at most 7 entries, so the line stays short.
+
+**Solve in 21:** ask the user whether to keep every category or cut the line to the largest three (owner set provisionally to 21; the user may move it).
 
 **Status:** open

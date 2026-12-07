@@ -12,10 +12,17 @@ costs are the rows of tables 3.1g and 3.1h, so the budget and the work plan alwa
 
 from pydantic import BaseModel
 
-from app.domain.agent_data import StoredWorkPlan, read_agent_data
+from app.domain.agent_data import COST_CATEGORIES, CostCategory, StoredWorkPlan, read_agent_data
 from app.domain.calls import Call
 from app.domain.money import euro
-from app.domain.workspace import NONPROFIT, Partner, PartnerBudget, Workspace, partner_label
+from app.domain.workspace import (
+    NONPROFIT,
+    Partner,
+    PartnerBudget,
+    Workspace,
+    partner_label,
+    partner_numbers,
+)
 
 HE_INDIRECT = {
     "indirect": 25,
@@ -149,11 +156,24 @@ def general_info(call: Call | None, target_id: str) -> GeneralInfo:
     )
 
 
+class CostItem(BaseModel):
+    """A main cost item (ticket 15): one partner's amount in one cost category of the form. The
+    Project Manager agent justifies each one; personnel lists the work packages with effort."""
+
+    partner: int
+    name: str
+    category: CostCategory
+    label: str
+    amount: float
+    wps: list[str] = []
+
+
 class Budget(BaseModel):
     general: GeneralInfo = GeneralInfo()
     closed: bool = False
     indirect: float = 0
     rows: list[BudgetRow] = []
+    items: list[CostItem] = []  # the main cost items, in the order of the rows
     total: Money = Money()
     cap: float | None = None
     within_call: bool = True
@@ -203,6 +223,57 @@ def _order(ws: Workspace) -> tuple[list[tuple[Partner, int | None]], list[str]]:
         f"Pick the beneficiary {partner_label(ws.partners, p)} is affiliated to." for p in lost
     ]
     return rows, notes
+
+
+def _effort_wps(ws: Workspace, plan: StoredWorkPlan, p: Partner) -> list[str]:
+    """The work packages where the partner has staff effort (3.1f, keyed by partner number)."""
+    num = str(partner_numbers(ws.partners)[p.id])
+    codes = [f"WP{w + 1}" for w in range(len(ws.wps))]
+    return [c for c in codes if plan.effort.get(c, {}).get(num, 0) > 0]
+
+
+def cost_items(ws: Workspace, rows: list[BudgetRow], plan: StoredWorkPlan) -> list[CostItem]:
+    """Each funded partner's cost categories with an amount, in the form's order."""
+    partners = {p.id: p for p in ws.partners}
+    out = []
+    for row in rows:
+        if row.crossed:
+            continue
+        for category, label in COST_CATEGORIES.items():
+            amount = getattr(row, category)
+            if amount > 0:
+                wps = _effort_wps(ws, plan, partners[row.id]) if category == "a1" else []
+                out.append(CostItem(partner=row.id, name=row.name, category=category,
+                                    label=label, amount=amount, wps=wps))  # fmt: skip
+    return out
+
+
+def justification_warnings(ws: Workspace, items: list[CostItem]) -> list[str]:
+    """Once a justification is saved, each main cost item without a text is named."""
+    saved, _ = read_agent_data("budget_justification", ws.agent_data.get("budget_justification"))
+    if not saved:
+        return []
+    written = {(r.partner, r.category) for r in saved if r.justification.strip()}
+    return [
+        f"{i.label} of {i.name} ({euro(i.amount)}) has no justification yet. "
+        "Write it in section 5 or ask the agent again."
+        for i in items
+        if (i.partner, i.category) not in written
+    ]
+
+
+MAIN_COSTS = {**COST_CATEGORIES, "e": "E. Indirect costs"}
+
+
+def main_costs_text(total: Money) -> str:
+    """The consortium's cost categories, largest first (the Pager's costs part)."""
+    amounts = sorted(
+        ((getattr(total, k), label) for k, label in MAIN_COSTS.items() if getattr(total, k) > 0),
+        key=lambda x: -x[0],
+    )
+    if not amounts:
+        return ""
+    return "Main costs: " + "; ".join(f"{label} {euro(a)}" for a, label in amounts) + "."
 
 
 def _row(
@@ -345,11 +416,14 @@ def budget(ws: Workspace, call: Call | None) -> Budget:
             "Some Management and Implementation rows could not be read, so the budget leaves "
             "them out until they are fixed."
         )
+    items = cost_items(ws, rows, plan)
+    warnings += justification_warnings(ws, items)
     cap, within, msg = _call_check(call, total.m)
     return Budget(
         general=general,
         indirect=fr["indirect"],
         rows=rows,
+        items=items,
         total=total,
         cap=cap,
         within_call=within,

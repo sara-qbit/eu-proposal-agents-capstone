@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from app.domain.agent_data import DELIVERABLE_TYPES, DISSEMINATION
+from app.domain.agent_data import DELIVERABLE_TYPES, DISSEMINATION, CostCategory
 
 
 class ExpertiseNeed(BaseModel):
@@ -221,6 +221,29 @@ class WorkPlan(BaseModel):
         description="Coordinator, steering committee, executive board if 9+ partners, "
         "WP leaders, decision-making"
     )
+
+
+# --- 🧾 Budget justification (PM, ticket 15) ------------------------------------------------
+
+
+class CostJustificationDraft(BaseModel):
+    """The justification of one main cost item (a partner's cost category); the amount is the
+    budget's own, given in the task."""
+
+    partner: int = Field(description="Partner number (1, 2, 3, ...)")
+    category: CostCategory = Field(  # type: ignore[valid-type]
+        description="a1 personnel, b subcontracting, c1 travel and subsistence, c2 equipment, "
+        "c3 other goods, works and services, d other cost categories"
+    )
+    wps: list[str] = Field(description="Codes of the work packages the cost serves, e.g. WP2")
+    justification: str = Field(
+        description="2 or 3 sentences: what the money buys, why it is needed for the work "
+        "packages, and why the amount is reasonable"
+    )
+
+
+class BudgetJustification(BaseModel):
+    items: list[CostJustificationDraft] = Field(description="One per main cost item given")
 
 
 # --- v1.5: the call brief, the idea assessment and the self-check ------------------------------

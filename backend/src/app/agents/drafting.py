@@ -21,6 +21,7 @@ from pydantic import BaseModel, Field
 from app.agents.context import current_ctx
 from app.agents.planner import plan
 from app.config import BACKEND_DIR
+from app.domain.budget import main_costs_text
 from app.domain.money import euro
 from app.domain.work_plan import section3_text
 from app.graphs import runtime
@@ -237,7 +238,8 @@ def auto_parts(kind: str, ws, call, target) -> dict:
                 else "."
             )  # noqa: E501
         )
-        return {"topic": [topic], "costs": [costs]}
+        main = main_costs_text(p.budget.total)  # ticket 15: the largest cost categories
+        return {"topic": [topic], "costs": [costs, main] if main else [costs]}
     return {}
 
 

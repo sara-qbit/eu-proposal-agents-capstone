@@ -44,11 +44,16 @@ export type BudgetRow = Money & {
   sme: boolean;
   pic: string;
 };
+/** A main cost item (ticket 15): one partner's amount in one cost category of the form. */
+export type CostItem = { partner: number; name: string; category: string; label: string; amount: number; wps: string[] };  // prettier-ignore
+/** The saved justification of a cost item; its amount is always read from the budget. */
+export type Justification = { partner: number; category: string; wps: string[]; justification: string };  // prettier-ignore
 export type Budget = {
   general: { topic: string; action: string; call: string; mga: string };
   closed: boolean;
   indirect: number;
   rows: BudgetRow[];
+  items: CostItem[];
   total: Money;
   cap: number | null;
   within_call: boolean;
