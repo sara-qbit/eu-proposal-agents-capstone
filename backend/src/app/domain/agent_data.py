@@ -64,25 +64,46 @@ class StoredImpactPlan(Row):
     dec: list[DecRow] = []
 
 
+# --- 🗓️ Management and Implementation: Horizon Europe Part B section 3 (ticket 11) ---------
+# The work packages themselves (3.1a: number, title, lead, start, end) are the Workspace's
+# `wps`; their person-months are the totals of the staff effort. Work packages are named by
+# code (WP1, WP2...), as in the application form.
+
+MAX_MONTH = 120  # longer than any Horizon Europe project
+Month = Annotated[int, Field(strict=True, ge=0, le=MAX_MONTH)]  # 0 = not set yet
+
+
+class WpDescription(Row):
+    """Table 3.1b: one work package's description."""
+
+    objectives: str = ""
+    tasks: str = ""
+    partner_roles: str = ""
+
+
 class DeliverableRow(Row):
-    code: str = ""
-    title: str = ""
-    month: int = 0
-    type: str = ""
+    """Table 3.1c."""
+
+    number: str = ""  # D1.1
+    name: str = ""
+    wp: str = ""  # WP1
+    lead: int | None = None  # partner id
+    type: str = ""  # R, DEM, DEC, DATA, DMP, ETHICS, SECURITY, OTHER
+    dissemination: str = ""  # PU, SEN
+    due_month: Month = 0
 
 
 class MilestoneRow(Row):
-    code: str = ""
-    title: str = ""
-    month: int = 0
+    """Table 3.1d."""
+
+    number: str = ""  # MS1
+    name: str = ""
+    wps: list[str] = []
+    due_month: Month = 0
     verification: str = ""
 
 
-class WpDetail(Row):
-    objectives: list[str] = []
-    deliverables: list[DeliverableRow] = []
-    milestones: list[MilestoneRow] = []
-    effort: dict[str, Annotated[float, Field(ge=0)]] = {}  # partner number -> person-months
+Effort = dict[str, Annotated[float, Field(ge=0)]]  # partner number -> person-months
 
 
 class RiskRow(Row):
@@ -94,7 +115,10 @@ class RiskRow(Row):
 
 
 class StoredWorkPlan(Row):
-    details: dict[str, WpDetail] = {}  # WP code (WP1, WP2...) -> details
+    descriptions: dict[str, WpDescription] = {}  # WP code -> 3.1b
+    deliverables: list[DeliverableRow] = []  # 3.1c
+    milestones: list[MilestoneRow] = []  # 3.1d
+    effort: dict[str, Effort] = {}  # WP code -> staff effort (3.1f, its table in ticket 12)
     risks: list[RiskRow] = []
     governance: str = ""
 
@@ -109,11 +133,33 @@ SCHEMAS: dict[str, TypeAdapter] = {
 EDITABLE = frozenset(SCHEMAS)
 
 
+TABLES = {
+    "descriptions": "Work package descriptions (3.1b)",
+    "deliverables": "Deliverables (3.1c)",
+    "milestones": "Milestones (3.1d)",
+    "effort": "Staff effort (3.1f)",
+    "risks": "Critical risks (3.1e)",
+}
+
+
+def _where(loc: tuple) -> str:
+    """Where an error is, for a person: the table, its row and its column (C8)."""
+    if not loc:
+        return "the value"
+    if loc[0] not in TABLES:
+        return " › ".join(str(x) for x in loc)
+    parts = [TABLES[loc[0]]]
+    if len(loc) >= 2:
+        parts.append(f"row {loc[1] + 1}" if isinstance(loc[1], int) else str(loc[1]))
+    if len(loc) >= 3:
+        parts.append("column " + str(loc[2]).replace("_", " "))
+    return ", ".join(parts)
+
+
 def _problem(e: ValidationError) -> str:
     """The first error in plain words: where it is and what is wrong."""
     err = e.errors()[0]
-    where = " › ".join(str(x) for x in err["loc"]) or "the value"
-    return f"{where}: {err['msg']}"
+    return f"{_where(tuple(err['loc']))}: {err['msg']}"
 
 
 def validate_edit(key: str, value: Any) -> None:

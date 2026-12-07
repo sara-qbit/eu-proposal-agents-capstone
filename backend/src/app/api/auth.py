@@ -17,7 +17,7 @@ from app.db import repositories as repo
 from app.db.accounts import User
 from app.domain import accounts as rules
 from app.domain.accounts import Role
-from app.domain.agent_data import repair_impact_plan
+from app.domain.work_plan import repair_on_load
 from app.domain.workspace import Workspace
 from app.errors import (
     OWNER_ONLY,
@@ -154,7 +154,7 @@ async def _load(workspace_id: str, user: User, minimum: Role) -> tuple[Workspace
     ws = await repo.get_workspace(workspace_id)
     if ws is None:
         raise ForbiddenError()
-    if repair_impact_plan(ws.agent_data):  # an old broken Impact table would block every save
+    if repair_on_load(ws):  # an old broken Impact table or work plan would block every save
         await repo.save_workspace(ws)
     return ws, role
 

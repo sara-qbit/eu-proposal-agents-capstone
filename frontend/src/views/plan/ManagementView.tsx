@@ -55,6 +55,7 @@ export default function ManagementView({ v }: { v: any }) {
                 <label style={{flex: "1 1 90px", display: "flex", flexDirection: "column", gap: "4px", fontSize: "13px", fontWeight: "600", color: "#374151"}}>End month
                   <input type="number" min="1" max={v.duration} value={w.end} onChange={w.onEnd} style={{height: "40px", border: "1px solid #d1d5db", borderRadius: "8px", padding: "0 10px", font: "inherit", fontSize: "15px", fontWeight: "400", color: "#111827"}} />
                 </label>
+                <span aria-label={`${w.code} person-months`} title="From the staff effort table" style={{flex: "0 1 110px", display: "flex", flexDirection: "column", gap: "4px", fontSize: "13px", fontWeight: "600", color: "#374151"}}>Person-months<span style={{height: "40px", display: "flex", alignItems: "center", fontSize: "15px", fontWeight: "400", color: "#111827"}}>{w.pm}</span></span>
                 <button type="button" onClick={w.remove} aria-label={`Remove ${w.code}`} style={{minHeight: "40px", padding: "0 10px", background: "none", border: "none", font: "inherit", fontSize: "14px", color: "#b91c1c", cursor: "pointer"}}>Remove</button>
               </div>
               <div style={{marginTop: "10px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px"}}>

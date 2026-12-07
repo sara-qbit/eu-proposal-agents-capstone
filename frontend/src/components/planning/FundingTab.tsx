@@ -4,12 +4,14 @@
 
 import FundingView from "@/views/plan/FundingView";
 import { euro } from "./model";
+import { useWorkspace } from "@/lib/workspace";
 import { usePlanning } from "./PlanningContext";
 
 type Cost = "personnel" | "other" | "sub";
 
 export default function FundingTab() {
-  const { ws, update, planner } = usePlanning();
+  const { ws, planner } = usePlanning();
+  const { update } = useWorkspace();
   const fr = planner?.funding || {};
   const budgetRows = (planner?.budget_rows || []).map((b) => {
     const setCost = (field: Cost, value: string) => {

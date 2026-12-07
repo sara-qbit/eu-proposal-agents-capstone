@@ -47,7 +47,7 @@ def test_apply_work_plan_maps_partner_numbers_and_clamps_months():
         ("Management", 1, 36, 1),
         ("Pilots", 6, 30, 3),
     ]
-    assert ws.agent_data["work_plan"]["details"]["WP1"]["deliverables"][0]["code"] == "D1.1"
+    assert ws.agent_data["work_plan"]["deliverables"][0]["number"] == "D1.1"
     assert ws.agent_data["work_plan"]["risks"][0]["mitigation"] == "Backup site"
 
 

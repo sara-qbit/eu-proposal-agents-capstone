@@ -1,0 +1,155 @@
+"""Management and Implementation in Part B section 3, part 1 (ticket 11): old work plans are
+moved into the section 3 tables on load (also for shelved calls), and the Planner's pure rules
+flag work packages without deliverables, months outside the duration and unlinked rows."""
+
+import pytest_asyncio
+
+from app.db import repositories as repo
+from app.domain.agent_data import StoredWorkPlan, read_agent_data
+from app.domain.work_plan import section3_findings
+from tests.conftest import signed_in_client
+
+
+@pytest_asyncio.fixture
+async def client(clean_db):
+    async with signed_in_client() as c:
+        yield c
+
+
+OLD_PLAN = {
+    "details": {
+        "WP1": {
+            "objectives": ["Coordinate", "Report"],
+            "deliverables": [{"code": "D1.1", "title": "Plan", "month": "3", "type": "Report"}],
+            "milestones": [{"code": "MS1", "title": "Kick-off", "month": 1, "verification": "v"}],
+            "effort": {"1": 12, "2": 3},
+        },
+        "WP2": {
+            "objectives": [],
+            "deliverables": [{"code": "D2.1", "title": "Model", "month": "soon", "colour": "red"}],
+            "milestones": [],
+            "effort": {"2": "lots"},
+        },
+    },
+    "risks": [
+        {
+            "risk": "Delay",
+            "likelihood": "low",
+            "impact": "high",
+            "work_package": "WP1",
+            "mitigation": "Back-up",
+        }
+    ],  # fmt: skip
+    "governance": "A steering board.",
+}
+
+
+async def test_an_old_workspace_appears_in_the_section_3_tables(client):
+    ws_id = (await client.post("/api/workspaces")).json()["id"]
+    ws = await repo.get_workspace(ws_id)
+    ws.agent_data["work_plan"] = OLD_PLAN
+    ws.agent_data["active_call"] = ws.target
+    # a call shelved with the same old plan is migrated too (C5)
+    shelved_wps = [w.model_dump() for w in ws.wps]
+    ws.agent_data["by_call"] = {"OTHER-CALL": {"work_plan": OLD_PLAN, "wps": shelved_wps}}
+    await repo.save_workspace(ws)
+
+    r = await client.get(f"/api/workspaces/{ws_id}/agent-data")
+    assert r.status_code == 200
+
+    data = (await repo.get_workspace(ws_id)).agent_data
+    for saved in (data, data["by_call"]["OTHER-CALL"]):
+        plan = saved["work_plan"]
+        assert read_agent_data("work_plan", plan)[1] == ""
+        assert plan["descriptions"]["WP1"]["objectives"] == "Coordinate\nReport"
+        assert [(d["number"], d["wp"], d["due_month"]) for d in plan["deliverables"]] == [
+            ("D1.1", "WP1", 3),  # a month saved as text is a number now (C3)
+            ("D2.1", "WP2", 0),
+        ]
+        assert plan["deliverables"][0]["lead"] == ws.wps[0].lead
+        assert plan["milestones"] == [
+            {"number": "MS1", "name": "Kick-off", "wps": ["WP1"], "due_month": 1,
+             "verification": "v"}
+        ]  # fmt: skip
+        assert plan["effort"] == {"WP1": {"1": 12.0, "2": 3.0}}
+        assert plan["risks"][0]["risk"] == "Delay" and plan["governance"] == "A steering board."
+        # unknown or malformed values are kept aside and reported, never lost
+        assert saved["work_plan_set_aside"] == [
+            {"where": "details › WP2 › deliverables › 0 › colour", "value": "red"},
+            {"where": "details › WP2 › deliverables › 0 › month", "value": "soon"},
+            {"where": "details › WP2 › effort › 2", "value": "lots"},
+        ]
+
+    out = (await client.get(f"/api/workspaces/{ws_id}/planner")).json()
+    note = next(t for t in out["tips"] if t.startswith("Some saved Management"))
+    assert "3 items the tables cannot show were set aside" in note
+
+    # the migrated plan saves again with an edit (C2), and the note goes
+    plan = data["work_plan"]
+    plan["deliverables"][1]["due_month"] = 9
+    r = await client.patch(f"/api/workspaces/{ws_id}/agent-data", json={"work_plan": plan})
+    assert r.status_code == 200
+    out = (await client.get(f"/api/workspaces/{ws_id}/planner")).json()
+    assert not any(t.startswith("Some saved Management") for t in out["tips"])
+
+
+async def test_a_valid_work_plan_is_not_touched_on_load(client):
+    ws_id = (await client.post("/api/workspaces")).json()["id"]
+    plan = {"deliverables": [{"number": "D1.1", "wp": "WP1", "due_month": 3}]}
+    await client.patch(f"/api/workspaces/{ws_id}/agent-data", json={"work_plan": plan})
+
+    await client.get(f"/api/workspaces/{ws_id}/agent-data")
+
+    data = (await repo.get_workspace(ws_id)).agent_data
+    assert data["work_plan"] == plan and "work_plan_set_aside" not in data
+
+
+def plan(**tables) -> StoredWorkPlan:
+    return StoredWorkPlan.model_validate(tables)
+
+
+def test_a_work_package_without_deliverable_is_flagged():
+    good = plan(deliverables=[{"number": "D1.1", "wp": "WP1", "due_month": 6},
+                              {"number": "D2.1", "wp": "WP2", "due_month": 12}])  # fmt: skip
+    assert section3_findings(2, 36, good) == []
+
+    bad = plan(deliverables=[{"number": "D1.1", "wp": "WP1", "due_month": 6}])
+    assert section3_findings(2, 36, bad) == [
+        "WP2 has no deliverable yet. Every work package needs at least one."
+    ]
+
+
+def test_months_outside_the_duration_are_flagged():
+    bad = plan(
+        deliverables=[{"number": "D1.1", "wp": "WP1", "due_month": 40}],
+        milestones=[{"number": "MS1", "wps": ["WP1"], "due_month": 37}],
+    )
+    assert section3_findings(1, 36, bad) == [
+        "D1.1 is due in M40, after the project's 36 months.",
+        "MS1 is due in M37, after the project's 36 months.",
+    ]
+    ok = plan(
+        deliverables=[{"number": "D1.1", "wp": "WP1", "due_month": 36}],
+        milestones=[{"number": "MS1", "wps": ["WP1"], "due_month": 1}],
+    )
+    assert section3_findings(1, 36, ok) == []
+
+
+def test_a_deliverable_or_milestone_without_work_package_is_flagged():
+    bad = plan(
+        deliverables=[{"number": "D1.1", "wp": "WP1", "due_month": 3},
+                      {"number": "D9.1", "wp": "WP9", "due_month": 3},
+                      {"name": "Orphan", "due_month": 3}],
+        milestones=[{"number": "MS1", "wps": [], "due_month": 3}],
+    )  # fmt: skip
+    assert section3_findings(1, 36, bad) == [
+        "D9.1 is not linked to a work package. Pick one in table 3.1c.",
+        "Orphan is not linked to a work package. Pick one in table 3.1c.",
+        "MS1 is not linked to a work package. Pick one in table 3.1d.",
+    ]
+
+
+def test_a_missing_due_month_is_flagged():
+    assert section3_findings(1, 36, plan(deliverables=[{"name": "Plan", "wp": "WP1"}])) == [
+        "Plan has no due month yet."
+    ]

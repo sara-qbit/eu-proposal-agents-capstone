@@ -8,9 +8,10 @@ from datetime import date, timedelta
 
 from pydantic import BaseModel
 
-from app.domain.agent_data import IMPACT_REPAIRED, WpDetail, read_agent_data
+from app.domain.agent_data import IMPACT_REPAIRED, StoredWorkPlan, read_agent_data
 from app.domain.calls import Call
 from app.domain.trl import ANNEX_B, effective_trl
+from app.domain.work_plan import WORK_PLAN_REPAIRED, section3_findings
 from app.domain.workspace import ORG_KIND, Workspace, partner_label
 
 NONPROFIT = {"HE", "RES", "PUB", "NGO"}
@@ -125,23 +126,17 @@ def work_plan_detail_checks(ws: Workspace, personnel_eur: float) -> list[str]:
     plan_data, problem = read_agent_data("work_plan", ws.agent_data.get("work_plan") or None)
     if problem:
         return [UNREADABLE.format(part="Management and Implementation", problem=problem)]
-    if plan_data is None or not plan_data.details:
-        return []
-    details: dict[str, WpDetail] = plan_data.details
-    tips = []
+    note = ws.agent_data.get(WORK_PLAN_REPAIRED)
+    tips = [note] if isinstance(note, str) else []
+    if plan_data is None:
+        return tips
+    plan: StoredWorkPlan = plan_data
+    tips += section3_findings(len(ws.wps), ws.duration, plan)
     ids = [p.id for p in ws.partners]
     effort_total: dict[int, float] = {}
     for i, w in enumerate(ws.wps):
         code = f"WP{i + 1}"
-        d = details.get(code) or WpDetail()
-        if not d.deliverables:
-            tips.append(f"{code} has no deliverable yet. Every work package needs at least one.")
-        months = [x.month for x in d.deliverables + d.milestones]
-        if any(m < 1 or m > ws.duration for m in months):
-            tips.append(
-                f"{code}: some deliverables or milestones fall outside the {ws.duration} months."
-            )
-        effort = {int(k): v for k, v in d.effort.items() if k.isdigit()}
+        effort = {int(k): v for k, v in plan.effort.get(code, {}).items() if k.isdigit()}
         for num, pm in effort.items():
             if 1 <= num <= len(ids):
                 effort_total[ids[num - 1]] = effort_total.get(ids[num - 1], 0) + pm

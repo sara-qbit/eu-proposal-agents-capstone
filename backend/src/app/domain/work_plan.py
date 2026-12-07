@@ -1,0 +1,261 @@
+"""🗓️ Management and Implementation in Part B section 3 (ticket 11): migration of old work
+plans and the Planner's pure rules over the typed tables.
+
+Work plans saved before ticket 11 keep objectives, deliverables, milestones and effort per
+work package ("details"). When a Workspace opens they are moved into the section 3 tables
+once, for the selected call and for every call shelved in "by_call" (C5). What the tables
+cannot show is set aside (never lost) and reported by the Planner until the next save.
+"""
+
+from typing import Any
+
+from pydantic import ValidationError
+
+from app.domain.agent_data import (
+    MAX_MONTH,
+    DeliverableRow,
+    MilestoneRow,
+    RiskRow,
+    StoredWorkPlan,
+    WpDescription,
+    read_agent_data,
+    repair_impact_plan,
+)
+from app.domain.workspace import Workspace
+
+WORK_PLAN_REPAIRED = "work_plan_repaired"  # the note shown by the Planner until the next save
+WORK_PLAN_SET_ASIDE = "work_plan_set_aside"  # removed items, kept so nothing is lost
+ROWS = {"deliverables": DeliverableRow, "milestones": MilestoneRow, "risks": RiskRow}
+
+
+class _Aside(list):
+    def keep(self, where: str, value: Any) -> None:
+        self.append({"where": where, "value": value})
+
+
+def _month(value: Any, where: str, aside: _Aside) -> int:
+    """A due month as a number (C3): "3" or "M3" becomes 3; what is not a month is set aside."""
+    if isinstance(value, int | float) and not isinstance(value, bool) and 0 <= value <= MAX_MONTH:
+        return int(value)
+    digits = value.strip().removeprefix("M") if isinstance(value, str) else ""
+    if digits.isdigit() and int(digits) <= MAX_MONTH:
+        return int(digits)
+    if value not in (None, ""):
+        aside.keep(where, value)
+    return 0
+
+
+def _text(value: Any, where: str, aside: _Aside) -> str:
+    if isinstance(value, str):
+        return value
+    if isinstance(value, int | float) and not isinstance(value, bool):
+        return str(value)
+    if value is not None:
+        aside.keep(where, value)
+    return ""
+
+
+def _rows(value: Any, where: str, aside: _Aside) -> list[dict]:
+    """The rows of a table that are rows; anything else is set aside."""
+    if value is None:
+        return []
+    if not isinstance(value, list):
+        aside.keep(where, value)
+        return []
+    out = []
+    for i, row in enumerate(value):
+        if isinstance(row, dict):
+            out.append(row)
+        else:
+            aside.keep(f"{where} › {i}", row)
+    return out
+
+
+def _only(row: dict, known: set[str], where: str, aside: _Aside) -> dict:
+    for k, v in row.items():
+        if k not in known:
+            aside.keep(f"{where} › {k}", v)
+    return row
+
+
+def _effort(value: Any, where: str, aside: _Aside) -> dict[str, float]:
+    if not isinstance(value, dict):
+        if value is not None:
+            aside.keep(where, value)
+        return {}
+    out = {}
+    for k, v in value.items():
+        if isinstance(v, int | float) and not isinstance(v, bool):
+            out[str(k)] = max(0.0, float(v))
+        else:
+            aside.keep(f"{where} › {k}", v)
+    return out
+
+
+def _from_details(details: Any, leads: list[int | None], aside: _Aside) -> dict:
+    """An old plan's "details" (per work package) as section 3 tables."""
+    new: dict[str, Any] = {"descriptions": {}, "deliverables": [], "milestones": [], "effort": {}}
+    if not isinstance(details, dict):
+        if details is not None:
+            aside.keep("details", details)
+        return new
+    for code, d in details.items():
+        where = f"details › {code}"
+        if not isinstance(d, dict):
+            aside.keep(where, d)
+            continue
+        _only(d, {"objectives", "deliverables", "milestones", "effort"}, where, aside)
+        num = code.removeprefix("WP")
+        lead = leads[int(num) - 1] if num.isdigit() and 0 < int(num) <= len(leads) else None
+        objectives = d.get("objectives") or []
+        if not isinstance(objectives, list):
+            objectives = [objectives]
+        lines = [_text(o, f"{where} › objectives › {i}", aside) for i, o in enumerate(objectives)]
+        new["descriptions"][code] = {"objectives": "\n".join(x for x in lines if x)}
+        for i, x in enumerate(_rows(d.get("deliverables"), f"{where} › deliverables", aside)):
+            w = f"{where} › deliverables › {i}"
+            _only(x, {"code", "title", "month", "type"}, w, aside)
+            new["deliverables"].append(
+                {
+                    "number": _text(x.get("code"), f"{w} › code", aside),
+                    "name": _text(x.get("title"), f"{w} › title", aside),
+                    "wp": code,
+                    "lead": lead,
+                    "type": _text(x.get("type"), f"{w} › type", aside),
+                    "due_month": _month(x.get("month"), f"{w} › month", aside),
+                }
+            )
+        for i, x in enumerate(_rows(d.get("milestones"), f"{where} › milestones", aside)):
+            w = f"{where} › milestones › {i}"
+            _only(x, {"code", "title", "month", "verification"}, w, aside)
+            new["milestones"].append(
+                {
+                    "number": _text(x.get("code"), f"{w} › code", aside),
+                    "name": _text(x.get("title"), f"{w} › title", aside),
+                    "wps": [code],
+                    "due_month": _month(x.get("month"), f"{w} › month", aside),
+                    "verification": _text(x.get("verification"), f"{w} › verification", aside),
+                }
+            )
+        effort = _effort(d.get("effort"), f"{where} › effort", aside)
+        if effort:
+            new["effort"][code] = effort
+    return new
+
+
+def _keep_valid(plan: dict, aside: _Aside) -> dict:
+    """Keep what matches the section 3 tables, row by row; set the rest aside."""
+    clean: dict[str, Any] = {}
+    for key, value in plan.items():
+        if key in ROWS:
+            clean[key] = []
+            for i, row in enumerate(_rows(value, key, aside)):
+                if "due_month" in row:
+                    row = {**row, "due_month": _month(row["due_month"], f"{key} › {i}", aside)}
+                try:
+                    clean[key].append(ROWS[key].model_validate(row).model_dump())
+                except ValidationError:
+                    aside.keep(f"{key} › {i}", row)
+        elif key == "descriptions" and isinstance(value, dict):
+            clean[key] = {}
+            for code, d in value.items():
+                try:
+                    clean[key][code] = WpDescription.model_validate(d).model_dump()
+                except ValidationError:
+                    aside.keep(f"{key} › {code}", d)
+        elif key == "effort" and isinstance(value, dict):
+            clean[key] = {c: _effort(e, f"effort › {c}", aside) for c, e in value.items()}
+        elif key == "governance":
+            clean[key] = _text(value, key, aside)
+        else:
+            aside.keep(key, value)
+    return StoredWorkPlan.model_validate(clean).model_dump()
+
+
+def migrate_work_plan(data: dict, leads: list[int | None]) -> bool:
+    """Move an old or broken work plan of one call into the section 3 tables (C2).
+
+    `leads` are the partner ids leading WP1, WP2... (a migrated deliverable's lead is its work
+    package's lead). Returns True if the plan changed; a valid plan is not touched."""
+    plan = data.get("work_plan")
+    if plan is None or not read_agent_data("work_plan", plan)[1]:
+        return False
+    aside = _Aside()
+    if not isinstance(plan, dict):
+        aside.keep("work_plan", plan)
+        plan = {}
+    if "details" in plan:
+        migrated = _from_details(plan["details"], leads, aside)
+        for key, value in plan.items():  # a plan with both shapes keeps both, never loses one
+            old = migrated.get(key)
+            if key == "details":
+                continue
+            if isinstance(old, list) and isinstance(value, list):
+                migrated[key] = old + value
+            elif isinstance(old, dict) and isinstance(value, dict):
+                for k in old.keys() & value.keys():
+                    aside.keep(f"details › {k} ({key})", old[k])
+                migrated[key] = {**old, **value}
+            else:
+                migrated[key] = value
+        plan = migrated
+    data["work_plan"] = _keep_valid(plan, aside)
+    if aside:
+        data.setdefault(WORK_PLAN_SET_ASIDE, []).extend(aside)
+        data[WORK_PLAN_REPAIRED] = (
+            "Some saved Management and Implementation rows were moved into the section 3 "
+            f"tables when this Workspace opened: {len(aside)} items the tables cannot show "
+            "were set aside. Check the tables."
+        )
+    return True
+
+
+# --- Planner rules (pure) --------------------------------------------------------------------
+
+
+def section3_findings(wp_count: int, duration: int, plan: StoredWorkPlan) -> list[str]:
+    """Checks of tables 3.1b-3.1d for WP1..WP{wp_count}. The work packages' own months are
+    checked with table 3.1a (`planner.work_plan_tips`)."""
+    codes = [f"WP{i + 1}" for i in range(wp_count)]
+    known = set(codes)
+    tips = []
+    with_deliverable = {d.wp for d in plan.deliverables}
+    for code in codes:
+        if code not in with_deliverable:
+            tips.append(f"{code} has no deliverable yet. Every work package needs at least one.")
+    for i, d in enumerate(plan.deliverables):
+        name = d.number or d.name or f"Deliverable {i + 1}"
+        if d.wp not in known:
+            tips.append(f"{name} is not linked to a work package. Pick one in table 3.1c.")
+        if d.due_month and d.due_month > duration:
+            tips.append(f"{name} is due in M{d.due_month}, after the project's {duration} months.")
+        elif not d.due_month:
+            tips.append(f"{name} has no due month yet.")
+    for i, m in enumerate(plan.milestones):
+        name = m.number or m.name or f"Milestone {i + 1}"
+        if not any(w in known for w in m.wps):
+            tips.append(f"{name} is not linked to a work package. Pick one in table 3.1d.")
+        if m.due_month and m.due_month > duration:
+            tips.append(f"{name} is due in M{m.due_month}, after the project's {duration} months.")
+        elif not m.due_month:
+            tips.append(f"{name} has no due month yet.")
+    return tips
+
+
+# --- on load -----------------------------------------------------------------------------------
+
+
+def repair_on_load(ws: Workspace) -> bool:
+    """Repair the Impact table and migrate the work plan of the selected call and of every call
+    shelved in "by_call" (C5). Returns True if anything changed (the caller saves)."""
+    changed = repair_impact_plan(ws.agent_data)
+    changed = migrate_work_plan(ws.agent_data, [w.lead for w in ws.wps]) or changed
+    shelf = ws.agent_data.get("by_call")
+    for saved in shelf.values() if isinstance(shelf, dict) else []:
+        if not isinstance(saved, dict):
+            continue
+        wps = saved.get("wps") if isinstance(saved.get("wps"), list) else []
+        leads = [w.get("lead") if isinstance(w, dict) else None for w in wps]
+        changed = repair_impact_plan(saved) or changed
+        changed = migrate_work_plan(saved, leads) or changed
+    return changed

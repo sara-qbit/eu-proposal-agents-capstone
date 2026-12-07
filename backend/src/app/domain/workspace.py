@@ -139,6 +139,8 @@ CALL_SCOPED_DATA = (
     "impact_plan_repaired",
     "impact_plan_set_aside",
     "work_plan",
+    "work_plan_repaired",
+    "work_plan_set_aside",
     "pager",
     "four",
     "idea_assessment",

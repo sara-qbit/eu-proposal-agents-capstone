@@ -2,7 +2,8 @@
 
 // What the planning tabs share: the Workspace, one agent runner (one Action at a time), the
 // call and Planner data, the chats, and the values derived from them. The page builds it once
-// with usePlanningState(); each tab reads it with usePlanning().
+// with usePlanningState(); each tab reads it with usePlanning(). Only shared values live here
+// (C13): a tab keeps its own state, and calls useWorkspace() for edits and the model.
 
 import { createContext, useContext, useState } from "react";
 import type { Workspace } from "@/lib/api";
@@ -16,13 +17,11 @@ import { usePlanningData } from "./usePlanningData";
 export type Tab = "partners" | "idea" | "projects" | "impact" | "management" | "preparation" | "funding" | "fin";  // prettier-ignore
 
 export function usePlanningState() {
-  const { ws, update, setLocal, saveAgentData, applyAgentResult, model, saveNow, readOnly } = useWorkspace();
+  const { ws, saveAgentData, applyAgentResult, model, saveNow } = useWorkspace();
   // saves before an Action (also on Retry, later) send the latest edits
   const latestWs = useLatest(ws);
   const agent = useAgent(ws?.id, model);
   const [tab, setTab] = useState<Tab>("partners");
-  // the "add a funded project" form keeps its text across tab switches
-  const [newProj, setNewProj] = useState({ name: "", result: "" });
   const { elig, options, planner } = usePlanningData(ws, model, saveNow);
   const chats = useChats(ws?.id, ws?.target, agent);
   if (!ws) return null;
@@ -55,14 +54,9 @@ export function usePlanningState() {
 
   return {
     ws,
-    readOnly,
-    update,
-    setLocal,
-    saveAgentData,
     applyResult: applyAgentResult,
     /** Typing in the agents' tables: save after a short pause. */
     editAgentData: (patch: Record<string, unknown>) => saveAgentData(patch, 600),
-    model,
     agent,
     tab,
     setTab,
@@ -70,11 +64,8 @@ export function usePlanningState() {
     options,
     planner,
     chats,
-    newProj,
-    setNewProj,
     data,
     ideas,
-    focus,
     focusTitle: focusIdea ? focusIdea.title : "",
     call,
     isCall,
@@ -83,7 +74,6 @@ export function usePlanningState() {
     trl,
     knowsLine,
     saveLatest,
-    saveIdeaInputs: saveLatest((w) => ({ projects: w.projects, pubs: w.pubs, search: w.search, trl_initial: w.trl_initial, trl_target: w.trl_target })),  // prettier-ignore
   };
 }
 

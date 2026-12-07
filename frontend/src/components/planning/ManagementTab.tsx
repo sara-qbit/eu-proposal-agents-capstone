@@ -1,13 +1,14 @@
 "use client";
 
-// 🗓️ Management and Implementation: work packages and the Gantt chart (checked by the
-// Planner 🗺️), and the work plan drafted by the 🧭🤖 Project Manager Agent.
+// 🗓️ Management and Implementation: the list of work packages (Part B table 3.1a) and the
+// Gantt chart, checked by the Planner 🗺️, and the section 3 tables (WorkPlanPanel) drafted by
+// the 🧭🤖 Project Manager Agent.
 
-import WorkPlanPanel, { type WorkPlanData } from "@/components/WorkPlanPanel";
+import WorkPlanPanel, { fullPlan, withoutWp, wpPersonMonths, type WorkPlanData } from "@/components/WorkPlanPanel";
 import { api, type Workspace } from "@/lib/api";
 import { ERROR_KEYS } from "@/lib/errorKeys";
 import { useReportedStep } from "@/lib/useReportedLoad";
-import { partnerLabel } from "@/lib/workspace";
+import { partnerLabel, useWorkspace } from "@/lib/workspace";
 import ManagementView from "@/views/plan/ManagementView";
 import { COLORS } from "./model";
 import { usePlanning } from "./PlanningContext";
@@ -15,10 +16,12 @@ import { usePlanning } from "./PlanningContext";
 type Change<T> = React.ChangeEvent<T>;
 
 export default function ManagementTab() {
-  const { ws, update, setLocal, agent, applyResult, data, editAgentData, planner, saveLatest } = usePlanning();  // prettier-ignore
+  const { ws, agent, applyResult, data, editAgentData, planner, saveLatest } = usePlanning();
+  const { update, setLocal } = useWorkspace();
   const attempt = useReportedStep();
   const d = ws.duration;
   const ids = new Set(ws.partners.map((p) => p.id));
+  const plan = fullPlan(data.work_plan as Partial<WorkPlanData> | undefined);
 
   const wps = ws.wps.map((w, i) => {
     const st = Math.min(Math.max(1, w.start || 1), d);
@@ -29,6 +32,7 @@ export default function ManagementTab() {
     return {
       id: w.id,
       code: "WP" + (i + 1),
+      pm: wpPersonMonths(plan, "WP" + (i + 1)),
       name: w.name,
       start: st,
       end: en,
@@ -39,7 +43,11 @@ export default function ManagementTab() {
       onName: (e: Change<HTMLInputElement>) => setWp({ name: e.target.value }),
       onStart: (e: Change<HTMLInputElement>) => setWp({ start: parseInt(e.target.value, 10) || 1 }),
       onEnd: (e: Change<HTMLInputElement>) => setWp({ end: parseInt(e.target.value, 10) || 1 }),
-      remove: () => update({ wps: ws.wps.filter((x) => x.id !== w.id) }),
+      remove: () => {
+        update({ wps: ws.wps.filter((x) => x.id !== w.id) });
+        // the tables follow: a removed WP's rows lose their link, later WPs move up one code
+        if (data.work_plan) editAgentData({ work_plan: withoutWp(plan, i + 1) });
+      },
       leads: ws.partners.map((p, pi) => {
         const on = w.lead === p.id;
         return { name: partnerLabel(ws.partners, pi), on, off: !on, pick: () => setWp({ lead: p.id }) };

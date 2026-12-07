@@ -16,6 +16,7 @@ import PartnersTab from "@/components/planning/PartnersTab";
 import { PlanningProvider, usePlanningState, type Tab } from "@/components/planning/PlanningContext";  // prettier-ignore
 import PreparationTab from "@/components/planning/PreparationTab";
 import ProjectsTab from "@/components/planning/ProjectsTab";
+import { useWorkspace } from "@/lib/workspace";
 import PlanView from "@/views/PlanView";
 import FinView from "@/views/plan/FinView";
 
@@ -32,9 +33,10 @@ const TABS: Record<Tab, { flag: string; render: () => React.ReactNode }> = {
 
 export default function PlanningPage() {
   const planning = usePlanningState();
+  const { readOnly, update } = useWorkspace();
   const router = useRouter();
   if (!planning) return <main style={{ flex: 1, padding: "40px 32px" }}>Loading…</main>;
-  const { ws, update, tab, setTab, options, agent, readOnly } = planning;
+  const { ws, tab, setTab, options, agent } = planning;
 
   // header and tab bar: tabX / notTabX / goX for each tab, with the mockup's names (flag)
   const tabFlags = Object.fromEntries(

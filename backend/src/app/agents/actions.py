@@ -44,6 +44,7 @@ from app.db import repositories as repo
 from app.domain.agent_data import IMPACT_REPAIRED
 from app.domain.limits import FOCUS_MAX, MESSAGE_MAX, check_text
 from app.domain.trl import effective_trl
+from app.domain.work_plan import WORK_PLAN_REPAIRED, migrate_work_plan
 from app.domain.workspace import (
     WorkPackage,
     Workspace,
@@ -325,11 +326,15 @@ def apply_work_plan(ws: Workspace, result: dict) -> None:
         }
     if wps:
         ws.wps = wps
+    # the agent writes per work package (ticket 13 drafts the tables directly): the migration
+    # of old plans puts it into the section 3 tables
     ws.agent_data["work_plan"] = {
         "details": details,
         "risks": result.get("risks", []),
         "governance": result.get("governance", ""),
     }
+    migrate_work_plan(ws.agent_data, [w.lead for w in ws.wps])
+    ws.agent_data.pop(WORK_PLAN_REPAIRED, None)  # the note is about old saves, not a new draft
 
 
 def thread_for(ws: Workspace, stage: str) -> str:

@@ -42,6 +42,7 @@ from app.domain.limits import (
     check_workspace_text,
 )
 from app.domain.rules_table import EXAMPLE_CALLS, GENERAL
+from app.domain.work_plan import WORK_PLAN_REPAIRED
 from app.domain.workspace import Workspace, active_call, switch_call
 from app.errors import AppError, UserInputError
 from app.graphs import runtime
@@ -369,6 +370,8 @@ async def patch_agent_data(ws: EditorWorkspace, patch: dict[str, Any]) -> dict:
     ws.agent_data.update(patch)
     if "impact_plan" in patch:
         ws.agent_data.pop(IMPACT_REPAIRED, None)
+    if "work_plan" in patch:
+        ws.agent_data.pop(WORK_PLAN_REPAIRED, None)
     await repo.save_workspace(ws)
     return agent_actions.public_agent_data(ws)
 

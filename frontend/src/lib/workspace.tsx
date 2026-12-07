@@ -58,6 +58,9 @@ function readStorage(key: string): string {
   }
 }
 
+export const STORAGE_REFUSED =
+  "Unsaved edits are lost if you reload this page: this browser does not allow the app to keep them (private mode or blocked site data). They are saved as soon as the backend answers.";
+
 /** False when the browser refuses storage (private mode); the workspace still works in this tab. */
 function writeStorage(key: string, value: string): boolean {
   try {
@@ -93,7 +96,7 @@ function useSaver(
   errorKey: ErrorKey,
   title: string,
   send: (id: string, patch: Patch) => Promise<unknown>,
-  onChange: () => void,
+  onChange: (failed?: boolean) => void,
 ) {
   const { report, dismiss } = useErrors();
   const pending = useRef<Patch>({});
@@ -128,12 +131,13 @@ function useSaver(
           pending.current = { ...omit(patch, bad), ...pending.current };
           report(errorKey, title, e);
           if (Object.keys(pending.current).length) timer.current = setTimeout(() => flush(id), 0);
+          onChange();
         } else {
           // keep the edit; newer edits made meanwhile win over the failed ones
           pending.current = { ...patch, ...pending.current };
           report(errorKey, title, e, () => flush(id));
+          onChange(true); // a reload now loses what the browser could not keep
         }
-        onChange();
       }
     },
     [errorKey, title, send, onChange, report, dismiss],
@@ -199,11 +203,28 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
 
   // both savers keep their unsaved edits in one browser backup per Workspace
   const savers = useRef<{ ws?: { unsaved: () => Patch }; agent?: { unsaved: () => Patch } }>({});
-  const keepUnsaved = useCallback(() => {
+  // true while there are unsaved edits the browser refused to keep (private mode, C23)
+  const unprotected = useRef(false);
+  const keepUnsaved = useCallback((failed?: boolean) => {
     if (!wsId.current) return;
     const u = { ws: savers.current.ws?.unsaved() || {}, agent: savers.current.agent?.unsaved() || {} };  // prettier-ignore
     const empty = !Object.keys(u.ws).length && !Object.keys(u.agent).length;
-    writeStorage(unsavedKey(wsId.current), empty ? "" : JSON.stringify(u));
+    const kept = writeStorage(unsavedKey(wsId.current), empty ? "" : JSON.stringify(u));
+    unprotected.current = !kept && !empty;
+    if (unprotected.current && failed)
+      report(ERROR_KEYS.storage, "This browser does not keep your unsaved edits", new Error(STORAGE_REFUSED));  // prettier-ignore
+    else if (!unprotected.current) dismiss(ERROR_KEYS.storage);
+  }, [report, dismiss]);
+
+  // leaving or reloading would lose edits the browser could not keep: the browser asks first
+  useEffect(() => {
+    const warn = (e: BeforeUnloadEvent) => {
+      if (!unprotected.current) return;
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
   }, []);
 
   const sendWs = useCallback(async (id: string, patch: Patch) => {

@@ -38,14 +38,23 @@ IMPACT = {
     "dec": [],
 }
 WORK_PLAN = {
-    "details": {
-        "WP1": {
-            "objectives": ["o"],
-            "deliverables": [{"code": "D1.1", "title": "t", "month": 3, "type": "Report"}],
-            "milestones": [{"code": "MS1", "title": "m", "month": 6, "verification": "v"}],
-            "effort": {"1": 12, "2": 4.5},
-        }
-    },
+    "descriptions": {"WP1": {"objectives": "o", "tasks": "T1.1", "partner_roles": "P1 leads"}},
+    "deliverables": [
+        {
+            "number": "D1.1",
+            "name": "t",
+            "wp": "WP1",
+            "lead": 1,
+            "type": "R",
+            "dissemination": "PU",
+            "due_month": 3,
+        },
+        {},  # a just-added empty row
+    ],  # fmt: skip
+    "milestones": [
+        {"number": "MS1", "name": "m", "wps": ["WP1"], "due_month": 6, "verification": "v"}
+    ],
+    "effort": {"WP1": {"1": 12, "2": 4.5}},
     "risks": [
         {
             "risk": "r",
@@ -85,8 +94,11 @@ async def test_valid_edits_of_every_key_are_saved_unchanged(client):
         ("kq_answers", {"why": ["a", "list"]}),
         ("impact_plan", {"outcomes": "EO1 -> R1"}),
         ("impact_plan", {"pathway": [{"target": 5}]}),
-        ("work_plan", {"details": {"WP1": {"deliverables": [{"month": "soon"}]}}}),
-        ("work_plan", {"details": {"WP1": {"effort": {"1": "lots"}}}}),
+        ("work_plan", {"deliverables": [{"due_month": "soon"}]}),
+        ("work_plan", {"deliverables": [{"due_month": "3"}]}),  # months are numbers (C3)
+        ("work_plan", {"milestones": [{"due_month": 500}]}),
+        ("work_plan", {"effort": {"WP1": {"1": "lots"}}}),
+        ("work_plan", {"details": {"WP1": {}}}),  # the old shape is migrated on load only
         ("work_plan", {"risks": [{"risk": "r", "colour": "red"}]}),
     ],
 )
@@ -139,10 +151,14 @@ async def test_valid_workspaces_get_the_same_planner_checks(client):
 
 def test_reading_returns_the_model_or_the_problem():
     model, problem = read_agent_data("work_plan", WORK_PLAN)
-    assert problem == "" and model.details["WP1"].effort == {"1": 12, "2": 4.5}
+    assert problem == "" and model.effort["WP1"] == {"1": 12, "2": 4.5}
 
     model, problem = read_agent_data("work_plan", {"risks": "x"})
-    assert model is None and "risks" in problem
+    assert model is None and "Critical risks (3.1e)" in problem
+
+    # a refused table edit names its table, row and column (C8)
+    model, problem = read_agent_data("work_plan", {"deliverables": [{}, {"due_month": 500}]})
+    assert problem.startswith("Deliverables (3.1c), row 2, column due month:")
 
     model, problem = read_agent_data("impact_plan", None)
     assert model is None and problem == ""
@@ -157,8 +173,6 @@ def test_reading_returns_the_model_or_the_problem():
         ("PathwayRow", "PathwayStep"),
         ("DecRow", "DecMeasure"),
         ("StoredImpactPlan", "ImpactPlan"),
-        ("DeliverableRow", "Deliverable"),
-        ("MilestoneRow", "Milestone"),
         ("RiskRow", "Risk"),
     ],
 )
@@ -172,6 +186,35 @@ def test_stored_rows_accept_every_field_the_agents_write(stored, produced):
     assert set(getattr(schemas, produced).model_fields) == stored_fields
 
 
+def test_the_agents_work_plan_is_saved_in_the_section_3_tables():
+    """The agent still writes per work package (until ticket 13); it is stored as the tables."""
+    from app.agents.actions import apply_work_plan
+    from app.agents.schemas import WorkPlan
+    from app.domain.workspace import Workspace
+
+    ws = Workspace(id="w")
+    plan = WorkPlan.model_validate(
+        {"work_packages": [{"name": "WP1 Management", "start": 1, "end": 36, "lead_partner": 2,
+           "objectives": ["Run the project", "Report"],
+           "deliverables": [{"code": "D1.1", "title": "Plan", "month": 6, "type": "Report"}],
+           "milestones": [{"code": "MS1", "title": "Kick-off", "month": 1, "verification": "v"}],
+           "effort": {"1": 6, "2": 12}}],
+         "risks": [], "governance": "g"}
+    )  # fmt: skip
+    apply_work_plan(ws, plan.model_dump())
+
+    saved = ws.agent_data["work_plan"]
+    assert read_agent_data("work_plan", saved)[1] == ""
+    lead = ws.partners[1].id
+    assert saved["descriptions"]["WP1"]["objectives"] == "Run the project\nReport"
+    assert saved["deliverables"] == [
+        {"number": "D1.1", "name": "Plan", "wp": "WP1", "lead": lead, "type": "Report",
+         "dissemination": "", "due_month": 6}
+    ]  # fmt: skip
+    assert saved["milestones"][0]["wps"] == ["WP1"]
+    assert "work_plan_repaired" not in ws.agent_data
+
+
 def test_negative_effort_from_the_agent_is_saved_as_zero():
     from app.agents.actions import apply_work_plan
     from app.domain.workspace import Workspace
@@ -180,7 +223,7 @@ def test_negative_effort_from_the_agent_is_saved_as_zero():
     wp = {"name": "Management", "start": 1, "end": 6, "lead_partner": 1, "effort": {"1": -3}}
     apply_work_plan(ws, {"work_packages": [wp], "risks": [], "governance": ""})
 
-    assert ws.agent_data["work_plan"]["details"]["WP1"]["effort"] == {"1": 0.0}
+    assert ws.agent_data["work_plan"]["effort"]["WP1"] == {"1": 0.0}
     assert read_agent_data("work_plan", ws.agent_data["work_plan"])[1] == ""
 
 

@@ -3,10 +3,12 @@
 // 🧰 Preparation: the submission deadline and the preparation steps of the Planner 🗺️.
 
 import PreparationView from "@/views/plan/PreparationView";
+import { useWorkspace } from "@/lib/workspace";
 import { usePlanning } from "./PlanningContext";
 
 export default function PreparationTab() {
-  const { ws, update, planner } = usePlanning();
+  const { ws, planner } = usePlanning();
+  const { update } = useWorkspace();
   const v = {
     deadlineIso: planner?.deadline_iso || "",
     onDeadline: (e: React.ChangeEvent<HTMLInputElement>) => update({ deadline_override: { ...ws.deadline_override, [ws.target]: e.target.value } }),  // prettier-ignore

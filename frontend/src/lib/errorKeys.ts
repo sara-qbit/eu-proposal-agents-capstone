@@ -3,6 +3,7 @@
 
 export const ERROR_KEYS = {
   autosave: "autosave",
+  storage: "storage",
   agentData: "agent-data",
   savedModel: "saved-model",
   models: "models",

@@ -6,13 +6,21 @@
 import IdeaAssessPanel, { type IdeaAssessment, type ImprovedIdea } from "@/components/IdeaAssessPanel";
 import IdeaView from "@/views/plan/IdeaView";
 import { KQ } from "./model";
+import { useState } from "react";
+import { useWorkspace } from "@/lib/workspace";
 import { usePlanning, type Planning } from "./PlanningContext";
 import { chatList } from "./useChats";
 
 type Change<T> = React.ChangeEvent<T>;
+type NewProject = { name: string; result: string };
+/** This tab's values: the shared ones, the Workspace edits and the "add a funded project" form. */
+type IdeaCtx = Planning & { update: ReturnType<typeof useWorkspace>["update"]; newProj: NewProject; setNewProj: (p: NewProject) => void };  // prettier-ignore
+
+// the "add a funded project" form keeps its text across tab switches (the tab unmounts)
+let keptProject: NewProject & { ws: string } = { ws: "", name: "", result: "" };
 
 /** TRL selectors and the TRL ladder. */
-function trlValues({ trl, update }: Planning) {
+function trlValues({ trl, update }: IdeaCtx) {
   const { source, start, target } = trl;
   return {
     trlStart: String(start),
@@ -30,7 +38,7 @@ function trlValues({ trl, update }: Planning) {
 }
 
 /** Funded projects, publications and expertise the agents are always fed with. */
-function fedValues({ ws, update, chats, newProj, setNewProj }: Planning) {
+function fedValues({ ws, update, chats, newProj, setNewProj }: IdeaCtx) {
   return {
     projects: ws.projects.map((p) => ({
       name: p.name,
@@ -58,7 +66,7 @@ function fedValues({ ws, update, chats, newProj, setNewProj }: Planning) {
 }
 
 /** The five key questions, each answered by the agent on request. */
-function keyQuestionValues({ ws, update, agent, applyResult, data, saveLatest }: Planning) {
+function keyQuestionValues({ ws, update, agent, applyResult, data, saveLatest }: IdeaCtx) {
   const kqAns = (data.kq_answers as Record<string, string>) || {};
   const saveAnswers = saveLatest((w) => ({ key_answers: w.key_answers }));
   const busy = agent.busy === "key_questions";
@@ -83,8 +91,16 @@ function keyQuestionValues({ ws, update, agent, applyResult, data, saveLatest }:
 }
 
 export default function IdeaTab() {
-  const p = usePlanning();
-  const { ws, agent, applyResult, chats, elig, ideas, focusTitle, saveAgentData, saveIdeaInputs } = p;
+  const { update, saveAgentData } = useWorkspace();
+  const planning = usePlanning();
+  const [newProj, setProj] = useState<NewProject>(keptProject.ws === planning.ws.id ? keptProject : { name: "", result: "" });  // prettier-ignore
+  const setNewProj = (np: NewProject) => {
+    keptProject = { ...np, ws: planning.ws.id };
+    setProj(np);
+  };
+  const p: IdeaCtx = { ...planning, update, newProj, setNewProj };
+  const { ws, agent, applyResult, chats, elig, ideas, focusTitle, saveLatest } = p;
+  const saveIdeaInputs = saveLatest((w) => ({ projects: w.projects, pubs: w.pubs, search: w.search, trl_initial: w.trl_initial, trl_target: w.trl_target }));  // prettier-ignore
 
   const useImprovedIdea = (idea: ImprovedIdea) => {
     const rest = ideas.filter((x) => x.title !== idea.title).slice(0, 2);

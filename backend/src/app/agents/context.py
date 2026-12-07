@@ -7,6 +7,7 @@ from contextvars import ContextVar
 from pydantic import BaseModel
 
 from app.agents.call_rules import Target
+from app.domain.agent_data import read_agent_data
 from app.domain.calls import Call
 from app.domain.trl import effective_trl
 from app.domain.workspace import ORG_KIND, Workspace, partner_label
@@ -89,11 +90,6 @@ def chosen_idea(ws: Workspace) -> dict | None:
     return ideas[0] if ideas else None
 
 
-def _rows(items: object) -> list[dict]:
-    """Table rows as dicts; anything else (None, empty, malformed) is skipped."""
-    return [r for r in items if isinstance(r, dict)] if isinstance(items, list) else []
-
-
 def build_context(ws: Workspace, target: Target, memories: list[str]) -> str:
     call = target.call
     lines = [f"Call: {target.title} ({target.meta})."]
@@ -132,41 +128,33 @@ def build_context(ws: Workspace, target: Target, memories: list[str]) -> str:
         f"WP{i + 1} {w.name} M{w.start}-M{w.end}" for i, w in enumerate(ws.wps) if w.name
     )
     lines.append(f"Duration: {ws.duration} months. Work packages: {wps or 'none'}")
-    impact = ws.agent_data.get("impact_plan")
-    if impact:  # rows can be empty or half-filled in the editable tables: skip, never crash
+    # read through the typed models (C6); unreadable data is left out, never crashes a run
+    impact = read_agent_data("impact_plan", ws.agent_data.get("impact_plan") or None)[0]
+    if impact:  # rows can be empty or half-filled in the editable tables: skip them
         links = "; ".join(
-            f"{o.get('outcome', '')} -> {o.get('result', '')}"
-            for o in _rows(impact.get("outcomes"))
-            if o.get("outcome") or o.get("result")
+            f"{o.outcome} -> {o.result}" for o in impact.outcomes if o.outcome or o.result
         )
-        users = "; ".join(u["group"] for u in _rows(impact.get("lead_users")) if u.get("group"))
+        users = "; ".join(u.group for u in impact.lead_users if u.group)
         kpis = "; ".join(
-            f"{s['kpi']}: {s.get('target', '?')} by {s.get('year', '?')}"
-            for s in _rows(impact.get("pathway"))
-            if s.get("kpi")
+            f"{s.kpi}: {s.target or '?'} by {s.year or '?'}" for s in impact.pathway if s.kpi
         )
         lines.append(
             f"Impact plan: outcomes -> results: {links}. Lead Users: {users}. KPIs: {kpis}"
         )
-    work_plan = ws.agent_data.get("work_plan")
-    if work_plan:
+    plan = read_agent_data("work_plan", ws.agent_data.get("work_plan") or None)[0]
+    if plan:
         dels = "; ".join(
-            f"{code}: "
-            + ", ".join(
-                f"{d.get('code', '')} {d['title']} (M{d.get('month', '?')})"
-                for d in _rows(w.get("deliverables"))
-                if d.get("title")
-            )
-            for code, w in (work_plan.get("details") or {}).items()
-            if isinstance(w, dict)
+            f"{d.wp}: {d.number} {d.name} (M{d.due_month or '?'})"
+            for d in plan.deliverables
+            if d.name
         )
-        risks = "; ".join(
-            f"{r['risk']} -> {r.get('mitigation', '')}"
-            for r in _rows(work_plan.get("risks"))
-            if r.get("risk")
+        stones = "; ".join(
+            f"{m.number} {m.name} (M{m.due_month or '?'})" for m in plan.milestones if m.name
         )
+        risks = "; ".join(f"{r.risk} -> {r.mitigation}" for r in plan.risks if r.risk)
         lines.append(
-            f"Deliverables: {dels}. Risks: {risks}. Governance: {work_plan.get('governance', '')}"
+            f"Deliverables: {dels}. Milestones: {stones}. Risks: {risks}. "
+            f"Governance: {plan.governance}"
         )
     if memories:
         lines.append("Remembered facts and preferences: " + " | ".join(memories))
