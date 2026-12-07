@@ -30,6 +30,8 @@ type Ctx = {
   saveAgentData: (patch: Patch, delay?: number) => void;
   /** Show an Action's new results; they replace older unsaved edits of the same keys. */
   applyAgentResult: (agentData: Patch) => void;
+  /** Show Workspace fields an Action rewrote (the work plan's `wps`); other unsaved edits stay (C21). */
+  applyWorkspaceResult: (patch: Partial<Workspace>) => void;
   model: string;
   setModel: (m: string) => void;
   /** The signed-in user's Workspaces, most recently opened first. */
@@ -238,7 +240,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const wsSaver = useSaver(ERROR_KEYS.autosave, "Your changes are not saved yet", sendWs, keepUnsaved);
   const agentSaver = useSaver(ERROR_KEYS.agentData, "Your edit of the agents' results is not saved", sendAgentData, keepUnsaved);  // prettier-ignore
   savers.current = { ws: wsSaver, agent: agentSaver };
-  const { queue: queueWs, flush: flushWs } = wsSaver;
+  const { queue: queueWs, flush: flushWs, forget: forgetWs } = wsSaver;
   const { queue: queueAgent, forget: forgetAgent, flush: flushAgent } = agentSaver;
   const latestWs = useLatest(ws);
   const role = workspaces.find((w) => w.id === ws?.id)?.role ?? null;
@@ -316,6 +318,14 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       setWs((cur) => cur && { ...cur, agent_data: { ...cur.agent_data, ...agentData } });
     },
     [forgetAgent],
+  );
+
+  const applyWorkspaceResult = useCallback(
+    (patch: Partial<Workspace>) => {
+      forgetWs(Object.keys(patch));
+      setWs((cur) => cur && { ...cur, ...patch });
+    },
+    [forgetWs],
   );
 
   const setModel = useCallback((m: string) => {
@@ -398,7 +408,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <WorkspaceContext.Provider
-      value={{ ws, error, update, setLocal: setWs, saveAgentData, applyAgentResult, model, setModel, workspaces, openWorkspace, createWorkspace, saveAll, saveNow, role, readOnly }}  // prettier-ignore
+      value={{ ws, error, update, setLocal: setWs, saveAgentData, applyAgentResult, applyWorkspaceResult, model, setModel, workspaces, openWorkspace, createWorkspace, saveAll, saveNow, role, readOnly }}  // prettier-ignore
     >
       {children}
     </WorkspaceContext.Provider>

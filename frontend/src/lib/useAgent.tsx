@@ -6,6 +6,7 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import ConsentDialog from "@/components/ConsentDialog";
 import { doneStatus, resumeAction, runAction, type AgentEvent, type ConsentRequest } from "./actions";
+import type { Workspace } from "./api";
 import { actionKey } from "./errorKeys";
 import { useErrors } from "./errors";
 
@@ -14,7 +15,8 @@ type Handlers = {
   onMessage?: (text: string) => void;
   // the chosen model failed and the fallback takes over (in a chat: clear the broken answer)
   onNotice?: (text: string) => void;
-  onResult?: (agentData: Record<string, unknown>, modelNotice: string) => void;
+  // `wps`: the work packages the Action wrote (the work plan rewrites them, C21)
+  onResult?: (agentData: Record<string, unknown>, modelNotice: string, wps?: Workspace["wps"]) => void;
   onError?: (message: string) => void;
   onReview?: () => void;
 };
@@ -55,7 +57,7 @@ export function useAgent(wsId: string | undefined, model: string) {
         }
       } else if (e.type === "result") {
         dismiss(actionKey(action));
-        h.onResult?.(e.agent_data, e.model_notice || "");
+        h.onResult?.(e.agent_data, e.model_notice || "", e.wps);
         if (!e.preview) setStatus(doneStatus(e));
         setBusy("");
       } else if (e.type === "error") {

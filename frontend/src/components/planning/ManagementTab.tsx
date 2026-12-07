@@ -5,9 +5,7 @@
 // the 🧭🤖 Project Manager Agent.
 
 import WorkPlanPanel, { fullPlan, withoutWp, wpPersonMonths, type WorkPlanData } from "@/components/WorkPlanPanel";
-import { api, type Workspace } from "@/lib/api";
-import { ERROR_KEYS } from "@/lib/errorKeys";
-import { useReportedStep } from "@/lib/useReportedLoad";
+import type { Workspace } from "@/lib/api";
 import { partnerLabel, useWorkspace } from "@/lib/workspace";
 import ManagementView from "@/views/plan/ManagementView";
 import { COLORS } from "./model";
@@ -17,8 +15,7 @@ type Change<T> = React.ChangeEvent<T>;
 
 export default function ManagementTab() {
   const { ws, agent, applyResult, data, editAgentData, planner, saveLatest } = usePlanning();
-  const { update, setLocal } = useWorkspace();
-  const attempt = useReportedStep();
+  const { update, applyWorkspaceResult } = useWorkspace();
   const d = ws.duration;
   const ids = new Set(ws.partners.map((p) => p.id));
   const plan = fullPlan(data.work_plan as Partial<WorkPlanData> | undefined);
@@ -56,18 +53,18 @@ export default function ManagementTab() {
   });
   const nextWp = ws.wps.reduce((m, w) => Math.max(m, w.id), 0) + 1;
 
-  // the agent also rewrites the work packages: load the whole Workspace again
-  const refreshAll = () =>
-    attempt(ERROR_KEYS.refresh, "The new results could not be loaded", async () =>
-      setLocal(await api<Workspace>(`/api/workspaces/${ws.id}`)),
-    );
+  // the agent also rewrites the work packages: show them, and keep every other unsaved edit (C21)
+  const onWorkPlan = (r: Record<string, unknown>, _notice: string, newWps?: Workspace["wps"]) => {
+    applyResult(r);
+    if (newWps) applyWorkspaceResult({ wps: newWps });
+  };
   const workPlanPanel = (
     <WorkPlanPanel
       ws={ws}
       plan={(data.work_plan as WorkPlanData) || null}
       onChange={(p) => editAgentData({ work_plan: p })}
       onGenerate={() =>
-        agent.run("work_plan", {}, { onResult: (r) => { applyResult(r); refreshAll(); } }, saveLatest((w) => ({ wps: w.wps, duration: w.duration, partners: w.partners })))  // prettier-ignore
+        agent.run("work_plan", {}, { onResult: onWorkPlan }, saveLatest((w) => ({ wps: w.wps, duration: w.duration, partners: w.partners })))  // prettier-ignore
       }
       busy={agent.busy === "work_plan"}
       status={agent.status}

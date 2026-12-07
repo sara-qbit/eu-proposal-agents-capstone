@@ -540,7 +540,8 @@ async def run_preview(ws: Workspace, action: str, params: dict) -> AsyncIterator
     # best_partners: the page already shows the TRL band's default roles in preview mode
     await repo.save_workspace(ws)
     yield {"type": "result", "action": action, "agent_data": public_agent_data(ws),
-           "usage": Usage().model_dump(), "preview": True}  # fmt: skip
+           "wps": [w.model_dump() for w in ws.wps], "usage": Usage().model_dump(),
+           "preview": True}  # fmt: skip
 
 
 async def resume_action(ws: Workspace, thread_id: str, value: Any) -> AsyncIterator[dict]:

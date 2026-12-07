@@ -1,6 +1,6 @@
 // Agent Actions over Server-Sent Events: progress, token, notice, interrupt, result, error.
 
-import { formatUsage, responseError } from "./api";
+import { formatUsage, responseError, type Workspace } from "./api";
 
 export type AgentEvent =
   | { type: "progress"; text: string }
@@ -10,7 +10,7 @@ export type AgentEvent =
   // the fallback model answered because the chosen model was unavailable
   | { type: "notice"; text: string }
   | { type: "interrupt"; thread_id: string; value: ConsentRequest | Record<string, unknown> }
-  | { type: "result"; action: string; agent_data: Record<string, unknown>; usage: Usage; preview?: boolean; model_notice?: string }  // prettier-ignore
+  | { type: "result"; action: string; agent_data: Record<string, unknown>; wps?: Workspace["wps"]; usage: Usage; preview?: boolean; model_notice?: string }  // prettier-ignore
   | { type: "error"; code: string; message: string };
 
 export type Usage = { input_tokens: number; output_tokens: number; cost_usd: number };
