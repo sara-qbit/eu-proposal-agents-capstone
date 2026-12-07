@@ -65,6 +65,20 @@ class CordisProject(BaseModel):
     outputs: int = 0
 
 
+class CoordinatedProject(BaseModel):
+    """A CORDIS Project and the organisation that coordinates it (ticket 17). People are never
+    read: the award's lead investigator is used only for its organisation's name."""
+
+    id: str
+    title: str
+    year: int | None = None
+    scheme: str = ""
+    url: str = ""
+    coordinator: str = ""
+    coordinator_id: str = ""  # OpenAlex institution id, when OpenAlex knows the organisation
+    country: str = ""
+
+
 class Organisation(BaseModel):
     id: str
     name: str
@@ -332,3 +346,48 @@ class OpenAlexClient:
                 org.type = ORG_TYPE.get(i.get("type") or "", "RES")
         ranked = [o for o in ranked if o.country in countries]
         return ranked[:limit]
+
+    async def coordinated_projects(self, text: str, *, limit: int = 25) -> list[CoordinatedProject]:
+        """CORDIS Projects matching `text` by filters only (`text.search`, cheaper than search),
+        each with its coordinating organisation."""
+        year = datetime.now(UTC).year
+        words = keywords(text, 5).replace(",", " ")
+        body = await self._get(
+            "/awards",
+            {
+                "filter": f"provenance:cordis,start_year:{year - 8}-{year},text.search:{words}",
+                "per_page": str(min(limit, 50)),
+            },
+        )
+        projects = []
+        for a in body.get("results") or []:
+            inst = (a.get("institution_awarded") or [{}])[0] or {}
+            affiliation = (a.get("lead_investigator") or {}).get("affiliation") or {}
+            projects.append(
+                CoordinatedProject(
+                    id=str(a.get("funder_award_id") or short_id(a.get("id", ""))),
+                    title=a.get("display_name") or "",
+                    year=a.get("start_year"),
+                    scheme=a.get("funder_scheme") or "",
+                    url=a.get("landing_page_url") or "",
+                    coordinator=inst.get("display_name") or affiliation.get("name") or "",
+                    coordinator_id=short_id(inst.get("id") or "") if inst.get("id") else "",
+                    country=inst.get("country_code") or affiliation.get("country") or "",
+                )
+            )
+        return projects
+
+    async def homepages(self, institution_ids: list[str]) -> dict[str, str]:
+        """Institution id -> its public website (one filtered request)."""
+        if not institution_ids:
+            return {}
+        body = await self._get(
+            "/institutions",
+            {
+                "filter": "id:" + "|".join(institution_ids[:100]),
+                "per_page": "100",
+                "select": "id,homepage_url",
+            },
+        )
+        return {short_id(i["id"]): i.get("homepage_url") or ""
+                for i in body.get("results") or []}  # fmt: skip

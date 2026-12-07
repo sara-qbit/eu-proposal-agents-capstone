@@ -235,4 +235,31 @@ export type Glance = {
   first_steps: string[];
 };
 
-export type ProfileView = { profile: StartupProfile | null; glance: Glance | null };
+/** Ticket 17: "Find matches": open and forthcoming calls, and PM Organisations from CORDIS Projects. */
+export type MatchedCall = {
+  id: string;
+  title: string;
+  programme: string;
+  action_type: string;
+  status: "Open" | "Forthcoming" | "Closed";
+  deadline: string;
+  deadline_text: string;
+  budget_text: string;
+  budget_max: number | null;
+  url: string;
+  score: number;
+  why: string;
+  role: string;
+  scope_items: string[];
+};
+export type PMOrganisation = {
+  name: string;
+  country: string;
+  website: string;
+  projects: { id: string; title: string; year: number | null; scheme: string; url: string }[];
+  latest_year: number | null;
+  disclaimer: string;
+};
+export type Matches = { calls: MatchedCall[]; organisations: PMOrganisation[]; notices: string[]; found_at: string; model_notice: string };  // prettier-ignore
+
+export type ProfileView = { profile: StartupProfile | null; glance: Glance | null; matches?: Matches | null };

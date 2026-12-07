@@ -5,35 +5,49 @@ Each cap names the field the way the user sees it, so the refusal says what to s
 
 import json
 
-from app.domain.workspace import Workspace
+from pydantic import AfterValidator, BaseModel, TypeAdapter, ValidationError, ValidationInfo
+from pydantic_core import PydanticCustomError
+
 from app.errors import UserInputError
 
 MESSAGE_MAX = 2000  # chat messages and the idea to assess
 FOCUS_MAX = 500
 GUARD_INPUT_MAX = MESSAGE_MAX + FOCUS_MAX + 100  # the message with its focus line
 
-# Workspace text fields: (top-level key, path inside it) -> (label, max characters).
-# "*" is every list item or every dict value.
 WORKSPACE_NAME_MAX = 100
+_CAPS = "check_text_caps"  # validation context key: caps apply to what the user sends
 
-WORKSPACE_TEXT: dict[tuple[str, ...], tuple[str, int]] = {
-    ("name",): ("The Workspace name", WORKSPACE_NAME_MAX),
-    ("target",): ("The selected call", 200),
-    ("search", "query"): ("Project idea", 2000),
-    ("search", "extra"): ("Other key search and expertise", 2000),
-    ("search", "cluster"): ("Cluster", 50),
-    ("pubs",): ("Publications", 10000),
-    ("key_answers", "*"): ("Answer to a key question", 3000),
-    ("partners", "*", "name"): ("Partner name", 200),
-    ("partners", "*", "country"): ("Partner country", 100),
-    ("projects", "*", "name"): ("Funded Project name", 200),
-    ("projects", "*", "results"): ("Funded Project results", 2000),
-    ("wps", "*", "name"): ("Work package name", 200),
-    ("deadline_override", "*"): ("Deadline", 40),
-    ("acronym",): ("The acronym", 50),
-    ("title",): ("The proposal title", 200),
-    ("budget", "*", "pic"): ("PIC", 20),
-}
+
+def capped(label: str, limit: int) -> object:
+    """A text field's cap, named the way the user sees the field: `Annotated[str, capped(...)]`.
+
+    It applies only when the user's edit is validated (`check_caps`), so older saved text that
+    is longer still loads and saves until the user edits that field."""
+
+    def check(value: str, info: ValidationInfo) -> str:
+        if info.context and info.context.get(_CAPS) and len(value) > limit:
+            raise PydanticCustomError(
+                "text_too_long", "{label} is too long: please keep it under {limit} characters.",
+                {"label": label, "limit": f"{limit:,}"},
+            )  # fmt: skip
+        return value
+
+    return AfterValidator(check)
+
+
+def check_caps(model: type[BaseModel], edit: dict) -> None:
+    """Raise UserInputError for the first over-length text in the edited top-level fields."""
+    for key, value in edit.items():
+        info = model.model_fields.get(key)
+        if info is None:
+            continue
+        try:
+            TypeAdapter(info.rebuild_annotation()).validate_python(value, context={_CAPS: True})
+        except ValidationError as exc:
+            for error in exc.errors():
+                if error["type"] == "text_too_long":
+                    field = ".".join([key, *(str(part) for part in error["loc"])])
+                    raise UserInputError(error["msg"], field=field) from exc
 
 
 def too_long(label: str, limit: int, field: str) -> UserInputError:
@@ -45,31 +59,6 @@ def too_long(label: str, limit: int, field: str) -> UserInputError:
 def check_text(text: str, label: str, limit: int, field: str) -> None:
     if len(text) > limit:
         raise too_long(label, limit, field)
-
-
-def _values(node: object, path: tuple[str, ...], at: str):
-    """(field path, value) pairs for `path` inside `node`."""
-    if not path:
-        yield at, node
-        return
-    head, rest = path[0], path[1:]
-    if head == "*":
-        items = node.items() if isinstance(node, dict) else enumerate(node or [])
-        for key, child in items:
-            yield from _values(child, rest, f"{at}.{key}")
-    elif isinstance(node, dict) and head in node:
-        yield from _values(node[head], rest, f"{at}.{head}" if at else head)
-
-
-def check_workspace_text(ws: Workspace, keys: set[str]) -> None:
-    """Raise UserInputError for the first over-length text in the top-level `keys`."""
-    data = ws.model_dump()
-    for path, (label, limit) in WORKSPACE_TEXT.items():
-        if path[0] not in keys:
-            continue
-        for field, value in _values(data, path, ""):
-            if isinstance(value, str):
-                check_text(value, label, limit, field)
 
 
 AGENT_DATA_MAX = 50_000  # one edited agent result (ideas, tables) as JSON

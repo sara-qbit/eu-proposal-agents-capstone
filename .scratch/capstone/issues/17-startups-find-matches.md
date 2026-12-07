@@ -6,13 +6,14 @@
 
 **Blocked by:** 16: EU Funding for Startups: page, overview and Startup Profile, 02: Guard fails closed, tool allowlist and tool budget enforced in code
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Test (recorded responses): only open calls; each has why it fits, role and Scope items
-- [ ] Test: PM Organisations are ranked by matching coordinated projects and carry links and the disclaimer
-- [ ] Test: no person names or contact details in the output
-- [ ] Playwright: find matches from a saved profile
+- [x] Test (recorded responses): only open calls; each has why it fits, role and Scope items
+- [x] Test: PM Organisations are ranked by matching coordinated projects and carry links and the disclaimer
+- [x] Test: no person names or contact details in the output
+- [x] Playwright: find matches from a saved profile
 
 ## Carried over (see `.scratch/capstone/carry-over.md`)
 
-- [ ] C17: the guard policy lives on the pipeline definition; text caps are `Field(max_length=…)` on the models
+- [x] C17: the guard policy lives on the pipeline definition; text caps are on the models (`capped`, checked on edits only)
+- [x] C29 (owner 17): a viewer's reads extract only with the default model

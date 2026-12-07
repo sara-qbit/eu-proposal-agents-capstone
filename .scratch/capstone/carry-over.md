@@ -27,7 +27,7 @@ ticket leaves, always with an owner ticket.
 | C14 | The shared frontend hooks are tested only through Playwright | 22 |  | open |
 | C15 | Agent context may stay set when a client disconnects mid-run | 22 |  | open |
 | C16 | Restricted runs and the tools node rely on implicit assumptions | 13 | 17, 22 | solved (7ad3d18) |
-| C17 | Safeguard policy is spread over name sets and a path table | 17 | 13, 15 | open |
+| C17 | Safeguard policy is spread over name sets and a path table | 17 | 13, 15 | solved (ticket 17 commit) |
 | C18 | Fallback model gaps (streamed errors, silent paths, retries first) | 03 |  | solved (03 follow-up) |
 | C19 | Model check runs once and blocks startup up to 20 s | 03 |  | solved (03 follow-up) |
 | C20 | Search and Eligibility show an error twice (inline and toast) | 21 |  | open |
@@ -39,7 +39,7 @@ ticket leaves, always with an owner ticket.
 | C26 | The session cookie must be HTTPS-only on the public demo | 26 | 25 | open |
 | C27 | Overlapping saves of the same agent-data key still lose one side | 13 | 11 | solved (7ad3d18) |
 | C28 | A changed role shows only after a reload | 09 | 21 | solved (227b876) |
-| C29 | A viewer's reads can spend LLM credit and write a repair | 17 | 26 | open |
+| C29 | A viewer's reads can spend LLM credit and write a repair | 17 | 26 | solved (ticket 17 commit) |
 | C30 | Adding a member by email tells an owner whether an account exists | 26 | 09 | open |
 | C31 | A refused share link answers 403, the spec's example says 401 | 26 | 27 | open |
 | C32 | Share-link joins are not rate-limited | 26 |  | open |
@@ -65,6 +65,10 @@ ticket leaves, always with an owner ticket.
 | C52 | The Startup Profile route takes an untyped body, so it has no OpenAPI schema | 21 | 16 | open |
 | C53 | The Startup Profile's text limits are written in the backend and the frontend | 21 | 16 | open |
 | C54 | "Team size" stands for the SME headcount, which the EU counts in annual work units | 19 | 16 | open |
+| C55 | Find matches answers in one request, with no progress events | 21 | 17 | open |
+| C56 | Scope items the model paraphrased are dropped, so a call can show none | 23 | 17 | open |
+| C57 | The Find matches limit counts finished runs only | 26 | 17 | open |
+| C58 | A rank-only run (guard down, model failed) replaces fuller saved matches | 21 | 17 | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -324,6 +328,8 @@ fact.
 
 **Checked in 15:** the new "Draft budget justification" Action takes no free text, so it adds no name to `GUARDED` or `RESTRICTED_OK` and no Workspace text cap. Nothing to solve here; still owned by 17.
 
+**Status (17):** solved in the ticket 17 commit. Each Action is a `Pipeline(stages, guard=...)` in `actions.py` (`"none"`; `"restricted"`: run without tools when the guard is down; `"refuse"`); the name sets are gone. The Workspace text caps are `Annotated[str, capped(label, limit)]` on the fields in `domain/workspace.py`; `check_caps` (`domain/limits.py`) applies them only to the fields a PATCH sends, so older, longer text still loads and saves until that field is edited (`test_older_longer_text_loads_and_other_fields_still_save`); the path table is gone. In `test_safeguards.py` the `model.turns == 0` checks became API checks (`/usage` shows no model use); `model.bound` stays, as no API output shows which tools were offered. Find matches has its own guard policy (rank only when the guard is down) in `agents/startup_matches.py`.
+
 ## C18: Fallback model gaps (streamed errors, silent paths, retries first)
 
 **Found in:** 03: Model checks at startup, fallback model, health endpoint (code review)
@@ -467,6 +473,8 @@ allows password guessing and CPU exhaustion. The invite code limits registration
 **Solve in 26:** limit attempts per IP (and per email for sign-in) on `/api/auth/*`, with a clear 429
 message, and test it.
 
+**Checked in 17:** Find matches got its own per-user limit (`actions_per_hour` runs per account and hour); sign-in and register are not touched. Still owned by 26.
+
 **Status:** open
 
 ## C26: The session cookie must be HTTPS-only on the public demo
@@ -526,7 +534,7 @@ viewer triggers extraction only for the Workspace's own call.
 **Solve in 17:** with the safeguard policy, decide whether reads may start an extraction (for example only
 with the default model for viewers), and count it against the Workspace's usage limit.
 
-**Status:** open
+**Status:** solved in the ticket 17 commit, as the user chose: a viewer's `GET /eligibility` and `GET /call-brief` extract only with the default model (`reading_model` in `api/main.py`); the extraction is logged as the Workspace's usage, as before (`test_a_viewers_read_extracts_a_call_only_with_the_default_model`). The load repair (Impact table, old work plan) still saves on a viewer's load: it costs no LLM credit and only makes old data savable, so it stays.
 
 ## C30: Adding a member by email tells an owner whether an account exists
 
@@ -714,6 +722,8 @@ the Workspace.
 
 **Solve in 22:** delete the dropped run's thread (`adelete_thread`) in the failure path, and test it.
 
+**Checked in 17:** Find matches compiles its graph without a checkpointer (it never pauses), so it leaves no thread behind. Not touched; still owned by 22.
+
 **Status:** open
 
 ## C44: B3 naming the section 3 tables is checked only in the prompt, not in a draft
@@ -828,5 +838,45 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 **Problem:** the SME definition counts staff in annual work units (part-time and seasonal staff count as fractions). The form asks for "People, including founders", so a startup with many part-timers may see a larger size class than the official one.
 
 **Solve in 19:** ask the user whether the knowledge or FAQ section (ticket 19) explains annual work units, or the form's help text says it.
+
+**Status:** open
+
+## C55: Find matches answers in one request, with no progress events
+
+**Found in:** 17: EU Funding for Startups: "Find matches" (Playwright)
+
+**Problem:** `POST /api/startups/matches` returns the result in one JSON answer, like Search. A cold run (Portal pages, call embeddings, CORDIS queries, the LLM) took up to 44 s, past the Next.js proxy's default 30 s, and the page showed "backend not reachable" for a run that worked. Ticket 17 raised the proxy timeout to 180 s (`next.config.ts`), which also covers Search; the page shows one "Searching…" line, not the steps.
+
+**Solve in 21:** ask the user whether Find matches (and Search) should stream progress events over SSE like the agent Actions, or keep the single request with the longer timeout.
+
+**Status:** open
+
+## C56: Scope items the model paraphrased are dropped, so a call can show none
+
+**Found in:** 17: EU Funding for Startups: "Find matches"
+
+**Problem:** for grounding, a Scope item is kept only when it is copied word for word from the call's Expected Outcome or Scope (`quoted_items` in `agents/startup_matches.py`). A model that paraphrases loses the item, and the call then shows "why it fits" and the role without Scope items.
+
+**Solve in 23:** the startup matching eval measures how often items are dropped with the default model; if often, ask the user whether to accept close matches (for example 90% of the words) instead.
+
+**Status:** open
+
+## C57: The Find matches limit counts finished runs only
+
+**Found in:** 17: EU Funding for Startups: "Find matches" (spec review)
+
+**Problem:** the per-user limit counts the `find_matches` rows of `usage_log`, written when a run ends. Runs refused or failed mid-way are not counted, and parallel requests all pass the check before any row is written.
+
+**Solve in 26:** with the other rate limits (C25, C32), count a run when it starts (or lock per user), and test parallel requests.
+
+**Status:** open
+
+## C58: A rank-only run (guard down, model failed) replaces fuller saved matches
+
+**Found in:** 17: EU Funding for Startups: "Find matches" (spec review)
+
+**Problem:** the latest result is always saved with the profile. A run whose explanations are missing (guard down, or the model failed) replaces saved matches that had why it fits, the role and the Scope items; the notice says why.
+
+**Solve in 21:** ask the user whether such a run should keep the earlier explanations for calls that are still matched, or be saved as it is.
 
 **Status:** open

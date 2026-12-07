@@ -101,7 +101,7 @@ async def test_a_saved_profile_comes_back_to_its_owner_with_eligibility_at_a_gla
     async with signed_in_client() as owner:
         empty = await owner.get("/api/startups/profile")
         assert empty.status_code == 200
-        assert empty.json() == {"profile": None, "glance": None}
+        assert empty.json() == {"profile": None, "glance": None, "matches": None}
 
         saved = await owner.put("/api/startups/profile", json=PROFILE)
         assert saved.status_code == 200, saved.text
@@ -121,6 +121,7 @@ async def test_a_profile_is_returned_only_to_its_owner(clean_db):
         assert (await other.get("/api/startups/profile")).json() == {
             "profile": None,
             "glance": None,
+            "matches": None,
         }
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://test") as anon:

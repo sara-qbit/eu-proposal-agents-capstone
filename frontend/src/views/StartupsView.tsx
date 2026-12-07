@@ -7,9 +7,10 @@
 // Signed out, the overview is readable and the profile asks to sign in (the sign-in box is beside).
 
 import { useEffect, useRef, useState } from "react";
-import { api, ApiError, type Glance, type ProfileView, type StartupCountry, type StartupProfile } from "@/lib/api";  // prettier-ignore
+import { api, ApiError, type Glance, type Matches, type MatchedCall, type PMOrganisation, type ProfileView, type StartupCountry, type StartupProfile } from "@/lib/api";  // prettier-ignore
 import { ERROR_KEYS } from "@/lib/errorKeys";
 import { useReportedLoad, useReportedStep } from "@/lib/useReportedLoad";
+import { useWorkspace } from "@/lib/workspace";
 
 const H2 = { margin: "0", fontSize: "24px", fontWeight: 600, letterSpacing: "-0.01em", color: "#111827" } as const;  // prettier-ignore
 const CARD = { border: "1px solid #e5e7eb", borderRadius: "16px", padding: "20px 22px", background: "#ffffff" } as const;  // prettier-ignore
@@ -207,6 +208,7 @@ function ProfileSection() {
   const [glance, setGlance] = useState<Glance | null>(null);
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [matches, setMatches] = useState<Matches | null>(null);
 
   const countries = useReportedLoad<StartupCountry[]>(
     ERROR_KEYS.startupCountries,
@@ -228,6 +230,7 @@ function ProfileSection() {
     if (!view || edited.current) return;
     if (view.profile) setForm(toForm(view.profile));
     setGlance(view.glance);
+    setMatches(view.matches ?? null);
   }, [view]);
   // a saved country that is not in the list was typed in "Another country": show that field
   const savedCountry = view?.profile?.country || "";
@@ -372,6 +375,7 @@ function ProfileSection() {
         </form>
       </section>
       <GlanceBox glance={glance} />
+      <MatchesSection matches={matches} onFound={setMatches} canSearch={!!glance} />
     </>
   );
 }
@@ -420,6 +424,131 @@ function GlanceBox({ glance }: { glance: Glance | null }) {
             <a href={PARTICIPANT_REGISTER} target="_blank" rel="noreferrer" style={{ color: "#0b56cc", fontSize: "15px" }}>Open the Participant Register</a>  {/* prettier-ignore */}
           </div>
         </div>
+      )}
+    </section>
+  );
+}
+
+// Ticket 17: "Find matches" ranks open and forthcoming calls by the saved profile, and finds the
+// organisations that coordinated matching CORDIS Projects (PM Organisations). Discovery only:
+// the startup contacts organisations itself, outside the app.
+
+const DAY = 24 * 60 * 60 * 1000;
+
+function countdown(call: MatchedCall): string {
+  if (!call.deadline) return "Deadline not given";
+  const days = Math.ceil((new Date(call.deadline + "T23:59:59").getTime() - Date.now()) / DAY);
+  const left = days <= 0 ? "closes today" : days === 1 ? "1 day left" : `${days} days left`;
+  return `Deadline ${call.deadline_text || call.deadline} · ${left}`;
+}
+
+function budget(call: MatchedCall): string {
+  return call.budget_text ? `${call.budget_text} EU contribution per project` : "Budget per project: see the call";  // prettier-ignore
+}
+
+function MatchesSection({ matches, onFound, canSearch }: { matches: Matches | null; onFound: (m: Matches) => void; canSearch: boolean }) {  // prettier-ignore
+  const attempt = useReportedStep();
+  const { model } = useWorkspace();
+  const [busy, setBusy] = useState(false);
+  const find = async () => {
+    setBusy(true);
+    const result = await attempt(ERROR_KEYS.startupMatches, "Your matches could not be found", () =>  // prettier-ignore
+      api<Matches>("/api/startups/matches", { method: "POST", body: JSON.stringify({ model }) }),
+    );
+    setBusy(false);
+    if (result) onFound(result);
+  };
+  const notices = matches ? [...matches.notices, ...(matches.model_notice ? [matches.model_notice] : [])] : [];  // prettier-ignore
+  return (
+    <>
+      <section aria-labelledby="matching-calls" style={CARD}>
+        <h2 id="matching-calls" style={H2}>Best matching calls</h2>
+        <p style={{ margin: "6px 0 0", fontSize: "15px", color: "#4b5563" }}>
+          Open and forthcoming EU calls ranked by how well they fit your Startup Profile, and the organisations that coordinate EU projects in your field. Closed calls are never shown.  {/* prettier-ignore */}
+        </p>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", flexWrap: "wrap" }}>  {/* prettier-ignore */}
+          <button type="button" style={{ ...BUTTON, opacity: busy || !canSearch ? 0.6 : 1 }} disabled={busy || !canSearch} onClick={find}>  {/* prettier-ignore */}
+            {busy ? "Finding matches…" : matches ? "Find matches again" : "Find matches"}
+          </button>
+          {!canSearch && <span style={HELP}>Save your Startup Profile first.</span>}
+          {busy && <span role="status" style={HELP}>🔭 Searching the EU Portal and CORDIS Projects. This can take a minute.</span>}  {/* prettier-ignore */}
+        </div>
+        {matches && (
+          <>
+            {notices.map((n) => (
+              <p key={n} role="note" style={{ margin: "12px 0 0", padding: "8px 12px", borderRadius: "10px", background: "#fffbeb", color: "#92400e", fontSize: "14px" }}>{n}</p>  /* prettier-ignore */
+            ))}
+            <p style={{ ...HELP, margin: "12px 0 0" }}>Found on {new Date(matches.found_at).toLocaleString()}. Find matches again after you change your profile.</p>  {/* prettier-ignore */}
+            {matches.calls.length === 0 ? (
+              <p style={{ margin: "12px 0 0", color: "#6b7280" }}>No open call matches your profile yet. Add domain keywords or describe your expertise in more detail.</p>  /* prettier-ignore */
+            ) : (
+              <ol aria-label="Matching calls" style={{ listStyle: "none", padding: 0, margin: "12px 0 0", display: "flex", flexDirection: "column", gap: "12px" }}>  {/* prettier-ignore */}
+                {matches.calls.map((c) => <CallCard key={c.id} call={c} />)}
+              </ol>
+            )}
+          </>
+        )}
+      </section>
+      {matches && <OrganisationsSection organisations={matches.organisations} />}
+    </>
+  );
+}
+
+function CallCard({ call }: { call: MatchedCall }) {
+  return (
+    <li style={{ border: "1px solid #e5e7eb", borderRadius: "12px", padding: "14px 16px" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", gap: "12px", alignItems: "baseline" }}>  {/* prettier-ignore */}
+        <a href={call.url} target="_blank" rel="noreferrer" style={{ color: "#0b56cc", fontWeight: 600 }}>{call.title}</a>  {/* prettier-ignore */}
+        <span style={{ fontSize: "13px", fontWeight: 600, color: "#047857", whiteSpace: "nowrap" }}>Fit {call.score}%</span>  {/* prettier-ignore */}
+      </div>
+      <p style={{ margin: "4px 0 0", fontSize: "13px", color: "#6b7280" }}>
+        {call.id} · {call.programme}{call.action_type ? ` · ${call.action_type}` : ""} · {call.status}
+      </p>
+      <p style={{ margin: "4px 0 0", fontSize: "14px", fontWeight: 600, color: "#374151" }}>{countdown(call)} · {budget(call)}</p>  {/* prettier-ignore */}
+      {call.why && <p style={{ margin: "8px 0 0" }}><strong>Why it fits:</strong> {call.why}</p>}
+      {call.role && <p style={{ margin: "4px 0 0" }}><strong>Your role:</strong> {call.role}</p>}
+      {call.scope_items.length > 0 && (
+        <div style={{ marginTop: "4px" }}>
+          <strong>Scope items your expertise answers:</strong>
+          <ul style={{ margin: "2px 0 0", paddingLeft: "20px" }}>
+            {call.scope_items.map((i) => <li key={i}>{i}</li>)}
+          </ul>
+        </div>
+      )}
+    </li>
+  );
+}
+
+function OrganisationsSection({ organisations }: { organisations: PMOrganisation[] }) {
+  return (
+    <section aria-labelledby="pm-organisations" style={CARD}>
+      <h2 id="pm-organisations" style={H2}>PM Organisations</h2>
+      <p style={{ margin: "6px 0 0", fontSize: "15px", color: "#4b5563" }}>
+        Organisations that coordinated EU projects (CORDIS Projects) matching your expertise, ranked by how many they coordinated and how recently. They prepare proposals you could join: contact them yourself through their public pages.  {/* prettier-ignore */}
+      </p>
+      {organisations.length === 0 ? (
+        <p style={{ margin: "12px 0 0", color: "#6b7280" }}>No matching CORDIS Projects were found for your profile. Try other domain keywords.</p>  /* prettier-ignore */
+      ) : (
+        <ol aria-label="PM Organisations" style={{ listStyle: "none", padding: 0, margin: "12px 0 0", display: "flex", flexDirection: "column", gap: "12px" }}>  {/* prettier-ignore */}
+          {organisations.map((o) => (
+            <li key={o.name} style={{ border: "1px solid #e5e7eb", borderRadius: "12px", padding: "14px 16px" }}>  {/* prettier-ignore */}
+              <strong>{o.name}</strong>{o.country ? ` (${o.country})` : ""}
+              <p style={{ margin: "2px 0 0", fontSize: "14px", color: "#374151" }}>
+                Coordinated {o.projects.length} matching CORDIS {o.projects.length === 1 ? "Project" : "Projects"}{o.latest_year ? `, the latest started in ${o.latest_year}` : ""}.  {/* prettier-ignore */}
+                {o.website && <> <a href={o.website} target="_blank" rel="noreferrer" style={{ color: "#0b56cc" }}>Website</a></>}  {/* prettier-ignore */}
+              </p>
+              <ul style={{ margin: "4px 0 0", paddingLeft: "20px", fontSize: "14px" }}>
+                {o.projects.map((p) => (
+                  <li key={p.id}>
+                    {p.url ? <a href={p.url} target="_blank" rel="noreferrer" style={{ color: "#0b56cc" }}>{p.title}</a> : p.title}  {/* prettier-ignore */}
+                    {p.year ? ` (${p.year}${p.scheme ? `, ${p.scheme}` : ""})` : ""}
+                  </li>
+                ))}
+              </ul>
+              <p style={{ margin: "6px 0 0", fontSize: "13px", color: "#6b7280" }}>{o.disclaimer}</p>
+            </li>
+          ))}
+        </ol>
       )}
     </section>
   );

@@ -37,6 +37,7 @@ export const ERROR_KEYS = {
   startupCountries: "startup-countries",
   startupProfile: "startup-profile",
   startupProfileSave: "startup-profile-save",
+  startupMatches: "startup-matches",
 } as const;
 
 export type ErrorKey =

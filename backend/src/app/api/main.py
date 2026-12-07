@@ -30,8 +30,9 @@ from app.api.startups import router as startups_router
 from app.config import DEFAULT_MODEL, MODELS, get_settings
 from app.db import accounts
 from app.db import repositories as repo
-from app.db.accounts import WorkspaceEntry
+from app.db.accounts import User, WorkspaceEntry
 from app.db.database import close_db, init_db, resolve_database_url
+from app.domain.accounts import role_allows
 from app.domain.agent_data import IMPACT_REPAIRED, validate_patch
 from app.domain.budget import BUDGET_REPAIRED
 from app.domain.calls import Call
@@ -39,9 +40,9 @@ from app.domain.limits import (
     KEYS_MAX,
     RESUME_MAX,
     WORKSPACE_NAME_MAX,
+    check_caps,
     check_json_size,
     check_text,
-    check_workspace_text,
 )
 from app.domain.rules_table import EXAMPLE_CALLS, GENERAL
 from app.domain.work_plan import WORK_PLAN_REPAIRED, renumber_effort
@@ -178,11 +179,11 @@ async def patch_workspace(ws: EditorWorkspace, patch: dict[str, Any]) -> Workspa
         checked = Workspace.model_validate(data)
     except ValueError as exc:
         raise UserInputError("Some values are not valid.", detail=str(exc)) from exc
+    check_caps(Workspace, {k: v for k, v in patch.items() if k not in ("id", "agent_data")})
     if "partners" in patch:
         renumber_effort(ws, [p.id for p in checked.partners])  # C42: effort follows its partner
     for key in patch.keys() - {"id", "agent_data"}:
         setattr(ws, key, getattr(checked, key))  # the same copy saves only what changed (C24)
-    check_workspace_text(ws, set(patch))
     if "budget" in patch:
         ws.agent_data.pop(BUDGET_REPAIRED, None)  # the migration note shows until the next edit
     await repo.save_workspace(ws)
@@ -279,12 +280,20 @@ async def targets(ws: MemberWorkspace, call: str | None = None) -> list[TargetOp
     return options
 
 
+async def reading_model(ws: Workspace, user: User, model: str | None) -> str | None:
+    """C29: a read may start a call's one-time extraction (paid, logged as the Workspace's
+    usage). Only editors choose its model; a viewer's read uses the default model."""
+    role = await accounts.role_of(ws.id, user.id)
+    return model if role is not None and role_allows(role, "editor") else None
+
+
 @app.get("/api/workspaces/{workspace_id}/eligibility")
 async def eligibility(
-    ws: MemberWorkspace, model: str | None = None, call: str | None = None
+    ws: MemberWorkspace, user: CurrentUser, model: str | None = None, call: str | None = None
 ) -> EligibilityResponse:
     """Check the consortium against `call` (the call the user proceeds with) or, without it, the
     Workspace's own call. Checking never changes the Workspace: Save does."""
+    model = await reading_model(ws, user, model)
     with await _tracing(ws), track_fallbacks() as fallbacks:
         target, usage = await resolve_target(call or ws.target, model)
     if usage.input_tokens:
@@ -387,9 +396,10 @@ async def patch_agent_data(ws: EditorWorkspace, patch: dict[str, Any]) -> dict:
 
 
 @app.get("/api/workspaces/{workspace_id}/call-brief")
-async def call_brief(ws: MemberWorkspace, model: str | None = None) -> dict:
+async def call_brief(ws: MemberWorkspace, user: CurrentUser, model: str | None = None) -> dict:
     """What the selected call asks for (numbered Expected Outcomes and Scope items, required
     activities, linked projects and initiatives, regulations). Extracted once and cached."""
+    model = await reading_model(ws, user, model)
     with await _tracing(ws), track_fallbacks() as fallbacks:
         target, _ = await resolve_target(ws.target, model)
         if target.call is None:

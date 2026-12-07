@@ -243,14 +243,28 @@ async def save_call_rules(call_id: str, rules: Rules) -> None:
 
 
 async def log_usage(
-    workspace_id: str | None, action: str, model: str, tokens_in: int, tokens_out: int, cost: float
-) -> None:
+    workspace_id: str | None, action: str, model: str, tokens_in: int, tokens_out: int,
+    cost: float, *, user_id: str | None = None,
+) -> None:  # fmt: skip
+    """One row per LLM use; `user_id` for Actions without a Workspace (Find matches)."""
     async with get_pool().connection() as conn:
         await conn.execute(
             """INSERT INTO usage_log (workspace_id, action, model, input_tokens, output_tokens,
-               cost_usd) VALUES (%s, %s, %s, %s, %s, %s)""",
-            (workspace_id, action, model, tokens_in, tokens_out, cost),
+               cost_usd, user_id) VALUES (%s, %s, %s, %s, %s, %s, %s)""",
+            (workspace_id, action, model, tokens_in, tokens_out, cost, user_id),
         )
+
+
+async def user_actions_last_hour(user_id: str, action: str) -> int:
+    """How often a user ran an Action without a Workspace in the last hour (rate limit)."""
+    async with get_pool().connection() as conn:
+        cur = await conn.execute(
+            """SELECT COUNT(*) FROM usage_log WHERE user_id = %s AND action = %s
+               AND created_at > now() - interval '1 hour'""",
+            (user_id, action),
+        )
+        row = await cur.fetchone()
+    return int(row[0])
 
 
 async def usage_summary(workspace_id: str) -> dict:

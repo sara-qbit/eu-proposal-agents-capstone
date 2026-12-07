@@ -8,6 +8,7 @@ import pytest_asyncio
 from langchain_core.messages import AIMessage
 
 from app.agents import guard
+from app.db import repositories as repo
 from app.errors import ExternalAPIError
 from app.graphs import runtime
 from app.llm import Usage
@@ -76,6 +77,11 @@ async def new_workspace(client) -> str:
     return (await client.post("/api/workspaces")).json()["id"]
 
 
+async def llm_uses(client, ws_id: str) -> int:
+    """How often a model was used for the Workspace (every stage and guard check is logged)."""
+    return (await client.get(f"/api/workspaces/{ws_id}/usage")).json()["actions"]
+
+
 async def run(client, ws_id: str, action: str, **body) -> list[dict]:
     events = []
     url = f"/api/workspaces/{ws_id}/actions/{action}"
@@ -105,6 +111,7 @@ async def test_guard_down_chat_gets_a_tool_less_answer(client, model, guard_down
     assert not [e for e in events if e["type"] == "error"]
     assert model.bound == []  # the model was never offered a tool
     assert await memories(client, ws) == []  # and no tool ran
+    assert await llm_uses(client, ws) == 1  # the restricted answer (the guard could not check)
 
 
 async def test_guard_down_idea_assessment_is_refused(client, model, guard_down):
@@ -114,7 +121,7 @@ async def test_guard_down_idea_assessment_is_refused(client, model, guard_down):
     error = next(e for e in events if e["type"] == "error")
     assert error["code"] == "external_api_error"
     assert "safety check for messages is unavailable" in error["message"]
-    assert model.turns == 0  # the agent never saw the message
+    assert await llm_uses(client, ws) == 0  # the agent never saw the message
     assert await memories(client, ws) == []
 
 
@@ -234,7 +241,7 @@ async def test_an_over_length_message_is_refused_even_with_the_guard_down(
     error = next(e for e in events if e["type"] == "error")
     assert error == {"type": "error", "code": "user_input_error",
                      "message": "Please keep messages under 2,000 characters."}  # fmt: skip
-    assert model.turns == 0
+    assert await llm_uses(client, ws) == 0  # no model saw the message
 
 
 async def test_an_over_length_focus_is_refused(client, model, guard_allows):
@@ -243,7 +250,7 @@ async def test_an_over_length_focus_is_refused(client, model, guard_allows):
 
     error = next(e for e in events if e["type"] == "error")
     assert error["message"] == "The idea in focus is too long: please keep it under 500 characters."
-    assert model.turns == 0
+    assert await llm_uses(client, ws) == 0  # no model saw the message
 
 
 @pytest.mark.parametrize(
@@ -313,4 +320,18 @@ async def test_the_guard_also_checks_the_idea_in_focus(client, model, monkeypatc
 
     error = next(e for e in events if e["type"] == "error")
     assert error["message"].startswith("I can only help with EU funding proposals")
-    assert model.turns == 0
+    assert await llm_uses(client, ws) == 0  # no model saw the message
+
+
+async def test_older_longer_text_loads_and_other_fields_still_save(client):
+    ws = await new_workspace(client)
+    old = await repo.get_workspace(ws)
+    old.pubs = "p" * 12_000  # saved before the cap existed
+    await repo.save_workspace(old)
+
+    r = await client.patch(f"/api/workspaces/{ws}", json={"acronym": "GRID"})
+
+    assert r.status_code == 200, r.text
+    assert len(r.json()["pubs"]) == 12_000  # kept until the user edits it
+    r = await client.patch(f"/api/workspaces/{ws}", json={"pubs": "p" * 12_000})
+    assert r.status_code == 422 and r.json()["field"] == "pubs"

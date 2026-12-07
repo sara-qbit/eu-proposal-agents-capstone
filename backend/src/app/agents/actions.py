@@ -9,7 +9,7 @@ import logging
 import uuid
 from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Literal
 
 from langchain_core.messages import AIMessage, HumanMessage
 from langgraph.types import Command
@@ -170,10 +170,6 @@ AGENT_LABEL = {
 }
 DRAFT_STAGES = {"pager", "four"}
 
-# Free-text Actions pass the guard first. When the guard is down (fails closed), chats get a
-# restricted answer with no tools; an idea assessment (which writes key answers) is refused.
-GUARDED = {"chat_sea", "chat_pm", "assess_idea"}
-RESTRICTED_OK = {"chat_sea", "chat_pm"}
 GUARD_DOWN_NOTE = (
     "⚠️ The safety check is unavailable right now, so this answer uses only your Workspace "
     "data, without tools."
@@ -183,18 +179,34 @@ GUARD_DOWN_REFUSAL = (
     "Please try again in a few minutes."
 )
 
+GuardPolicy = Literal["none", "restricted", "refuse"]
+
+
+@dataclass(frozen=True)
+class Pipeline:
+    """An Action: its stages in order, and what the guard does with its free text.
+
+    guard="none": the Action takes no free text. "restricted": the guard checks the message;
+    when the guard is down (fails closed) the run answers from Workspace data without tools.
+    "refuse": the guard checks the text; when the guard is down the Action is refused (an idea
+    assessment writes key answers, so it never runs unchecked)."""
+
+    stages: tuple[str, ...]
+    guard: GuardPolicy = "none"
+
+
 PIPELINES = {
-    "best_partners": ["sea_partners", "pm_partners"],
-    "ideas": ["ideas"],
-    "key_questions": ["key_questions"],
-    "chat_sea": ["chat_sea"],
-    "chat_pm": ["chat_pm"],
-    "pager": ["pager"],
-    "four": ["four"],
-    "impact": ["impact"],
-    "work_plan": ["work_plan"],
-    "budget_justification": ["budget_justification"],
-    "assess_idea": ["assess_idea"],
+    "best_partners": Pipeline(("sea_partners", "pm_partners")),
+    "ideas": Pipeline(("ideas",)),
+    "key_questions": Pipeline(("key_questions",)),
+    "chat_sea": Pipeline(("chat_sea",), guard="restricted"),
+    "chat_pm": Pipeline(("chat_pm",), guard="restricted"),
+    "pager": Pipeline(("pager",)),
+    "four": Pipeline(("four",)),
+    "impact": Pipeline(("impact",)),
+    "work_plan": Pipeline(("work_plan",)),
+    "budget_justification": Pipeline(("budget_justification",)),
+    "assess_idea": Pipeline(("assess_idea",), guard="refuse"),
 }
 
 NOTHING_TO_JUSTIFY = (
@@ -498,19 +510,20 @@ async def _run_action(
         async for event in run_preview(ws, action, params):
             yield event
         return
-    stages = PIPELINES[action]
+    pipeline = PIPELINES[action]
+    stages = pipeline.stages
     usage = Usage()
     # restricted: the guard could not check the message, so no tools in this run
     if resume is None:
         await check_rate_limit(ws.id)
-        if action in GUARDED:
+        if pipeline.guard != "none":
             text = task_message(action, ws, None, params)  # length checks first (no LLM cost)
             check = await check_message(text, model)  # the message and the idea in focus
             if check.checked:
                 await repo.log_usage(ws.id, "guard", fallbacks.answered_by(model),
                                      check.usage.input_tokens, check.usage.output_tokens,
                                      check.usage.cost_usd)  # fmt: skip
-            elif action in RESTRICTED_OK:
+            elif pipeline.guard == "restricted":
                 restricted = True
                 yield {"type": "progress", "text": GUARD_DOWN_NOTE}
             else:

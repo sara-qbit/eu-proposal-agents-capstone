@@ -126,7 +126,7 @@ def passes_filters(call: Call, ws: Workspace) -> bool:
     return not (s.cluster != "all" and call.cluster != s.cluster)
 
 
-async def _ensure_embeddings(calls: list[Call]) -> Usage:
+async def ensure_call_embeddings(calls: list[Call]) -> Usage:
     usage = Usage()
     missing = await repo.calls_without_embedding([c.id for c in calls])
     for i in range(0, len(missing), 100):
@@ -210,7 +210,7 @@ async def run_search(
     similarities: dict[str, float] = {}
     if idea and llm_on:
         try:
-            usage.add(await _ensure_embeddings(calls))
+            usage.add(await ensure_call_embeddings(calls))
             [qvec], u = await embed_texts([idea])
             usage.add(u)
             similarities = await repo.call_similarities([c.id for c in calls], qvec)

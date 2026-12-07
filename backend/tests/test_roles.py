@@ -295,3 +295,34 @@ def test_only_owners_manage_members_but_anyone_may_leave():
     check_member_change(team, "v", "v", None)  # leaving
     with pytest.raises(ForbiddenError):  # but not promoting oneself
         check_member_change(team, "v", "v", "owner")
+
+
+async def test_a_viewers_read_extracts_a_call_only_with_the_default_model(
+    team, llm_on, monkeypatch
+):
+    """C29: a viewer's first read of a call may start the paid extraction, but never with a
+    model of the viewer's choice; the extraction is logged as the Workspace's usage."""
+    from app.agents import call_brief, call_rules
+    from app.agents.call_rules import ExtractedConditions
+    from app.agents.schemas import CallBrief
+    from app.llm import Usage
+    from tests.test_search_and_rules import make_call
+
+    EMPTY_BRIEF = CallBrief.model_validate({f: [] for f in CallBrief.model_fields})
+
+    async def extract(schema, system, user, model_key=None, **kwargs):
+        empty = ExtractedConditions(conditions=[]) if schema is ExtractedConditions else EMPTY_BRIEF
+        return empty, Usage(input_tokens=100, output_tokens=10, cost_usd=0.001)
+
+    monkeypatch.setattr(call_rules, "structured_call", extract)
+    monkeypatch.setattr(call_brief, "structured_call", extract)
+    owner, _, viewer, ws_id = team
+    await repo.upsert_calls([make_call("T9", "Grid topic", conditions="Three partners.")])
+    assert (await owner.patch(f"/api/workspaces/{ws_id}", json={"target": "T9"})).status_code == 200
+
+    for path in ("eligibility", "call-brief"):
+        r = await viewer.get(f"/api/workspaces/{ws_id}/{path}?model=claude-haiku-5.5")
+        assert r.status_code == 200, r.text
+
+    usage = (await owner.get(f"/api/workspaces/{ws_id}/usage")).json()
+    assert list(usage["by_model"]) == ["gpt-6-luna"] and usage["actions"] == 2

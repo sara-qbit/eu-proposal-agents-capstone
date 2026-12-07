@@ -112,6 +112,10 @@ CREATE TABLE IF NOT EXISTS usage_log (
     cost_usd DOUBLE PRECISION NOT NULL DEFAULT 0,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+-- ticket 17: Find matches has no Workspace; its runs count per user account (rate limit)
+ALTER TABLE usage_log ADD COLUMN IF NOT EXISTS user_id TEXT;
+-- ticket 17: the latest matches are saved with the Startup Profile
+ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS matches JSONB;
 """
 
 _server = None

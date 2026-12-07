@@ -1,0 +1,3184 @@
+{
+ "_note": "Recorded responses for ticket 17. portal: three Portal topics trimmed from portal_search.json; the open quantum-sensing topic is derived from the AI-for-cybersecurity one, and their dates moved to 2030 so they stay open. awards_*: live OpenAlex /awards answers (2026-12-07); a person's name was added to one lead_investigator to check that people never reach the output.",
+ "portal": {
+  "totalResults": 3,
+  "results": [
+   {
+    "apiVersion": "2.157.1",
+    "reference": "QS-TEST",
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-02-CS-ECCC-01",
+    "contentType": "text/plain",
+    "language": "en",
+    "databaseLabel": "SEDIA",
+    "database": "SEDIA",
+    "weight": 15.982122,
+    "groupById": "2",
+    "accessRestriction": false,
+    "checksum": "D40FD15B9E1194C2FA4621F9F15CC24052419ADBDCB3D8E6575550CAED92BFDC",
+    "metadata": {
+     "es_SortDate": [
+      "2027-03-02T00:00:00.000+0000"
+     ],
+     "keywords": [
+      "HORIZON-CL4-2027-DIGITAL-EMERGING-01-41",
+      "Quantum sensing",
+      "Medical imaging",
+      "Magnetometry"
+     ],
+     "sortStatus": [
+      "2"
+     ],
+     "language": [
+      "en"
+     ],
+     "title": [
+      "Quantum sensing for medical imaging"
+     ],
+     "type": [
+      "1"
+     ],
+     "esST_checksum": [
+      "D40FD15B9E1194C2FA4621F9F15CC24052419ADBDCB3D8E6575550CAED92BFDC"
+     ],
+     "focusArea": [],
+     "esST_FileName": [
+      "file.txt"
+     ],
+     "typeOfMGAs": [
+      "43027849"
+     ],
+     "callIdentifier": [
+      "HORIZON-CL4-2027-DIGITAL-EMERGING-01"
+     ],
+     "ccm2Id": [
+      "50142710"
+     ],
+     "callccm2Id": [
+      "50222270"
+     ],
+     "DATASOURCE": [
+      "SEDIA"
+     ],
+     "REFERENCE": [
+      "50142710TOPICSen"
+     ],
+     "links": [
+      "[]"
+     ],
+     "callTitle": [
+      "Indirectly Managed Action by the ECCC (2027)"
+     ],
+     "frameworkProgramme": [
+      "43108390"
+     ],
+     "descriptionByte": [
+      "<p class=\"topicdescriptionkind\">Expected Outcome:</p><p>Projects are expected to contribute to:</p><ul><li>Quantum sensors that reach clinical use in medical imaging.</li><li>A European supply chain for quantum sensing components.</li></ul><p class=\"topicdescriptionkind\">Scope:</p><p>Proposals should:</p><ul><li>Develop low-power quantum magnetometers for imaging of the heart and brain.</li><li>Validate the sensors in at least two hospital pilots.</li><li>Involve SMEs that bring the sensors to market.</li></ul>"
+     ],
+     "identifier": [
+      "HORIZON-CL4-2027-DIGITAL-EMERGING-01-41"
+     ],
+     "es_ContentType": [
+      "text/plain"
+     ],
+     "crossCuttingPriorities": [
+      "AI",
+      "DigitalAgenda"
+     ],
+     "esDA_FirstIngestDate": [
+      "2025-12-12T00:04:37.877+0100"
+     ],
+     "programmePeriod": [
+      "2021 - 2027"
+     ],
+     "deadlineDate": [
+      "2030-04-15T00:00:00.000+0000"
+     ],
+     "esDA_IngestDate": [
+      "2026-03-02T10:59:50.780+0100"
+     ],
+     "typesOfAction": [
+      "HORIZON  Innovation Actions"
+     ],
+     "url": [
+      "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-DIGITAL-EMERGING-01-41"
+     ],
+     "es_Combine": [
+      "2"
+     ],
+     "esST_URL": [
+      "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-02-CS-ECCC-01"
+     ],
+     "tags": [
+      "quantum sensing",
+      "medical imaging"
+     ],
+     "esDA_QueueDate": [
+      "2026-03-02T10:59:50.768+0100"
+     ],
+     "allowPartnerSearch": [
+      "true"
+     ],
+     "budgetOverview": [
+      "{\"budgetYearsColumns\": [\"2027\"], \"budgetTopicActionMap\": {\"1\": [{\"action\": \"HORIZON-CL4-2027-DIGITAL-EMERGING-01-41 - HORIZON-IA HORIZON  Innovation Actions\", \"minContribution\": 3000000, \"maxContribution\": 4000000}]}}"
+     ],
+     "startDate": [
+      "2026-10-01T00:00:00.000+0000"
+     ],
+     "deadlineModel": [
+      "single-stage"
+     ],
+     "specificObjective": [],
+     "status": [
+      "31094501"
+     ]
+    },
+    "citation": "Artificial Intelligence for Cybersecurity applications. Available at: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-02-CS-ECCC-01"
+   },
+   {
+    "apiVersion": "2.157.1",
+    "reference": "50142710TOPICSen",
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-02-CS-ECCC-01",
+    "contentType": "text/plain",
+    "language": "en",
+    "databaseLabel": "SEDIA",
+    "database": "SEDIA",
+    "weight": 15.982122,
+    "groupById": "2",
+    "accessRestriction": false,
+    "checksum": "D40FD15B9E1194C2FA4621F9F15CC24052419ADBDCB3D8E6575550CAED92BFDC",
+    "metadata": {
+     "es_SortDate": [
+      "2027-03-02T00:00:00.000+0000"
+     ],
+     "keywords": [
+      "HORIZON-CL3-2027-02-CS-ECCC-01",
+      "HORIZON-CL3-2027-02-CS-ECCC",
+      "Artificial Intelligence & Decision support",
+      "Artificial intelligence",
+      "Artificial intelligence, intelligent systems, multi agent systems",
+      "Cybersecurity Domains",
+      "Security Management and Governance",
+      "Threats and vulnerabilities modelling"
+     ],
+     "sortStatus": [
+      "2"
+     ],
+     "language": [
+      "en"
+     ],
+     "title": [
+      "Artificial Intelligence for Cybersecurity applications"
+     ],
+     "type": [
+      "1"
+     ],
+     "esST_checksum": [
+      "D40FD15B9E1194C2FA4621F9F15CC24052419ADBDCB3D8E6575550CAED92BFDC"
+     ],
+     "focusArea": [],
+     "esST_FileName": [
+      "file.txt"
+     ],
+     "typeOfMGAs": [
+      "43027849"
+     ],
+     "callIdentifier": [
+      "HORIZON-CL3-2027-02-CS-ECCC"
+     ],
+     "ccm2Id": [
+      "50142710"
+     ],
+     "callccm2Id": [
+      "50222270"
+     ],
+     "DATASOURCE": [
+      "SEDIA"
+     ],
+     "REFERENCE": [
+      "50142710TOPICSen"
+     ],
+     "links": [
+      "[]"
+     ],
+     "callTitle": [
+      "Indirectly Managed Action by the ECCC (2027)"
+     ],
+     "frameworkProgramme": [
+      "43108390"
+     ],
+     "descriptionByte": [
+      "<p class=\"topicdescriptionkind\">Expected Outcome:</p><p>Proposals are expected to contribute to one or more of the following:</p><ul level=\"0\"><li>AI-driven solutions for real-time cyber threat detection;</li><li>Advanced adaptive AI systems that evolve with dynamic cybersecurity challenges;</li><li>Contribute to drastically reduce reaction time for the recovery of systems. </li> </ul><p class=\"topicdescriptionkind\">Scope:</p><p>Artificial Intelligence is increasingly utilised in cybersecurity for threat detection, incident response, and adaptive defence mechanisms. However, AI-driven systems themselves are susceptible to adversarial manipulation and bias. This topic aims to advance AI-based cybersecurity applications while ensuring that AI-driven solutions remain resilient, transparent, and compliant with regulatory frameworks such as the AI Act. In this context, the topic explores the role of all types of AI, including generative AI, in cybersecurity applications, including automated threat detection, adaptive cyber defence, and AI-driven cyber threat intelligence. Proposals should develop solutions for trustworthy AI in cybersecurity contexts including addressing adversarial AI risks, in compliance with the provisions of the AI Act. The topic is expected to:</p><ul level=\"0\"><li>Develop AI-driven solutions and tools for real-time cyber threat detection. Investigating novel machine learning techniques to detect anomalies, malicious activity, and AI-powered cyber threats in real time, improving situational awareness and response times.</li><li>Develop adaptive AI systems capable of evolving with dynamic cybersecurity challenges. Exploring AI techniques that continuously learn from new cyber threats, adapting to emerging attack patterns, while maintaining robustness and explainability.</li><li>Support the future enhancements of Security Operation Centres/Cyber Hubs. Developing AI-enhanced SOC frameworks that integrate predictive analytics, automation, and threat intelligence to strengthen proactive defence measures. </li> </ul>"
+     ],
+     "identifier": [
+      "HORIZON-CL3-2027-02-CS-ECCC-01"
+     ],
+     "es_ContentType": [
+      "text/plain"
+     ],
+     "crossCuttingPriorities": [
+      "AI",
+      "DigitalAgenda"
+     ],
+     "esDA_FirstIngestDate": [
+      "2025-12-12T00:04:37.877+0100"
+     ],
+     "programmePeriod": [
+      "2021 - 2027"
+     ],
+     "deadlineDate": [
+      "2030-09-15T00:00:00.000+0000"
+     ],
+     "esDA_IngestDate": [
+      "2026-03-02T10:59:50.780+0100"
+     ],
+     "typesOfAction": [
+      "HORIZON  Research and Innovation Actions"
+     ],
+     "url": [
+      "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-02-CS-ECCC-01"
+     ],
+     "es_Combine": [
+      "2"
+     ],
+     "esST_URL": [
+      "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-02-CS-ECCC-01"
+     ],
+     "tags": [
+      "AI Act",
+      "AI-based  cybersecurity applications",
+      "AI-driven  cyber threat intelligence",
+      "AI-enhanced SOC frameworks",
+      "Security Operation Centres/Cyber Hubs",
+      "adaptive AI systems",
+      "adaptive cyber defence",
+      "automated threat detection",
+      "generative AI",
+      "trustworthy AI"
+     ],
+     "esDA_QueueDate": [
+      "2026-03-02T10:59:50.768+0100"
+     ],
+     "allowPartnerSearch": [
+      "true"
+     ],
+     "budgetOverview": [
+      "{\"budgetYearsColumns\":[\"2027\"],\"budgetTopicActionMap\":{\"113425\":[{\"action\":\"HORIZON-CL3-2027-02-CS-ECCC-03 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\"expectedGrants\":3,\"minContribution\":3000000,\"maxContribution\":4000000,\"budgetYearMap\":{\"2027\":\"19000000\"},\"plannedOpeningDate\":\"2027-03-02\",\"deadlineModel\":\"single-stage\",\"deadlineDates\":[\"2027-09-15\"]}],\"113424\":[{\"action\":\"HORIZON-CL3-2027-02-CS-ECCC-02 - HORIZON-IA HORIZON Innovation Actions\",\"expectedGrants\":5,\"minContribution\":3000000,\"maxContribution\":4000000,\"budgetYearMap\":{\"2027\":\"24000000\"},\"plannedOpeningDate\":\"2027-03-02\",\"deadlineModel\":\"single-stage\",\"deadlineDates\":[\"2027-09-15\"]}],\"113423\":[{\"action\":\"HORIZON-CL3-2027-02-CS-ECCC-01 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\"expectedGrants\":5,\"minContribution\":4000000,\"maxContribution\":5000000,\"budgetYearMap\":{\"2027\":\"24800000\"},\"plannedOpeningDate\":\"2027-03-02\",\"deadlineModel\":\"single-stage\",\"deadlineDates\":[\"2027-09-15\"]}],\"113422\":[{\"action\":\"HORIZON-CL3-2027-02-CS-ECCC-04 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\"expectedGrants\":1,\"minContribution\":4000000,\"maxContribution\":4000000,\"budgetYearMap\":{\"2027\":\"4000000\"},\"plannedOpeningDate\":\"2027-03-02\",\"deadlineModel\":\"single-stage\",\"deadlineDates\":[\"2027-09-15\"]}]}}"
+     ],
+     "startDate": [
+      "2030-03-02T00:00:00.000+0000"
+     ],
+     "deadlineModel": [
+      "single-stage"
+     ],
+     "specificObjective": [],
+     "status": [
+      "31094501"
+     ]
+    },
+    "citation": "Artificial Intelligence for Cybersecurity applications. Available at: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-02-CS-ECCC-01"
+   },
+   {
+    "apiVersion": "2.157.1",
+    "reference": "45646869HORIZONInnovationActions1683158400000",
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/HORIZON-CL5-2023-D3-03-03.json",
+    "contentType": "text/plain",
+    "language": "en",
+    "databaseLabel": "",
+    "weight": 20.467913,
+    "groupById": "1",
+    "accessRestriction": false,
+    "checksum": "E377AFEF4EFDDC6C798BAAC4806A96FECC4E3C6772A1F1B650F177722D1968C8",
+    "metadata": {
+     "es_SortDate": [
+      "2023-05-04T00:00:00.000+0000"
+     ],
+     "keywords": [
+      "[\"Sustainable transport\",\"Mobility management\",\"RePowerEU\",\"Digital Agenda\",\"Artificial Intelligence\",\"Energy systems (production, distribution, applicat\",\"grid planning\",\"charging\",\"AI\",\"electric mobility\"]"
+     ],
+     "sortStatus": [
+      "1"
+     ],
+     "ccmTags2": [
+      "HCCM_31049276",
+      "HCCM_31049275",
+      "HCCM_31049174",
+      "HCCM_31056536",
+      "HCCM_31058620",
+      "HTAG_000008989",
+      "HTAG_000006130",
+      "HTITLE_000016829",
+      "MTAGS_000006902",
+      "MTAGS_000072897",
+      "MTAGS_000094058",
+      "MTAGS_000024475",
+      "MTAGS_000090603",
+      "MTAGS_000022610",
+      "MTAGS_000060474",
+      "MTAGS_000070346",
+      "MTAGS_000085652",
+      "MTAGS_000066231",
+      "MTAGS_000007194",
+      "MTAGS_000077667",
+      "MTAGS_000037137",
+      "MTAGS_000049539",
+      "MTAGS_000042802",
+      "MTAGS_000022093",
+      "MTAGS_000077826",
+      "MTAGS_000042149",
+      "MTAGS_000042916",
+      "MTAGS_000010401",
+      "MTAGS_000043945",
+      "MTAGS_000077667",
+      "MTAGS_000059938",
+      "MTAGS_000008671",
+      "MTAGS_000044665",
+      "MTAGS_000007194",
+      "MTAGS_000049751",
+      "MTAGS_000026653",
+      "MTAGS_000001291",
+      "MTAGS_000078517",
+      "MTAGS_000057469",
+      "MTAGS_000020384",
+      "MTAGS_000032653",
+      "MTAGS_000097263",
+      "MTAGS_000079846",
+      "MTAGS_000080577",
+      "MTAGS_000043183",
+      "MTAGS_000091234",
+      "MTAGS_000097600",
+      "MTAGS_000094058",
+      "MTAGS_000059939",
+      "MTAGS_000006928",
+      "MTAGS_000060200",
+      "MTAGS_000030215",
+      "MTAGS_000020327",
+      "MTAGS_000077667",
+      "MTAGS_000087433",
+      "MTAGS_000057469",
+      "MTAGS_000069866",
+      "MTAGS_000033224",
+      "MTAGS_000078788",
+      "MTAGS_000044663",
+      "MTAGS_000073355",
+      "MTAGS_000016348",
+      "MTAGS_000076695",
+      "MTAGS_000073817",
+      "MTAGS_000058211",
+      "MTAGS_000013676",
+      "MTAGS_000018417",
+      "MTAGS_000024311",
+      "MTAGS_000087477",
+      "MTAGS_000101734",
+      "MTAGS_000057469",
+      "MTAGS_000069866",
+      "MTAGS_000064887",
+      "MTAGS_000021702",
+      "MTAGS_000070159",
+      "MTAGS_000078345",
+      "MTAGS_000076695",
+      "MTAGS_000073817",
+      "MTAGS_000058211",
+      "MTAGS_000017157",
+      "MTAGS_000049075",
+      "MTAGS_000026618",
+      "MTAGS_000040611",
+      "MTAGS_000036157",
+      "MTAGS_000008480"
+     ],
+     "destination": [
+      "44799063"
+     ],
+     "language": [
+      "en"
+     ],
+     "type": [
+      "1"
+     ],
+     "title": [
+      "System approach for grid planning and upgrade in support of a dominant electric mobility (vehicles and vessels) using AI tools"
+     ],
+     "esST_checksum": [
+      "E377AFEF4EFDDC6C798BAAC4806A96FECC4E3C6772A1F1B650F177722D1968C8"
+     ],
+     "focusArea": [],
+     "cftId": [
+      "0"
+     ],
+     "typeOfMGAs": [
+      "43027846"
+     ],
+     "esST_FileName": [
+      "file.txt"
+     ],
+     "callIdentifier": [
+      "HORIZON-CL5-2023-D3-03"
+     ],
+     "ccm2Id": [
+      "45646869"
+     ],
+     "callccm2Id": [
+      "45705815"
+     ],
+     "destinationGroup": [
+      "45355307"
+     ],
+     "esIN_ccmTags": [
+      "HCCM_31049276",
+      "HCCM_31049275",
+      "HCCM_31049174",
+      "HCCM_31056536",
+      "HCCM_31058620",
+      "HTAG_000008989",
+      "HTAG_000006130",
+      "HTITLE_000016829",
+      "MTAGS_000006902",
+      "MTAGS_000072897",
+      "MTAGS_000094058",
+      "MTAGS_000024475",
+      "MTAGS_000090603",
+      "MTAGS_000022610",
+      "MTAGS_000060474",
+      "MTAGS_000070346",
+      "MTAGS_000085652",
+      "MTAGS_000066231",
+      "MTAGS_000007194",
+      "MTAGS_000077667",
+      "MTAGS_000037137",
+      "MTAGS_000049539",
+      "MTAGS_000042802",
+      "MTAGS_000022093",
+      "MTAGS_000077826",
+      "MTAGS_000042149",
+      "MTAGS_000042916",
+      "MTAGS_000010401",
+      "MTAGS_000043945",
+      "MTAGS_000077667",
+      "MTAGS_000059938",
+      "MTAGS_000008671",
+      "MTAGS_000044665",
+      "MTAGS_000007194",
+      "MTAGS_000049751",
+      "MTAGS_000026653",
+      "MTAGS_000001291",
+      "MTAGS_000078517",
+      "MTAGS_000057469",
+      "MTAGS_000020384",
+      "MTAGS_000032653",
+      "MTAGS_000097263",
+      "MTAGS_000079846",
+      "MTAGS_000080577",
+      "MTAGS_000043183",
+      "MTAGS_000091234",
+      "MTAGS_000097600",
+      "MTAGS_000094058",
+      "MTAGS_000059939",
+      "MTAGS_000006928",
+      "MTAGS_000060200",
+      "MTAGS_000030215",
+      "MTAGS_000020327",
+      "MTAGS_000077667",
+      "MTAGS_000087433",
+      "MTAGS_000057469",
+      "MTAGS_000069866",
+      "MTAGS_000033224",
+      "MTAGS_000078788",
+      "MTAGS_000044663",
+      "MTAGS_000073355",
+      "MTAGS_000016348",
+      "MTAGS_000076695",
+      "MTAGS_000073817",
+      "MTAGS_000058211",
+      "MTAGS_000013676",
+      "MTAGS_000018417",
+      "MTAGS_000024311",
+      "MTAGS_000087477",
+      "MTAGS_000101734",
+      "MTAGS_000057469",
+      "MTAGS_000069866",
+      "MTAGS_000064887",
+      "MTAGS_000021702",
+      "MTAGS_000070159",
+      "MTAGS_000078345",
+      "MTAGS_000076695",
+      "MTAGS_000073817",
+      "MTAGS_000058211",
+      "MTAGS_000017157",
+      "MTAGS_000049075",
+      "MTAGS_000026618",
+      "MTAGS_000040611",
+      "MTAGS_000036157",
+      "MTAGS_000008480"
+     ],
+     "DATASOURCE": [
+      "SEDIA_PRD_CENTRICITY"
+     ],
+     "frameworkProgramme": [
+      "43108390"
+     ],
+     "identifier": [
+      "HORIZON-CL5-2023-D3-03-03"
+     ],
+     "es_ContentType": [
+      "text/plain"
+     ],
+     "crossCuttingPriorities": [
+      "RePowerEU",
+      "DigitalAgenda",
+      "AI"
+     ],
+     "programmePeriod": [
+      "2021 - 2027"
+     ],
+     "deadlineDate": [
+      "2023-10-10T17:00:00.000+0000"
+     ],
+     "ccmTags": [
+      "HCCM_31049276",
+      "HCCM_31049275",
+      "HCCM_31049174",
+      "HCCM_31056536",
+      "HCCM_31058620",
+      "HTAG_000008989",
+      "HTAG_000006130",
+      "HTITLE_000016829",
+      "MTAGS_000006902",
+      "MTAGS_000072897",
+      "MTAGS_000094058",
+      "MTAGS_000024475",
+      "MTAGS_000090603",
+      "MTAGS_000022610",
+      "MTAGS_000060474",
+      "MTAGS_000070346",
+      "MTAGS_000085652",
+      "MTAGS_000066231",
+      "MTAGS_000007194",
+      "MTAGS_000077667",
+      "MTAGS_000037137",
+      "MTAGS_000049539",
+      "MTAGS_000042802",
+      "MTAGS_000022093",
+      "MTAGS_000077826",
+      "MTAGS_000042149",
+      "MTAGS_000042916",
+      "MTAGS_000010401",
+      "MTAGS_000043945",
+      "MTAGS_000077667",
+      "MTAGS_000059938",
+      "MTAGS_000008671",
+      "MTAGS_000044665",
+      "MTAGS_000007194",
+      "MTAGS_000049751",
+      "MTAGS_000026653",
+      "MTAGS_000001291",
+      "MTAGS_000078517",
+      "MTAGS_000057469",
+      "MTAGS_000020384",
+      "MTAGS_000032653",
+      "MTAGS_000097263",
+      "MTAGS_000079846",
+      "MTAGS_000080577",
+      "MTAGS_000043183",
+      "MTAGS_000091234",
+      "MTAGS_000097600",
+      "MTAGS_000094058",
+      "MTAGS_000059939",
+      "MTAGS_000006928",
+      "MTAGS_000060200",
+      "MTAGS_000030215",
+      "MTAGS_000020327",
+      "MTAGS_000077667",
+      "MTAGS_000087433",
+      "MTAGS_000057469",
+      "MTAGS_000069866",
+      "MTAGS_000033224",
+      "MTAGS_000078788",
+      "MTAGS_000044663",
+      "MTAGS_000073355",
+      "MTAGS_000016348",
+      "MTAGS_000076695",
+      "MTAGS_000073817",
+      "MTAGS_000058211",
+      "MTAGS_000013676",
+      "MTAGS_000018417",
+      "MTAGS_000024311",
+      "MTAGS_000087477",
+      "MTAGS_000101734",
+      "MTAGS_000057469",
+      "MTAGS_000069866",
+      "MTAGS_000064887",
+      "MTAGS_000021702",
+      "MTAGS_000070159",
+      "MTAGS_000078345",
+      "MTAGS_000076695",
+      "MTAGS_000073817",
+      "MTAGS_000058211",
+      "MTAGS_000017157",
+      "MTAGS_000049075",
+      "MTAGS_000026618",
+      "MTAGS_000040611",
+      "MTAGS_000036157",
+      "MTAGS_000008480"
+     ],
+     "esDA_IngestDate": [
+      "2023-05-08T11:46:11.758+0200"
+     ],
+     "typesOfAction": [
+      "HORIZON Innovation Actions"
+     ],
+     "es_Combine": [
+      "1"
+     ],
+     "corporate-search-version": [
+      "102"
+     ],
+     "url": [
+      "https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/HORIZON-CL5-2023-D3-03-03.json"
+     ],
+     "esST_URL": [
+      "https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/HORIZON-CL5-2023-D3-03-03.json"
+     ],
+     "esDA_QueueDate": [
+      "2023-05-08T11:46:02.632+0200"
+     ],
+     "datasource": [
+      "SEDIA_PRD_CENTRICITY"
+     ],
+     "startDate": [
+      "2023-05-04T00:00:00.000+0000"
+     ],
+     "esIN_ccmTags2": [
+      "TTG_00032956",
+      "TTG_00032784",
+      "TTG_00032837",
+      "TTG_00095708",
+      "TTL_00118051",
+      "TCM_00032294",
+      "TCM_00032812",
+      "TCM_00032816"
+     ],
+     "deadlineModel": [
+      "single-stage"
+     ],
+     "status": [
+      "31094502"
+     ]
+    },
+    "citation": "System approach for grid planning and upgrade in support of a dominant electric mobility (vehicles and vessels) using AI tools. Available at: https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/HORIZON-CL5-2023-D3-03-03.json"
+   }
+  ]
+ },
+ "awards_imaging": {
+  "meta": {
+   "count": 7,
+   "db_response_time_ms": 104,
+   "page": 1,
+   "per_page": 25,
+   "groups_count": null,
+   "x_query": {
+    "oql": "get awards where provenance is cordis and start year is at least 2018 and start year is at most 2026 and text has (quantum sensing medical imaging)",
+    "x_new_oql": "get awards where provenance is cordis and start year is at least 2018 and start year is at most 2026 and text has (quantum sensing medical imaging)",
+    "oqo": {
+     "get_rows": "awards",
+     "filter_rows": [
+      {
+       "column_id": "provenance",
+       "value": "cordis"
+      },
+      {
+       "column_id": "start_year",
+       "value": 2018,
+       "operator": ">="
+      },
+      {
+       "column_id": "start_year",
+       "value": 2026,
+       "operator": "<="
+      },
+      {
+       "column_id": "text.search",
+       "value": "quantum sensing medical imaging",
+       "operator": "has"
+      }
+     ]
+    },
+    "url": "/awards?filter=provenance:cordis,start_year:2018-2026,text.search:quantum sensing medical imaging&per_page=25",
+    "order": "best matches first",
+    "order_default": true
+   },
+   "cost_usd": 0.001
+  },
+  "results": [
+   {
+    "id": "https://openalex.org/G3184942225",
+    "display_name": "Multiscale quantum bio-imaging and spectroscopy",
+    "funder_award_id": "101070546",
+    "alternate_funder_award_ids": [],
+    "funder": {
+     "id": "https://openalex.org/F4320320300",
+     "display_name": "European Commission",
+     "ror": "https://ror.org/00k4n6c32",
+     "doi": "https://doi.org/10.13039/501100000780"
+    },
+    "funded_outputs_count": 107,
+    "parent_awards": [],
+    "sub_awards": [],
+    "sub_awards_count": 0,
+    "amount": 6664541.0,
+    "currency": "EUR",
+    "amount_usd": 6947783.99,
+    "amount_usd_basis": "daily_rate",
+    "amounts_by_year": [],
+    "recipients": [
+     {
+      "id": null,
+      "display_name": "FAKULTNI NEMOCNICE U SV ANNY V BRNE",
+      "ror": null,
+      "country_code": "CZ",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": null,
+      "display_name": "HIQUTE DIAMOND",
+      "ror": null,
+      "country_code": "FR",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": null,
+      "display_name": "LEONARDO - SOCIETA PER AZIONI",
+      "ror": null,
+      "country_code": "IT",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": null,
+      "display_name": "PPQSENSE SRL",
+      "ror": null,
+      "country_code": "IT",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": null,
+      "display_name": "QLIBRI GMBH",
+      "ror": null,
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I149899117",
+      "display_name": "Max Planck Society",
+      "ror": "https://ror.org/01hhn8329",
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I155125353",
+      "display_name": "Università Campus Bio-Medico",
+      "ror": "https://ror.org/04gqx4x78",
+      "country_code": "IT",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I197251160",
+      "display_name": "Hebrew University of Jerusalem",
+      "ror": "https://ror.org/03qxff017",
+      "country_code": "IL",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I197323543",
+      "display_name": "Johannes Gutenberg University Mainz",
+      "ror": "https://ror.org/023b0x485",
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I4210155236",
+      "display_name": "National Research Council",
+      "ror": "https://ror.org/04zaypm56",
+      "country_code": "IT",
+      "roles": [
+       "lead"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I4210156597",
+      "display_name": "Forschungsverbund Berlin",
+      "ror": "https://ror.org/059m1v232",
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     }
+    ],
+    "recipient_regions": [],
+    "research_scope": {
+     "is_research": true,
+     "basis": "funder_default",
+     "tier": 1
+    },
+    "funding_type": "research",
+    "funder_scheme": "HORIZON - HORIZON-RIA",
+    "start_date": "2022-07-01",
+    "end_date": "2027-06-30",
+    "start_year": 2022,
+    "end_year": 2027,
+    "landing_page_url": "https://cordis.europa.eu/project/id/101070546",
+    "doi": "https://doi.org/10.3030/101070546",
+    "provenance": "cordis",
+    "lead_investigator": {
+     "given_name": "Maria",
+     "family_name": "Exampleton",
+     "orcid": "https://orcid.org/0000-0002-1825-0097",
+     "role_start": null,
+     "affiliation": {
+      "name": "CONSIGLIO NAZIONALE DELLE RICERCHE",
+      "country": "IT",
+      "ids": null
+     },
+     "author": null,
+     "institutions": [
+      {
+       "id": "https://openalex.org/I4210155236",
+       "display_name": "National Research Council",
+       "ror": "https://ror.org/04zaypm56",
+       "country_code": "IT",
+       "type": "nonprofit",
+       "lineage": [
+        "https://openalex.org/I4210155236"
+       ]
+      }
+     ]
+    },
+    "co_lead_investigator": null,
+    "investigators": null,
+    "works_api_url": "https://api.openalex.org/works?filter=awards.id:G3184942225",
+    "institution_awarded": [
+     {
+      "id": "https://openalex.org/I4210155236",
+      "display_name": "National Research Council",
+      "ror": "https://ror.org/04zaypm56",
+      "country_code": "IT",
+      "type": "nonprofit",
+      "lineage": [
+       "https://openalex.org/I4210155236"
+      ]
+     }
+    ],
+    "updated_date": "2026-12-07T00:00:56.000Z",
+    "created_date": "2026-07-13T04:29:53.000Z",
+    "relevance_score": 2.5222974
+   },
+   {
+    "id": "https://openalex.org/G725795577",
+    "display_name": "Plug-&-Play Superconducting Single-Photon Detection for Critical Applications",
+    "funder_award_id": "101297193",
+    "alternate_funder_award_ids": [],
+    "funder": {
+     "id": "https://openalex.org/F4320338448",
+     "display_name": "HORIZON EUROPE European Innovation Council",
+     "ror": "https://ror.org/05cx8cy07",
+     "doi": "https://doi.org/10.13039/100018703"
+    },
+    "funded_outputs_count": 0,
+    "parent_awards": [],
+    "sub_awards": [],
+    "sub_awards_count": 0,
+    "amount": 2499306.25,
+    "currency": "EUR",
+    "amount_usd": 2910692.06,
+    "amount_usd_basis": "daily_rate",
+    "amounts_by_year": [],
+    "recipients": [],
+    "recipient_regions": [],
+    "research_scope": {
+     "is_research": true,
+     "basis": "funder_default",
+     "tier": 1
+    },
+    "funding_type": "grant",
+    "funder_scheme": "HORIZON - HORIZON-EIC-ACC",
+    "start_date": "2026-06-01",
+    "end_date": "2028-05-31",
+    "start_year": 2026,
+    "end_year": 2028,
+    "landing_page_url": "https://cordis.europa.eu/project/id/101297193",
+    "doi": "https://doi.org/10.3030/101297193",
+    "provenance": "cordis",
+    "lead_investigator": {
+     "given_name": null,
+     "family_name": null,
+     "orcid": null,
+     "role_start": null,
+     "affiliation": {
+      "name": "PIXEL PHOTONICS GMBH",
+      "country": "DE",
+      "ids": null
+     },
+     "author": null,
+     "institutions": null
+    },
+    "co_lead_investigator": null,
+    "investigators": null,
+    "works_api_url": "https://api.openalex.org/works?filter=awards.id:G725795577",
+    "institution_awarded": [],
+    "updated_date": "2026-12-04T00:01:30.000Z",
+    "created_date": "2026-12-01T21:37:50.000Z",
+    "relevance_score": 2.3195767
+   },
+   {
+    "id": "https://openalex.org/G6052983559",
+    "display_name": "Leveraging room temperature diamond quantum dynamics to enable safe, first-of-its-kind, multimodal cardiac imaging",
+    "funder_award_id": "820374",
+    "alternate_funder_award_ids": [],
+    "funder": {
+     "id": "https://openalex.org/F4320320300",
+     "display_name": "European Commission",
+     "ror": "https://ror.org/00k4n6c32",
+     "doi": "https://doi.org/10.13039/501100000780"
+    },
+    "funded_outputs_count": 28,
+    "parent_awards": [],
+    "sub_awards": [],
+    "sub_awards_count": 0,
+    "amount": 6667801.25,
+    "currency": "EUR",
+    "amount_usd": 7738650.13,
+    "amount_usd_basis": "daily_rate",
+    "amounts_by_year": [],
+    "recipients": [
+     {
+      "id": null,
+      "display_name": "BRUKER BIOSPIN MRI GMBH",
+      "ror": null,
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": null,
+      "display_name": "ELEMENT SIX (UK) LIMITED",
+      "ror": null,
+      "country_code": "GB",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": null,
+      "display_name": "NVISION QUANTUM TECHNOLOGIES GMBH",
+      "ror": null,
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I197251160",
+      "display_name": "Hebrew University of Jerusalem",
+      "ror": "https://ror.org/03qxff017",
+      "country_code": "IL",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I2802619606",
+      "display_name": "TUM Klinikum Rechts der Isar",
+      "ror": "https://ror.org/04jc43x05",
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I35440088",
+      "display_name": "ETH Zurich",
+      "ror": "https://ror.org/05a28rw58",
+      "country_code": "CH",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I4923324",
+      "display_name": "Fraunhofer-Gesellschaft",
+      "ror": "https://ror.org/05hkkdn48",
+      "country_code": "DE",
+      "roles": [
+       "lead"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     }
+    ],
+    "recipient_regions": [],
+    "research_scope": {
+     "is_research": true,
+     "basis": "funder_default",
+     "tier": 1
+    },
+    "funding_type": "research",
+    "funder_scheme": "H2020 - RIA",
+    "start_date": "2018-10-01",
+    "end_date": "2022-03-31",
+    "start_year": 2018,
+    "end_year": 2022,
+    "landing_page_url": "https://cordis.europa.eu/project/id/820374",
+    "doi": "https://doi.org/10.3030/820374",
+    "provenance": "cordis",
+    "lead_investigator": {
+     "given_name": null,
+     "family_name": null,
+     "orcid": null,
+     "role_start": null,
+     "affiliation": {
+      "name": "FRAUNHOFER GESELLSCHAFT ZUR FORDERUNG DER ANGEWANDTEN FORSCHUNG EV",
+      "country": "DE",
+      "ids": null
+     },
+     "author": null,
+     "institutions": [
+      {
+       "id": "https://openalex.org/I4923324",
+       "display_name": "Fraunhofer-Gesellschaft",
+       "ror": "https://ror.org/05hkkdn48",
+       "country_code": "DE",
+       "type": "government",
+       "lineage": [
+        "https://openalex.org/I4923324"
+       ]
+      }
+     ]
+    },
+    "co_lead_investigator": null,
+    "investigators": null,
+    "works_api_url": "https://api.openalex.org/works?filter=awards.id:G6052983559",
+    "institution_awarded": [
+     {
+      "id": "https://openalex.org/I4923324",
+      "display_name": "Fraunhofer-Gesellschaft",
+      "ror": "https://ror.org/05hkkdn48",
+      "country_code": "DE",
+      "type": "government",
+      "lineage": [
+       "https://openalex.org/I4923324"
+      ]
+     }
+    ],
+    "updated_date": "2026-12-07T00:00:56.000Z",
+    "created_date": "2026-07-13T04:29:53.000Z",
+    "relevance_score": 2.2697768
+   },
+   {
+    "id": "https://openalex.org/G8310623588",
+    "display_name": "DEterministic MOlecular N-photon Source (DEMONS)",
+    "funder_award_id": "101025918",
+    "alternate_funder_award_ids": [],
+    "funder": {
+     "id": "https://openalex.org/F4320320300",
+     "display_name": "European Commission",
+     "ror": "https://ror.org/00k4n6c32",
+     "doi": "https://doi.org/10.13039/501100000780"
+    },
+    "funded_outputs_count": 3,
+    "parent_awards": [],
+    "sub_awards": [],
+    "sub_awards_count": 0,
+    "amount": 174806.4,
+    "currency": "EUR",
+    "amount_usd": 211201.09,
+    "amount_usd_basis": "daily_rate",
+    "amounts_by_year": [],
+    "recipients": [
+     {
+      "id": "https://openalex.org/I149899117",
+      "display_name": "Max Planck Society",
+      "ror": "https://ror.org/01hhn8329",
+      "country_code": "DE",
+      "roles": [
+       "lead"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     }
+    ],
+    "recipient_regions": [],
+    "research_scope": {
+     "is_research": true,
+     "basis": "funder_default",
+     "tier": 1
+    },
+    "funding_type": "fellowship",
+    "funder_scheme": "H2020 - MSCA-IF",
+    "start_date": "2021-05-01",
+    "end_date": "2023-05-31",
+    "start_year": 2021,
+    "end_year": 2023,
+    "landing_page_url": "https://cordis.europa.eu/project/id/101025918",
+    "doi": "https://doi.org/10.3030/101025918",
+    "provenance": "cordis",
+    "lead_investigator": {
+     "given_name": null,
+     "family_name": null,
+     "orcid": null,
+     "role_start": null,
+     "affiliation": {
+      "name": "MAX-PLANCK-GESELLSCHAFT ZUR FORDERUNG DER WISSENSCHAFTEN EV",
+      "country": "DE",
+      "ids": null
+     },
+     "author": null,
+     "institutions": [
+      {
+       "id": "https://openalex.org/I149899117",
+       "display_name": "Max Planck Society",
+       "ror": "https://ror.org/01hhn8329",
+       "country_code": "DE",
+       "type": "nonprofit",
+       "lineage": [
+        "https://openalex.org/I149899117"
+       ]
+      }
+     ]
+    },
+    "co_lead_investigator": null,
+    "investigators": null,
+    "works_api_url": "https://api.openalex.org/works?filter=awards.id:G8310623588",
+    "institution_awarded": [
+     {
+      "id": "https://openalex.org/I149899117",
+      "display_name": "Max Planck Society",
+      "ror": "https://ror.org/01hhn8329",
+      "country_code": "DE",
+      "type": "nonprofit",
+      "lineage": [
+       "https://openalex.org/I149899117"
+      ]
+     }
+    ],
+    "updated_date": "2026-11-26T00:00:57.000Z",
+    "created_date": "2026-07-13T04:29:53.000Z",
+    "relevance_score": 2.0599325
+   },
+   {
+    "id": "https://openalex.org/G5704463388",
+    "display_name": "Two-dimensional quantum materials and devices for scalable integrated photonic circuits",
+    "funder_award_id": "820378",
+    "alternate_funder_award_ids": [],
+    "funder": {
+     "id": "https://openalex.org/F4320320300",
+     "display_name": "European Commission",
+     "ror": "https://ror.org/00k4n6c32",
+     "doi": "https://doi.org/10.13039/501100000780"
+    },
+    "funded_outputs_count": 60,
+    "parent_awards": [],
+    "sub_awards": [],
+    "sub_awards_count": 0,
+    "amount": 2976812.5,
+    "currency": "EUR",
+    "amount_usd": 3454888.59,
+    "amount_usd_basis": "daily_rate",
+    "amounts_by_year": [],
+    "recipients": [
+     {
+      "id": null,
+      "display_name": "SINGLE QUANTUM BV",
+      "ror": null,
+      "country_code": "NL",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I179630473",
+      "display_name": "Institute of Photonic Sciences",
+      "ror": "https://ror.org/03g5ew477",
+      "country_code": "ES",
+      "roles": [
+       "lead"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I241749",
+      "display_name": "University of Cambridge",
+      "ror": "https://ror.org/013meh722",
+      "country_code": "GB",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I28407311",
+      "display_name": "University of Manchester",
+      "ror": "https://ror.org/027m9bs27",
+      "country_code": "GB",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I4210099310",
+      "display_name": "Consorzio Nazionale Interuniversitario per le Telecomunicazioni",
+      "ror": "https://ror.org/0182a5n39",
+      "country_code": "IT",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     }
+    ],
+    "recipient_regions": [],
+    "research_scope": {
+     "is_research": true,
+     "basis": "funder_default",
+     "tier": 1
+    },
+    "funding_type": "research",
+    "funder_scheme": "H2020 - RIA",
+    "start_date": "2018-10-01",
+    "end_date": "2022-03-31",
+    "start_year": 2018,
+    "end_year": 2022,
+    "landing_page_url": "https://cordis.europa.eu/project/id/820378",
+    "doi": "https://doi.org/10.3030/820378",
+    "provenance": "cordis",
+    "lead_investigator": {
+     "given_name": null,
+     "family_name": null,
+     "orcid": null,
+     "role_start": null,
+     "affiliation": {
+      "name": "FUNDACIO INSTITUT DE CIENCIES FOTONIQUES",
+      "country": "ES",
+      "ids": null
+     },
+     "author": null,
+     "institutions": [
+      {
+       "id": "https://openalex.org/I179630473",
+       "display_name": "Institute of Photonic Sciences",
+       "ror": "https://ror.org/03g5ew477",
+       "country_code": "ES",
+       "type": "facility",
+       "lineage": [
+        "https://openalex.org/I179630473",
+        "https://openalex.org/I4210132884",
+        "https://openalex.org/I4387153040",
+        "https://openalex.org/I9617848"
+       ]
+      }
+     ]
+    },
+    "co_lead_investigator": null,
+    "investigators": null,
+    "works_api_url": "https://api.openalex.org/works?filter=awards.id:G5704463388",
+    "institution_awarded": [
+     {
+      "id": "https://openalex.org/I179630473",
+      "display_name": "Institute of Photonic Sciences",
+      "ror": "https://ror.org/03g5ew477",
+      "country_code": "ES",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I179630473",
+       "https://openalex.org/I4210132884",
+       "https://openalex.org/I4387153040",
+       "https://openalex.org/I9617848"
+      ]
+     }
+    ],
+    "updated_date": "2026-12-07T00:00:56.000Z",
+    "created_date": "2026-07-13T04:29:53.000Z",
+    "relevance_score": 1.8842351
+   },
+   {
+    "id": "https://openalex.org/G1443282946",
+    "display_name": "Room-temperature mid-infrared sensors using colloidal quantum dots",
+    "funder_award_id": "101206332",
+    "alternate_funder_award_ids": [],
+    "funder": {
+     "id": "https://openalex.org/F4320338438",
+     "display_name": "HORIZON EUROPE Marie Sklodowska-Curie Actions",
+     "ror": null,
+     "doi": "https://doi.org/10.13039/100018694"
+    },
+    "funded_outputs_count": 0,
+    "parent_awards": [],
+    "sub_awards": [],
+    "sub_awards_count": 0,
+    "amount": 276187.92,
+    "currency": "EUR",
+    "amount_usd": 320101.8,
+    "amount_usd_basis": "daily_rate",
+    "amounts_by_year": [],
+    "recipients": [
+     {
+      "id": "https://openalex.org/I241749",
+      "display_name": "University of Cambridge",
+      "ror": "https://ror.org/013meh722",
+      "country_code": "GB",
+      "roles": [
+       "lead"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     }
+    ],
+    "recipient_regions": [],
+    "research_scope": {
+     "is_research": true,
+     "basis": "funder_default",
+     "tier": 1
+    },
+    "funding_type": "fellowship",
+    "funder_scheme": "HORIZON - HORIZON-TMA-MSCA-PF-EF",
+    "start_date": "2026-09-01",
+    "end_date": "2028-08-31",
+    "start_year": 2026,
+    "end_year": 2028,
+    "landing_page_url": "https://cordis.europa.eu/project/id/101206332",
+    "doi": "https://doi.org/10.3030/101206332",
+    "provenance": "cordis",
+    "lead_investigator": {
+     "given_name": null,
+     "family_name": null,
+     "orcid": null,
+     "role_start": null,
+     "affiliation": {
+      "name": "THE CHANCELLOR MASTERS AND SCHOLARS OF THE UNIVERSITY OF CAMBRIDGE",
+      "country": "UK",
+      "ids": null
+     },
+     "author": null,
+     "institutions": [
+      {
+       "id": "https://openalex.org/I241749",
+       "display_name": "University of Cambridge",
+       "ror": "https://ror.org/013meh722",
+       "country_code": "GB",
+       "type": "education",
+       "lineage": [
+        "https://openalex.org/I241749"
+       ]
+      }
+     ]
+    },
+    "co_lead_investigator": null,
+    "investigators": null,
+    "works_api_url": "https://api.openalex.org/works?filter=awards.id:G1443282946",
+    "institution_awarded": [
+     {
+      "id": "https://openalex.org/I241749",
+      "display_name": "University of Cambridge",
+      "ror": "https://ror.org/013meh722",
+      "country_code": "GB",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I241749"
+      ]
+     }
+    ],
+    "updated_date": "2026-11-13T03:01:57.000Z",
+    "created_date": "2026-07-13T04:29:53.000Z",
+    "relevance_score": 1.7177099
+   },
+   {
+    "id": "https://openalex.org/G2393303816",
+    "display_name": "Mid-infrared arthroscopy innovative imaging system for real-time clinical in depth examination and diagnosis of degenerative joint diseases",
+    "funder_award_id": "780598",
+    "alternate_funder_award_ids": [],
+    "funder": {
+     "id": "https://openalex.org/F4320320300",
+     "display_name": "European Commission",
+     "ror": "https://ror.org/00k4n6c32",
+     "doi": "https://doi.org/10.13039/501100000780"
+    },
+    "funded_outputs_count": 37,
+    "parent_awards": [],
+    "sub_awards": [],
+    "sub_awards_count": 0,
+    "amount": 6133635.88,
+    "currency": "EUR",
+    "amount_usd": 7356069.51,
+    "amount_usd_basis": "daily_rate",
+    "amounts_by_year": [],
+    "recipients": [
+     {
+      "id": null,
+      "display_name": "ART PHOTONICS",
+      "ror": null,
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": null,
+      "display_name": "ASOCIACION ESPANOLA DE NORMALIZACION",
+      "ror": null,
+      "country_code": "ES",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": null,
+      "display_name": "OPTOPRECISION GMBH",
+      "ror": null,
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": null,
+      "display_name": "SUOMEN FOTONIIKAN SEURA RY",
+      "ror": null,
+      "country_code": "FI",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I175532246",
+      "display_name": "University of Eastern Finland",
+      "ror": "https://ror.org/00cyydd11",
+      "country_code": "FI",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I193662353",
+      "display_name": "Utrecht University",
+      "ror": "https://ror.org/04pp8hn57",
+      "country_code": "NL",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I196349391",
+      "display_name": "Universität Ulm",
+      "ror": "https://ror.org/032000t02",
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I25169866",
+      "display_name": "Universidade Católica Portuguesa",
+      "ror": "https://ror.org/03b9snr86",
+      "country_code": "PT",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I4210115818",
+      "display_name": "IRIS Technology Solutions (Spain)",
+      "ror": "https://ror.org/01fpz6759",
+      "country_code": "ES",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I4210159278",
+      "display_name": "Nanoplus (Germany)",
+      "ror": "https://ror.org/04nadpw56",
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I4403386684",
+      "display_name": "Instituto Nacional de Engenharia Biomédica",
+      "ror": "https://ror.org/02kegw676",
+      "country_code": "PT",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I4405278559",
+      "display_name": "Pohjois-Savon sairaanhoitopiiri",
+      "ror": "https://ror.org/00798vg14",
+      "country_code": "FI",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I54108979",
+      "display_name": "Norwegian University of Life Sciences",
+      "ror": "https://ror.org/04a1mvv97",
+      "country_code": "NO",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I98381234",
+      "display_name": "University of Oulu",
+      "ror": "https://ror.org/03yj89h83",
+      "country_code": "FI",
+      "roles": [
+       "lead"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     }
+    ],
+    "recipient_regions": [],
+    "research_scope": {
+     "is_research": true,
+     "basis": "funder_default",
+     "tier": 1
+    },
+    "funding_type": "research",
+    "funder_scheme": "H2020 - IA",
+    "start_date": "2018-01-01",
+    "end_date": "2022-03-31",
+    "start_year": 2018,
+    "end_year": 2022,
+    "landing_page_url": "https://cordis.europa.eu/project/id/780598",
+    "doi": "https://doi.org/10.3030/780598",
+    "provenance": "cordis",
+    "lead_investigator": {
+     "given_name": null,
+     "family_name": null,
+     "orcid": null,
+     "role_start": null,
+     "affiliation": {
+      "name": "OULUN YLIOPISTO",
+      "country": "FI",
+      "ids": null
+     },
+     "author": null,
+     "institutions": [
+      {
+       "id": "https://openalex.org/I98381234",
+       "display_name": "University of Oulu",
+       "ror": "https://ror.org/03yj89h83",
+       "country_code": "FI",
+       "type": "education",
+       "lineage": [
+        "https://openalex.org/I98381234"
+       ]
+      }
+     ]
+    },
+    "co_lead_investigator": null,
+    "investigators": null,
+    "works_api_url": "https://api.openalex.org/works?filter=awards.id:G2393303816",
+    "institution_awarded": [
+     {
+      "id": "https://openalex.org/I98381234",
+      "display_name": "University of Oulu",
+      "ror": "https://ror.org/03yj89h83",
+      "country_code": "FI",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I98381234"
+      ]
+     }
+    ],
+    "updated_date": "2026-12-07T00:00:56.000Z",
+    "created_date": "2026-07-13T04:29:53.000Z",
+    "relevance_score": 1.5381168
+   }
+  ],
+  "group_by": []
+ },
+ "awards_magnetometer": {
+  "meta": {
+   "count": 8,
+   "db_response_time_ms": 63,
+   "page": 1,
+   "per_page": 25,
+   "groups_count": null,
+   "x_query": {
+    "oql": "get awards where provenance is cordis and start year is at least 2018 and start year is at most 2026 and text has magnetometer",
+    "x_new_oql": "get awards where provenance is cordis and start year is at least 2018 and start year is at most 2026 and text has magnetometer",
+    "oqo": {
+     "get_rows": "awards",
+     "filter_rows": [
+      {
+       "column_id": "provenance",
+       "value": "cordis"
+      },
+      {
+       "column_id": "start_year",
+       "value": 2018,
+       "operator": ">="
+      },
+      {
+       "column_id": "start_year",
+       "value": 2026,
+       "operator": "<="
+      },
+      {
+       "column_id": "text.search",
+       "value": "magnetometer",
+       "operator": "has"
+      }
+     ]
+    },
+    "url": "/awards?filter=provenance:cordis,start_year:2018-2026,text.search:magnetometer&per_page=25",
+    "order": "best matches first",
+    "order_default": true
+   },
+   "cost_usd": 0.001
+  },
+  "results": [
+   {
+    "id": "https://openalex.org/G4032079295",
+    "display_name": "Optically-pumped magnetometer arrays for magnetoencephalography",
+    "funder_award_id": "101099379",
+    "alternate_funder_award_ids": [],
+    "funder": {
+     "id": "https://openalex.org/F4320338448",
+     "display_name": "HORIZON EUROPE European Innovation Council",
+     "ror": "https://ror.org/05cx8cy07",
+     "doi": "https://doi.org/10.13039/100018703"
+    },
+    "funded_outputs_count": 19,
+    "parent_awards": [],
+    "sub_awards": [],
+    "sub_awards_count": 0,
+    "amount": 2483327.5,
+    "currency": "EUR",
+    "amount_usd": 2596070.57,
+    "amount_usd_basis": "daily_rate",
+    "amounts_by_year": [],
+    "recipients": [
+     {
+      "id": null,
+      "display_name": "AALTO KORKEAKOULUSAATIO SR",
+      "ror": null,
+      "country_code": "FI",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": null,
+      "display_name": "MEGIN OY",
+      "ror": null,
+      "country_code": "FI",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": null,
+      "display_name": "VIGO PHOTONICS SPOLKA AKCYJNA",
+      "ror": null,
+      "country_code": "PL",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I179630473",
+      "display_name": "Institute of Photonic Sciences",
+      "ror": "https://ror.org/03g5ew477",
+      "country_code": "ES",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I87653560",
+      "display_name": "VTT Technical Research Centre of Finland",
+      "ror": "https://ror.org/04b181w54",
+      "country_code": "FI",
+      "roles": [
+       "lead"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     }
+    ],
+    "recipient_regions": [],
+    "research_scope": {
+     "is_research": true,
+     "basis": "funder_default",
+     "tier": 1
+    },
+    "funding_type": "grant",
+    "funder_scheme": "HORIZON - HORIZON-EIC",
+    "start_date": "2022-12-01",
+    "end_date": "2025-11-30",
+    "start_year": 2022,
+    "end_year": 2025,
+    "landing_page_url": "https://cordis.europa.eu/project/id/101099379",
+    "doi": "https://doi.org/10.3030/101099379",
+    "provenance": "cordis",
+    "lead_investigator": {
+     "given_name": null,
+     "family_name": null,
+     "orcid": null,
+     "role_start": null,
+     "affiliation": {
+      "name": "TEKNOLOGIAN TUTKIMUSKESKUS VTT OY",
+      "country": "FI",
+      "ids": null
+     },
+     "author": null,
+     "institutions": [
+      {
+       "id": "https://openalex.org/I87653560",
+       "display_name": "VTT Technical Research Centre of Finland",
+       "ror": "https://ror.org/04b181w54",
+       "country_code": "FI",
+       "type": "nonprofit",
+       "lineage": [
+        "https://openalex.org/I4210089493",
+        "https://openalex.org/I87653560"
+       ]
+      }
+     ]
+    },
+    "co_lead_investigator": null,
+    "investigators": null,
+    "works_api_url": "https://api.openalex.org/works?filter=awards.id:G4032079295",
+    "institution_awarded": [
+     {
+      "id": "https://openalex.org/I87653560",
+      "display_name": "VTT Technical Research Centre of Finland",
+      "ror": "https://ror.org/04b181w54",
+      "country_code": "FI",
+      "type": "nonprofit",
+      "lineage": [
+       "https://openalex.org/I4210089493",
+       "https://openalex.org/I87653560"
+      ]
+     }
+    ],
+    "updated_date": "2026-12-07T00:00:56.000Z",
+    "created_date": "2026-07-13T04:29:53.000Z",
+    "relevance_score": 36.46514
+   },
+   {
+    "id": "https://openalex.org/G7092959107",
+    "display_name": "Precise X-Y-Z Readout with a micro-Magnetometer Inverted-pyramid Design",
+    "funder_award_id": "101108838",
+    "alternate_funder_award_ids": [],
+    "funder": {
+     "id": "https://openalex.org/F4320338438",
+     "display_name": "HORIZON EUROPE Marie Sklodowska-Curie Actions",
+     "ror": null,
+     "doi": "https://doi.org/10.13039/100018694"
+    },
+    "funded_outputs_count": 2,
+    "parent_awards": [],
+    "sub_awards": [],
+    "sub_awards_count": 0,
+    "amount": 203464.32,
+    "currency": "EUR",
+    "amount_usd": 220636.71,
+    "amount_usd_basis": "daily_rate",
+    "amounts_by_year": [],
+    "recipients": [
+     {
+      "id": "https://openalex.org/I98358874",
+      "display_name": "Delft University of Technology",
+      "ror": "https://ror.org/02e2c7k09",
+      "country_code": "NL",
+      "roles": [
+       "lead"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     }
+    ],
+    "recipient_regions": [],
+    "research_scope": {
+     "is_research": true,
+     "basis": "funder_default",
+     "tier": 1
+    },
+    "funding_type": "fellowship",
+    "funder_scheme": "HORIZON - HORIZON-TMA-MSCA-PF-EF",
+    "start_date": "2023-09-01",
+    "end_date": "2026-03-31",
+    "start_year": 2023,
+    "end_year": 2026,
+    "landing_page_url": "https://cordis.europa.eu/project/id/101108838",
+    "doi": "https://doi.org/10.3030/101108838",
+    "provenance": "cordis",
+    "lead_investigator": {
+     "given_name": null,
+     "family_name": null,
+     "orcid": null,
+     "role_start": null,
+     "affiliation": {
+      "name": "TECHNISCHE UNIVERSITEIT DELFT",
+      "country": "NL",
+      "ids": null
+     },
+     "author": null,
+     "institutions": [
+      {
+       "id": "https://openalex.org/I98358874",
+       "display_name": "Delft University of Technology",
+       "ror": "https://ror.org/02e2c7k09",
+       "country_code": "NL",
+       "type": "education",
+       "lineage": [
+        "https://openalex.org/I98358874"
+       ]
+      }
+     ]
+    },
+    "co_lead_investigator": null,
+    "investigators": null,
+    "works_api_url": "https://api.openalex.org/works?filter=awards.id:G7092959107",
+    "institution_awarded": [
+     {
+      "id": "https://openalex.org/I98358874",
+      "display_name": "Delft University of Technology",
+      "ror": "https://ror.org/02e2c7k09",
+      "country_code": "NL",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I98358874"
+      ]
+     }
+    ],
+    "updated_date": "2026-12-07T00:00:56.000Z",
+    "created_date": "2026-07-13T04:29:53.000Z",
+    "relevance_score": 28.97911
+   },
+   {
+    "id": "https://openalex.org/G4740100453",
+    "display_name": "PROtotypes of Magnetic Imaging Systems for Europe",
+    "funder_award_id": "101189611",
+    "alternate_funder_award_ids": [],
+    "funder": {
+     "id": "https://openalex.org/F4320320300",
+     "display_name": "European Commission",
+     "ror": "https://ror.org/00k4n6c32",
+     "doi": "https://doi.org/10.13039/501100000780"
+    },
+    "funded_outputs_count": 7,
+    "parent_awards": [],
+    "sub_awards": [],
+    "sub_awards_count": 0,
+    "amount": 4794255.0,
+    "currency": "EUR",
+    "amount_usd": 4980751.52,
+    "amount_usd_basis": "daily_rate",
+    "amounts_by_year": [],
+    "recipients": [
+     {
+      "id": null,
+      "display_name": "AMIRES THE BUSINESS INNOVATION MANAGEMENT INSTITUTE ZU",
+      "ror": null,
+      "country_code": "CZ",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": null,
+      "display_name": "DIATOPE GMBH",
+      "ror": null,
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": null,
+      "display_name": "MAGNETFAB",
+      "ror": null,
+      "country_code": "FR",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I148297040",
+      "display_name": "Netherlands Organisation for Applied Scientific Research",
+      "ror": "https://ror.org/01bnjb948",
+      "country_code": "NL",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I169108374",
+      "display_name": "University of the Basque Country",
+      "ror": "https://ror.org/000xsnr85",
+      "country_code": "ES",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I2277624104",
+      "display_name": "Fondazione Bruno Kessler",
+      "ror": "https://ror.org/01j33xk10",
+      "country_code": "IT",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I4210113430",
+      "display_name": "Tecnalia",
+      "ror": "https://ror.org/02fv8hj62",
+      "country_code": "ES",
+      "roles": [
+       "lead"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I4210136559",
+      "display_name": "Istituto Nazionale di Ricerca Metrologica",
+      "ror": "https://ror.org/03vn1bh77",
+      "country_code": "IT",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I4210137542",
+      "display_name": "Graphenea (Spain)",
+      "ror": "https://ror.org/03rj6e862",
+      "country_code": "ES",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I4405257267",
+      "display_name": "Airbus Defence and Space GmbH (Germany)",
+      "ror": "https://ror.org/052xgjt73",
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     }
+    ],
+    "recipient_regions": [],
+    "research_scope": {
+     "is_research": true,
+     "basis": "funder_default",
+     "tier": 1
+    },
+    "funding_type": "research",
+    "funder_scheme": "HORIZON - HORIZON-IA",
+    "start_date": "2025-01-01",
+    "end_date": "2028-08-31",
+    "start_year": 2025,
+    "end_year": 2028,
+    "landing_page_url": "https://cordis.europa.eu/project/id/101189611",
+    "doi": "https://doi.org/10.3030/101189611",
+    "provenance": "cordis",
+    "lead_investigator": {
+     "given_name": null,
+     "family_name": null,
+     "orcid": null,
+     "role_start": null,
+     "affiliation": {
+      "name": "FUNDACION TECNALIA RESEARCH & INNOVATION",
+      "country": "ES",
+      "ids": null
+     },
+     "author": null,
+     "institutions": [
+      {
+       "id": "https://openalex.org/I4210113430",
+       "display_name": "Tecnalia",
+       "ror": "https://ror.org/02fv8hj62",
+       "country_code": "ES",
+       "type": "other",
+       "lineage": [
+        "https://openalex.org/I4210113430"
+       ]
+      }
+     ]
+    },
+    "co_lead_investigator": null,
+    "investigators": null,
+    "works_api_url": "https://api.openalex.org/works?filter=awards.id:G4740100453",
+    "institution_awarded": [
+     {
+      "id": "https://openalex.org/I4210113430",
+      "display_name": "Tecnalia",
+      "ror": "https://ror.org/02fv8hj62",
+      "country_code": "ES",
+      "type": "other",
+      "lineage": [
+       "https://openalex.org/I4210113430"
+      ]
+     }
+    ],
+    "updated_date": "2026-12-02T00:01:05.000Z",
+    "created_date": "2026-07-13T04:29:53.000Z",
+    "relevance_score": 2.5947022
+   },
+   {
+    "id": "https://openalex.org/G7289148535",
+    "display_name": "Magnetic Sounding of Mars",
+    "funder_award_id": "890962",
+    "alternate_funder_award_ids": [],
+    "funder": {
+     "id": "https://openalex.org/F4320320300",
+     "display_name": "European Commission",
+     "ror": "https://ror.org/00k4n6c32",
+     "doi": "https://doi.org/10.13039/501100000780"
+    },
+    "funded_outputs_count": 0,
+    "parent_awards": [],
+    "sub_awards": [],
+    "sub_awards_count": 0,
+    "amount": 191149.44,
+    "currency": "EUR",
+    "amount_usd": 225881.29,
+    "amount_usd_basis": "daily_rate",
+    "amounts_by_year": [],
+    "recipients": [
+     {
+      "id": "https://openalex.org/I35440088",
+      "display_name": "ETH Zurich",
+      "ror": "https://ror.org/05a28rw58",
+      "country_code": "CH",
+      "roles": [
+       "lead"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     }
+    ],
+    "recipient_regions": [],
+    "research_scope": {
+     "is_research": true,
+     "basis": "funder_default",
+     "tier": 1
+    },
+    "funding_type": "fellowship",
+    "funder_scheme": "H2020 - MSCA-IF",
+    "start_date": "2021-09-01",
+    "end_date": "2023-08-31",
+    "start_year": 2021,
+    "end_year": 2023,
+    "landing_page_url": "https://cordis.europa.eu/project/id/890962",
+    "doi": "https://doi.org/10.3030/890962",
+    "provenance": "cordis",
+    "lead_investigator": {
+     "given_name": null,
+     "family_name": null,
+     "orcid": null,
+     "role_start": null,
+     "affiliation": {
+      "name": "EIDGENOESSISCHE TECHNISCHE HOCHSCHULE ZUERICH",
+      "country": "CH",
+      "ids": null
+     },
+     "author": null,
+     "institutions": [
+      {
+       "id": "https://openalex.org/I35440088",
+       "display_name": "ETH Zurich",
+       "ror": "https://ror.org/05a28rw58",
+       "country_code": "CH",
+       "type": "education",
+       "lineage": [
+        "https://openalex.org/I2799323385",
+        "https://openalex.org/I35440088"
+       ]
+      }
+     ]
+    },
+    "co_lead_investigator": null,
+    "investigators": null,
+    "works_api_url": "https://api.openalex.org/works?filter=awards.id:G7289148535",
+    "institution_awarded": [
+     {
+      "id": "https://openalex.org/I35440088",
+      "display_name": "ETH Zurich",
+      "ror": "https://ror.org/05a28rw58",
+      "country_code": "CH",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I2799323385",
+       "https://openalex.org/I35440088"
+      ]
+     }
+    ],
+    "updated_date": "2026-11-13T03:01:57.000Z",
+    "created_date": "2026-07-13T04:29:53.000Z",
+    "relevance_score": 2.5764036
+   },
+   {
+    "id": "https://openalex.org/G736989438",
+    "display_name": "Advancing Theory and Technology for the detectiOn of dark Matter",
+    "funder_award_id": "101212029",
+    "alternate_funder_award_ids": [],
+    "funder": {
+     "id": "https://openalex.org/F4320338438",
+     "display_name": "HORIZON EUROPE Marie Sklodowska-Curie Actions",
+     "ror": null,
+     "doi": "https://doi.org/10.13039/100018694"
+    },
+    "funded_outputs_count": 0,
+    "parent_awards": [],
+    "sub_awards": [],
+    "sub_awards_count": 0,
+    "amount": 202125.12,
+    "currency": "EUR",
+    "amount_usd": 234263.01,
+    "amount_usd_basis": "daily_rate",
+    "amounts_by_year": [],
+    "recipients": [
+     {
+      "id": "https://openalex.org/I197323543",
+      "display_name": "Johannes Gutenberg University Mainz",
+      "ror": "https://ror.org/023b0x485",
+      "country_code": "DE",
+      "roles": [
+       "lead"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     }
+    ],
+    "recipient_regions": [],
+    "research_scope": {
+     "is_research": true,
+     "basis": "funder_default",
+     "tier": 1
+    },
+    "funding_type": "fellowship",
+    "funder_scheme": "HORIZON - HORIZON-TMA-MSCA-PF-EF",
+    "start_date": "2026-09-01",
+    "end_date": "2028-08-31",
+    "start_year": 2026,
+    "end_year": 2028,
+    "landing_page_url": "https://cordis.europa.eu/project/id/101212029",
+    "doi": "https://doi.org/10.3030/101212029",
+    "provenance": "cordis",
+    "lead_investigator": {
+     "given_name": null,
+     "family_name": null,
+     "orcid": null,
+     "role_start": null,
+     "affiliation": {
+      "name": "JOHANNES GUTENBERG-UNIVERSITAT MAINZ",
+      "country": "DE",
+      "ids": null
+     },
+     "author": null,
+     "institutions": [
+      {
+       "id": "https://openalex.org/I197323543",
+       "display_name": "Johannes Gutenberg University Mainz",
+       "ror": "https://ror.org/023b0x485",
+       "country_code": "DE",
+       "type": "education",
+       "lineage": [
+        "https://openalex.org/I197323543"
+       ]
+      }
+     ]
+    },
+    "co_lead_investigator": null,
+    "investigators": null,
+    "works_api_url": "https://api.openalex.org/works?filter=awards.id:G736989438",
+    "institution_awarded": [
+     {
+      "id": "https://openalex.org/I197323543",
+      "display_name": "Johannes Gutenberg University Mainz",
+      "ror": "https://ror.org/023b0x485",
+      "country_code": "DE",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I197323543"
+      ]
+     }
+    ],
+    "updated_date": "2026-11-13T03:01:57.000Z",
+    "created_date": "2026-07-13T04:29:53.000Z",
+    "relevance_score": 1.8708756
+   },
+   {
+    "id": "https://openalex.org/G3410066419",
+    "display_name": "Advancing Science and TEchnology thRough dIamond Quantum Sensing",
+    "funder_award_id": "820394",
+    "alternate_funder_award_ids": [],
+    "funder": {
+     "id": "https://openalex.org/F4320320300",
+     "display_name": "European Commission",
+     "ror": "https://ror.org/00k4n6c32",
+     "doi": "https://doi.org/10.13039/501100000780"
+    },
+    "funded_outputs_count": 173,
+    "parent_awards": [],
+    "sub_awards": [],
+    "sub_awards_count": 0,
+    "amount": 9747888.5,
+    "currency": "EUR",
+    "amount_usd": 11313399.39,
+    "amount_usd_basis": "daily_rate",
+    "amounts_by_year": [],
+    "recipients": [
+     {
+      "id": null,
+      "display_name": "ATTOCUBE SYSTEMS GmbH",
+      "ror": null,
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": null,
+      "display_name": "ELEMENT SIX (UK) LIMITED",
+      "ror": null,
+      "country_code": "GB",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": null,
+      "display_name": "HUN-REN WIGNER FIZIKAI KUTATOKOZPONT",
+      "ror": null,
+      "country_code": "HU",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": null,
+      "display_name": "NVISION QUANTUM TECHNOLOGIES GMBH",
+      "ror": null,
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": null,
+      "display_name": "PNO Innovation",
+      "ror": null,
+      "country_code": "FR",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": null,
+      "display_name": "TTI-TECHNOLOGIE-TRANSFER-INITIATIVEGMBH AN DER UNIVERSITAT STUTTGART",
+      "ror": null,
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": null,
+      "display_name": "VALSTYBINIS MOKSLINIU TYRIMU INSTITUTAS FIZINIU IR TECHNOLOGIJOS MOKSLU CENTRAS",
+      "ror": null,
+      "country_code": "LT",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I100066346",
+      "display_name": "University of Stuttgart",
+      "ror": "https://ror.org/04vnq7t77",
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I11559806",
+      "display_name": "École Normale Supérieure Paris-Saclay",
+      "ror": "https://ror.org/00hx6zz33",
+      "country_code": "FR",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I1294671590",
+      "display_name": "Centre National de la Recherche Scientifique",
+      "ror": "https://ror.org/02feahw73",
+      "country_code": "FR",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I171892758",
+      "display_name": "Forschungszentrum Jülich",
+      "ror": "https://ror.org/02nv7yv05",
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I1850255",
+      "display_name": "University of Basel",
+      "ror": "https://ror.org/02s6k3f65",
+      "country_code": "CH",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I196349391",
+      "display_name": "Universität Ulm",
+      "ror": "https://ror.org/032000t02",
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I197251160",
+      "display_name": "Hebrew University of Jerusalem",
+      "ror": "https://ror.org/03qxff017",
+      "country_code": "IL",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I197323543",
+      "display_name": "Johannes Gutenberg University Mainz",
+      "ror": "https://ror.org/023b0x485",
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I35440088",
+      "display_name": "ETH Zurich",
+      "ror": "https://ror.org/05a28rw58",
+      "country_code": "CH",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I4210114974",
+      "display_name": "IMEC",
+      "ror": "https://ror.org/02kcbn207",
+      "country_code": "BE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I4210140930",
+      "display_name": "Thales (France)",
+      "ror": "https://ror.org/04emwm605",
+      "country_code": "FR",
+      "roles": [
+       "lead"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I4923324",
+      "display_name": "Fraunhofer-Gesellschaft",
+      "ror": "https://ror.org/05hkkdn48",
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I62916508",
+      "display_name": "Technical University of Munich",
+      "ror": "https://ror.org/02kkvpp62",
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I889804353",
+      "display_name": "Robert Bosch (Germany)",
+      "ror": "https://ror.org/01fe0jt45",
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I91712215",
+      "display_name": "Saarland University",
+      "ror": "https://ror.org/01jdpyv68",
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I926574661",
+      "display_name": "Leipzig University",
+      "ror": "https://ror.org/03s7gtk40",
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     }
+    ],
+    "recipient_regions": [],
+    "research_scope": {
+     "is_research": true,
+     "basis": "funder_default",
+     "tier": 1
+    },
+    "funding_type": "research",
+    "funder_scheme": "H2020 - RIA",
+    "start_date": "2018-10-01",
+    "end_date": "2022-03-31",
+    "start_year": 2018,
+    "end_year": 2022,
+    "landing_page_url": "https://cordis.europa.eu/project/id/820394",
+    "doi": "https://doi.org/10.3030/820394",
+    "provenance": "cordis",
+    "lead_investigator": {
+     "given_name": null,
+     "family_name": null,
+     "orcid": null,
+     "role_start": null,
+     "affiliation": {
+      "name": "THALES",
+      "country": "FR",
+      "ids": null
+     },
+     "author": null,
+     "institutions": [
+      {
+       "id": "https://openalex.org/I4210140930",
+       "display_name": "Thales (France)",
+       "ror": "https://ror.org/04emwm605",
+       "country_code": "FR",
+       "type": "company",
+       "lineage": [
+        "https://openalex.org/I4210140930"
+       ]
+      }
+     ]
+    },
+    "co_lead_investigator": null,
+    "investigators": null,
+    "works_api_url": "https://api.openalex.org/works?filter=awards.id:G3410066419",
+    "institution_awarded": [
+     {
+      "id": "https://openalex.org/I4210140930",
+      "display_name": "Thales (France)",
+      "ror": "https://ror.org/04emwm605",
+      "country_code": "FR",
+      "type": "company",
+      "lineage": [
+       "https://openalex.org/I4210140930"
+      ]
+     }
+    ],
+    "updated_date": "2026-12-07T00:00:56.000Z",
+    "created_date": "2026-07-13T04:29:53.000Z",
+    "relevance_score": 1.8538387
+   },
+   {
+    "id": "https://openalex.org/G7166171242",
+    "display_name": "Quantum enhANched phoTonic Integrated sensors For metrologY",
+    "funder_award_id": "101135931",
+    "alternate_funder_award_ids": [],
+    "funder": {
+     "id": "https://openalex.org/F4320320300",
+     "display_name": "European Commission",
+     "ror": "https://ror.org/00k4n6c32",
+     "doi": "https://doi.org/10.13039/501100000780"
+    },
+    "funded_outputs_count": 22,
+    "parent_awards": [],
+    "sub_awards": [],
+    "sub_awards_count": 0,
+    "amount": 3599843.75,
+    "currency": "EUR",
+    "amount_usd": 3977827.34,
+    "amount_usd_basis": "daily_rate",
+    "amounts_by_year": [],
+    "recipients": [
+     {
+      "id": null,
+      "display_name": "LIONIX INTERNATIONAL BV",
+      "ror": null,
+      "country_code": "NL",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": null,
+      "display_name": "QUIX QUANTUM BV",
+      "ror": null,
+      "country_code": "NL",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "funder_reported",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I124158823",
+      "display_name": "Conservatoire National des Arts et Métiers",
+      "ror": "https://ror.org/0175hh227",
+      "country_code": "FR",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I1294671590",
+      "display_name": "Centre National de la Recherche Scientifique",
+      "ror": "https://ror.org/02feahw73",
+      "country_code": "FR",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I159176309",
+      "display_name": "Universität Hamburg",
+      "ror": "https://ror.org/00g30e956",
+      "country_code": "DE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I179630473",
+      "display_name": "Institute of Photonic Sciences",
+      "ror": "https://ror.org/03g5ew477",
+      "country_code": "ES",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I32597200",
+      "display_name": "Ghent University",
+      "ror": "https://ror.org/00cv9y106",
+      "country_code": "BE",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I39804081",
+      "display_name": "Sorbonne Université",
+      "ror": "https://ror.org/02en5vm52",
+      "country_code": "FR",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I4210132712",
+      "display_name": "Institute of Physics",
+      "ror": "https://ror.org/03c59nw07",
+      "country_code": "HR",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I4210136559",
+      "display_name": "Istituto Nazionale di Ricerca Metrologica",
+      "ror": "https://ror.org/03vn1bh77",
+      "country_code": "IT",
+      "roles": [
+       "lead"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     },
+     {
+      "id": "https://openalex.org/I4210140930",
+      "display_name": "Thales (France)",
+      "ror": "https://ror.org/04emwm605",
+      "country_code": "FR",
+      "roles": [
+       "partner"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     }
+    ],
+    "recipient_regions": [],
+    "research_scope": {
+     "is_research": true,
+     "basis": "funder_default",
+     "tier": 1
+    },
+    "funding_type": "research",
+    "funder_scheme": "HORIZON - HORIZON-RIA",
+    "start_date": "2024-01-01",
+    "end_date": "2027-06-30",
+    "start_year": 2024,
+    "end_year": 2027,
+    "landing_page_url": "https://cordis.europa.eu/project/id/101135931",
+    "doi": "https://doi.org/10.3030/101135931",
+    "provenance": "cordis",
+    "lead_investigator": {
+     "given_name": null,
+     "family_name": null,
+     "orcid": null,
+     "role_start": null,
+     "affiliation": {
+      "name": "ISTITUTO NAZIONALE DI RICERCA METROLOGICA",
+      "country": "IT",
+      "ids": null
+     },
+     "author": null,
+     "institutions": [
+      {
+       "id": "https://openalex.org/I4210136559",
+       "display_name": "Istituto Nazionale di Ricerca Metrologica",
+       "ror": "https://ror.org/03vn1bh77",
+       "country_code": "IT",
+       "type": "facility",
+       "lineage": [
+        "https://openalex.org/I4210104593",
+        "https://openalex.org/I4210136559",
+        "https://openalex.org/I4392021227"
+       ]
+      }
+     ]
+    },
+    "co_lead_investigator": null,
+    "investigators": null,
+    "works_api_url": "https://api.openalex.org/works?filter=awards.id:G7166171242",
+    "institution_awarded": [
+     {
+      "id": "https://openalex.org/I4210136559",
+      "display_name": "Istituto Nazionale di Ricerca Metrologica",
+      "ror": "https://ror.org/03vn1bh77",
+      "country_code": "IT",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4210104593",
+       "https://openalex.org/I4210136559",
+       "https://openalex.org/I4392021227"
+      ]
+     }
+    ],
+    "updated_date": "2026-12-01T00:00:55.000Z",
+    "created_date": "2026-07-13T04:29:53.000Z",
+    "relevance_score": 1.8538387
+   },
+   {
+    "id": "https://openalex.org/G8237007615",
+    "display_name": "Direct Imaging and Manipulation of Antiferromagnets",
+    "funder_award_id": "846597",
+    "alternate_funder_award_ids": [],
+    "funder": {
+     "id": "https://openalex.org/F4320320300",
+     "display_name": "European Commission",
+     "ror": "https://ror.org/00k4n6c32",
+     "doi": "https://doi.org/10.13039/501100000780"
+    },
+    "funded_outputs_count": 3,
+    "parent_awards": [],
+    "sub_awards": [],
+    "sub_awards_count": 0,
+    "amount": 184707.84,
+    "currency": "EUR",
+    "amount_usd": 203843.57,
+    "amount_usd_basis": "daily_rate",
+    "amounts_by_year": [],
+    "recipients": [
+     {
+      "id": "https://openalex.org/I1294671590",
+      "display_name": "Centre National de la Recherche Scientifique",
+      "ror": "https://ror.org/02feahw73",
+      "country_code": "FR",
+      "roles": [
+       "lead"
+      ],
+      "share": null,
+      "basis": "affiliation_matcher",
+      "asserted_by": "funder"
+     }
+    ],
+    "recipient_regions": [],
+    "research_scope": {
+     "is_research": true,
+     "basis": "funder_default",
+     "tier": 1
+    },
+    "funding_type": "fellowship",
+    "funder_scheme": "H2020 - MSCA-IF-EF-ST",
+    "start_date": "2019-09-01",
+    "end_date": "2021-08-31",
+    "start_year": 2019,
+    "end_year": 2021,
+    "landing_page_url": "https://cordis.europa.eu/project/id/846597",
+    "doi": "https://doi.org/10.3030/846597",
+    "provenance": "cordis",
+    "lead_investigator": {
+     "given_name": null,
+     "family_name": null,
+     "orcid": null,
+     "role_start": null,
+     "affiliation": {
+      "name": "CENTRE NATIONAL DE LA RECHERCHE SCIENTIFIQUE CNRS",
+      "country": "FR",
+      "ids": null
+     },
+     "author": null,
+     "institutions": [
+      {
+       "id": "https://openalex.org/I1294671590",
+       "display_name": "Centre National de la Recherche Scientifique",
+       "ror": "https://ror.org/02feahw73",
+       "country_code": "FR",
+       "type": "government",
+       "lineage": [
+        "https://openalex.org/I1294671590"
+       ]
+      }
+     ]
+    },
+    "co_lead_investigator": null,
+    "investigators": null,
+    "works_api_url": "https://api.openalex.org/works?filter=awards.id:G8237007615",
+    "institution_awarded": [
+     {
+      "id": "https://openalex.org/I1294671590",
+      "display_name": "Centre National de la Recherche Scientifique",
+      "ror": "https://ror.org/02feahw73",
+      "country_code": "FR",
+      "type": "government",
+      "lineage": [
+       "https://openalex.org/I1294671590"
+      ]
+     }
+    ],
+    "updated_date": "2026-11-13T03:01:57.000Z",
+    "created_date": "2026-07-13T04:29:53.000Z",
+    "relevance_score": 1.8538387
+   }
+  ],
+  "group_by": []
+ },
+ "institutions": {
+  "meta": {
+   "count": 8,
+   "db_response_time_ms": 12,
+   "page": 1,
+   "per_page": 100,
+   "groups_count": null,
+   "x_query": {
+    "oql": "get institutions where openalex id is (I179630473 or I4210113430 or I4210136559 or I4210140930 or I4210155236 or I4923324 or I87653560 or I98381234)",
+    "x_new_oql": "get institutions where openalex id is (I179630473 or I4210113430 or I4210136559 or I4210140930 or I4210155236 or I4923324 or I87653560 or I98381234)",
+    "oqo": {
+     "get_rows": "institutions",
+     "filter_rows": [
+      {
+       "join": "or",
+       "filters": [
+        {
+         "column_id": "ids.openalex",
+         "value": "I179630473"
+        },
+        {
+         "column_id": "ids.openalex",
+         "value": "I4210113430"
+        },
+        {
+         "column_id": "ids.openalex",
+         "value": "I4210136559"
+        },
+        {
+         "column_id": "ids.openalex",
+         "value": "I4210140930"
+        },
+        {
+         "column_id": "ids.openalex",
+         "value": "I4210155236"
+        },
+        {
+         "column_id": "ids.openalex",
+         "value": "I4923324"
+        },
+        {
+         "column_id": "ids.openalex",
+         "value": "I87653560"
+        },
+        {
+         "column_id": "ids.openalex",
+         "value": "I98381234"
+        }
+       ]
+      }
+     ]
+    },
+    "url": "/institutions?filter=ids.openalex:I179630473|I4210113430|I4210136559|I4210140930|I4210155236|I4923324|I87653560|I98381234&per_page=100",
+    "order": "most works first",
+    "order_default": true
+   },
+   "cost_usd": 0.0001
+  },
+  "results": [
+   {
+    "id": "https://openalex.org/I4210155236",
+    "display_name": "National Research Council",
+    "homepage_url": "https://www.cnr.it",
+    "country_code": "IT"
+   },
+   {
+    "id": "https://openalex.org/I98381234",
+    "display_name": "University of Oulu",
+    "homepage_url": "https://www.oulu.fi",
+    "country_code": "FI"
+   },
+   {
+    "id": "https://openalex.org/I87653560",
+    "display_name": "VTT Technical Research Centre of Finland",
+    "homepage_url": "http://www.vttresearch.com/",
+    "country_code": "FI"
+   },
+   {
+    "id": "https://openalex.org/I4923324",
+    "display_name": "Fraunhofer-Gesellschaft",
+    "homepage_url": "https://www.fraunhofer.de",
+    "country_code": "DE"
+   },
+   {
+    "id": "https://openalex.org/I4210140930",
+    "display_name": "Thales (France)",
+    "homepage_url": "https://www.thalesgroup.com/en",
+    "country_code": "FR"
+   },
+   {
+    "id": "https://openalex.org/I179630473",
+    "display_name": "Institute of Photonic Sciences",
+    "homepage_url": "https://www.icfo.eu",
+    "country_code": "ES"
+   },
+   {
+    "id": "https://openalex.org/I4210113430",
+    "display_name": "Tecnalia",
+    "homepage_url": "https://www.tecnalia.com/",
+    "country_code": "ES"
+   },
+   {
+    "id": "https://openalex.org/I4210136559",
+    "display_name": "Istituto Nazionale di Ricerca Metrologica",
+    "homepage_url": "https://www.inrim.it/",
+    "country_code": "IT"
+   }
+  ],
+  "group_by": []
+ },
+ "llm": {
+  "items": [
+   {
+    "call_id": "HORIZON-CL4-2027-DIGITAL-EMERGING-01-41",
+    "why": "Your low-power quantum magnetometers are what this topic wants in clinical imaging; contact maria@example.com or +49 30 1234567.",
+    "role": "Technology provider: you build the magnetometers and support the hospital pilots.",
+    "scope_items": [
+     "Develop low-power quantum magnetometers for imaging of the heart and brain.",
+     "Involve SMEs that bring the sensors to market."
+    ]
+   },
+   {
+    "call_id": "HORIZON-CL3-2027-02-CS-ECCC-01",
+    "why": "Your signal processing could help AI-based threat detection, but the topic is about cybersecurity, far from imaging.",
+    "role": "Data provider: anonymised sensor data for testing.",
+    "scope_items": [
+     "AI-driven cyber threat intelligence."
+    ]
+   }
+  ]
+ }
+}
