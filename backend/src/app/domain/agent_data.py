@@ -7,7 +7,7 @@ default to "" and lists to []; a wrong type (a list where text belongs, text whe
 number belongs) or an unknown column is refused.
 """
 
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 
@@ -103,23 +103,49 @@ class MilestoneRow(Row):
     verification: str = ""
 
 
-Effort = dict[str, Annotated[float, Field(ge=0)]]  # partner number -> person-months
+PersonMonths = Annotated[float, Field(strict=True, ge=0)]
+Effort = dict[str, PersonMonths]  # partner number (1, 2...) -> person-months
+Euro = Annotated[float, Field(strict=True, ge=0)]
 
 
 class RiskRow(Row):
-    risk: str = ""
-    likelihood: str = ""
-    impact: str = ""
-    work_package: str = ""
+    """Table 3.1e: a critical risk for implementation."""
+
+    description: str = ""
+    likelihood: str = ""  # low, medium, high
+    severity: str = ""  # low, medium, high
+    wps: list[str] = []
     mitigation: str = ""
+
+
+class SubcontractRow(Row):
+    """Table 3.1g."""
+
+    partner: int | None = None  # partner id
+    task: str = ""
+    cost: Euro = 0
+    justification: str = ""
+
+
+class PurchaseRow(Row):
+    """Table 3.1h. Categories C.1 travel and subsistence, C.2 equipment, C.3 other goods,
+    works and services, as in the budget form."""
+
+    partner: int | None = None  # partner id
+    category: Literal["", "travel", "equipment", "goods"] = ""
+    cost: Euro = 0
+    justification: str = ""
 
 
 class StoredWorkPlan(Row):
     descriptions: dict[str, WpDescription] = {}  # WP code -> 3.1b
     deliverables: list[DeliverableRow] = []  # 3.1c
     milestones: list[MilestoneRow] = []  # 3.1d
-    effort: dict[str, Effort] = {}  # WP code -> staff effort (3.1f, its table in ticket 12)
-    risks: list[RiskRow] = []
+    risks: list[RiskRow] = []  # 3.1e
+    effort: dict[str, Effort] = {}  # WP code -> staff effort (3.1f)
+    subcontracting: list[SubcontractRow] = []  # 3.1g
+    purchases: list[PurchaseRow] = []  # 3.1h
+    capacity: str = ""  # 3.2
     governance: str = ""
 
 
@@ -133,12 +159,17 @@ SCHEMAS: dict[str, TypeAdapter] = {
 EDITABLE = frozenset(SCHEMAS)
 
 
+# The section 3 table names, for refused-edit messages (C8). The frontend reads the same list
+# from `frontend/src/lib/section3-tables.json`; a test keeps both equal (C40).
 TABLES = {
     "descriptions": "Work package descriptions (3.1b)",
     "deliverables": "Deliverables (3.1c)",
     "milestones": "Milestones (3.1d)",
-    "effort": "Staff effort (3.1f)",
     "risks": "Critical risks (3.1e)",
+    "effort": "Staff effort (3.1f)",
+    "subcontracting": "Subcontracting (3.1g)",
+    "purchases": "Purchase costs (3.1h)",
+    "capacity": "Consortium capacity (3.2)",
 }
 
 

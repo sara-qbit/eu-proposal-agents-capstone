@@ -6,13 +6,13 @@
 
 **Blocked by:** 11: Management and Implementation in Part B section 3, part 1
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Test (pure rules): each new check fires on a minimal bad example and not on a good one
-- [ ] Test: old effort and risks data are migrated
-- [ ] Playwright: fill each table, autosave, reload
+- [x] Test (pure rules): each new check fires on a minimal bad example and not on a good one
+- [x] Test: old effort and risks data are migrated
+- [x] Playwright (e2e/v26): fill each table, autosave, reload
 
 ## Carried over (see `.scratch/capstone/carry-over.md`)
 
-- [ ] C2: migrated effort and risks always save again; update agent_data.py and the schema sync test
-- [ ] C8: a refused table edit names its table, row and column (as in 11)
+- [x] C2: migrated effort and risks always save again; update agent_data.py and the schema sync test
+- [x] C8: a refused table edit names its table, row and column (as in 11)

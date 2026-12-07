@@ -151,10 +151,10 @@ def build_context(ws: Workspace, target: Target, memories: list[str]) -> str:
         stones = "; ".join(
             f"{m.number} {m.name} (M{m.due_month or '?'})" for m in plan.milestones if m.name
         )
-        risks = "; ".join(f"{r.risk} -> {r.mitigation}" for r in plan.risks if r.risk)
+        risks = "; ".join(f"{r.description} -> {r.mitigation}" for r in plan.risks if r.description)
         lines.append(
             f"Deliverables: {dels}. Milestones: {stones}. Risks: {risks}. "
-            f"Governance: {plan.governance}"
+            f"Governance: {plan.governance}. Consortium capacity: {plan.capacity}"
         )
     if memories:
         lines.append("Remembered facts and preferences: " + " | ".join(memories))

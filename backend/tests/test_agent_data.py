@@ -57,13 +57,20 @@ WORK_PLAN = {
     "effort": {"WP1": {"1": 12, "2": 4.5}},
     "risks": [
         {
-            "risk": "r",
+            "description": "r",
             "likelihood": "low",
-            "impact": "high",
-            "work_package": "WP1",
+            "severity": "high",
+            "wps": ["WP1", "WP2"],
             "mitigation": "m",
-        }
+        },
+        {},
     ],  # fmt: skip
+    "subcontracting": [{"partner": 2, "task": "Audit", "cost": 5000, "justification": "j"}, {}],
+    "purchases": [
+        {"partner": 1, "category": "equipment", "cost": 12500.5, "justification": "Servers"},
+        {"partner": 1, "category": "travel", "cost": 0, "justification": ""},
+    ],
+    "capacity": "Partner 1 brings the data; Partner 2 the pilots.",
     "governance": "A steering board.",
 }
 VALID = {
@@ -99,7 +106,13 @@ async def test_valid_edits_of_every_key_are_saved_unchanged(client):
         ("work_plan", {"milestones": [{"due_month": 500}]}),
         ("work_plan", {"effort": {"WP1": {"1": "lots"}}}),
         ("work_plan", {"details": {"WP1": {}}}),  # the old shape is migrated on load only
-        ("work_plan", {"risks": [{"risk": "r", "colour": "red"}]}),
+        ("work_plan", {"risks": [{"description": "r", "colour": "red"}]}),
+        ("work_plan", {"risks": [{"risk": "r"}]}),  # the old shape is migrated on load only
+        ("work_plan", {"effort": {"WP1": {"1": "6"}}}),  # person-months are numbers
+        ("work_plan", {"subcontracting": [{"cost": -5}]}),
+        ("work_plan", {"subcontracting": [{"cost": "5000"}]}),
+        ("work_plan", {"purchases": [{"category": "car"}]}),
+        ("work_plan", {"capacity": ["a list"]}),
     ],
 )
 async def test_a_wrong_shape_is_refused_and_nothing_is_saved(client, key, value):
@@ -160,6 +173,13 @@ def test_reading_returns_the_model_or_the_problem():
     model, problem = read_agent_data("work_plan", {"deliverables": [{}, {"due_month": 500}]})
     assert problem.startswith("Deliverables (3.1c), row 2, column due month:")
 
+    model, problem = read_agent_data("work_plan", {"purchases": [{}, {}, {"cost": -1}]})
+    assert problem.startswith("Purchase costs (3.1h), row 3, column cost:")
+    model, problem = read_agent_data("work_plan", {"subcontracting": [{"task": 1}]})
+    assert problem.startswith("Subcontracting (3.1g), row 1, column task:")
+    model, problem = read_agent_data("work_plan", {"capacity": 3})
+    assert problem.startswith("Consortium capacity (3.2):")
+
     model, problem = read_agent_data("impact_plan", None)
     assert model is None and problem == ""
 
@@ -173,7 +193,7 @@ def test_reading_returns_the_model_or_the_problem():
         ("PathwayRow", "PathwayStep"),
         ("DecRow", "DecMeasure"),
         ("StoredImpactPlan", "ImpactPlan"),
-        ("RiskRow", "Risk"),
+        # RiskRow differs from the agent's Risk until ticket 13 (C38): it is migrated on save
     ],
 )
 def test_stored_rows_accept_every_field_the_agents_write(stored, produced):
@@ -199,7 +219,9 @@ def test_the_agents_work_plan_is_saved_in_the_section_3_tables():
            "deliverables": [{"code": "D1.1", "title": "Plan", "month": 6, "type": "Report"}],
            "milestones": [{"code": "MS1", "title": "Kick-off", "month": 1, "verification": "v"}],
            "effort": {"1": 6, "2": 12}}],
-         "risks": [], "governance": "g"}
+         "risks": [{"risk": "Delay", "likelihood": "low", "impact": "high",
+                    "work_package": "WP1, wp 3", "mitigation": "Back-up"}],
+         "governance": "g"}
     )  # fmt: skip
     apply_work_plan(ws, plan.model_dump())
 
@@ -212,6 +234,10 @@ def test_the_agents_work_plan_is_saved_in_the_section_3_tables():
          "dissemination": "", "due_month": 6}
     ]  # fmt: skip
     assert saved["milestones"][0]["wps"] == ["WP1"]
+    assert saved["risks"] == [
+        {"description": "Delay", "likelihood": "low", "severity": "high", "wps": ["WP1", "WP3"],
+         "mitigation": "Back-up"}
+    ]  # fmt: skip
     assert "work_plan_repaired" not in ws.agent_data
 
 
@@ -296,3 +322,14 @@ async def test_a_valid_impact_table_is_not_touched_on_load(client):
     assert not any("repaired" in t for t in out["impact_tips"])
     saved = (await repo.get_workspace(ws)).agent_data
     assert saved["impact_plan"] == IMPACT and "impact_plan_set_aside" not in saved
+
+
+def test_the_frontend_names_the_section_3_tables_as_the_backend_does():
+    """One list of table names (C40): the refused-edit messages and the page headings agree."""
+    import json
+    from pathlib import Path
+
+    from app.domain.agent_data import TABLES
+
+    shared = Path(__file__).parents[2] / "frontend/src/lib/section3-tables.json"
+    assert json.loads(shared.read_text(encoding="utf-8")) == TABLES

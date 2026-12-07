@@ -12,13 +12,13 @@ ticket leaves, always with an owner ticket.
 | # | Problem | Owner | Related tickets | Status |
 |---|---|---|---|---|
 | C1 | Refused agent-data edit is lost without a message | 05 | | solved (d1554c0) |
-| C2 | Old broken work plan can block saves | 12 | | part 1 solved (30b2bf4), effort and risks in 12 |
+| C2 | Old broken work plan can block saves | 12 | | solved (30b2bf4, ticket 12 commit) |
 | C3 | Month typed as text is stored as text | 11 | | solved (30b2bf4) |
 | C4 | Playwright not run after ticket 04 | 06 | | solved (0e463a6) |
 | C5 | Results saved for another call are repaired only when that call is reopened | 11 | | solved (30b2bf4) |
 | C6 | `context.py` reads the work plan as raw dicts | 11 | 13 | solved (30b2bf4) |
 | C7 | "Load, report with Retry, clear on success" repeated in 8 places | 06 | | solved (0e463a6) |
-| C8 | A refused edit's toast does not name the refused field | 11 | 12 | solved (30b2bf4) |
+| C8 | A refused edit's toast does not name the refused field | 11 | 12 | solved (30b2bf4; 3.1e-3.2 in ticket 12) |
 | C9 | The no-silent-catch lint rule misses a comment-only `catch` block | 06 | | solved (0e463a6) |
 | C10 | Refs are updated during render (`useAgent`, Search page) | 06 | | solved (0e463a6) |
 | C11 | Loading the call (save, eligibility, targets) is written three times | 14 | 21 | open |
@@ -50,7 +50,9 @@ ticket leaves, always with an owner ticket.
 | C37 | The Four Page Proposal's AI label has no Playwright check | 22 |  | open |
 | C38 | The agent still writes the old work plan shape and non-form deliverable types | 13 | | open |
 | C39 | The leave warning for unkept edits has no Playwright check | 22 | | open |
-| C40 | Section 3 table names are written in the backend and the frontend | 12 | 21 | open |
+| C40 | Section 3 table names are written in the backend and the frontend | 12 | 21 | solved (ticket 12 commit) |
+| C41 | The 3.1h flag reads personnel costs from the old `Costs` model | 14 | | open |
+| C42 | Staff effort is keyed by partner position: removing a partner shifts it | 14 | 21 | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -84,6 +86,8 @@ this: a migrated work plan always saves again. Replace `StoredWorkPlan` and its 
 `backend/tests/test_agent_data.py`. 11: work packages, deliverables, milestones. 12: effort, risks.
 
 **Status:** part 1 solved in 30b2bf4 (ticket 11): `StoredWorkPlan` is the section 3 model; old plans (details per WP) are migrated on load and always save again; schema test updated (`test_agent_data.py`, `test_work_plan.py`). Effort and risks are already in the new model (effort per WP code); their tables and checks stay with ticket 12.
+
+**Status (12):** solved. Old risks (risk, impact, one `work_package`) become table 3.1e rows (description, severity, `wps`); effort typed as text ("4.5") becomes a number, anything else is set aside; person-months and costs are strict numbers now. Tests: `test_an_old_workspace_appears_in_the_section_3_tables`, `test_the_agents_work_plan_is_saved_in_the_section_3_tables`; the RiskRow/Risk schema sync pair is dropped until ticket 13 (C38).
 
 ## C3: Month typed as text is stored as text
 
@@ -172,6 +176,8 @@ get wrong, each a row and column in a table.
 marking the cell), and test it with a refused table edit in Playwright.
 
 **Status:** solved in 30b2bf4 for the section 3 tables of ticket 11: the message names the table, row and column ("Deliverables (3.1c), row 2, column due month: ..."); Playwright e2e/v25. Ticket 12 adds its tables to `TABLES` in `agent_data.py`.
+
+**Status (12):** solved for 3.1e-3.2: e.g. "Purchase costs (3.1h), row 2, column cost"; Playwright e2e/v26.
 
 ## C9: The no-silent-catch lint rule misses a comment-only `catch` block
 
@@ -626,6 +632,8 @@ schema sync test for deliverables and milestones was dropped because the shapes 
 **Solve in 13:** the "Draft work plan" Action fills the section 3 tables directly with the form's codes;
 add a sync test between its output schema and the stored rows again.
 
+**Seen again in 12:** the agent's `Risk` (risk, impact, work_package) differs from table 3.1e (description, severity, wps) and is migrated; it drafts no subcontracting, purchase costs or consortium capacity. 13 drafts them too and restores the RiskRow/Risk sync test.
+
 **Status:** open
 
 ## C39: The leave warning for unkept edits has no Playwright check
@@ -648,5 +656,30 @@ for refused-edit messages and again in `WorkPlanPanel.tsx` headings; a renamed t
 
 **Solve in 12:** when adding the 3.1e-3.2 tables, keep one list of table names (for example served with the
 agent data or a shared constant checked by a test).
+
+**Status:** solved in ticket 12: one list in `frontend/src/lib/section3-tables.json` gives the page headings; `test_the_frontend_names_the_section_3_tables_as_the_backend_does` keeps it equal to `TABLES`.
+
+## C41: The 3.1h flag reads personnel costs from the old `Costs` model
+
+**Found in:** 12: Management and Implementation, part 2
+
+**Problem:** the form requires table 3.1h for a partner whose purchase costs are over 15% of its personnel
+costs. `purchase_findings` (`backend/src/app/domain/work_plan.py`) is pure, but the Planner passes it
+`ws.costs[...].personnel`, the euro amount typed in the old budget planner.
+
+**Solve in 14:** pass personnel = person-months (3.1f) x monthly rate from the new per-partner budget.
+
+**Status:** open
+
+## C42: Staff effort is keyed by partner position: removing a partner shifts it
+
+**Found in:** 12: Management and Implementation, part 2
+
+**Problem:** table 3.1f stores person-months by partner number (1, 2...), as the agent writes them. Removing
+partner 2 on the Eligibility page moves partner 3's effort to the new partner 2. Subcontracting and purchase
+rows use the partner id and show "removed partner" instead.
+
+**Solve in 14:** when personnel costs are computed from effort, key effort by partner id (migrate on load)
+or renumber it when a partner is removed.
 
 **Status:** open

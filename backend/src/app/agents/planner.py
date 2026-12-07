@@ -10,8 +10,14 @@ from pydantic import BaseModel
 
 from app.domain.agent_data import IMPACT_REPAIRED, StoredWorkPlan, read_agent_data
 from app.domain.calls import Call
+from app.domain.money import euro
 from app.domain.trl import ANNEX_B, effective_trl
-from app.domain.work_plan import WORK_PLAN_REPAIRED, section3_findings
+from app.domain.work_plan import (
+    WORK_PLAN_REPAIRED,
+    purchase_findings,
+    section3_findings,
+    staff_and_risk_findings,
+)
 from app.domain.workspace import ORG_KIND, Workspace, partner_label
 
 NONPROFIT = {"HE", "RES", "PUB", "NGO"}
@@ -86,10 +92,6 @@ def fmt(d: date) -> str:
     return f"{d.day} {MON[d.month - 1]} {d.year}"
 
 
-def euro(n: float) -> str:
-    return "€" + f"{round(n):,}"
-
-
 def work_plan_tips(ws: Workspace) -> list[str]:
     partners = ws.partners
     ids = {p.id for p in partners}
@@ -133,20 +135,17 @@ def work_plan_detail_checks(ws: Workspace, personnel_eur: float) -> list[str]:
     plan: StoredWorkPlan = plan_data
     tips += section3_findings(len(ws.wps), ws.duration, plan)
     ids = [p.id for p in ws.partners]
-    effort_total: dict[int, float] = {}
-    for i, w in enumerate(ws.wps):
-        code = f"WP{i + 1}"
-        effort = {int(k): v for k, v in plan.effort.get(code, {}).items() if k.isdigit()}
-        for num, pm in effort.items():
-            if 1 <= num <= len(ids):
-                effort_total[ids[num - 1]] = effort_total.get(ids[num - 1], 0) + pm
-        lead_num = ids.index(w.lead) + 1 if w.lead in ids else 0
-        if lead_num and effort.get(lead_num, 0) <= 0:
-            tips.append(f"The leader of {code} has no person-months in it.")
-    idle = [partner_label(ws.partners, p) for p in ws.partners if effort_total.get(p.id, 0) <= 0]
-    if idle:
-        tips.append(", ".join(idle) + " has no effort (person-months) in any work package.")
-    months_total = sum(effort_total.values())
+    names = [partner_label(ws.partners, p) for p in ws.partners]
+    leads = [ids.index(w.lead) + 1 if w.lead in ids else None for w in ws.wps]
+    tips += staff_and_risk_findings(names, leads, plan)
+    staff = {p.id: c.personnel for p in ws.partners if (c := ws.costs.get(str(p.id)))}
+    tips += purchase_findings(list(zip(ids, names, strict=True)), staff, plan)
+    months_total = sum(
+        pm
+        for i in range(len(ws.wps))
+        for num, pm in plan.effort.get(f"WP{i + 1}", {}).items()
+        if num.isdigit() and 1 <= int(num) <= len(ids)
+    )
     if months_total and personnel_eur:
         per_month = personnel_eur / months_total
         if per_month < 3000 or per_month > 15000:

@@ -7,6 +7,7 @@ once, for the selected call and for every call shelved in "by_call" (C5). What t
 cannot show is set aside (never lost) and reported by the Planner until the next save.
 """
 
+import re
 from typing import Any
 
 from pydantic import ValidationError
@@ -15,17 +16,29 @@ from app.domain.agent_data import (
     MAX_MONTH,
     DeliverableRow,
     MilestoneRow,
+    PurchaseRow,
     RiskRow,
     StoredWorkPlan,
+    SubcontractRow,
     WpDescription,
     read_agent_data,
     repair_impact_plan,
 )
+from app.domain.money import euro
 from app.domain.workspace import Workspace
 
 WORK_PLAN_REPAIRED = "work_plan_repaired"  # the note shown by the Planner until the next save
 WORK_PLAN_SET_ASIDE = "work_plan_set_aside"  # removed items, kept so nothing is lost
-ROWS = {"deliverables": DeliverableRow, "milestones": MilestoneRow, "risks": RiskRow}
+ROWS = {
+    "deliverables": DeliverableRow,
+    "milestones": MilestoneRow,
+    "risks": RiskRow,
+    "subcontracting": SubcontractRow,
+    "purchases": PurchaseRow,
+}
+TEXTS = ("capacity", "governance")
+OLD_RISK = {"risk": "description", "impact": "severity"}  # before ticket 12
+PURCHASE_SHARE = 0.15  # table 3.1h is required above 15% of a partner's personnel costs
 
 
 class _Aside(list):
@@ -85,6 +98,8 @@ def _effort(value: Any, where: str, aside: _Aside) -> dict[str, float]:
         return {}
     out = {}
     for k, v in value.items():
+        if isinstance(v, str) and v.strip().replace(".", "", 1).isdigit():
+            v = float(v)  # an old effort typed as text (C2)
         if isinstance(v, int | float) and not isinstance(v, bool):
             out[str(k)] = max(0.0, float(v))
         else:
@@ -143,6 +158,19 @@ def _from_details(details: Any, leads: list[int | None], aside: _Aside) -> dict:
     return new
 
 
+def _risk(row: dict, where: str, aside: _Aside) -> dict:
+    """An old risk (risk, impact, one work package) as a row of table 3.1e (C2)."""
+    if not OLD_RISK.keys() & row.keys() and "work_package" not in row:
+        return row
+    new = {OLD_RISK.get(k, k): v for k, v in row.items() if k != "work_package"}
+    wp = row.get("work_package")
+    if isinstance(wp, str):
+        new["wps"] = [w.replace(" ", "") for w in re.findall(r"WP\s*\d+", wp.upper())]
+    elif wp is not None:
+        aside.keep(f"{where} › work_package", wp)
+    return new
+
+
 def _keep_valid(plan: dict, aside: _Aside) -> dict:
     """Keep what matches the section 3 tables, row by row; set the rest aside."""
     clean: dict[str, Any] = {}
@@ -150,6 +178,8 @@ def _keep_valid(plan: dict, aside: _Aside) -> dict:
         if key in ROWS:
             clean[key] = []
             for i, row in enumerate(_rows(value, key, aside)):
+                if key == "risks":
+                    row = _risk(row, f"{key} › {i}", aside)
                 if "due_month" in row:
                     row = {**row, "due_month": _month(row["due_month"], f"{key} › {i}", aside)}
                 try:
@@ -165,7 +195,7 @@ def _keep_valid(plan: dict, aside: _Aside) -> dict:
                     aside.keep(f"{key} › {code}", d)
         elif key == "effort" and isinstance(value, dict):
             clean[key] = {c: _effort(e, f"effort › {c}", aside) for c, e in value.items()}
-        elif key == "governance":
+        elif key in TEXTS:
             clean[key] = _text(value, key, aside)
         else:
             aside.keep(key, value)
@@ -259,3 +289,46 @@ def repair_on_load(ws: Workspace) -> bool:
         changed = repair_impact_plan(saved) or changed
         changed = migrate_work_plan(saved, leads) or changed
     return changed
+
+
+def staff_and_risk_findings(
+    partners: list[str], leads: list[int | None], plan: StoredWorkPlan
+) -> list[str]:
+    """Checks of tables 3.1e and 3.1f. `partners` are the partners' names (partner number =
+    position + 1), `leads` the partner number leading WP1, WP2... (None: no lead yet)."""
+    tips = []
+    total = [0.0] * len(partners)
+    for i, lead in enumerate(leads):
+        code = f"WP{i + 1}"
+        effort = plan.effort.get(code, {})
+        for num, pm in effort.items():
+            if num.isdigit() and 1 <= int(num) <= len(partners):
+                total[int(num) - 1] += pm
+        if lead and effort.get(str(lead), 0) <= 0:
+            tips.append(f"The leader of {code} has no person-months in it.")
+    idle = [name for name, pm in zip(partners, total, strict=True) if pm <= 0]
+    if idle:
+        tips.append(", ".join(idle) + " has no effort (person-months) in any work package.")
+    for i, r in enumerate(plan.risks):
+        if not r.mitigation.strip():
+            name = f"Risk “{r.description.strip()}”" if r.description.strip() else f"Risk {i + 1}"
+            tips.append(f"{name} has no mitigation yet. Say how you reduce it in table 3.1e.")
+    return tips
+
+
+def purchase_findings(
+    partners: list[tuple[int, str]], personnel: dict[int, float], plan: StoredWorkPlan
+) -> list[str]:
+    """Table 3.1h is required for each partner whose purchase costs (travel and subsistence,
+    equipment, other goods, works and services) are over 15% of its personnel costs.
+    `partners` are (id, name); `personnel` is the personnel cost in euro per partner id."""
+    tips = []
+    for pid, name in partners:
+        bought = sum(p.cost for p in plan.purchases if p.partner == pid)
+        staff = personnel.get(pid, 0.0)
+        if bought > PURCHASE_SHARE * staff:
+            tips.append(
+                f"Table 3.1h is required for {name}: its purchase costs ({euro(bought)}) are "
+                f"over 15% of its personnel costs ({euro(staff)}). Justify each cost there."
+            )
+    return tips
