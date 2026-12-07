@@ -55,18 +55,29 @@ def _merge(current: dict, base: dict, mine: dict) -> dict:
     for key, value in mine.items():
         if key != "agent_data" and value != base.get(key, _MISSING):
             merged[key] = value
-    agent = dict(current.get("agent_data") or {})
-    mine_agent, base_agent = mine.get("agent_data") or {}, base.get("agent_data") or {}
-    for key in mine_agent.keys() | base_agent.keys():
-        value = mine_agent.get(key, _MISSING)
-        if value == base_agent.get(key, _MISSING):
+    merged["agent_data"] = _merge_keys(
+        current.get("agent_data") or {}, base.get("agent_data") or {}, mine.get("agent_data") or {}
+    )
+    return merged
+
+
+def _merge_keys(current: dict, base: dict, mine: dict) -> dict:
+    """`current` with the keys `mine` changed since `base`. Paused runs ("pending") are merged
+    per run, so two Actions pausing or ending at once keep each other's runs (C27)."""
+    out = dict(current)
+    for key in mine.keys() | base.keys():
+        value = mine.get(key, _MISSING)
+        if value == base.get(key, _MISSING):
             continue
         if value is _MISSING:
-            agent.pop(key, None)
+            out.pop(key, None)
+        elif key == "pending" and isinstance(value, dict):
+            now = current.get(key) if isinstance(current.get(key), dict) else {}
+            was = base.get(key) if isinstance(base.get(key), dict) else {}
+            out[key] = _merge_keys(now, was, value)
         else:
-            agent[key] = value
-    merged["agent_data"] = agent
-    return merged
+            out[key] = value
+    return out
 
 
 async def save_workspace(ws: Workspace) -> None:

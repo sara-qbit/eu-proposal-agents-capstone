@@ -52,7 +52,14 @@ from app.domain.workspace import (
     partner_label,
     switch_call,
 )
-from app.errors import AppError, ExternalAPIError, LLMOutputError, UserInputError
+from app.errors import (
+    AppError,
+    ExternalAPIError,
+    ForbiddenError,
+    LLMOutputError,
+    UserInputError,
+)
+from app.graphs import runtime
 from app.graphs.react import build_agent_graph
 from app.llm import FallbackLog, Usage, fallback_notice, track_fallbacks
 from app.prompts import render
@@ -353,27 +360,58 @@ async def _stream_stage(
 
 async def run_action(
     ws: Workspace, action: str, model: str | None, params: dict, *, start: int = 0,
-    resume: tuple[str, Any] | None = None,
+    resume: tuple[str, Any] | None = None, restricted: bool = False,
 ) -> AsyncIterator[dict]:  # fmt: skip
     """Run (or resume) an Action pipeline, yielding events for the SSE stream.
+
+    `restricted` resumes a paused run that had no tools (C16). When the Workspace is deleted
+    while the run works, what the run wrote after the delete is deleted too (C36).
 
     When the chosen model fails and the fallback model takes over, a 'notice' event says so
     before the fallback's next event (in a chat: before its first token, so the UI can clear a
     broken answer), and the result event repeats it as `model_notice`.
     """
-    with track_fallbacks() as fallbacks:
-        stream = _run_action(ws, action, model, params, fallbacks, start=start, resume=resume)
-        async for event in stream:
-            for text in fallbacks.take_notices():
-                yield {"type": "notice", "text": text}
-            if event["type"] == "result":
-                event = {**event, "model_notice": fallbacks.notice}
-            yield event
+    try:
+        with track_fallbacks() as fallbacks:
+            stream = _run_action(ws, action, model, params, fallbacks, start=start,
+                                 resume=resume, restricted=restricted)  # fmt: skip
+            async for event in stream:
+                for text in fallbacks.take_notices():
+                    yield {"type": "notice", "text": text}
+                if event["type"] == "result":
+                    event = {**event, "model_notice": fallbacks.notice}
+                yield event
+    finally:
+        if ws.stored_as() is not None and await repo.get_workspace(ws.id) is None:
+            await forget_deleted(ws.id)
+
+
+async def forget_deleted(workspace_id: str) -> None:
+    """Delete again what a run wrote after its Workspace was deleted: memories, checkpoints and
+    usage rows (C36). Nobody could reach them, but nothing of a deleted Workspace is kept."""
+    await runtime.forget_workspace(workspace_id)
+    await repo.delete_workspace(workspace_id)
+
+
+CALL_CHANGED = (
+    "The call changed while the agent worked, so its result was not saved. "
+    "Run it again for the selected call."
+)
+
+
+async def check_still_for(ws: Workspace) -> None:
+    """Before an Action saves: its Workspace still exists and still has the call the run worked
+    for. A result for another call is dropped (C27), never saved into the new call's keys."""
+    current = await repo.get_workspace(ws.id)
+    if current is None:
+        raise ForbiddenError("This Workspace was deleted.")
+    if current.target != ws.target:
+        raise UserInputError(CALL_CHANGED)
 
 
 async def _run_action(
     ws: Workspace, action: str, model: str | None, params: dict, fallbacks: FallbackLog, *,
-    start: int, resume: tuple[str, Any] | None,
+    start: int, resume: tuple[str, Any] | None, restricted: bool,
 ) -> AsyncIterator[dict]:  # fmt: skip
     if action not in PIPELINES:
         raise UserInputError(f"Unknown action '{action}'.", field="action")
@@ -386,7 +424,7 @@ async def _run_action(
         return
     stages = PIPELINES[action]
     usage = Usage()
-    restricted = False  # the guard could not check the message: no tools in this run
+    # restricted: the guard could not check the message, so no tools in this run
     if resume is None:
         await check_rate_limit(ws.id)
         if action in GUARDED:
@@ -427,7 +465,7 @@ async def _run_action(
                 paused = True
                 ws.agent_data.setdefault("pending", {})[thread_id] = {
                     "action": action, "stage": index, "model": model, "params": params,
-                    "target": ws.target,
+                    "target": ws.target, "restricted": restricted,
                 }  # fmt: skip
                 value = event["value"]
                 if isinstance(value, dict) and value.get("type") == "draft_review":
@@ -436,6 +474,7 @@ async def _run_action(
                         "for_target": ws.target, "can_revise": value["can_revise"],
                         "options": value["options"],
                     }  # fmt: skip
+                await check_still_for(ws)
                 await repo.save_workspace(ws)
                 yield {**event, "thread_id": thread_id}
             else:
@@ -463,6 +502,7 @@ async def _run_action(
                 "text": f"{GUARD_DOWN_NOTE}\n\n{text}" if restricted else text,
             }
         else:
+            await check_still_for(ws)
             apply_result(ws, stage.key, values.get("result"), params)
         await repo.save_workspace(ws)
         # later stages read earlier results (e.g. PM reads SEA's partners)
@@ -471,6 +511,7 @@ async def _run_action(
         "type": "result",
         "action": action,
         "agent_data": public_agent_data(ws),
+        "wps": [w.model_dump() for w in ws.wps],  # the work plan rewrites them (C21)
         "usage": usage.model_dump(),
     }  # noqa: E501
 
@@ -513,6 +554,7 @@ async def resume_action(ws: Workspace, thread_id: str, value: Any) -> AsyncItera
     async for event in run_action(
         ws, pending["action"], pending["model"], pending["params"],
         start=pending["stage"], resume=(thread_id, value),
+        restricted=bool(pending.get("restricted")),
     ):  # fmt: skip
         yield event
 

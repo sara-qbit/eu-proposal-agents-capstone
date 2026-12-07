@@ -167,8 +167,17 @@ def build_agent_graph(
             out = await executor.ainvoke(
                 {"messages": [AIMessage("", tool_calls=to_run, id=last.id)]}, config
             )
-            for message in out["messages"]:
-                replies[message.tool_call_id] = message
+            for message in out.get("messages", []) if isinstance(out, dict) else []:
+                if isinstance(message, ToolMessage):
+                    replies[message.tool_call_id] = message
+        # a tool that answered with something else (a Command, no id) still gets a reply (C16)
+        for call in last.tool_calls:
+            if call["id"] not in replies:
+                log.warning("%s: tool '%s' gave no reply", name, call["name"])
+                replies[call["id"]] = ToolMessage(
+                    f"'{call['name']}' gave no answer. Go on without it.",
+                    tool_call_id=call["id"], name=call["name"], status="error",
+                )  # fmt: skip
         return {
             "messages": [replies[c["id"]] for c in last.tool_calls],
             "tool_calls": used,

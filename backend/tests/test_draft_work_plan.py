@@ -220,3 +220,132 @@ async def test_b3_and_the_evaluator_are_given_the_section_3_tables(client, pm, m
         assert "D2.1 Twin architecture (WP2, R, PU, M18)" in text, who
         assert "MS2 Pilots running (WP3, WP4, M30)" in text, who
         assert "A pilot site withdraws" in text, who
+
+
+# --- overlapping Actions, call switches and deletes (C27, C36) -----------------------------
+
+
+class InterferingPM(RecordedPM):
+    """A recorded PM that lets `during` happen while it works (another user's change), and then
+    remembers a fact (a Store write after it)."""
+
+    def __init__(self, answer, during):
+        super().__init__(answer)
+        self.during = during
+        self.turns = 0
+
+    async def ainvoke(self, messages, config=None):
+        self.turns += 1
+        if self.turns == 1:
+            await self.during()
+            fact = {"fact": "Partner 2 runs pilots"}
+            return AIMessage("", tool_calls=[{"name": "remember", "id": "r1", "args": fact}])
+        return AIMessage("I have drafted the work plan.")
+
+
+async def test_a_result_is_dropped_when_the_call_changed_while_the_agent_worked(
+    client, monkeypatch
+):
+    ws = await consortium(client)
+    before = (await client.get(f"/api/workspaces/{ws}")).json()
+
+    async def switch_call():
+        r = await client.patch(f"/api/workspaces/{ws}", json={"target": "gen-IA"})
+        assert r.status_code == 200
+
+    model = InterferingPM(RECORDED, switch_call)
+    monkeypatch.setattr("app.graphs.react.get_chat_model", lambda *a, **k: model)
+
+    events = await run(client, ws, "work_plan")
+
+    assert events[-1] == {"type": "error", "code": "user_input_error", "message": (
+        "The call changed while the agent worked, so its result was not saved. "
+        "Run it again for the selected call.")}  # fmt: skip
+    after = (await client.get(f"/api/workspaces/{ws}")).json()
+    assert after["target"] == "gen-IA" and "work_plan" not in after["agent_data"]
+    assert after["wps"] == before["wps"]
+    # back on the first call, nothing of the dropped run appears either
+    await client.patch(f"/api/workspaces/{ws}", json={"target": before["target"]})
+    back = (await client.get(f"/api/workspaces/{ws}")).json()
+    assert "work_plan" not in back["agent_data"] and back["wps"] == before["wps"]
+
+
+async def test_an_action_running_while_its_workspace_is_deleted_leaves_nothing(
+    client, clean_db, monkeypatch
+):
+    from tests.test_privacy import leftovers
+
+    ws = await consortium(client)
+
+    async def delete():
+        assert (await client.delete(f"/api/workspaces/{ws}")).status_code == 200
+
+    model = InterferingPM(RECORDED, delete)
+    monkeypatch.setattr("app.graphs.react.get_chat_model", lambda *a, **k: model)
+
+    events = await run(client, ws, "work_plan")
+
+    assert events[-1]["type"] == "error", events
+    assert await leftovers(clean_db, ws) == {"workspace": 0, "memberships": 0, "share_tokens": 0,
+        "documents": 0, "usage": 0, "store": 0, "checkpoints": 0}  # fmt: skip
+
+
+async def test_two_paused_runs_saved_at_once_are_both_kept(client):
+    from app.db import repositories as repo
+
+    ws = await consortium(client)
+    a, b = await repo.get_workspace(ws), await repo.get_workspace(ws)
+    a.agent_data.setdefault("pending", {})["ws:a"] = {"action": "ideas"}
+    b.agent_data.setdefault("pending", {})["ws:b"] = {"action": "impact"}
+    await repo.save_workspace(a)
+    await repo.save_workspace(b)
+
+    pending = (await repo.get_workspace(ws)).agent_data["pending"]
+    assert pending == {"ws:a": {"action": "ideas"}, "ws:b": {"action": "impact"}}
+
+    a = await repo.get_workspace(ws)
+    del a.agent_data["pending"]["ws:a"]  # a run that ends removes only its own paused run
+    b = await repo.get_workspace(ws)
+    b.agent_data["pending"]["ws:c"] = {"action": "four"}
+    await repo.save_workspace(a)
+    await repo.save_workspace(b)
+    assert set((await repo.get_workspace(ws)).agent_data["pending"]) == {"ws:b", "ws:c"}
+
+
+async def test_a_paused_restricted_run_stays_restricted_when_resumed(client, monkeypatch):
+    """C16: `restricted` is saved with the paused run, so its resume runs no tools."""
+    from app.agents import actions
+    from app.db import repositories as repo
+    from tests.test_agent_context import ArxivModel, collect
+
+    monkeypatch.setattr("app.graphs.react.get_chat_model", lambda *a, **k: ArxivModel())
+    real = actions.make_context
+
+    async def arxiv_context(ws, model):
+        return (await real(ws, model)).model_copy(update={"use_arxiv": True})
+
+    async def not_cached(self, arxiv_id):
+        return False
+
+    async def allowed(text, model):
+        from app.agents.guard import GuardCheck
+
+        return GuardCheck(checked=True)
+
+    monkeypatch.setattr(actions, "make_context", arxiv_context)
+    monkeypatch.setattr(actions, "check_message", allowed)
+    monkeypatch.setattr("app.tools.agent_tools.ArxivClient.is_cached", not_cached)
+    ws = await repo.create_workspace()
+    events = await collect(actions.run_action(ws, "chat_sea", None, {"message": "read it"}))
+    thread = next(e for e in events if e["type"] == "interrupt")["thread_id"]
+    ws = await repo.get_workspace(ws.id)
+    assert ws.agent_data["pending"][thread]["restricted"] is False
+    ws.agent_data["pending"][thread]["restricted"] = True  # as if the guard had been down
+    await repo.save_workspace(ws)
+
+    ws = await repo.get_workspace(ws.id)
+    events = await collect(actions.resume_action(ws, thread, {"action": "skip"}))
+
+    text = next(e for e in events if e["type"] == "message")["text"]
+    assert text.startswith(actions.GUARD_DOWN_NOTE)
+    assert "Rejected: 'fetch_arxiv_fulltext' is not one of your tools." in text
