@@ -35,6 +35,24 @@ def test_parse_current_topic():
     assert "real-time cyber threat detection" in call.expected_outcome
     assert call.scope.startswith("Artificial Intelligence is increasingly utilised")
     assert "Admissibility" in call.conditions
+    # the readable topic page, not the Portal's data file (it answers "Not Found")
+    assert call.url == (
+        "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/"
+        "topic-details/HORIZON-CL3-2027-02-CS-ECCC-01"
+    )
+
+
+def test_a_stored_call_with_a_data_file_link_opens_the_topic_page():
+    from app.domain.calls import Call
+
+    old = (
+        "https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/PHC-30-2015.json"
+    )
+    call = Call(id="PHC-30-2015", programme="H2020", title="Old call", url=old)
+    assert call.url == (
+        "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/"
+        "topic-details/PHC-30-2015"
+    )
 
 
 def test_stale_open_record_is_closed():

@@ -1,12 +1,19 @@
 """Calls (Funding & Tenders Portal topics) and the eligibility rule model."""
 
+import re
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 Programme = Literal["HORIZON", "DIGITAL", "CEF", "H2020"]
 CallStatus = Literal["Forthcoming", "Open", "Closed"]
+
+TOPIC_PAGE = (
+    "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/"
+    "topic-details/"
+)
+_DATA_FILE = re.compile(r"/opportunities/data/topicDetails/([^/?#]+?)\.json$", re.IGNORECASE)
 
 CLUSTER_NAMES = {
     "1": "Health",
@@ -67,6 +74,13 @@ class Call(BaseModel):
     tags: str = ""
     why: str = ""  # example calls only (the Search Agent writes its own)
     example_rules: Rules | None = None
+
+    @field_validator("url")
+    @classmethod
+    def _topic_page(cls, url: str) -> str:
+        """Older Portal records link a data file that answers "Not Found": open the topic page."""
+        m = _DATA_FILE.search(url)
+        return TOPIC_PAGE + m.group(1) if m else url
 
     @property
     def cluster_name(self) -> str:
