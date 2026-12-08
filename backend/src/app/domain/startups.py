@@ -15,6 +15,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, Field, ValidationError, field_validator
 
 from app.domain.budget import funding_for
+from app.domain.calls import CallStatus
 from app.domain.workspace import CountryStatus
 from app.errors import UserInputError
 
@@ -371,3 +372,47 @@ def typical_sme_contribution(
         projects=sum(1 for values in by_project.values() if any(a > 0 for a in values)),
         searched=searched,
     )
+
+
+# --- Find matches results (ticket 17), kept here so the follow-up rules (ticket 20) can use them
+
+DISCLAIMER = (
+    "Suggestions only: this organisation is not affiliated with this website and has not "
+    "asked to be listed."
+)
+
+
+class MatchedCall(BaseModel):
+    id: str
+    title: str
+    programme: str
+    action_type: str = ""
+    status: CallStatus
+    deadline: str = ""  # ISO date: the page counts down to it
+    deadline_text: str = ""
+    budget_text: str = ""  # the EU contribution per project
+    budget_max: float | None = None
+    url: str = ""
+    score: int
+    why: str = ""
+    role: str = ""
+    scope_items: list[str] = Field(default_factory=list)
+
+
+class Evidence(BaseModel):
+    """One matching CORDIS Project the organisation coordinated."""
+
+    id: str
+    title: str
+    year: int | None = None
+    scheme: str = ""
+    url: str = ""  # the project's public CORDIS page
+
+
+class PMOrganisation(BaseModel):
+    name: str
+    country: str = ""
+    website: str = ""
+    projects: list[Evidence]
+    latest_year: int | None = None
+    disclaimer: str = DISCLAIMER

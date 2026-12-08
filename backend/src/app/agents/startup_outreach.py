@@ -21,18 +21,14 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, Field
 
 from app.agents.guard import check_message
-from app.agents.startup_matches import (
-    MatchedCall,
-    Matches,
-    PMOrganisation,
-    profile_text,
-    without_contacts,
-)
+from app.agents.startup_matches import Matches, profile_text, without_contacts
 from app.config import get_settings
 from app.db import repositories as repo
 from app.domain.startups import (
     ROLE_LABELS,
     TIME_LABELS,
+    MatchedCall,
+    PMOrganisation,
     StartupProfile,
     country_status,
     sme_status,

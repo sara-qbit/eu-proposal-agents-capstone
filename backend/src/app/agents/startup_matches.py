@@ -39,9 +39,16 @@ from app.clients.openalex import CoordinatedProject, OpenAlexClient, keywords
 from app.config import get_settings
 from app.db import cordis as cordis_db
 from app.db import repositories as repo
-from app.domain.calls import Call, CallStatus
+from app.domain.calls import Call
 from app.domain.rules_table import EXAMPLE_CALLS
-from app.domain.startups import SmeContribution, StartupProfile, typical_sme_contribution
+from app.domain.startups import (
+    Evidence,
+    MatchedCall,
+    PMOrganisation,
+    SmeContribution,
+    StartupProfile,
+    typical_sme_contribution,
+)
 from app.errors import AppError, ExternalAPIError, UserInputError
 from app.graphs.react import merge_usage
 from app.llm import Usage, embed_texts, resolve_model, structured_call, track_fallbacks
@@ -52,10 +59,6 @@ log = logging.getLogger(__name__)
 TOP_CALLS = 10
 TOP_ORGANISATIONS = 10
 CORDIS_QUERIES = 3
-DISCLAIMER = (
-    "Suggestions only: this organisation is not affiliated with this website and has not "
-    "asked to be listed."
-)
 
 # The graph's tools. Every external request goes through `Tools.take`: a tool not on the
 # allowlist is never run, and a run never makes more than TOOL_BUDGET tool calls.
@@ -71,42 +74,6 @@ GUARD_DOWN = (
 PREVIEW = "Preview mode: calls are ranked by keywords only, without the AI's explanations."
 NO_EXPLANATIONS = "The matches are ranked, but the AI could not explain them this time."
 BUDGET_SPENT = "The tool budget of this run is spent, so some sources were not searched."
-
-
-class MatchedCall(BaseModel):
-    id: str
-    title: str
-    programme: str
-    action_type: str = ""
-    status: CallStatus
-    deadline: str = ""  # ISO date: the page counts down to it
-    deadline_text: str = ""
-    budget_text: str = ""  # the EU contribution per project
-    budget_max: float | None = None
-    url: str = ""
-    score: int
-    why: str = ""
-    role: str = ""
-    scope_items: list[str] = Field(default_factory=list)
-
-
-class Evidence(BaseModel):
-    """One matching CORDIS Project the organisation coordinated."""
-
-    id: str
-    title: str
-    year: int | None = None
-    scheme: str = ""
-    url: str = ""  # the project's public CORDIS page
-
-
-class PMOrganisation(BaseModel):
-    name: str
-    country: str = ""
-    website: str = ""
-    projects: list[Evidence]
-    latest_year: int | None = None
-    disclaimer: str = DISCLAIMER
 
 
 class Matches(BaseModel):

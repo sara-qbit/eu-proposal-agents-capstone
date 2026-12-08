@@ -181,6 +181,7 @@ async def test_no_person_names_or_contact_details_reach_the_output(client, llm, 
 
 async def test_the_latest_matches_are_saved_with_the_profile(client, llm, services):
     found = (await find(client)).json()
+    assert found.pop("new_calls") == []  # ticket 20: shown with the new matches, not saved
 
     view = (await client.get("/api/startups/profile")).json()
     assert view["matches"] == found

@@ -279,4 +279,9 @@ export type CapabilityStatement = {
 };
 export type Outreach = { call_id: string; call_title: string; statement: CapabilityStatement; emails: PitchEmail[]; notices: string[]; drafted_at: string; model_notice: string };  // prettier-ignore
 
-export type ProfileView = { profile: StartupProfile | null; glance: Glance | null; matches?: Matches | null; outreach?: Outreach | null };  // prettier-ignore
+/** Ticket 20: calls and PM Organisations saved per account (copies, kept after newer matches). */
+export type Shortlist = { calls: MatchedCall[]; organisations: PMOrganisation[] };
+/** The new matches with the IDs of their calls first seen since the last visit. */
+export type MatchesView = Matches & { new_calls: string[] };
+
+export type ProfileView = { profile: StartupProfile | null; glance: Glance | null; matches?: Matches | null; outreach?: Outreach | null; shortlist: Shortlist; new_calls: string[] };  // prettier-ignore

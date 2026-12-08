@@ -3,7 +3,7 @@
 import hashlib
 import json
 import uuid
-from datetime import timedelta
+from datetime import datetime, timedelta
 from typing import Any
 
 from psycopg.types.json import Jsonb
@@ -300,3 +300,14 @@ async def actions_last_hour(workspace_id: str) -> int:
         )
         row = await cur.fetchone()
     return int(row[0])
+
+
+async def first_seen(call_ids: list[str]) -> dict[str, datetime]:
+    """Ticket 20: when each stored call was first stored (calls never stored are left out)."""
+    if not call_ids:
+        return {}
+    async with get_pool().connection() as conn:
+        cur = await conn.execute(
+            "SELECT id, first_seen_at FROM calls WHERE id = ANY(%s)", (call_ids,)
+        )
+        return dict(await cur.fetchall())

@@ -35,7 +35,7 @@ of every decision.
 | Pager-Proposal | ⚛️🤖 + 🧭🤖, 🧑‍⚖️ Evaluator | 8-part one-page proposal, scored 0–5 per criterion; you revise with the feedback or accept |
 | Four Page Proposal | ⚛️🤖 + 🧭🤖, 🧑‍⚖️ Evaluator | Abstract + B1 Excellence + B2 Impact + B3 Implementation; Proceed / Revise / Terminate |
 | Full-Proposal | – | Coming soon (Capstone Project) |
-| EU Funding for Startups | – (pure rules) | For startups with deep expertise that want to join a consortium: why consortia need startups, gains and costs, a Startup Profile saved to the account, and eligibility at a glance (EU SME definition, funding rate per action type, Member State / Associated Country / Widening country, register a PIC first). After Find matches, the typical EU contribution an SME partner received in matching CORDIS Projects (CORDIS open data); a guide to other EU routes for startups and an FAQ. Readable signed out; the profile needs sign-in |
+| EU Funding for Startups | – (pure rules) | For startups with deep expertise that want to join a consortium: why consortia need startups, gains and costs, a Startup Profile saved to the account, and eligibility at a glance (EU SME definition, funding rate per action type, Member State / Associated Country / Widening country, register a PIC first). After Find matches, the typical EU contribution an SME partner received in matching CORDIS Projects (CORDIS open data); a guide to other EU routes for startups and an FAQ. A shortlist of calls and PM Organisations saved to the account, a "New since your last visit" badge on matching calls (a visit starts after an hour away), and "Open a Workspace from this call" (the startup as partner 1, the call selected). Readable signed out; the profile needs sign-in |
 
 ### After the Four Page Proposal: the partners decide
 
@@ -67,6 +67,9 @@ flowchart TD
    the Startup Profile (e.g. Estonia, 8 people, €0.9M turnover, technology provider and pilot site) and
    save. Eligibility at a glance says: micro enterprise (an SME), 100% funding in research actions and 70%
    in innovation actions, Estonia is a Widening Member State, and the first step is registering a PIC.
+   Click **Find matches**, save a call and a PM Organisation to **Your shortlist**, then click **Open a
+   Workspace from this call**: a new Workspace opens on Eligibility with the startup as partner 1 and
+   the call selected.
 
 ---
 

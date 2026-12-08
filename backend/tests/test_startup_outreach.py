@@ -60,7 +60,7 @@ async def matched(client, llm, services):  # noqa: F811
     assert found.status_code == 200, found.text
     names = [o["name"] for o in found.json()["organisations"]]
     assert set(ORGS) <= set(names), names
-    return found.json()
+    return {k: v for k, v in found.json().items() if k != "new_calls"}  # as saved
 
 
 async def draft(client, call_id: str = QS, organisations: list[str] | None = None):

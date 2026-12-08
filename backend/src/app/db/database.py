@@ -76,6 +76,9 @@ CREATE TABLE IF NOT EXISTS calls (
     embedding vector({EMBEDDING_DIMS}),
     fetched_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+-- ticket 20: when the app first stored the call (a later upsert keeps it): "new since your last
+-- visit". Calls stored before this column existed get the time it was added.
+ALTER TABLE calls ADD COLUMN IF NOT EXISTS first_seen_at TIMESTAMPTZ NOT NULL DEFAULT now();
 
 CREATE TABLE IF NOT EXISTS call_rules (
     call_id TEXT PRIMARY KEY,
@@ -118,6 +121,11 @@ ALTER TABLE usage_log ADD COLUMN IF NOT EXISTS user_id TEXT;
 ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS matches JSONB;
 -- ticket 18: the latest outreach drafts are saved with the Startup Profile
 ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS outreach JSONB;
+-- ticket 20: the shortlist (saved copies of calls and PM Organisations) and the visits that
+-- decide the "new since your last visit" badge (`visit_since`: when the previous visit ended)
+ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS shortlist JSONB;
+ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS last_seen_at TIMESTAMPTZ;
+ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS visit_since TIMESTAMPTZ;
 
 -- ticket 19: CORDIS open data, one row per project participant (figures only, no names or
 -- addresses), imported by `python -m app.import_cordis`; read for the typical SME contribution

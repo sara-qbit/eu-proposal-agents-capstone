@@ -97,11 +97,21 @@ PROFILE = {
 }
 
 
+EMPTY_VIEW = {
+    "profile": None,
+    "glance": None,
+    "matches": None,
+    "outreach": None,
+    "shortlist": {"calls": [], "organisations": []},
+    "new_calls": [],
+}
+
+
 async def test_a_saved_profile_comes_back_to_its_owner_with_eligibility_at_a_glance(clean_db):
     async with signed_in_client() as owner:
         empty = await owner.get("/api/startups/profile")
         assert empty.status_code == 200
-        assert empty.json() == {"profile": None, "glance": None, "matches": None, "outreach": None}
+        assert empty.json() == EMPTY_VIEW
 
         saved = await owner.put("/api/startups/profile", json=PROFILE)
         assert saved.status_code == 200, saved.text
@@ -118,12 +128,7 @@ async def test_a_profile_is_returned_only_to_its_owner(clean_db):
     async with signed_in_client() as owner:
         assert (await owner.put("/api/startups/profile", json=PROFILE)).status_code == 200
     async with signed_in_client() as other:
-        assert (await other.get("/api/startups/profile")).json() == {
-            "profile": None,
-            "glance": None,
-            "matches": None,
-            "outreach": None,
-        }
+        assert (await other.get("/api/startups/profile")).json() == EMPTY_VIEW
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://test") as anon:
         assert (await anon.get("/api/startups/profile")).status_code == 401

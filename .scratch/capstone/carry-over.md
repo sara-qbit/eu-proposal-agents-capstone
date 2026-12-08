@@ -73,6 +73,10 @@ ticket leaves, always with an owner ticket.
 | C60 | Find matches and Draft outreach repeat the same run steps (limit, run, usage log) | 21 | 17, 18 | open |
 | C61 | Removing contact data misses phone numbers without "+" | 24 | 17, 18 | open |
 | C62 | A guard refusal's token use is not logged (Find matches, Draft outreach) | 22 | 17, 18 | open |
+| C63 | The CORDIS participant data must be imported on each server (and refreshed monthly) | 25 | 27 | open |
+| C64 | The typical SME contribution is one figure for the profile, not one per matching call | 21 | 19 | open |
+| C65 | A shortlisted call past its deadline can still open a Workspace | 21 | 20 | open |
+| C66 | "New since your last visit" means first stored by the app, and Find matches can start a new visit | 27 | 20 | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -946,3 +950,24 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 **Solve in 21:** ask the user whether one figure per profile is enough, or each call should get its own (for example from projects with the same programme and action type).
 
 **Status:** open
+
+## C65: A shortlisted call past its deadline can still open a Workspace
+
+**Found in:** 20: EU Funding for Startups: follow-up (spec review)
+
+**Problem:** the shortlist keeps a call after its deadline (marked "closed" in its countdown), and its "Open a Workspace from this call" button stays; the backend accepts it. The consortium app also allows closed calls (learning), so this is a choice, not a bug. A call with only a deadline text (no ISO date) shows "Deadline not given", not "closed".
+
+**Solve in 21:** ask the user whether a closed shortlisted call should hide the button (or open the Workspace with a "this call is closed" note).
+
+**Status:** open
+
+## C66: "New since your last visit" means first stored by the app, and Find matches can start a new visit
+
+**Found in:** 20: EU Funding for Startups: follow-up (spec review)
+
+**Problem:** `calls.first_seen_at` is when the app first stored the call (any user's search), so a call that was already published and stored before the startup's last visit is never "new", even if it matches the startup for the first time (it is not a new opportunity on the Portal). Calls stored before ticket 20 got the time the column was added. Find matches also counts as a visit: with a tab left open for over an hour, a new run starts a new visit, so the earlier badges go.
+
+**Solve in 27:** say both in the README's EU Funding for Startups section (what "new" means), unless the user wants a per-startup "first matched" time instead (ask).
+
+**Status:** open
+

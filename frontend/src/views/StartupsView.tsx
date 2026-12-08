@@ -7,7 +7,7 @@
 // Signed out, the overview is readable and the profile asks to sign in (the sign-in box is beside).
 
 import { useEffect, useRef, useState } from "react";
-import { api, ApiError, type Glance, type Matches, type MatchedCall, type Outreach, type PMOrganisation, type ProfileView, type SmeContribution, type StartupCountry, type StartupProfile } from "@/lib/api";  // prettier-ignore
+import { api, ApiError, type Glance, type Matches, type MatchedCall, type MatchesView, type Outreach, type PMOrganisation, type ProfileView, type Shortlist, type SmeContribution, type StartupCountry, type StartupProfile } from "@/lib/api";  // prettier-ignore
 import { ERROR_KEYS } from "@/lib/errorKeys";
 import { useReportedLoad, useReportedStep } from "@/lib/useReportedLoad";
 import { useWorkspace } from "@/lib/workspace";
@@ -213,6 +213,8 @@ function ProfileSection() {
   const [saved, setSaved] = useState(false);
   const [matches, setMatches] = useState<Matches | null>(null);
   const [outreach, setOutreach] = useState<Outreach | null>(null);
+  const [shortlist, setShortlist] = useState<Shortlist>({ calls: [], organisations: [] });
+  const [newCalls, setNewCalls] = useState<string[]>([]);
 
   const countries = useReportedLoad<StartupCountry[]>(
     ERROR_KEYS.startupCountries,
@@ -220,10 +222,12 @@ function ProfileSection() {
     () => api<StartupCountry[]>("/api/startups/countries"),
     [],
   );
+  // ticket 20: opening the page is a visit (a new one after an hour away), which decides the
+  // "new since your last visit" badges
   const profileLoad = useReportedLoad<ProfileView>(
     ERROR_KEYS.startupProfile,
     "Your Startup Profile could not be loaded",
-    () => api<ProfileView>("/api/startups/profile"),
+    () => api<ProfileView>("/api/startups/visit", { method: "POST" }),
     [],
   );
   const countryList = countries.data;
@@ -236,6 +240,8 @@ function ProfileSection() {
     setGlance(view.glance);
     setMatches(view.matches ?? null);
     setOutreach(view.outreach ?? null);
+    setShortlist(view.shortlist);
+    setNewCalls(view.new_calls);
   }, [view]);
   // a saved country that is not in the list was typed in "Another country": show that field
   const savedCountry = view?.profile?.country || "";
@@ -262,6 +268,18 @@ function ProfileSection() {
     if (result.profile) setForm(toForm(result.profile));
     setGlance(result.glance);
     setSaved(true);
+  };
+
+  const mark = async (kind: "call" | "organisation", key: string, saved: boolean) => {
+    const result = await attempt(ERROR_KEYS.startupShortlist, "Your shortlist could not be saved", () =>  // prettier-ignore
+      api<Shortlist>("/api/startups/shortlist", { method: "POST", body: JSON.stringify({ kind, key, saved }) }),  // prettier-ignore
+    );
+    if (result) setShortlist(result);
+  };
+  const follow: FollowUp = { shortlist, newCalls, mark };
+  const found = (m: MatchesView) => {
+    setMatches(m);
+    setNewCalls(m.new_calls);
   };
 
   if (!view) {
@@ -380,7 +398,8 @@ function ProfileSection() {
         </form>
       </section>
       <GlanceBox glance={glance} />
-      <MatchesSection matches={matches} onFound={setMatches} canSearch={!!glance} />
+      <MatchesSection matches={matches} onFound={found} canSearch={!!glance} follow={follow} />
+      <ShortlistSection follow={follow} />
       <OutreachSection key={matches?.found_at ?? ""} matches={matches} outreach={outreach} onDrafted={setOutreach} />
     </>
   );
@@ -443,8 +462,10 @@ const DAY = 24 * 60 * 60 * 1000;
 
 function countdown(call: MatchedCall): string {
   if (!call.deadline) return "Deadline not given";
-  const days = Math.ceil((new Date(call.deadline + "T23:59:59").getTime() - Date.now()) / DAY);
-  const left = days <= 0 ? "closes today" : days === 1 ? "1 day left" : `${days} days left`;
+  const ms = new Date(call.deadline + "T23:59:59").getTime() - Date.now();
+  const days = Math.ceil(ms / DAY);
+  // a passed deadline is closed: a shortlisted copy can outlive its call
+  const left = ms < 0 ? "closed" : days <= 0 ? "closes today" : days === 1 ? "1 day left" : `${days} days left`;  // prettier-ignore
   return `Deadline ${call.deadline_text || call.deadline} · ${left}`;
 }
 
@@ -452,14 +473,14 @@ function budget(call: MatchedCall): string {
   return call.budget_text ? `${call.budget_text} EU contribution per project` : "Budget per project: see the call";  // prettier-ignore
 }
 
-function MatchesSection({ matches, onFound, canSearch }: { matches: Matches | null; onFound: (m: Matches) => void; canSearch: boolean }) {  // prettier-ignore
+function MatchesSection({ matches, onFound, canSearch, follow }: { matches: Matches | null; onFound: (m: MatchesView) => void; canSearch: boolean; follow: FollowUp }) {  // prettier-ignore
   const attempt = useReportedStep();
   const { model } = useWorkspace();
   const [busy, setBusy] = useState(false);
   const find = async () => {
     setBusy(true);
     const result = await attempt(ERROR_KEYS.startupMatches, "Your matches could not be found", () =>  // prettier-ignore
-      api<Matches>("/api/startups/matches", { method: "POST", body: JSON.stringify({ model }) }),
+      api<MatchesView>("/api/startups/matches", { method: "POST", body: JSON.stringify({ model }) }),
     );
     setBusy(false);
     if (result) onFound(result);
@@ -489,14 +510,14 @@ function MatchesSection({ matches, onFound, canSearch }: { matches: Matches | nu
               <p style={{ margin: "12px 0 0", color: "#6b7280" }}>No open call matches your profile yet. Add domain keywords or describe your expertise in more detail.</p>  /* prettier-ignore */
             ) : (
               <ol aria-label="Matching calls" style={{ listStyle: "none", padding: 0, margin: "12px 0 0", display: "flex", flexDirection: "column", gap: "12px" }}>  {/* prettier-ignore */}
-                {matches.calls.map((c) => <CallCard key={c.id} call={c} />)}
+                {matches.calls.map((c) => <CallCard key={c.id} call={c} follow={follow} />)}
               </ol>
             )}
             {matches.sme_contribution && <SmeContributionBox sme={matches.sme_contribution} />}
           </>
         )}
       </section>
-      {matches && <OrganisationsSection organisations={matches.organisations} />}
+      {matches && <OrganisationsSection organisations={matches.organisations} follow={follow} />}
     </>
   );
 }
@@ -526,9 +547,11 @@ function SmeContributionBox({ sme }: { sme: SmeContribution }) {
   );
 }
 
-function CallCard({ call }: { call: MatchedCall }) {
+function CallCard({ call, follow }: { call: MatchedCall; follow: FollowUp }) {
+  const saved = follow.shortlist.calls.some((c) => c.id === call.id);
   return (
     <li style={{ border: "1px solid #e5e7eb", borderRadius: "12px", padding: "14px 16px" }}>
+      {follow.newCalls.includes(call.id) && <NewBadge />}
       <div style={{ display: "flex", justifyContent: "space-between", gap: "12px", alignItems: "baseline" }}>  {/* prettier-ignore */}
         <a href={call.url} target="_blank" rel="noreferrer" style={{ color: "#0b56cc", fontWeight: 600 }}>{call.title}</a>  {/* prettier-ignore */}
         <span style={{ fontSize: "13px", fontWeight: 600, color: "#047857", whiteSpace: "nowrap" }}>Fit {call.score}%</span>  {/* prettier-ignore */}
@@ -547,11 +570,16 @@ function CallCard({ call }: { call: MatchedCall }) {
           </ul>
         </div>
       )}
+      <div style={{ display: "flex", gap: "8px", marginTop: "10px", flexWrap: "wrap" }}>
+        <ShortlistButton saved={saved} onClick={() => follow.mark("call", call.id, !saved)} />
+        <OpenWorkspaceButton callId={call.id} />
+      </div>
     </li>
   );
 }
 
-function OrganisationsSection({ organisations }: { organisations: PMOrganisation[] }) {
+function OrganisationsSection({ organisations, follow }: { organisations: PMOrganisation[]; follow: FollowUp }) {  // prettier-ignore
+  const isSaved = (name: string) => follow.shortlist.organisations.some((s) => s.name === name);
   return (
     <section aria-labelledby="pm-organisations" style={CARD}>
       <h2 id="pm-organisations" style={H2}>PM Organisations</h2>
@@ -578,9 +606,106 @@ function OrganisationsSection({ organisations }: { organisations: PMOrganisation
                 ))}
               </ul>
               <p style={{ margin: "6px 0 0", fontSize: "13px", color: "#6b7280" }}>{o.disclaimer}</p>
+              <div style={{ marginTop: "10px" }}>
+                <ShortlistButton saved={isSaved(o.name)} onClick={() => follow.mark("organisation", o.name, !isSaved(o.name))} />  {/* prettier-ignore */}
+              </div>
             </li>
           ))}
         </ol>
+      )}
+    </section>
+  );
+}
+
+// Ticket 20: the follow-up. A shortlist saved per account (copies of calls and PM Organisations,
+// kept after newer matches until removed), a "new since your last visit" badge on matching calls,
+// and "Open a Workspace from this call": a new Workspace in the consortium app with the startup as
+// partner 1 and the call selected, opened on the Eligibility page.
+
+type FollowUp = {
+  shortlist: Shortlist;
+  newCalls: string[];
+  mark: (kind: "call" | "organisation", key: string, saved: boolean) => Promise<void>;
+};
+
+function NewBadge() {
+  return (
+    <span style={{ display: "inline-block", marginBottom: "6px", fontSize: "12px", fontWeight: 700, padding: "2px 10px", borderRadius: "999px", background: "#dbeafe", color: "#1e40af" }}>New since your last visit</span>  // prettier-ignore
+  );
+}
+
+function ShortlistButton({ saved, onClick }: { saved: boolean; onClick: () => void }) {
+  return (
+    <button type="button" aria-pressed={saved} style={SMALL_BUTTON} onClick={onClick}>
+      {saved ? "★ On your shortlist" : "☆ Save to shortlist"}
+    </button>
+  );
+}
+
+function OpenWorkspaceButton({ callId }: { callId: string }) {
+  const attempt = useReportedStep();
+  const { saveAll } = useWorkspace();
+  const [busy, setBusy] = useState(false);
+  const open = async () => {
+    setBusy(true);
+    const ws = await attempt(ERROR_KEYS.startupWorkspace, "The Workspace could not be opened", async () => {  // prettier-ignore
+      await saveAll(); // edits still on their way in the current Workspace are sent first
+      return api<{ id: string }>("/api/startups/workspace", { method: "POST", body: JSON.stringify({ call_id: callId }) });  // prettier-ignore
+    });
+    if (ws) window.location.assign("/eligibility"); // the newest Workspace opens, with this call
+    else setBusy(false);
+  };
+  return (
+    <button type="button" style={{ ...SMALL_BUTTON, opacity: busy ? 0.6 : 1 }} disabled={busy} onClick={open}>  {/* prettier-ignore */}
+      {busy ? "Opening the Workspace…" : "Open a Workspace from this call"}
+    </button>
+  );
+}
+
+function ShortlistSection({ follow }: { follow: FollowUp }) {
+  const { calls, organisations } = follow.shortlist;
+  return (
+    <section aria-labelledby="shortlist" style={CARD}>
+      <h2 id="shortlist" style={H2}>Your shortlist</h2>
+      <p style={{ margin: "6px 0 0", fontSize: "15px", color: "#4b5563" }}>
+        The calls and PM Organisations you saved to follow up. They stay here as you saved them, even after you find matches again, until you remove them.  {/* prettier-ignore */}
+      </p>
+      {calls.length === 0 && organisations.length === 0 ? (
+        <p style={{ margin: "12px 0 0", color: "#6b7280" }}>Nothing saved yet. Use “Save to shortlist” on a matching call or PM Organisation.</p>  /* prettier-ignore */
+      ) : (
+        <ul aria-label="Your shortlist" style={{ listStyle: "none", padding: 0, margin: "12px 0 0", display: "flex", flexDirection: "column", gap: "10px" }}>  {/* prettier-ignore */}
+          {calls.map((c) => (
+            <li key={c.id} style={{ border: "1px solid #e5e7eb", borderRadius: "12px", padding: "12px 16px" }}>  {/* prettier-ignore */}
+              <a href={c.url} target="_blank" rel="noreferrer" style={{ color: "#0b56cc", fontWeight: 600 }}>{c.title}</a>  {/* prettier-ignore */}
+              <p style={{ margin: "2px 0 0", fontSize: "13px", color: "#6b7280" }}>Call · {c.id} · {c.programme} · {countdown(c)}</p>  {/* prettier-ignore */}
+              {c.why && <p style={{ margin: "4px 0 0", fontSize: "14px" }}><strong>Why it fits:</strong> {c.why}</p>}  {/* prettier-ignore */}
+              {c.role && <p style={{ margin: "2px 0 0", fontSize: "14px" }}><strong>Your role:</strong> {c.role}</p>}  {/* prettier-ignore */}
+              <div style={{ display: "flex", gap: "8px", marginTop: "8px", flexWrap: "wrap" }}>
+                <OpenWorkspaceButton callId={c.id} />
+                <button type="button" style={SMALL_BUTTON} onClick={() => follow.mark("call", c.id, false)}>Remove</button>  {/* prettier-ignore */}
+              </div>
+            </li>
+          ))}
+          {organisations.map((o) => (
+            <li key={o.name} style={{ border: "1px solid #e5e7eb", borderRadius: "12px", padding: "12px 16px" }}>  {/* prettier-ignore */}
+              <strong>{o.name}</strong>{o.country ? ` (${o.country})` : ""}
+              <p style={{ margin: "2px 0 0", fontSize: "13px", color: "#6b7280" }}>
+                PM Organisation · coordinated {o.projects.length} matching CORDIS {o.projects.length === 1 ? "Project" : "Projects"}.  {/* prettier-ignore */}
+                {o.website && <> <a href={o.website} target="_blank" rel="noreferrer" style={{ color: "#0b56cc" }}>Website</a></>}  {/* prettier-ignore */}
+              </p>
+              <ul style={{ margin: "4px 0 0", paddingLeft: "20px", fontSize: "14px" }}>
+                {o.projects.map((p) => (
+                  <li key={p.id}>
+                    {p.url ? <a href={p.url} target="_blank" rel="noreferrer" style={{ color: "#0b56cc" }}>{p.title}</a> : p.title}  {/* prettier-ignore */}
+                    {p.year ? ` (${p.year}${p.scheme ? `, ${p.scheme}` : ""})` : ""}
+                  </li>
+                ))}
+              </ul>
+              <p style={{ margin: "4px 0 0", fontSize: "13px", color: "#6b7280" }}>{o.disclaimer}</p>
+              <button type="button" style={{ ...SMALL_BUTTON, marginTop: "8px" }} onClick={() => follow.mark("organisation", o.name, false)}>Remove</button>  {/* prettier-ignore */}
+            </li>
+          ))}
+        </ul>
       )}
     </section>
   );

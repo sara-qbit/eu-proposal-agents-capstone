@@ -40,6 +40,8 @@ export const ERROR_KEYS = {
   startupMatches: "startup-matches",
   startupOutreach: "startup-outreach",
   startupCopy: "startup-copy",
+  startupShortlist: "startup-shortlist",
+  startupWorkspace: "startup-workspace",
 } as const;
 
 export type ErrorKey =
