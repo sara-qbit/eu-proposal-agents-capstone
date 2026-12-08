@@ -50,6 +50,13 @@ class UserInputError(AppError):
         self.field = field
 
 
+class CallChangedError(UserInputError):
+    """The Workspace's call changed while an agent worked: its result is dropped (C27, C43)."""
+
+    def __init__(self, user_message: str) -> None:
+        super().__init__(user_message)
+
+
 class NotSignedInError(AppError):
     """No valid session (signed out, expired, or wrong email or password)."""
 

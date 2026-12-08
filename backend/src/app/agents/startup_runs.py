@@ -3,18 +3,10 @@ per-user limit, the model fallbacks and the usage log are kept per user account.
 
 from typing import Any
 
-from app.agents.guard import GuardCheck
 from app.config import get_settings
 from app.db import repositories as repo
 from app.errors import UserInputError
-from app.llm import FallbackLog, Usage, resolve_model, track_fallbacks
-
-
-async def log_guard(check: GuardCheck, model: str | None, user_id: str) -> None:
-    """The guard's own LLM call, logged for the user (it answered, so it cost)."""
-    await repo.log_usage(None, "guard", resolve_model(model), check.usage.input_tokens,
-                         check.usage.output_tokens, check.usage.cost_usd,
-                         user_id=user_id)  # fmt: skip
+from app.llm import FallbackLog, Usage, track_fallbacks
 
 
 async def run_action(

@@ -8,6 +8,7 @@ SEA → PM. Events are streamed (progress, token, interrupt, result, error); a p
 import logging
 import uuid
 from collections.abc import AsyncIterator
+from contextlib import aclosing
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
@@ -59,6 +60,7 @@ from app.domain.workspace import (
 )
 from app.errors import (
     AppError,
+    CallChangedError,
     ExternalAPIError,
     ForbiddenError,
     LLMOutputError,
@@ -228,8 +230,10 @@ def justification_items(ws: Workspace, call: Call | None) -> list[CostItem]:
 
 
 def partner_list_text(ws: Workspace) -> str:
+    """Partner numbers (list positions, the keys of the agent's answer) and their labels. The
+    label is quoted: an unnamed partner's label has its beneficiary number, not this one (C67)."""
     return ", ".join(
-        f"Partner number {i + 1} = {partner_label(ws.partners, p)}"
+        f'Partner number {i + 1} = "{partner_label(ws.partners, p)}"'
         for i, p in enumerate(ws.partners)
     )
 
@@ -428,23 +432,23 @@ async def _stream_stage(
     stage: Stage, payload: Any, config: dict, ctx: AgentContext
 ) -> AsyncIterator[dict]:
     """Run one stage with `ctx` as its context; it is removed on finish, error or pause."""
-    with agent_context(ctx):
-        async for mode, data in stage.graph.astream(
-            payload, config, stream_mode=["custom", "messages", "updates"]
-        ):
-            if mode == "custom":
-                yield data
-            elif mode == "messages" and stage.chat:
-                chunk, meta = data
-                if (
-                    meta.get("langgraph_node") == "agent"
-                    and isinstance(chunk.content, str)
-                    and chunk.content
-                    and not getattr(chunk, "tool_call_chunks", None)
-                ):
-                    yield {"type": "token", "text": chunk.content}
-            elif mode == "updates" and "__interrupt__" in data:
-                yield {"type": "interrupt", "value": data["__interrupt__"][0].value}
+    stream = stage.graph.astream(payload, config, stream_mode=["custom", "messages", "updates"])
+    with agent_context(ctx):  # removed after the stream is closed, in this context (C15)
+        async with aclosing(stream):
+            async for mode, data in stream:
+                if mode == "custom":
+                    yield data
+                elif mode == "messages" and stage.chat:
+                    chunk, meta = data
+                    if (
+                        meta.get("langgraph_node") == "agent"
+                        and isinstance(chunk.content, str)
+                        and chunk.content
+                        and not getattr(chunk, "tool_call_chunks", None)
+                    ):
+                        yield {"type": "token", "text": chunk.content}
+                elif mode == "updates" and "__interrupt__" in data:
+                    yield {"type": "interrupt", "value": data["__interrupt__"][0].value}
 
 
 async def run_action(
@@ -462,14 +466,15 @@ async def run_action(
     """
     try:
         with track_fallbacks() as fallbacks:
-            stream = _run_action(ws, action, model, params, fallbacks, start=start,
-                                 resume=resume, restricted=restricted)  # fmt: skip
-            async for event in stream:
-                for text in fallbacks.take_notices():
-                    yield {"type": "notice", "text": text}
-                if event["type"] == "result":
-                    event = {**event, "model_notice": fallbacks.notice}
-                yield event
+            run = _run_action(ws, action, model, params, fallbacks, start=start,
+                              resume=resume, restricted=restricted)  # fmt: skip
+            async with aclosing(run) as stream:  # a closed stream closes the run here (C15)
+                async for event in stream:
+                    for text in fallbacks.take_notices():
+                        yield {"type": "notice", "text": text}
+                    if event["type"] == "result":
+                        event = {**event, "model_notice": fallbacks.notice}
+                    yield event
     finally:
         try:
             if ws.stored_as() is not None and await repo.get_workspace(ws.id) is None:
@@ -492,7 +497,20 @@ async def check_still_for(ws: Workspace) -> None:
     if current is None:
         raise ForbiddenError("This Workspace was deleted.")
     if current.target != ws.target:
-        raise UserInputError(repo.CALL_CHANGED)
+        raise CallChangedError(repo.CALL_CHANGED)
+
+
+async def save_for_call(ws: Workspace, stage: Stage, thread_id: str) -> None:
+    """Save a stage's result or pause for the call the run worked for. When the call changed,
+    the run is dropped with its checkpoint, which nobody could reach any more (C43). A chat
+    keeps its thread: it holds the whole conversation about the other call."""
+    try:
+        await check_still_for(ws)
+        await repo.save_workspace(ws, for_call=ws.target)
+    except CallChangedError:
+        if not stage.chat:
+            await runtime.checkpointer().adelete_thread(thread_id)
+        raise
 
 
 async def _run_action(
@@ -518,15 +536,12 @@ async def _run_action(
         await check_rate_limit(ws.id)
         if pipeline.guard != "none":
             text = task_message(action, ws, None, params)  # length checks first (no LLM cost)
-            check = await check_message(text, model)  # the message and the idea in focus
-            if check.checked:
-                await repo.log_usage(ws.id, "guard", fallbacks.answered_by(model),
-                                     check.usage.input_tokens, check.usage.output_tokens,
-                                     check.usage.cost_usd)  # fmt: skip
-            elif pipeline.guard == "restricted":
+            # the message and the idea in focus; the guard logs its own call
+            check = await check_message(text, model, workspace_id=ws.id, user_id=None)
+            if not check.checked and pipeline.guard == "restricted":
                 restricted = True
                 yield {"type": "progress", "text": GUARD_DOWN_NOTE}
-            else:
+            elif not check.checked:
                 raise ExternalAPIError("guard", GUARD_DOWN_REFUSAL)
 
     async def run_context() -> AgentContext:
@@ -549,25 +564,26 @@ async def _run_action(
         config = {"configurable": {"thread_id": thread_id}, "recursion_limit": 60}
         yield {"type": "progress", "text": AGENT_LABEL[stage.agent]}
         paused = False
-        async for event in _stream_stage(stage, payload, config, ctx):
-            if event["type"] == "interrupt":
-                paused = True
-                ws.agent_data.setdefault("pending", {})[thread_id] = {
-                    "action": action, "stage": index, "model": model, "params": params,
-                    "target": ws.target, "restricted": restricted,
-                }  # fmt: skip
-                value = event["value"]
-                if isinstance(value, dict) and value.get("type") == "draft_review":
-                    ws.agent_data[stage.key] = {
-                        **value["draft"], "status": "in_review", "thread_id": thread_id,
-                        "for_target": ws.target, "can_revise": value["can_revise"],
-                        "options": value["options"],
+        events = _stream_stage(stage, payload, config, ctx)
+        async with aclosing(events):  # closed with the run (C15)
+            async for event in events:
+                if event["type"] == "interrupt":
+                    paused = True
+                    ws.agent_data.setdefault("pending", {})[thread_id] = {
+                        "action": action, "stage": index, "model": model, "params": params,
+                        "target": ws.target, "restricted": restricted,
                     }  # fmt: skip
-                await check_still_for(ws)
-                await repo.save_workspace(ws, for_call=ws.target)
-                yield {**event, "thread_id": thread_id}
-            else:
-                yield event
+                    value = event["value"]
+                    if isinstance(value, dict) and value.get("type") == "draft_review":
+                        ws.agent_data[stage.key] = {
+                            **value["draft"], "status": "in_review", "thread_id": thread_id,
+                            "for_target": ws.target, "can_revise": value["can_revise"],
+                            "options": value["options"],
+                        }  # fmt: skip
+                    await save_for_call(ws, stage, thread_id)
+                    yield {**event, "thread_id": thread_id}
+                else:
+                    yield event
         if paused:
             return
         state = await stage.graph.aget_state(config)
@@ -590,10 +606,10 @@ async def _run_action(
                 "type": "message",
                 "text": f"{GUARD_DOWN_NOTE}\n\n{text}" if restricted else text,
             }
+            await repo.save_workspace(ws)
         else:
-            await check_still_for(ws)
             apply_result(ws, stage.key, values.get("result"), params, ctx.target.call)
-        await repo.save_workspace(ws, for_call=None if stage.chat else ws.target)
+            await save_for_call(ws, stage, thread_id)
         # later stages read earlier results (e.g. PM reads SEA's partners)
         ctx = await run_context()
     yield {
@@ -644,12 +660,14 @@ async def resume_action(ws: Workspace, thread_id: str, value: Any) -> AsyncItera
         raise UserInputError(
             "This paused run belongs to another call. Select that call again to continue it."
         )
-    async for event in run_action(
+    run = run_action(
         ws, pending["action"], pending["model"], pending["params"],
         start=pending["stage"], resume=(thread_id, value),
         restricted=bool(pending.get("restricted")),
-    ):  # fmt: skip
-        yield event
+    )  # fmt: skip
+    async with aclosing(run):  # closed with the stream (C15)
+        async for event in run:
+            yield event
 
 
 def public_agent_data(ws: Workspace) -> dict:
@@ -682,8 +700,9 @@ async def chat_history(ws: Workspace, agent: str) -> list[dict]:
 async def safe_stream(gen: AsyncIterator[dict]) -> AsyncIterator[dict]:
     """Turn typed errors into an 'error' event with the user's message."""
     try:
-        async for event in gen:
-            yield event
+        async with aclosing(gen):  # a closed stream closes the run in this context (C15)
+            async for event in gen:
+                yield event
     except AppError as exc:
         log.warning("Action failed: %s", exc.detail or exc.user_message)
         yield {"type": "error", "code": exc.code, "message": exc.user_message}

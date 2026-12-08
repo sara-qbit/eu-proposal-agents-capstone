@@ -450,7 +450,8 @@ The model selector is on the Overview page; the choice is stored in your browser
 ```bash
 cd backend
 uv run ruff check && uv run ruff format --check
-uv run pytest                 # 141 tests; LLM and HTTP calls are mocked or recorded
+uv run pytest                 # 400+ tests, LLM and HTTP mocked or recorded; fails below 90% coverage
+uv run pytest tests/test_failure_paths.py --no-cov   # one file, without the coverage gate
 
 cd ../frontend
 npx tsc --noEmit && npx eslint .

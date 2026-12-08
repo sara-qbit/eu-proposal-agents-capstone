@@ -22,7 +22,7 @@ from pydantic import BaseModel, Field
 
 from app.agents.guard import check_message
 from app.agents.startup_matches import Matches, profile_text, without_contacts
-from app.agents.startup_runs import log_guard, run_action
+from app.agents.startup_runs import run_action
 from app.config import get_settings
 from app.domain.startups import (
     ROLE_LABELS,
@@ -158,10 +158,10 @@ async def guard(state: OutreachState) -> dict:
     comes from the model, so a guard that cannot judge stops the run (fails closed)."""
     profile = state["profile"]
     text = "\n".join(x for x in (profile.name, profile_text(profile), profile.past_grants) if x)
-    check = await check_message(text, state["model"])
+    check = await check_message(text, state["model"], workspace_id=None,
+                                user_id=state["user_id"])  # fmt: skip
     if not check.checked:
         raise ExternalAPIError("guard", GUARD_DOWN)
-    await log_guard(check, state["model"], state["user_id"])
     return {}
 
 

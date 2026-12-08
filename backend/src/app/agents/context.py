@@ -1,7 +1,8 @@
 """The 'always fed' context block for SEA and PM (spec § 5.2), built from the Workspace."""
 
+import logging
 from collections.abc import Iterator
-from contextlib import contextmanager, suppress
+from contextlib import contextmanager
 from contextvars import ContextVar
 
 from pydantic import BaseModel
@@ -11,6 +12,8 @@ from app.domain.agent_data import read_agent_data
 from app.domain.calls import Call
 from app.domain.trl import effective_trl
 from app.domain.workspace import ORG_KIND, Workspace, partner_label
+
+log = logging.getLogger(__name__)
 
 KEY_QUESTIONS = [
     ("why", "Why bother?", "What problem are you trying to solve?"),
@@ -56,8 +59,10 @@ def agent_context(ctx: AgentContext) -> Iterator[None]:
     try:
         yield
     finally:
-        with suppress(ValueError):  # closed from another context (e.g. a GC'd generator)
+        try:
             _RUN_CTX.reset(token)
+        except ValueError:  # closed from another context (e.g. a generator nobody closed, C15)
+            log.warning("The agent context was not reset: the run ended in another context")
 
 
 def current_ctx() -> AgentContext:
@@ -119,9 +124,10 @@ def build_context(ws: Workspace, target: Target, memories: list[str]) -> str:
     idea = chosen_idea(ws)
     if idea:
         lines.append(f"Chosen idea: {idea.get('title')} — {idea.get('summary')}")
-    consortium = ", ".join(
-        f"{partner_label(ws.partners, p)} [{ORG_KIND.get(p.type, p.type)}, {p.status}]"
-        for p in ws.partners
+    consortium = ", ".join(  # partner number = list position; the label is quoted (C67)
+        f'Partner number {i + 1} = "{partner_label(ws.partners, p)}" '
+        f"[{ORG_KIND.get(p.type, p.type)}, {p.status}]"
+        for i, p in enumerate(ws.partners)
     )
     lines.append("Consortium: " + (consortium or "no partners yet"))
     wps = "; ".join(

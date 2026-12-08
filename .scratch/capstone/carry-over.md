@@ -1,4 +1,4 @@
-# Carry-over: every solved (ticket 21 commit) |problem and when it will be solvedsolved (ticket 21 commit) |solved (ticket 21 commit) |solved (ticket 21 commit) |solved (ticket 21 commit) |solved (ticket 21 commit) |solved (ticket 21 commit) |solved (ticket 21 commit) |decided (ticket 21) |solved (ticket 21 commit) |solved (ticket 21 commit) |solved (ticket 21 commit) |decided (ticket 21) |solved (ticket 21 commit) |partly solved (ticket 21); rest in C67 |
+# Carry-over: every problem and when it will be solved
 
 Every open problem found while doing a ticket, in one table, each owned by a ticket:
 - Every item is solved inside a capstone ticket (the owner); nothing is left for after the capstone.
@@ -24,15 +24,15 @@ ticket leaves, always with an owner ticket.
 | C11 | Loading the call (save, eligibility, targets) is written three times | 14 | 21 | solved (ticket 14 commit) |
 | C12 | Search page and the saved-model check still report errors by hand | 21 |  | solved (ticket 21 commit) |
 | C13 | The planning context is one wide object every tab reads | 11 | 12, 14 | solved (30b2bf4) |
-| C14 | The shared frontend hooks are tested only through Playwright | 22 |  | open |
-| C15 | Agent context may stay set when a client disconnects mid-run | 22 |  | open |
+| C14 | The shared frontend hooks are tested only through Playwright | 25 |  | open (moved to 25 in ticket 22: the user kept 22 to the backend) |
+| C15 | Agent context may stay set when a client disconnects mid-run | 22 |  | solved (ticket 22 commit) |
 | C16 | Restricted runs and the tools node rely on implicit assumptions | 13 | 17, 22 | solved (7ad3d18) |
 | C17 | Safeguard policy is spread over name sets and a path table | 17 | 13, 15 | solved (ticket 17 commit) |
 | C18 | Fallback model gaps (streamed errors, silent paths, retries first) | 03 |  | solved (03 follow-up) |
 | C19 | Model check runs once and blocks startup up to 20 s | 03 |  | solved (03 follow-up) |
 | C20 | Search and Eligibility show an error twice (inline and toast) | 21 |  | solved (ticket 21 commit) |
 | C21 | Reloading the whole Workspace after a work plan hides unsaved edits | 13 | 11 | solved (557221b) |
-| C22 | Playwright journeys can fail for reasons outside the code (parallel load, live model) | 22 | 11, 12, 14 | open |
+| C22 | Playwright journeys can fail for reasons outside the code (parallel load, live model) | 25 | 11, 12, 14 | open (moved to 25 in ticket 22: the user kept 22 to the backend) |
 | C23 | In private browser mode a reload loses unsaved edits without a warning | 11 |  | solved (30b2bf4) |
 | C24 | Two overlapping Workspace saves can lose an edit | 08 | 11 | solved (7b08314) |
 | C25 | No rate limit on sign-in and register | 26 | 17 | open |
@@ -47,15 +47,15 @@ ticket leaves, always with an owner ticket.
 | C34 | The share-link lengths (1, 7, 30 days) are written in the frontend and the backend | 21 |  | solved (ticket 21 commit) |
 | C35 | The OpenWiki pages must describe the final code at submission | 27 | 10-26 | open |
 | C36 | An Action running while its Workspace is deleted can leave memories or checkpoints behind | 13 | 17 | solved (7ad3d18) |
-| C37 | The Four Page Proposal's AI label has no Playwright check | 22 |  | open |
+| C37 | The Four Page Proposal's AI label has no Playwright check | 25 |  | open (moved to 25 in ticket 22: the user kept 22 to the backend) |
 | C38 | The agent still writes the old work plan shape and non-form deliverable types | 13 | | solved (bd0d95a) |
-| C39 | The leave warning for unkept edits has no Playwright check | 22 | | open |
+| C39 | The leave warning for unkept edits has no Playwright check | 25 | | open (moved to 25 in ticket 22: the user kept 22 to the backend) |
 | C40 | Section 3 table names are written in the backend and the frontend | 12 | 21 | solved (ticket 12 commit) |
 | C41 | The 3.1h flag reads personnel costs from the old `Costs` model | 14 | | solved (ticket 14 commit) |
 | C42 | Staff effort is keyed by partner position: removing a partner shifts it | 14 | 21 | solved (ticket 14 commit) |
-| C43 | A run dropped for a changed call keeps its LangGraph checkpoint | 22 | 17 | open |
+| C43 | A run dropped for a changed call keeps its LangGraph checkpoint | 22 | 17 | solved (ticket 22 commit) |
 | C44 | B3 naming the section 3 tables is checked only in the prompt, not in a draft | 23 | | open |
-| C45 | The C21 journey checks a Workspace field, not another agent result's unsaved edit | 22 | | open |
+| C45 | The C21 journey checks a Workspace field, not another agent result's unsaved edit | 25 | | open (moved to 25 in ticket 22: the user kept 22 to the backend) |
 | C46 | Table 3.1f numbers partners by list position, the budget table only beneficiaries | 21 | 14 | partly solved (ticket 21); rest in C67 |
 | C47 | Eligibility still counts affiliated entities and associated partners | 21 | 14 | solved (ticket 21 commit) |
 | C48 | An autosave flush did not wait for a save already on its way | 15 | 22 | solved (ticket 15 commit) |
@@ -72,13 +72,15 @@ ticket leaves, always with an owner ticket.
 | C59 | Startup labels, the outreach limit and the disclaimer are written in the backend and the frontend | 21 | 16, 18 | solved (ticket 21 commit) |
 | C60 | Find matches and Draft outreach repeat the same run steps (limit, run, usage log) | 21 | 17, 18 | solved (ticket 21 commit) |
 | C61 | Removing contact data misses phone numbers without "+" | 24 | 17, 18 | open |
-| C62 | A guard refusal's token use is not logged (Find matches, Draft outreach) | 22 | 17, 18 | open |
+| C62 | A guard refusal's token use is not logged (Find matches, Draft outreach) | 22 | 17, 18 | solved (ticket 22 commit) |
 | C63 | The CORDIS participant data must be imported on each server (and refreshed monthly) | 25 | 27 | open |
 | C64 | The typical SME contribution is one figure for the profile, not one per matching call | 21 | 19 | decided (ticket 21) |
 | C65 | A shortlisted call past its deadline can still open a Workspace | 21 | 20 | solved (ticket 21 commit) |
 | C66 | "New since your last visit" means first stored by the app, and Find matches can start a new visit | 27 | 20 | open |
-| C67 | An unnamed partner is "Partner N" by list position in 3.1f and the budget names, while the budget numbers only beneficiaries | 22 | 14, 21 | open |
-| C68 | Small timing edges: the closed-call clock (browser vs UTC) and a late overtaken search clearing the newer one's toast | 22 | 21 | open |
+| C67 | An unnamed partner is "Partner N" by list position in 3.1f and the budget names, while the budget numbers only beneficiaries | 22 | 14, 21 | solved (ticket 22 commit) |
+| C68 | Small timing edges: the closed-call clock (browser vs UTC) and a late overtaken search clearing the newer one's toast | 22 | 21 | solved (ticket 22 commit); the flaky backend test moved to 25 with C22 |
+| C69 | The C15 test closes `_sse` directly, not through a real HTTP disconnect | 25 | 22 | open |
+| C70 | With an affiliated entity before an unnamed beneficiary, the agent sees two numbers for one partner | 23 | 22 | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -290,6 +292,8 @@ pytest; adding a frontend test runner is a scope decision.
 
 **Status:** open (moved into ticket 22 after ticket 06)
 
+**Moved to 25 (ticket 22):** the user kept ticket 22 to the backend (deadline); the frontend tests run with the Docker Compose stack in ticket 25.
+
 ## C15: Agent context may stay set when a client disconnects mid-run
 
 **Found in:** 01: Request-scoped agent context (code review)
@@ -305,6 +309,8 @@ handler on disconnect so the reset always runs in its own context. Add a test th
 mid-stream (`aclose()`) and checks that no context remains.
 
 **Status:** open (moved into ticket 22 after ticket 06)
+
+**Status (22):** solved. Every stream layer closes the next one explicitly (`contextlib.aclosing`): `_sse` → `safe_stream` → `traced_stream` → `resume_action` → `run_action` → `_run_action` → `_stream_stage` → `graph.astream`, so a closed stream resets the context in the request's own context. A skipped reset logs a warning. Tests: `test_a_run_closed_mid_stream_leaves_no_context`, `test_a_context_closed_from_another_context_is_logged`. The real HTTP disconnect through sse-starlette is not tested: C69.
 
 ## C16: Restricted runs and the tools node rely on implicit assumptions
 
@@ -439,6 +445,8 @@ before calling it failed.
 **Status:** open (moved into ticket 22 after ticket 06)
 
 **Seen again in 13:** v26 "a refused edit in a new table" failed once in the full parallel run (2 workers: its route expected both purchase rows in one save) and passed alone; full run 30/31, v26 and v27 green alone. Fixed in 13: the route now refuses only a save that holds row 2; full run 31/31.
+
+**Moved to 25 (ticket 22):** the user kept ticket 22 to the backend (deadline); the frontend tests run with the Docker Compose stack in ticket 25.
 
 ## C23: In private browser mode a reload loses unsaved edits without a warning
 
@@ -658,6 +666,8 @@ journey that checks the label.
 
 **Status:** open
 
+**Moved to 25 (ticket 22):** the user kept ticket 22 to the backend (deadline); the frontend tests run with the Docker Compose stack in ticket 25.
+
 ## C38: The agent still writes the old work plan shape and non-form deliverable types
 
 **Found in:** 11: Management and Implementation, part 1 (review)
@@ -684,6 +694,8 @@ checks the toast.
 **Solve in 22:** check the dialog (Playwright `page.on("dialog")` with a reload) in the frontend tests.
 
 **Status:** open
+
+**Moved to 25 (ticket 22):** the user kept ticket 22 to the backend (deadline); the frontend tests run with the Docker Compose stack in ticket 25.
 
 ## C40: Section 3 table names are written in the backend and the frontend
 
@@ -736,6 +748,8 @@ the Workspace.
 
 **Status:** open
 
+**Status (22):** solved. `save_for_call` drops the thread (`adelete_thread`) when the call changed (typed `CallChangedError`), at the pause and at the result save, including a change between the check and the save; a chat keeps its thread (the conversation about the other call). Tests: three `..._leaves_no_checkpoint` tests in `test_failure_paths.py`.
+
 ## C44: B3 naming the section 3 tables is checked only in the prompt, not in a draft
 
 **Found in:** 13: "Draft work plan" Action (spec review)
@@ -760,6 +774,7 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Status:** open
 
+**Moved to 25 (ticket 22):** the user kept ticket 22 to the backend (deadline); the frontend tests run with the Docker Compose stack in ticket 25.
 
 ## C46: Table 3.1f numbers partners by list position, the budget table only beneficiaries
 
@@ -933,6 +948,8 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Status:** open
 
+**Status (22):** solved. `check_message` logs the guard's own call whenever the guard model answered, allowed or refused (`workspace_id` or `user_id`); `log_guard` is gone. Tests: `test_a_refused_message_still_logs_the_guards_call`, and the refused Find matches / Draft outreach tests check `usage_log`.
+
 ## C63: The CORDIS participant data must be imported on each server (and refreshed monthly)
 
 **Found in:** 19: EU Funding for Startups: knowledge
@@ -983,6 +1000,8 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Status:** open
 
+**Status (22):** solved; the user chose (2026-12-08): unnamed partners labelled by beneficiary number, affiliated entities "Affiliated entity of <beneficiary>" (numbered when several), associated partners "Associated partner N"; the budget keeps the row and asks for the legal name. Backend `partner_label`/`short_label`, frontend `partnerLabel`/`shortPartnerLabel`, the eligibility name placeholder, CLAUDE.md decision 2 updated. The agents' prompts now give "Partner number N = \"label\"" because the agent keys 3.1f by list position: C70 checks that in the evals.
+
 ## C68: Small timing edges: the closed-call clock and an overtaken search
 
 **Found in:** 21: Typed views (spec review)
@@ -990,5 +1009,27 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 **Problem:** (1) The startup page hides "Open a Workspace" after the deadline day in the browser's time zone; the backend uses the UTC date, so around midnight the button can show and be refused ("This call is closed…"). (2) `useReportedStep` clears the error key when a step resolves: a search overtaken by a newer one resolves quietly, so if it ends after the newer one failed, it clears that toast. Also seen in ticket 21: one backend test failed once in a full run and passed on the full rerun (not identified).
 
 **Solve in 22:** use one clock (the backend's `call_closed` result sent with each call, or UTC in the browser), and let an overtaken step skip the dismiss; check the flaky backend test with C22.
+
+**Status:** open
+
+**Status (22):** solved. (1) The startup page closes a call at the end of its deadline day in UTC (`T23:59:59Z`), like the backend. (2) `useReportedStep` takes `OVERTAKEN` from a step a newer one overtook: it neither reports nor dismisses (search page). The unidentified flaky backend test moved to ticket 25 with C22. No frontend unit test (Vitest is C14, now in 25).
+
+## C69: The C15 test closes `_sse` directly, not through a real HTTP disconnect
+
+**Found in:** 22: Failure-path tests and coverage gate (spec review)
+
+**Problem:** `test_a_run_closed_mid_stream_leaves_no_context` calls `_sse(...).aclose()`, as the C15 plan asked. Nothing checks that sse-starlette closes or cancels `_sse` in the request's own context when a browser really disconnects.
+
+**Solve in 25:** with the Docker Compose stack, close a running Action's stream from a client mid-run and check the backend log has no "agent context was not reset" warning.
+
+**Status:** open
+
+## C70: The agent sees two numbers for one unnamed partner
+
+**Found in:** 22: Failure-path tests and coverage gate (review of C67)
+
+**Problem:** the agent keys table 3.1f effort, leads and costs by list position ("Partner number 3"). Since C67, an unnamed beneficiary at position 3 behind an affiliated entity is labelled "Partner 2 (Spain)". The prompts quote the label (`Partner number 3 = "Partner 2 (Spain)"`) but a model could still key the effort to 2.
+
+**Solve in 23:** add an eval case with an affiliated entity before an unnamed beneficiary and check the work plan keys its effort and lead to the right partner number.
 
 **Status:** open

@@ -31,6 +31,7 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
     "respx>=0.23.1",
     "ruff>=0.17.5",
 ]
@@ -55,9 +56,13 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 "src/app/agents/drafting.py" = ["E501"]
 "src/app/agents/preview.py" = ["E501"]
 "eval/run.py" = ["E501"]
+# pytest fixtures imported from another test module are redefined as arguments
+"tests/test_failure_paths.py" = ["F811"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "session"
 asyncio_default_test_loop_scope = "session"
+# coverage gate (ticket 22): `uv run pytest` fails below 90%; add --no-cov for a single file
+addopts = "--cov=app --cov-report=term-missing:skip-covered --cov-fail-under=90"

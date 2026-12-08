@@ -43,14 +43,35 @@ def partner_numbers(partners: list[Partner]) -> dict[int, int]:
 
 
 def partner_label(partners: list[Partner], partner: Partner) -> str:
-    """'Name (country)' when a name is given, else 'Partner N (country)' (decision 2)."""
-    country = partner.country.strip()
-    suffix = f" ({country})" if country else ""
-    name = partner.name.strip()
-    if name:
-        return f"{name}{suffix}"
-    index = next((i for i, p in enumerate(partners) if p.id == partner.id), 0)
-    return f"Partner {index + 1}{suffix}"
+    """'Name (country)' when a name is given (decision 2), else a label from the partner's role
+    (C67): 'Partner N' with N its beneficiary number (the budget's "No"), 'Affiliated entity of
+    <its beneficiary>' or 'Associated partner N', each followed by ' (country)'."""
+    label, country = short_label(partners, partner), partner.country.strip()
+    return f"{label} ({country})" if country else label
+
+
+def short_label(partners: list[Partner], partner: Partner) -> str:
+    """The partner's label without its country: its name, or the label of its role (C67)."""
+    if name := partner.name.strip():
+        return name
+    if partner.role == "associated":
+        associated = [p.id for p in partners if p.role == "associated"]
+        return f"Associated partner {_position(associated, partner.id)}"
+    if partner.role == "affiliated":
+        of = next((p for p in partners if p.id == partner.affiliated_to
+                   and p.role == "beneficiary"), None)  # fmt: skip
+        if of is None:
+            return "Affiliated entity"
+        siblings = [p.id for p in partners if p.role == "affiliated" and p.affiliated_to == of.id
+                    and not p.name.strip()]  # fmt: skip
+        n = f" {_position(siblings, partner.id)}" if len(siblings) > 1 else ""
+        return f"Affiliated entity{n} of {short_label(partners, of)}"
+    beneficiaries = [p.id for p in partners if p.role == "beneficiary"]
+    return f"Partner {_position(beneficiaries, partner.id)}"
+
+
+def _position(ids: list[int], partner_id: int) -> int:
+    return ids.index(partner_id) + 1 if partner_id in ids else 1
 
 
 class SearchInputs(BaseModel):

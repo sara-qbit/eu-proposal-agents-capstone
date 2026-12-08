@@ -45,7 +45,7 @@ async def agents_on(clean_db, llm_on, monkeypatch):
 
     await runtime.init_runtime(resolve_database_url())
 
-    async def allowed(text, model):
+    async def allowed(text, model, **kwargs):
         return GuardCheck(checked=True)
 
     monkeypatch.setattr(actions, "check_message", allowed)

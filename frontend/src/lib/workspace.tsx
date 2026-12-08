@@ -443,9 +443,33 @@ export function clearAppStorage() {
   }
 }
 
+/** 'Name (country)', or for an unnamed partner a label from its role, as the backend writes it
+ * (C67): 'Partner N' with N its beneficiary number (the budget's "No"), 'Affiliated entity of
+ * <its beneficiary>' or 'Associated partner N', each followed by ' (country)'. */
 export function partnerLabel(partners: Workspace["partners"], i: number): string {
+  const country = (partners[i].country || "").trim();
+  const label = shortPartnerLabel(partners, i);
+  return country ? `${label} (${country})` : label;
+}
+
+/** The partner's label without its country (C67). */
+export function shortPartnerLabel(partners: Workspace["partners"], i: number): string {
   const p = partners[i];
-  const country = (p.country || "").trim();
-  const suffix = country ? ` (${country})` : "";
-  return (p.name || "").trim() ? `${p.name.trim()}${suffix}` : `Partner ${i + 1}${suffix}`;
+  const name = (p.name || "").trim();
+  if (name) return name;
+  const role = p.role || "beneficiary";
+  const position = (ids: number[]) => Math.max(ids.indexOf(p.id), 0) + 1;
+  if (role === "associated") {
+    return `Associated partner ${position(partners.filter((x) => x.role === "associated").map((x) => x.id))}`;
+  }
+  if (role === "affiliated") {
+    const of = partners.findIndex((x) => x.id === p.affiliated_to && (x.role || "beneficiary") === "beneficiary");  // prettier-ignore
+    if (of < 0) return "Affiliated entity";
+    const siblings = partners
+      .filter((x) => x.role === "affiliated" && x.affiliated_to === p.affiliated_to && !(x.name || "").trim())
+      .map((x) => x.id);
+    const n = siblings.length > 1 ? ` ${position(siblings)}` : "";
+    return `Affiliated entity${n} of ${shortPartnerLabel(partners, of)}`;
+  }
+  return `Partner ${position(partners.filter((x) => (x.role || "beneficiary") === "beneficiary").map((x) => x.id))}`;
 }

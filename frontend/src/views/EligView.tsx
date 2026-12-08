@@ -6,6 +6,7 @@ import type { CallOption, OnChange, OnClick, Slot, ViewProps } from "./viewProps
 
 export type EligPartnerRow = Partner & {
   num: number;
+  unnamed: string; // the partner's label while it has no name (C67)
   label: string;
   needsGep: boolean;
   onName: OnChange;
@@ -102,7 +103,7 @@ export default function EligView({ v }: ViewProps<EligVals>) {
                 </div>
                 <div style={{marginTop: "8px", display: "flex", flexWrap: "wrap", gap: "10px"}}>
                   <label style={{flex: "1 1 200px", display: "flex", flexDirection: "column", gap: "4px", fontSize: "13px", fontWeight: "600", color: "#374151"}}>Name (optional)
-                    <input type="text" value={p.name} onChange={p.onName} placeholder={`Partner ${p.num}`} style={{height: "40px", border: "1px solid #d1d5db", borderRadius: "8px", padding: "0 10px", font: "inherit", fontSize: "15px", fontWeight: "400", color: "#111827"}} />
+                    <input type="text" value={p.name} onChange={p.onName} placeholder={p.unnamed} style={{height: "40px", border: "1px solid #d1d5db", borderRadius: "8px", padding: "0 10px", font: "inherit", fontSize: "15px", fontWeight: "400", color: "#111827"}} />
                     <span style={{fontSize: "12px", fontWeight: "400", color: "#6b7280"}}>This name is sent to the AI model</span>
                   </label>
                   <label style={{flex: "1 1 140px", display: "flex", flexDirection: "column", gap: "4px", fontSize: "13px", fontWeight: "600", color: "#374151"}}>Country

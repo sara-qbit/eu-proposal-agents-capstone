@@ -327,3 +327,47 @@ def test_an_empty_acronym_is_reported_because_the_form_requires_one():
 
     assert message in budget(workspace([UNI]), call()).warnings
     assert message not in budget(workspace([UNI], acronym="GRIDX"), call()).warnings
+
+
+# --- C67: unnamed partners are labelled by their beneficiary number ---------------------------
+
+
+def test_unnamed_partners_are_labelled_by_beneficiary_number_and_role():
+    from app.domain.workspace import partner_label
+
+    partners = [Partner(**p) for p in [
+        UNI,
+        {"id": 2, "country": "France", "role": "affiliated", "affiliated_to": 1},
+        {"id": 3, "country": "Spain"},
+        {"id": 4, "country": "Italy", "role": "affiliated", "affiliated_to": 3},
+        {"id": 5, "country": "Malta", "role": "affiliated", "affiliated_to": 3},
+        {"id": 6, "country": "Norway", "role": "associated"},
+        {"id": 7, "country": "Greece", "role": "affiliated", "affiliated_to": None},
+    ]]  # fmt: skip
+
+    assert [partner_label(partners, p) for p in partners] == [
+        "Uni (Germany)",
+        "Affiliated entity of Uni (France)",
+        "Partner 2 (Spain)",  # the second beneficiary, as in the budget's "No" column
+        "Affiliated entity 1 of Partner 2 (Italy)",
+        "Affiliated entity 2 of Partner 2 (Malta)",
+        "Associated partner 1 (Norway)",
+        "Affiliated entity (Greece)",  # no beneficiary picked yet
+    ]
+
+
+def test_the_budget_asks_for_the_legal_name_of_an_unnamed_partner():
+    ws = workspace([UNI, {"id": 2, "country": "France", "role": "affiliated", "affiliated_to": 1},
+                    {"id": 3, "country": "Spain"}])  # fmt: skip
+
+    result = budget(ws, call())
+
+    assert [(r.no, r.legal_name) for r in result.rows] == [
+        (1, "Uni"), (None, "Affiliated entity of Uni"), (2, "Partner 2")]  # fmt: skip
+    asks = [w for w in result.warnings if "legal name" in w]
+    assert asks == [
+        "Give Affiliated entity of Uni (France) its legal name: the budget form lists each "
+        "partner by its legal name.",
+        "Give Partner 2 (Spain) its legal name: the budget form lists each partner by its "
+        "legal name.",
+    ]

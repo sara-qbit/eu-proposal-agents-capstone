@@ -11,7 +11,7 @@ import { ERROR_KEYS } from "@/lib/errorKeys";
 import { useReportedLoad, useReportedStep } from "@/lib/useReportedLoad";
 import ReadOnlyArea from "@/components/ReadOnlyArea";
 import SaveCallBar from "@/components/SaveCallBar";
-import { partnerLabel, useWorkspace } from "@/lib/workspace";
+import { partnerLabel, shortPartnerLabel, useWorkspace } from "@/lib/workspace";
 import EligView from "@/views/EligView";
 import { renumberEffort, type WorkPlanData } from "@/components/WorkPlanPanel";
 
@@ -57,6 +57,7 @@ export default function EligibilityPage() {
     ...p,
     num: i + 1,
     label: partnerLabel(partners, i),
+    unnamed: shortPartnerLabel(partners.map((x) => (x.id === p.id ? { ...x, name: "" } : x)), i), // C67
     needsGep: GEP_TYPES.has(p.type) && p.status !== "OTHER",
     onName: (e: React.ChangeEvent<HTMLInputElement>) => upd(p.id, "name", e.target.value),
     onCountry: (e: React.ChangeEvent<HTMLInputElement>) => upd(p.id, "country", e.target.value),

@@ -320,7 +320,7 @@ async def test_the_guard_also_checks_the_idea_in_focus(client, model, monkeypatc
 
     error = next(e for e in events if e["type"] == "error")
     assert error["message"].startswith("I can only help with EU funding proposals")
-    assert await llm_uses(client, ws) == 0  # no model saw the message
+    assert await llm_uses(client, ws) == 1  # only the guard's own call (C62): no agent saw it
 
 
 async def test_older_longer_text_loads_and_other_fields_still_save(client):

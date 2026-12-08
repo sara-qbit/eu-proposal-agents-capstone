@@ -9,7 +9,7 @@ Redaction keeps by allowlist, so a field added later is hidden until someone nam
 
 import re
 from collections.abc import AsyncIterator, Iterator
-from contextlib import contextmanager
+from contextlib import aclosing, contextmanager
 from functools import lru_cache
 from typing import Any
 
@@ -118,5 +118,6 @@ def workspace_tracing(shared: bool) -> Iterator[None]:
 async def traced_stream(shared: bool, events: AsyncIterator[dict]) -> AsyncIterator[dict]:
     """An agent run's event stream, traced (or not) as its Workspace chose."""
     with workspace_tracing(shared):
-        async for event in events:
-            yield event
+        async with aclosing(events):  # a closed stream closes the run in this context (C15)
+            async for event in events:
+                yield event

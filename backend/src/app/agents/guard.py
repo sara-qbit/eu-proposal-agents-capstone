@@ -18,7 +18,7 @@ from app.config import get_settings
 from app.db import repositories as repo
 from app.domain.limits import GUARD_INPUT_MAX
 from app.errors import AppError, UserInputError
-from app.llm import Usage, structured_call
+from app.llm import Usage, resolve_model, structured_call
 from app.prompts import data_block, render
 
 log = logging.getLogger(__name__)
@@ -42,11 +42,15 @@ class GuardCheck:
     usage: Usage = field(default_factory=Usage)
 
 
-async def check_message(text: str, model: str | None) -> GuardCheck:
+async def check_message(
+    text: str, model: str | None, *, workspace_id: str | None, user_id: str | None
+) -> GuardCheck:
     """Raise UserInputError for off-topic or prompt-injection messages.
 
     Any guard failure returns an unchecked result: the caller must then refuse the message or
-    answer it in a restricted run without tools, never treat it as checked.
+    answer it in a restricted run without tools, never treat it as checked. When the guard model
+    answered, its call is logged for the Workspace (or, without one, the user), whether it
+    allowed the message or refused it (C62).
     """
     try:
         verdict, usage = await structured_call(
@@ -59,6 +63,8 @@ async def check_message(text: str, model: str | None) -> GuardCheck:
     except Exception:  # noqa: BLE001 - a guard bug must fail closed too, never "allowed"
         log.exception("Guard crashed, message unchecked")
         return GuardCheck(checked=False)
+    await repo.log_usage(workspace_id, "guard", resolve_model(model), usage.input_tokens,
+                         usage.output_tokens, usage.cost_usd, user_id=user_id)  # fmt: skip
     if not verdict.allowed:
         raise UserInputError(REFUSAL, field="message", detail=verdict.reason)
     return GuardCheck(checked=True, usage=usage)

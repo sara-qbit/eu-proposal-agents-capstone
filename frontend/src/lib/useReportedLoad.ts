@@ -100,16 +100,21 @@ export function useReportedLoad<T>(
   return { data, setData, error, loading, retry };
 }
 
+/** What a step returns when a newer step overtook it: it neither reports nor clears (C68). */
+export const OVERTAKEN = Symbol("overtaken");
+
 /**
  * Runs one-off steps (a refresh, a delete, an edit): a failure is reported under `key` with a
- * Retry that runs the step again; a success clears it. Resolves to undefined on failure.
+ * Retry that runs the step again; a success clears it. Resolves to undefined on failure. A step
+ * a newer one overtook returns `OVERTAKEN`, so it cannot clear the newer step's error.
  */
 export function useReportedStep() {
   const { report, dismiss } = useErrors();
   return useCallback(
-    function attempt<T>(key: ErrorKey, title: string, step: () => Promise<T>): Promise<T | undefined> {  // prettier-ignore
+    function attempt<T>(key: ErrorKey, title: string, step: () => Promise<T | typeof OVERTAKEN>): Promise<T | undefined> {  // prettier-ignore
       return step().then(
         (value) => {
+          if (value === OVERTAKEN) return undefined;
           dismiss(key);
           return value;
         },

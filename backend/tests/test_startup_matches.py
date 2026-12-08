@@ -216,6 +216,17 @@ async def test_a_profile_the_guard_refuses_is_not_matched(client, llm, services)
     assert r.status_code == 422
     assert r.json()["message"].startswith("I can only help with EU funding proposals")
     assert llm.explained == 0 and services["portal"].call_count == 0
+    assert await guard_calls_logged() == 1  # the refusal still cost one guard call (C62)
+
+
+async def guard_calls_logged() -> int:
+    from app.db.database import get_pool
+
+    async with get_pool().connection() as conn:
+        cur = await conn.execute(
+            "SELECT count(*) FROM usage_log WHERE action = 'guard' AND user_id IS NOT NULL"
+        )
+        return (await cur.fetchone())[0]
 
 
 @pytest.mark.parametrize(

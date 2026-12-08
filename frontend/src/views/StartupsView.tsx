@@ -441,14 +441,19 @@ function GlanceBox({ glance, labels }: { glance: Glance | null; labels: StartupO
 
 const DAY = 24 * 60 * 60 * 1000;
 
-/** C65: a call closes at the end of its deadline day (the backend refuses it after that). */
+/** C65: a call closes at the end of its deadline day, in UTC like the backend, which refuses
+ * it after that (C68: one clock, whatever the browser's time zone). */
+function deadlineEnd(deadline: string): number {
+  return new Date(deadline + "T23:59:59Z").getTime();
+}
+
 function isClosed(call: MatchedCall): boolean {
-  return !!call.deadline && new Date(call.deadline + "T23:59:59").getTime() < Date.now();
+  return !!call.deadline && deadlineEnd(call.deadline) < Date.now();
 }
 
 function countdown(call: MatchedCall): string {
   if (!call.deadline) return "Deadline not given";
-  const ms = new Date(call.deadline + "T23:59:59").getTime() - Date.now();
+  const ms = deadlineEnd(call.deadline) - Date.now();
   const days = Math.ceil(ms / DAY);
   // a passed deadline is closed: a shortlisted copy can outlive its call
   const left = ms < 0 ? "closed" : days <= 0 ? "closes today" : days === 1 ? "1 day left" : `${days} days left`;  // prettier-ignore

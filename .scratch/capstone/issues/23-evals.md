@@ -11,3 +11,7 @@
 - [ ] The regression suite runs in the normal test run and fails when a recorded case regresses
 - [ ] Live mode documented and run once; results committed
 - [ ] Evaluation report updated
+
+## Carried over (see `.scratch/capstone/carry-over.md`)
+
+- [ ] C70: an eval case with an affiliated entity before an unnamed beneficiary: the work plan keys effort and lead to the right partner number

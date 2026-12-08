@@ -34,7 +34,7 @@ from app.agents.search import (
     query_words,
     semantic_norm,
 )
-from app.agents.startup_runs import log_guard, run_action
+from app.agents.startup_runs import run_action
 from app.clients.funding_tenders import FundingTendersClient
 from app.clients.openalex import CoordinatedProject, OpenAlexClient, keywords
 from app.config import get_settings
@@ -147,10 +147,10 @@ async def guard(state: MatchState) -> dict:
     """The profile's free text reaches the LLM: check it first (fails closed: rank only)."""
     if not get_settings().llm_available:
         return {"checked": False, "notices": [PREVIEW]}
-    check = await check_message(profile_text(state["profile"]), state["model"])
+    check = await check_message(profile_text(state["profile"]), state["model"],
+                                workspace_id=None, user_id=state["user_id"])  # fmt: skip
     if not check.checked:
         return {"checked": False, "notices": [GUARD_DOWN]}
-    await log_guard(check, state["model"], state["user_id"])
     return {"checked": True}
 
 

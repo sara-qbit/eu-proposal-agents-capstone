@@ -22,6 +22,7 @@ from app.domain.workspace import (
     Workspace,
     partner_label,
     partner_numbers,
+    short_label,
 )
 
 HE_INDIRECT = {
@@ -221,6 +222,11 @@ def _order(ws: Workspace) -> tuple[list[tuple[Partner, int | None]], list[str]]:
     rows += [(p, None) for p in ws.partners if p.role == "associated"]
     notes = [
         f"Pick the beneficiary {partner_label(ws.partners, p)} is affiliated to." for p in lost
+    ] + [  # C67: the form lists each partner by its legal name
+        f"Give {partner_label(ws.partners, p)} its legal name: the budget form lists each "
+        "partner by its legal name."
+        for p, _ in rows
+        if not p.name.strip()
     ]
     return rows, notes
 
@@ -295,7 +301,7 @@ def _row(
         id=p.id,
         no=no,
         name=partner_label(ws.partners, p),
-        legal_name=partner_label(ws.partners, p.model_copy(update={"country": ""})),
+        legal_name=short_label(ws.partners, p),
         country=p.country,
         role=p.role,
         crossed=p.role == "associated",

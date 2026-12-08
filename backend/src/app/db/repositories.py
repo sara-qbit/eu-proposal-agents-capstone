@@ -11,7 +11,7 @@ from psycopg.types.json import Jsonb
 from app.db.database import get_pool
 from app.domain.calls import Call, Rules
 from app.domain.workspace import Workspace
-from app.errors import ForbiddenError, UserInputError
+from app.errors import CallChangedError, ForbiddenError
 
 
 def content_hash(text: str) -> str:
@@ -98,7 +98,7 @@ async def save_workspace(ws: Workspace, *, for_call: str | None = None) -> None:
         if row is None and base is not None:
             raise ForbiddenError("This Workspace was deleted.")
         if row and for_call is not None and row[0].get("target") != for_call:
-            raise UserInputError(CALL_CHANGED)
+            raise CallChangedError(CALL_CHANGED)
         data = _merge(row[0], base, mine) if row and base is not None else mine
         await conn.execute(
             """INSERT INTO workspaces (id, data) VALUES (%s, %s)

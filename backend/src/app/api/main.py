@@ -2,7 +2,7 @@
 
 import asyncio
 import logging
-from contextlib import asynccontextmanager
+from contextlib import aclosing, asynccontextmanager
 from datetime import date
 from typing import Any
 
@@ -347,8 +347,10 @@ async def _sse(workspace_id: str, gen):
     import json
 
     traced = tracing.traced_stream(await repo.traces_shared(workspace_id), gen)
-    async for event in agent_actions.safe_stream(traced):
-        yield {"event": event.get("type", "message"), "data": json.dumps(event, default=str)}
+    # a client that disconnects closes the run here, in the request's own context (C15)
+    async with aclosing(agent_actions.safe_stream(traced)) as events:
+        async for event in events:
+            yield {"event": event.get("type", "message"), "data": json.dumps(event, default=str)}
 
 
 @app.post("/api/workspaces/{workspace_id}/actions/{action}")

@@ -11,7 +11,14 @@ from app.agents import guard, search, startup_matches, startup_outreach
 from app.errors import LLMOutputError
 from app.llm import Usage
 from tests.conftest import load_fixture, signed_in_client
-from tests.test_startup_matches import PROFILE, QS, FakeLLM, fake_embed, services  # noqa: F401
+from tests.test_startup_matches import (  # noqa: F401
+    PROFILE,
+    QS,
+    FakeLLM,
+    fake_embed,
+    guard_calls_logged,
+    services,
+)
 
 RECORDED = load_fixture("startup_outreach.json")
 TITLE = "Quantum sensing for medical imaging"
@@ -175,6 +182,7 @@ async def test_a_profile_the_guard_refuses_is_not_drafted(client, llm, matched):
     assert r.status_code == 422
     assert r.json()["message"].startswith("I can only help with EU funding proposals")
     assert llm.drafted == 0
+    assert await guard_calls_logged() == 2  # the matching run's and the refused one (C62)
 
 
 async def test_when_the_model_fails_its_error_is_shown_and_older_drafts_stay(

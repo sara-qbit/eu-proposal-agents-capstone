@@ -33,7 +33,10 @@ and generate Pager and Four Page proposal drafts.
 ## Decisions
 1. Model selector in the top-left of the Overview page only. Default **gpt-6-luna**; also Gemini, all through **OpenRouter** (one key; embeddings too). When a model fails, the cheapest fallbacks answer: gpt-6-luna → Gemini 2.5 Flash Lite → Claude Haiku 5.5.
 2. Real organisation names shown, with a "suggestions only, not affiliated" disclaimer. Researchers
-   appear only in paper citations. User's partners: optional name, else "Partner N (country)".
+   appear only in paper citations. User's partners: optional name; an unnamed partner is labelled by
+   its role (C67): "Partner N (country)" with N its beneficiary number (the budget's "No"),
+   "Affiliated entity of <beneficiary> (country)" or "Associated partner N (country)". The budget keeps an
+   unnamed partner's row and asks for its legal name.
 3. Frontend **Next.js**, rebuilt faithfully from the mockup. Backend Python: FastAPI + LangGraph.
 4. Agents: Search 🔭, Eligibility-Checker ✅ (rule-based), Scientific Excellence ⚛️🤖,
    Project Manager 🧭🤖, Planner 🗺️, **Evaluator 🧑‍⚖️** (scores drafts and gives feedback).

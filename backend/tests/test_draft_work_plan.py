@@ -325,7 +325,7 @@ async def test_a_paused_restricted_run_stays_restricted_when_resumed(client, mon
     async def not_cached(self, arxiv_id):
         return False
 
-    async def allowed(text, model):
+    async def allowed(text, model, **kwargs):
         from app.agents.guard import GuardCheck
 
         return GuardCheck(checked=True)

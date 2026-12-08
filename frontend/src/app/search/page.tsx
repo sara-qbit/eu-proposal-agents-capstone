@@ -9,7 +9,7 @@ import { ERROR_KEYS } from "@/lib/errorKeys";
 import ReadOnlyArea from "@/components/ReadOnlyArea";
 import SavedCalls from "@/components/SavedCalls";
 import SavePageBar from "@/components/SavePageBar";
-import { useReportedLoad, useReportedStep } from "@/lib/useReportedLoad";
+import { OVERTAKEN, useReportedLoad, useReportedStep } from "@/lib/useReportedLoad";
 import { useWorkspace } from "@/lib/workspace";
 import SearchView from "@/views/SearchView";
 
@@ -55,9 +55,10 @@ export default function SearchPage() {
             method: "POST",
             body: JSON.stringify({ model }),
           });
-          if (id === requestId.current) setResult(r);
+          if (id !== requestId.current) return OVERTAKEN; // never clears the newer one's toast (C68)
+          setResult(r);
         } catch (e) {
-          if (id !== requestId.current) return; // overtaken: a newer search reports its own
+          if (id !== requestId.current) return OVERTAKEN; // a newer search reports its own
           throw e;
         } finally {
           if (id === requestId.current) setLoading(false);
