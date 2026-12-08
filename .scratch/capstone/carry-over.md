@@ -843,7 +843,7 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Solve in 19:** ask the user whether the knowledge or FAQ section (ticket 19) explains annual work units, or the form's help text says it.
 
-**Status:** open
+**Status:** solved in ticket 19 (the user chose both): the Team size help says the EU counts staff in annual work units (part-time and seasonal staff as fractions), and the FAQ entry "How is my team size counted for the SME definition?" explains AWU with the official SME definition link. Playwright: `e2e/v33.spec.ts`.
 
 ## C55: Find matches answers in one request, with no progress events
 
@@ -924,5 +924,25 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 **Problem:** when the guard refuses a profile, `check_message` raises before the caller logs the guard call's usage, so `usage_log` (and the user's usage figures) miss that one cheap call. Allowed checks are logged. Older than ticket 18: Find matches does the same.
 
 **Solve in 22:** with the failure-path tests, return the usage with the refusal (or log it in `check_message`), and test that a refused run still logs the guard call.
+
+**Status:** open
+
+## C63: The CORDIS participant data must be imported on each server (and refreshed monthly)
+
+**Found in:** 19: EU Funding for Startups: knowledge
+
+**Problem:** the typical SME contribution reads the `cordis_participants` table, filled by `uv run python -m app.import_cordis` (downloads the official CORDIS Horizon Europe and H2020 files, about 95 MB, 330,445 rows; takes seconds). Nothing runs it automatically: a fresh server shows "The CORDIS participant data is not loaded on this server yet". CORDIS updates the files monthly, so the figure ages until the next import.
+
+**Solve in 25:** ask the user whether Docker Compose runs the import as a one-off service at first start (and whether a monthly refresh is wanted), and document it in the README's deployment section (27).
+
+**Status:** open
+
+## C64: The typical SME contribution is one figure for the profile, not one per matching call
+
+**Found in:** 19: EU Funding for Startups: knowledge
+
+**Problem:** spec item 4 lists the typical SME contribution with each matching call. It is computed from the CORDIS Projects that match the profile (the PM Organisations' evidence), so the page shows one figure under the matching calls. A figure per call would need CORDIS queries per call (more tool calls per run).
+
+**Solve in 21:** ask the user whether one figure per profile is enough, or each call should get its own (for example from projects with the same programme and action type).
 
 **Status:** open

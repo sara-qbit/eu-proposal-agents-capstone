@@ -260,7 +260,9 @@ export type PMOrganisation = {
   latest_year: number | null;
   disclaimer: string;
 };
-export type Matches = { calls: MatchedCall[]; organisations: PMOrganisation[]; notices: string[]; found_at: string; model_notice: string };  // prettier-ignore
+/** Ticket 19: what each SME partner received in the matching consortium CORDIS Projects (CORDIS open data). */
+export type SmeContribution = { median: number | null; low: number | null; high: number | null; participations: number; projects: number; searched: number; note: string };  // prettier-ignore
+export type Matches = { calls: MatchedCall[]; organisations: PMOrganisation[]; sme_contribution?: SmeContribution | null; notices: string[]; found_at: string; model_notice: string };  // prettier-ignore
 
 /** Ticket 18: "Draft outreach": a pitch email per chosen PM Organisation and a Capability Statement for one call. */
 export type PitchEmail = { organisation: string; subject: string; body: string; text: string };

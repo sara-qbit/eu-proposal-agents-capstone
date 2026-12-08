@@ -118,6 +118,17 @@ ALTER TABLE usage_log ADD COLUMN IF NOT EXISTS user_id TEXT;
 ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS matches JSONB;
 -- ticket 18: the latest outreach drafts are saved with the Startup Profile
 ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS outreach JSONB;
+
+-- ticket 19: CORDIS open data, one row per project participant (figures only, no names or
+-- addresses), imported by `python -m app.import_cordis`; read for the typical SME contribution
+CREATE TABLE IF NOT EXISTS cordis_participants (
+    project_id TEXT NOT NULL,
+    organisation_id TEXT NOT NULL,
+    sme BOOLEAN NOT NULL,
+    role TEXT NOT NULL,
+    ec_contribution DOUBLE PRECISION NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS cordis_participants_project_idx ON cordis_participants (project_id);
 """
 
 _server = None

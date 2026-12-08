@@ -7,7 +7,7 @@
 // Signed out, the overview is readable and the profile asks to sign in (the sign-in box is beside).
 
 import { useEffect, useRef, useState } from "react";
-import { api, ApiError, type Glance, type Matches, type MatchedCall, type Outreach, type PMOrganisation, type ProfileView, type StartupCountry, type StartupProfile } from "@/lib/api";  // prettier-ignore
+import { api, ApiError, type Glance, type Matches, type MatchedCall, type Outreach, type PMOrganisation, type ProfileView, type SmeContribution, type StartupCountry, type StartupProfile } from "@/lib/api";  // prettier-ignore
 import { ERROR_KEYS } from "@/lib/errorKeys";
 import { useReportedLoad, useReportedStep } from "@/lib/useReportedLoad";
 import { useWorkspace } from "@/lib/workspace";
@@ -126,6 +126,8 @@ export default function StartupsView({ signedIn }: { signedIn: boolean }) {
           </p>
         </section>
       )}
+      <RoutesGuide />
+      <Faq />
     </article>
   );
 }
@@ -325,7 +327,7 @@ function ProfileSection() {
               </label>
             )}
             <label style={LABEL}>
-              Team size <span style={HELP}>People, including founders.</span>
+              Team size <span style={HELP}>People, including founders. The EU counts staff in annual work units: part-time and seasonal staff count as fractions (see the FAQ below).</span>
               <input style={INPUT} type="number" min={1} value={form.team_size} onChange={(e) => set("team_size", e.target.value)} />  {/* prettier-ignore */}
             </label>
             <label style={LABEL}>
@@ -490,11 +492,37 @@ function MatchesSection({ matches, onFound, canSearch }: { matches: Matches | nu
                 {matches.calls.map((c) => <CallCard key={c.id} call={c} />)}
               </ol>
             )}
+            {matches.sme_contribution && <SmeContributionBox sme={matches.sme_contribution} />}
           </>
         )}
       </section>
       {matches && <OrganisationsSection organisations={matches.organisations} />}
     </>
+  );
+}
+
+// Ticket 19: the typical EU contribution an SME partner received in the CORDIS Projects that
+// match the profile (the same projects as the PM Organisations' evidence), from the CORDIS open data.
+
+const EUR = new Intl.NumberFormat("en-GB", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });  // prettier-ignore
+
+function SmeContributionBox({ sme }: { sme: SmeContribution }) {
+  return (
+    <div role="region" aria-label="Typical EU contribution for an SME partner" style={{ marginTop: "16px", border: "1px solid #e5e7eb", borderRadius: "12px", padding: "14px 16px", background: "#f0fdf4" }}>  {/* prettier-ignore */}
+      <strong>What participation could be worth</strong>
+      {sme.median === null ? (
+        <p style={{ margin: "4px 0 0", color: "#6b7280" }}>{sme.note}</p>
+      ) : (
+        <>
+          <p style={{ margin: "4px 0 0" }}>
+            An SME partner typically received <strong>{EUR.format(sme.median)}</strong> of EU funding in the CORDIS Projects that match your profile{sme.low !== null && sme.high !== null && sme.participations > 1 ? <>; half of them received between {EUR.format(sme.low)} and {EUR.format(sme.high)}</> : null}.  {/* prettier-ignore */}
+          </p>
+          <p style={{ margin: "4px 0 0", fontSize: "14px", color: "#4b5563" }}>
+            From {sme.participations} SME {sme.participations === 1 ? "partner" : "partners"} in {sme.projects} of {sme.searched} matching CORDIS Projects (the EU contribution for the whole project, usually 3 to 4 years). Source: CORDIS open data.  {/* prettier-ignore */}
+          </p>
+        </>
+      )}
+    </div>
   );
 }
 
@@ -710,5 +738,61 @@ function CopyButton({ text, label }: { text: string; label: string }) {
       {copied && <span role="status" style={{ fontSize: "13px", color: "#047857" }}>Copied.</span>}
       <button type="button" aria-label={label} style={SMALL_BUTTON} onClick={copy}>Copy</button>
     </span>
+  );
+}
+
+// Ticket 19: a short guide to the EU routes built for startups, and the questions startups ask
+// before they join a consortium. Static texts with official links; readable signed out too.
+
+const ROUTES: { name: string; text: string; url: string; link: string }[] = [
+  { name: "EIC Accelerator", text: "For a single startup or SME with a breakthrough innovation close to market: a grant of up to €2.5 million, with an optional equity investment from the EIC Fund. You apply on your own, without a consortium.", url: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en", link: "EIC Accelerator" },  // prettier-ignore
+  { name: "EIC Pathfinder", text: "For early-stage research towards radically new technologies, usually in a small consortium. Startups can join or lead one.", url: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-pathfinder_en", link: "EIC Pathfinder" },  // prettier-ignore
+  { name: "Cascade funding open calls", text: "Running EU projects pass part of their budget on to third parties through their own open calls, typically up to €60,000 per startup, with a short application and no consortium to build.", url: "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs", link: "Calls for funding in cascade on the EU Funding & Tenders Portal" },  // prettier-ignore
+  { name: "EIT communities", text: "The European Institute of Innovation and Technology runs Innovation Communities by theme (digital, health, climate, energy, food, manufacturing, mobility, raw materials, culture and creativity) with accelerator programmes, funding and partner networks.", url: "https://eit.europa.eu/", link: "European Institute of Innovation and Technology (EIT)" },  // prettier-ignore
+  { name: "European Digital Innovation Hubs", text: "Over 200 hubs across Europe help companies with digital technologies: test before invest, training, help to find investment and contacts in their innovation ecosystem, free or at reduced cost for SMEs.", url: "https://european-digital-innovation-hubs.ec.europa.eu/", link: "Find a European Digital Innovation Hub" },  // prettier-ignore
+];
+
+function RoutesGuide() {
+  return (
+    <section aria-labelledby="other-routes" style={CARD}>
+      <h2 id="other-routes" style={H2}>Other EU routes for startups</h2>
+      <p style={{ margin: "6px 0 0", fontSize: "15px", color: "#4b5563" }}>
+        Joining a consortium is one door. These routes are built for startups too, so you see every door.  {/* prettier-ignore */}
+      </p>
+      <ul aria-label="Other EU routes for startups" style={{ listStyle: "none", padding: 0, margin: "12px 0 0", display: "flex", flexDirection: "column", gap: "12px" }}>  {/* prettier-ignore */}
+        {ROUTES.map((r) => (
+          <li key={r.name} style={{ border: "1px solid #e5e7eb", borderRadius: "12px", padding: "14px 16px" }}>  {/* prettier-ignore */}
+            <strong>{r.name}</strong>
+            <p style={{ margin: "4px 0 0" }}>{r.text}</p>
+            <a href={r.url} target="_blank" rel="noreferrer" style={{ color: "#0b56cc", fontSize: "15px" }}>{r.link}</a>  {/* prettier-ignore */}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+const FAQ: { q: string; a: string; url: string; link: string }[] = [
+  { q: "Who owns the IP?", a: "The results belong to the partner that creates them; results created together are owned jointly. What you bring in (your background IP) stays yours: partners get access to it only as far as they need it for the project, and the Consortium Agreement sets the conditions. List your background IP before you sign.", url: "https://intellectual-property-helpdesk.ec.europa.eu/", link: "European IP Helpdesk" },  // prettier-ignore
+  { q: "What is the Consortium Agreement?", a: "A contract among the partners, usually signed before the Grant Agreement with the EU. It sets how the project is governed, how the money is shared, who owns what and who may use which results. Most consortia start from a model such as DESCA; read it carefully, and ask for changes before you sign.", url: "https://www.desca-agreement.eu/", link: "The DESCA model Consortium Agreement" },  // prettier-ignore
+  { q: "When do payments arrive?", a: "The coordinator receives a pre-financing within 30 days after the Grant Agreement enters into force and passes your share on as the Consortium Agreement says. 5% of the grant is kept in the Mutual Insurance Mechanism and is normally returned at the end. Interim payments follow each reporting period (often 18 months), within 90 days of the report; the balance comes after the final report.", url: "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf", link: "Annotated Grant Agreement (EU Funding & Tenders Portal)" },  // prettier-ignore
+  { q: "How much reporting is there?", a: "At the end of each reporting period you submit a financial statement and your part of the technical report in the Portal, and you deliver your deliverables on time. Keep timesheets and invoices for every cost you claim. If you claim €430,000 or more, you also need a Certificate on the Financial Statements from an auditor. The coordinator may ask for short internal reports in between.", url: "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/om_en.pdf", link: "The Funding & Tenders Online Manual" },  // prettier-ignore
+  { q: "How is my team size counted for the SME definition?", a: "The EU counts staff in annual work units (AWU): one person working full-time for the whole year is 1 AWU; part-time and seasonal staff, and people who worked only part of the year, count as fractions. Employees, owner-managers and partners working regularly in the company count; apprentices, students in vocational training and staff on maternity or parental leave do not. An SME has fewer than 250 AWU and a turnover of at most €50 million or a balance-sheet total of at most €43 million.", url: SME_DEFINITION, link: "The EU SME definition" },  // prettier-ignore
+];
+
+function Faq() {
+  return (
+    <section aria-labelledby="faq" style={CARD}>
+      <h2 id="faq" style={H2}>Questions startups ask</h2>
+      <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginTop: "12px" }}>
+        {FAQ.map((f) => (
+          <details key={f.q} style={{ border: "1px solid #e5e7eb", borderRadius: "12px", padding: "10px 16px" }}>  {/* prettier-ignore */}
+            <summary style={{ cursor: "pointer", fontWeight: 600 }}>{f.q}</summary>
+            <p style={{ margin: "8px 0 0" }}>{f.a}</p>
+            <a href={f.url} target="_blank" rel="noreferrer" style={{ color: "#0b56cc", fontSize: "15px" }}>{f.link}</a>  {/* prettier-ignore */}
+          </details>
+        ))}
+      </div>
+    </section>
   );
 }

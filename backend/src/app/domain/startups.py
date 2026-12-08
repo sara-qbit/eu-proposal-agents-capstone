@@ -8,6 +8,7 @@ ceilings). The country lists follow the Horizon Europe Programme Guide and its l
 associated countries; association agreements change, so the page links to the Portal's list.
 """
 
+import statistics
 from datetime import date
 from typing import Annotated, Literal
 
@@ -320,3 +321,53 @@ def at_a_glance(profile: StartupProfile) -> Glance:
             "can be funded."
         )
     return Glance(sme=sme, country=country, rates=funding_rates(), first_steps=steps)
+
+
+# --- ticket 19: the typical EU contribution an SME partner received ------------------------------
+
+NO_CORDIS_DATA = (
+    "The CORDIS participant data is not loaded on this server yet, so the typical SME "
+    "contribution cannot be shown."
+)
+NO_PROJECTS = "No matching CORDIS Projects were found, so there is no SME figure yet."
+
+
+class SmeContribution(BaseModel):
+    """What each SME partner received in the matching consortium CORDIS Projects."""
+
+    median: float | None = None  # EUR: the typical contribution
+    low: float | None = None  # the middle half of the contributions: from low to high
+    high: float | None = None
+    participations: int = 0  # SME partners with an EU contribution
+    projects: int = 0  # matching projects with at least one of them
+    searched: int = 0  # matching consortium projects looked up
+    note: str = ""  # why there is no figure
+
+
+def typical_sme_contribution(
+    by_project: dict[str, list[float]], searched: int, *, data_loaded: bool = True
+) -> SmeContribution:
+    """The median and the middle half (inclusive quartiles) of the SME partners' contributions."""
+    if not data_loaded:
+        return SmeContribution(searched=searched, note=NO_CORDIS_DATA)
+    if searched == 0:
+        return SmeContribution(note=NO_PROJECTS)
+    amounts = sorted(a for values in by_project.values() for a in values if a > 0)
+    if not amounts:
+        projects = "Project" if searched == 1 else "Projects"
+        return SmeContribution(
+            searched=searched,
+            note=f"None of the {searched} matching CORDIS {projects} lists an SME partner "
+            "with an EU contribution.",
+        )
+    low, high = amounts[0], amounts[-1]
+    if len(amounts) > 1:
+        low, _, high = statistics.quantiles(amounts, n=4, method="inclusive")
+    return SmeContribution(
+        median=round(statistics.median(amounts), 2),
+        low=round(low, 2),
+        high=round(high, 2),
+        participations=len(amounts),
+        projects=sum(1 for values in by_project.values() if any(a > 0 for a in values)),
+        searched=searched,
+    )

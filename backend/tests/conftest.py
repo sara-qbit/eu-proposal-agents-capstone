@@ -59,7 +59,7 @@ async def clean_db(db):
     async with db.connection() as conn:
         await conn.execute(
             "TRUNCATE workspaces, api_cache, calls, call_rules, usage_log, documents, "
-            "users, sessions, memberships, share_tokens, startup_profiles "
+            "users, sessions, memberships, share_tokens, startup_profiles, cordis_participants "
             "RESTART IDENTITY"
         )
     yield db

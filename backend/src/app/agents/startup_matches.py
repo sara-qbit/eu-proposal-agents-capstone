@@ -7,6 +7,8 @@ guard ──▶ rank_calls ──▶ find_organisations ──▶ explain (only 
 2. find_organisations: matching CORDIS Projects through OpenAlex filters; their coordinators
    become PM Organisations, ranked by the number of matching projects they coordinated, then by
    the most recent one. Only organisations: no people and no contact data are read or kept.
+   The same projects give the typical EU contribution an SME partner received (ticket 19), from
+   the CORDIS open data in PostgreSQL (a database read, not an external tool).
 3. explain: one structured LLM call writes, per call, why it fits, the role the startup could
    play and the Scope items (word for word from the call) its expertise answers.
 
@@ -35,10 +37,11 @@ from app.agents.search import (
 from app.clients.funding_tenders import FundingTendersClient
 from app.clients.openalex import CoordinatedProject, OpenAlexClient, keywords
 from app.config import get_settings
+from app.db import cordis as cordis_db
 from app.db import repositories as repo
 from app.domain.calls import Call, CallStatus
 from app.domain.rules_table import EXAMPLE_CALLS
-from app.domain.startups import StartupProfile
+from app.domain.startups import SmeContribution, StartupProfile, typical_sme_contribution
 from app.errors import AppError, ExternalAPIError, UserInputError
 from app.graphs.react import merge_usage
 from app.llm import Usage, embed_texts, resolve_model, structured_call, track_fallbacks
@@ -109,6 +112,7 @@ class PMOrganisation(BaseModel):
 class Matches(BaseModel):
     calls: list[MatchedCall]
     organisations: list[PMOrganisation]
+    sme_contribution: SmeContribution | None = None  # ticket 19
     notices: list[str] = Field(default_factory=list)
     found_at: str = ""
     model_notice: str = ""
@@ -158,6 +162,7 @@ class MatchState(TypedDict, total=False):
     candidates: list[Call]
     calls: list[MatchedCall]
     organisations: list[PMOrganisation]
+    sme_contribution: SmeContribution
     notices: Annotated[list[str], _add]
     usage: Annotated[dict, merge_usage]
 
@@ -255,12 +260,18 @@ def cordis_queries(profile: StartupProfile) -> list[str]:
     return [q for q in dict.fromkeys(q.strip() for q in queries) if q][:CORDIS_QUERIES]
 
 
+def consortium_projects(projects: list[CoordinatedProject]) -> list[CoordinatedProject]:
+    """The matching projects a partner can join: each once, single-beneficiary grants left out."""
+    unique = {p.id: p for p in projects}.values()
+    return [p for p in unique if not _SINGLE_BENEFICIARY.search(p.scheme)]
+
+
 def rank_organisations(projects: list[CoordinatedProject]) -> list[PMOrganisation]:
     """Coordinators of matching consortium projects, by number of projects, then by the most
     recent one; each with its projects as evidence (newest first)."""
     by_org: dict[str, list[CoordinatedProject]] = {}
-    for p in {p.id: p for p in projects}.values():
-        if p.coordinator and not _SINGLE_BENEFICIARY.search(p.scheme):
+    for p in consortium_projects(projects):
+        if p.coordinator:
             by_org.setdefault(p.coordinator_id or p.coordinator.lower(), []).append(p)
     orgs = []
     for group in by_org.values():
@@ -294,7 +305,21 @@ async def find_organisations(state: MatchState) -> dict:
     except ExternalAPIError as exc:
         notices.append(exc.user_message)
         orgs = rank_organisations(projects)
-    return {"organisations": orgs, "tool_calls": tools.used, "notices": notices + tools.notices}
+    return {
+        "organisations": orgs,
+        "sme_contribution": await sme_contribution(projects),
+        "tool_calls": tools.used,
+        "notices": notices + tools.notices,
+    }
+
+
+async def sme_contribution(projects: list[CoordinatedProject]) -> SmeContribution:
+    """The typical EU contribution an SME partner received in the matching consortium
+    projects (CORDIS open data; OpenAlex gives only each project's total)."""
+    ids = [p.id for p in consortium_projects(projects)]
+    loaded = await cordis_db.participant_count() > 0
+    by_project = await cordis_db.sme_contributions(ids) if loaded and ids else {}
+    return typical_sme_contribution(by_project, len(ids), data_loaded=loaded)
 
 
 # --- 3. explain -------------------------------------------------------------------------------
@@ -404,6 +429,7 @@ async def find_matches(profile: StartupProfile | None, user_id: str, model: str 
     return Matches(
         calls=state.get("calls") or [],
         organisations=state.get("organisations") or [],
+        sme_contribution=state.get("sme_contribution"),
         notices=state.get("notices") or [],
         found_at=datetime.now(UTC).isoformat(timespec="seconds"),
         model_notice=fallbacks.notice,

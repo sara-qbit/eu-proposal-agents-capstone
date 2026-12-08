@@ -6,7 +6,7 @@
 
 **Blocked by:** 17: EU Funding for Startups: "Find matches"
 
-**Status:** ready-for-agent (in the agreed cut order; only the user decides to cut)
+**Status:** done. Data source (the user's choice): the CORDIS open data participants (SME flag, EU contribution), imported by `uv run python -m app.import_cordis`; OpenAlex has only project totals.
 
-- [ ] Test: typical SME contribution computed from recorded CORDIS data
-- [ ] Guide and FAQ visible on the page with official links
+- [x] Test: typical SME contribution computed from recorded CORDIS data (`backend/tests/test_startup_knowledge.py`, real rows in `fixtures/cordis_organization.csv`)
+- [x] Guide and FAQ visible on the page with official links (`frontend/e2e/v33.spec.ts`)

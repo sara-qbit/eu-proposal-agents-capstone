@@ -35,7 +35,7 @@ of every decision.
 | Pager-Proposal | ⚛️🤖 + 🧭🤖, 🧑‍⚖️ Evaluator | 8-part one-page proposal, scored 0–5 per criterion; you revise with the feedback or accept |
 | Four Page Proposal | ⚛️🤖 + 🧭🤖, 🧑‍⚖️ Evaluator | Abstract + B1 Excellence + B2 Impact + B3 Implementation; Proceed / Revise / Terminate |
 | Full-Proposal | – | Coming soon (Capstone Project) |
-| EU Funding for Startups | – (pure rules) | For startups with deep expertise that want to join a consortium: why consortia need startups, gains and costs, a Startup Profile saved to the account, and eligibility at a glance (EU SME definition, funding rate per action type, Member State / Associated Country / Widening country, register a PIC first). Readable signed out; the profile needs sign-in |
+| EU Funding for Startups | – (pure rules) | For startups with deep expertise that want to join a consortium: why consortia need startups, gains and costs, a Startup Profile saved to the account, and eligibility at a glance (EU SME definition, funding rate per action type, Member State / Associated Country / Widening country, register a PIC first). After Find matches, the typical EU contribution an SME partner received in matching CORDIS Projects (CORDIS open data); a guide to other EU routes for startups and an FAQ. Readable signed out; the profile needs sign-in |
 
 ### After the Four Page Proposal: the partners decide
 
@@ -403,6 +403,7 @@ Requirements: **Python 3.12 with [uv](https://docs.astral.sh/uv/)** and **Node.j
 cd backend
 cp .env.example .env          # then fill in OPENROUTER_API_KEY (see below)
 uv sync
+uv run python -m app.import_cordis   # once per server: CORDIS participants for the SME figure (~95 MB download)
 uv run python -m app          # http://127.0.0.1:8000 (API docs at /docs)
 
 # 2. Frontend (second terminal)
