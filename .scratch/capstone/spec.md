@@ -11,7 +11,7 @@ A consortium preparing an EU funding proposal can already use EU Proposal Fundin
 3. **Failures are silent and the evidence is thin.** Frontend autosave and planner calls swallow errors, so a user can lose a proposal edit without being told. There are no tests for guard-down behaviour, retry exhaustion, external API errors or resume after an interrupt, and there is no regression evaluation that runs on every change. The documentation no longer matches the code.
 4. **Startups are left out.** Many startups have exactly the expertise EU projects need, but do not know they can join a consortium. They do not know which calls fit them or which organisations manage EU projects in their field and could take them on as a partner.
 
-The capstone must also meet `AE.CAP_afa.md`: completeness, UI quality, a clear README, effective use of frameworks, best practices, evals for the core AI functionality, security and privacy awareness, a showcase entry, and answers in the review on deployment, AI evaluations, LLM observability, AI safeguards, agentic workflows and agentic coding techniques. The deadline is **Sunday 2026-12-06 at 15:00**.
+The capstone must also meet `AE.CAP_afa.md`: completeness, UI quality, a clear README, effective use of frameworks, best practices, evals for the core AI functionality, security and privacy awareness, a showcase entry, and answers in the review on deployment, AI evaluations, LLM observability, AI safeguards, agentic workflows and agentic coding techniques. The deadline is **Wednesday 2026-12-09 at 18:00**.
 
 ## Solution
 
@@ -265,7 +265,7 @@ Extensions (make it ready for real users and commercial use; first in the agreed
 
 ## Further Notes
 
-- Deadline: Sunday 2026-12-06 at 15:00. The version plan is in the capstone section of the roadmap (v2.0–v2.7), and gains EU Funding for Startups and the Management and Implementation reshaping.
+- Deadline: Wednesday 2026-12-09 at 18:00. The version plan is in the capstone section of the roadmap (v2.0–v2.7), and gains EU Funding for Startups and the Management and Implementation reshaping.
 - Agreed cut order (decided by the user): first the EU Funding for Startups extensions (in reverse story order: the Workspace bridge and the "new since last visit" badge first, the outreach drafts last), then `@ts-nocheck` typing, the bias test, the coverage threshold, and a smaller Budget (rule-based cost categories plus the LLM budget justification only). Never cut: the EU Funding for Startups core, the reshaped Management and Implementation, the safeguards, accounts, evals and deployment. The agent never applies a cut on its own: if time looks too short, it asks the user early whether to extend the deadline or to cut, and only the user decides.
 - Commercial roadmap (beyond this spec, for real users): PM Organisations claim and verify their profile and post "partner wanted" needs, so startups can send intro requests in the app (a two-sided marketplace); a free tier for startups with paid plans for PM Organisations and consultancies (unlimited Workspaces, team seats, priority matching); email alerts for new matching calls; a verified-partner badge; CRM export; multilingual pages. Accounts, roles, the Startup Profile and saved matches built in this spec are the foundation for it.
 - Naming: the user wrote "Startapps"; the page is named "EU Funding for Startups" unless the user says otherwise.

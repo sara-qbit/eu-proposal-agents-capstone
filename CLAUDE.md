@@ -25,7 +25,7 @@ and generate Pager and Four Page proposal drafts.
 - Programmes: Horizon Europe (RIA, IA, CSA; Clusters 1–6), Digital Europe, CEF, closed H2020 calls (learning only).
 - Sprint 3 (done, v1.6.3): Search, Eligibility, Planning & Preparation (incl. 🌍 Impact and 🗓️ Management and
   Implementation), Pager-Proposal, Four Page Proposal.
-- Capstone (this repo, branch `capstone`), requirements in `AE.CAP_afa.md`, deadline Sun 2026-12-06 15:00:
+- Capstone (this repo, branch `capstone`), requirements in `AE.CAP_afa.md`, deadline Wed 2026-12-09 18:00:
   build 🧾 Financial Administration/Budget (no longer "coming soon"); deploy with Docker Compose and
   as a password-protected public demo; add ethics and AI audit evidence. Full-Proposal is dropped.
 - This is a separate copy. Never edit `C:\Turing\eu-proposal-agents` (the Sprint 3 project).
