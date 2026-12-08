@@ -19,7 +19,7 @@ from app.agents.call_brief import brief_text, cached_brief
 from app.agents.context import AgentContext, current_ctx
 from app.agents.eligibility import evaluate
 from app.clients.arxiv import ArxivClient
-from app.clients.openalex import OpenAlexClient
+from app.clients.openalex import OpenAlexClient, keywords, shares_keyword
 from app.config import MODELS, get_settings
 from app.domain.workspace import Partner
 from app.errors import ExternalAPIError
@@ -51,8 +51,9 @@ async def search_papers(query: str, eu_funded: bool = False) -> str:
         papers = await client.search_papers(
             query, topic_id=topic.id if topic else "", eu_funded=eu_funded
         )
-        if not papers and topic:
-            papers = await client.search_papers(query, eu_funded=eu_funded)
+        if topic and not any(shares_keyword(p.title, query) for p in papers):
+            # nothing found, or only papers on another topic (C71): fewer keywords, no topic
+            papers = await client.search_papers(keywords(query, 3), eu_funded=eu_funded)
     except ExternalAPIError as exc:
         return exc.user_message
     await add_documents(
@@ -194,7 +195,8 @@ async def remember(fact: str, for_all_calls: bool = False) -> str:
 @tool
 async def find_organisations(role: str) -> str:
     """Find real organisations for an expertise, ranked by evidence (CORDIS Projects and papers on
-    the topic) in EU Member States and associated countries. Suggestions only. Give 2-4 topic
+    the topic) in EU Member States and associated countries, at least 3 of them from Widening
+    countries when the evidence has them (marked). Suggestions only. Give 2-4 topic
     keywords as `role`, e.g. "grid flexibility forecasting" (long phrases find nothing)."""
     _progress(f"🏛️ Finding organisations for: {role[:60]}")
     try:
@@ -203,7 +205,7 @@ async def find_organisations(role: str) -> str:
         return exc.user_message
     lines = [
         f"- {o.name} ({o.country}) type={o.type} | {o.cordis_projects} CORDIS projects, "
-        f"{o.papers} papers on the topic"
+        f"{o.papers} papers on the topic" + (" | Widening country" if o.widening else "")
         for o in orgs
     ]
     return _data("OpenAlex organisations", "\n".join(lines) or "No organisations found.")

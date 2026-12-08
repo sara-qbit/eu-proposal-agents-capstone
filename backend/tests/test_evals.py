@@ -94,3 +94,16 @@ async def test_a_recorded_case_does_not_regress(replayed, suite, case_id):
         metrics, _ = await suites.RUNNERS[suite](case, rec)
 
     assert suites.regressions(metrics, stored["metrics"]) == []
+
+
+async def test_parallel_tool_answers_are_replayed_by_name_and_arguments():
+    from app.tools import agent_tools as T
+
+    rec = Recording({"tool": [
+        {"name": "search_knowledge", "args": {"query": "ai act"}, "output": "kb"},
+        {"name": "search_papers", "args": {"query": "grid"}, "output": "papers"},
+    ]})  # fmt: skip
+    with replay.boundaries(rec):
+        first = await T.search_papers.ainvoke({"query": "grid"})
+        second = await T.search_knowledge.ainvoke({"query": "ai act"})
+    assert (first, second) == ("papers", "kb")

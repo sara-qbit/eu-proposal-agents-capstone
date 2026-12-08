@@ -1,0 +1,14 @@
+[
+ {"id": "ideas-energy", "call": "HORIZON-CL5-2027-02-D3-24",
+  "workspace": {"search": {"query": "Frugal federated AI for real-time operation of distribution grids, validated with two DSOs in an operational grid", "extra": "Power systems, edge machine learning, grid operation"},
+                "partners": [{"id": 1, "name": "", "country": "Germany", "type": "HE", "gep": true},
+                             {"id": 2, "name": "", "country": "Spain", "type": "SME"},
+                             {"id": 3, "name": "", "country": "Norway", "status": "AC", "type": "RES", "gep": true}]},
+  "criteria": {"ideas": 1, "cites_papers": 1, "citations_found": 1}},
+ {"id": "ideas-cyber", "call": "HORIZON-CL3-2027-02-CS-ECCC-01",
+  "workspace": {"search": {"query": "Adaptive AI for real-time threat detection and faster recovery of industrial control systems", "extra": "Intrusion detection, adversarial machine learning, OT security"},
+                "partners": [{"id": 1, "name": "", "country": "Netherlands", "type": "RES", "gep": true},
+                             {"id": 2, "name": "", "country": "Italy", "type": "SME"},
+                             {"id": 3, "name": "", "country": "Poland", "type": "HE", "gep": true}]},
+  "criteria": {"ideas": 1, "cites_papers": 1, "citations_found": 1}}
+]

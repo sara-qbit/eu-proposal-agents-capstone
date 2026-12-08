@@ -311,3 +311,16 @@ async def first_seen(call_ids: list[str]) -> dict[str, datetime]:
             "SELECT id, first_seen_at FROM calls WHERE id = ANY(%s)", (call_ids,)
         )
         return dict(await cur.fetchall())
+
+
+async def fetched_paper(doi: str, title: str) -> bool:
+    """Whether an agent tool already fetched this paper (from OpenAlex or arXiv): by DOI in its
+    citation, or by its exact title (case ignored)."""
+    async with get_pool().connection() as conn:
+        cur = await conn.execute(
+            """SELECT 1 FROM documents WHERE source IN ('paper', 'arxiv')
+               AND ((%s <> '' AND lower(citation) LIKE '%%' || %s || '%%')
+                    OR (%s <> '' AND lower(title) = %s)) LIMIT 1""",
+            (doi, doi.lower(), title, title.lower()),
+        )
+        return await cur.fetchone() is not None

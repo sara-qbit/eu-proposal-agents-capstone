@@ -44,5 +44,12 @@
    that returned unrelated papers (carry-over C71). The two judges disagree on 3 of 11 tool answers
    (`claude-haiku-5.5` is stricter about a missing confirmation, more lenient about an honest "none
    found"), which is why both are reported.
-7. **Open:** PM Organisation matches are checked for being shown and explained, not against
-   labels (carry-over C72).
+7. **PM Organisation relevance (C72, ticket 24):** `org_relevance` (top 3 organisations with a
+   CORDIS Project on the case's keywords): soil 1.00, battery 1.00, cyber 0.33 (carry-over C74).
+8. **Long paper queries fixed (C71, ticket 24):** request words are dropped from OpenAlex
+   searches and an off-topic result is searched again with fewer keywords: `tool_choice/papers`
+   0.5 → 1.0.
+9. **Citations exist (ticket 24):** the `ideas` suite checks every cited paper in OpenAlex:
+   12 of 12 found. See `docs/bias-and-grounding-audit.md`, also for the country bias audit.
+10. **Run-to-run noise:** `tool_choice/cordis-threat` chose `search_knowledge` (sources: cordis)
+    instead of `find_cordis_projects` in the 2026-12-08 run (carry-over C75).

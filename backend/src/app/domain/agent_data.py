@@ -27,6 +27,7 @@ class StoredIdea(Row):
     excellence: str = ""
     publications: list[str] = []
     citations: list[str] = []
+    unverified_citations: list[str] = []  # cited papers not found in OpenAlex (ticket 24)
 
 
 class OutcomeRow(Row):

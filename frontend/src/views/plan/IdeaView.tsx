@@ -4,7 +4,7 @@ import React from "react";
 
 import type { ChatMsg, OnChange, Slot, ViewProps } from "../viewProps";
 
-export type IdeaCard = { num: number; title: string; summary: string; buildsOn: string; beyond: string; excellence: string; citations: string[]; pubList: { t: string }[]; discuss: () => void };  // prettier-ignore
+export type IdeaCard = { num: number; title: string; summary: string; buildsOn: string; beyond: string; excellence: string; citations: string[]; unverifiedCitations: string[]; pubList: { t: string }[]; discuss: () => void };  // prettier-ignore
 export type KeyQuestion = { num: number; q: string; hint: string; killer: boolean; value: string; onChange: OnChange<HTMLTextAreaElement>; ans: string; hasAns: boolean; busy: boolean; askLabel: string; ask: () => void };  // prettier-ignore
 export type IdeaVals = {
   targetTitle: string;
@@ -159,7 +159,7 @@ export default function IdeaView({ v }: ViewProps<IdeaVals>) {
               <p style={{margin: "0", fontSize: "13px", lineHeight: "1.5", color: "#374151"}}><strong>Builds on:</strong> {idea.buildsOn}</p>
               <p style={{margin: "0", fontSize: "13px", lineHeight: "1.5", color: "#374151"}}><strong>Beyond the state of the art:</strong> {idea.beyond}</p>
               <p style={{margin: "0", fontSize: "13px", lineHeight: "1.5", color: "#374151"}}><strong>Why it’s excellent:</strong> {idea.excellence}</p>
-              {idea.citations && idea.citations.length > 0 && (<p style={{margin: "0", fontSize: "12px", lineHeight: "1.5", color: "#6b7280"}}><strong>State-of-the-art sources:</strong> {idea.citations.join(" · ")}</p>)}
+              {idea.citations && idea.citations.length > 0 && (<p style={{margin: "0", fontSize: "12px", lineHeight: "1.5", color: "#6b7280"}}><strong>State-of-the-art sources:</strong> {idea.citations.map((c, c_i) => (<React.Fragment key={c_i}>{c_i > 0 && " · "}{c}{idea.unverifiedCitations.includes(c) && (<span title="This paper was not found in OpenAlex: check it before you cite it." style={{marginLeft: "4px", fontWeight: "600", color: "#b45309"}}>⚠️ not found in OpenAlex</span>)}</React.Fragment>))}</p>)}
               <div>
                 <p style={{margin: "0", fontSize: "13px", fontWeight: "700"}}>Possible publications</p>
                 <ul style={{margin: "4px 0 0", paddingLeft: "18px", fontSize: "13px", lineHeight: "1.5", color: "#374151"}}>{(idea.pubList || []).map((pb, pb_i) => (<React.Fragment key={pb_i}><li>{pb.t}</li></React.Fragment>))}</ul>

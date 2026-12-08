@@ -133,6 +133,11 @@ WIDENING = {
     "Albania", "Armenia", "Bosnia and Herzegovina", "Faroe Islands", "Georgia", "Kosovo",
     "Moldova", "Montenegro", "North Macedonia", "Serbia", "Tunisia", "Türkiye", "Ukraine",
 }  # fmt: skip
+# the same Widening countries as ISO-2 codes (OpenAlex and CORDIS give codes; Kosovo: XK)
+WIDENING_ISO = {
+    "BG", "HR", "CY", "CZ", "EE", "GR", "HU", "LV", "LT", "MT", "PL", "PT", "RO", "SK", "SI",
+    "AL", "AM", "BA", "FO", "GE", "XK", "MD", "ME", "MK", "RS", "TN", "TR", "UA",
+}  # fmt: skip
 PILLAR_II_ONLY = {"Canada", "New Zealand", "Republic of Korea"}
 _ALIASES = {"czech republic": "Czechia", "turkey": "Türkiye", "uk": "United Kingdom",
             "south korea": "Republic of Korea", "korea": "Republic of Korea"}  # fmt: skip

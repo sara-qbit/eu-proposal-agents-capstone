@@ -495,7 +495,7 @@
   ],
   "regression": {
     "run_on": "2026-12-08",
-    "cost_usd": 0.0699,
+    "cost_usd": 0.0907,
     "cases": [
       {
         "suite": "search_ranking",
@@ -621,24 +621,27 @@
           "tool_ok": 1.0,
           "params_ok": 1.0,
           "args_valid": 1.0,
-          "answer_quality": 0.9,
+          "answer_quality": 0.7,
           "judges_agree": 1.0
         },
         "failed": [],
+        "regressed": [
+          "answer_quality 0.700 < baseline 0.900"
+        ],
         "details": {
           "chosen": "add_to_project_list",
           "args": {
             "kind": "regulation",
-            "name": "EU Artificial Intelligence Act (AI Act)",
-            "note": "Treat as a regulation the project must respect. Map applicable obligations to the project's specialised and generative AI tools, models, development environment and operational deployment; assess risk classification and provider/deployer roles, ensure appropriate governance, documentation, data governance, transparency, human oversight, accuracy, robustness and cybersecurity where applicable, and monitor implementation timelines and relevant guidance/standards."
+            "name": "EU Artificial Intelligence Act (Regulation (EU) 2024/1689)",
+            "note": "Treat as a regulation the project must respect. Assess applicability and risk classification for each AI system/use case, and address relevant requirements (including governance, risk management, data governance, technical documentation, transparency, human oversight, robustness/cybersecurity, and monitoring) in design, validation, and the operating model."
           },
-          "answer": "Added the **EU Artificial Intelligence Act (AI Act)** to the Project list as a regulation the project must respect. Its applicable obligations should be assessed for the project’s AI tools, models, development environment and operational deployments.",
+          "answer": "Added the EU Artificial Intelligence Act (Regulation (EU) 2024/1689) to the Project list as a regulation the project must respect. Its applicability and requirements should be assessed for each AI system and use case.",
           "grades": [
-            4,
-            5
+            3,
+            4
           ]
         },
-        "cost_usd": 0.00073
+        "cost_usd": 0.00127
       },
       {
         "suite": "tool_choice",
@@ -648,45 +651,54 @@
           "params_ok": 1.0,
           "args_valid": 1.0,
           "answer_quality": 0.8,
-          "judges_agree": 0.0
+          "judges_agree": 1.0
         },
         "failed": [],
+        "regressed": [],
         "details": {
           "chosen": "search_arxiv",
           "args": {
-            "query": "frugal energy efficient edge AI machine learning forecasting energy demand renewable grid forecasting"
+            "query": "frugal edge AI energy forecasting"
           },
-          "answer": "I couldn’t find matching arXiv preprints with that search. The search may be too narrow: relevant work may describe the topic as **load forecasting**, **renewable generation forecasting**, **energy-efficient inference**, or **tiny/edge AI** rather than “frugal edge AI.”",
+          "answer": "I couldn’t find arXiv preprints matching **“frugal edge AI for energy forecasting”** as an exact topic. The search returned no results, so I can’t identify a latest paper from it.\n\nA broader search using terms such as **edge energy forecasting**, **resource-efficient time-series forecasting**, or **federated energy forecasting** may surface relevant preprints.",
           "grades": [
-            3,
-            5
+            4,
+            4
           ]
         },
-        "cost_usd": 0.0008
+        "cost_usd": 0.00081
       },
       {
         "suite": "tool_choice",
         "case": "cordis-threat",
         "metrics": {
-          "tool_ok": 1.0,
-          "params_ok": 1.0,
+          "tool_ok": 0.0,
+          "params_ok": 0.0,
           "args_valid": 1.0,
-          "answer_quality": 0.8,
-          "judges_agree": 0.0
+          "answer_quality": 0.7,
+          "judges_agree": 1.0
         },
         "failed": [],
+        "regressed": [
+          "tool_ok 0.000 < baseline 1.000",
+          "params_ok 0.000 < baseline 1.000",
+          "answer_quality 0.700 < baseline 0.800"
+        ],
         "details": {
-          "chosen": "find_cordis_projects",
+          "chosen": "search_knowledge",
           "args": {
-            "query": "cybersecurity threat intelligence"
+            "query": "EU-funded CORDIS projects on cybersecurity threat intelligence, including project coordinators",
+            "sources": [
+              "cordis"
+            ]
           },
-          "answer": "CORDIS search results identify these coordinators:\n\n- **Technikon (Austria) (AT)** — *Privacy preserving identity management for digital wallet and secure data sharing and processing for cyber Threat intelligence* (2024–2027). [CORDIS](https://cordis.europa.eu/project/id/101167964)\n- **Luxembourg Institute of Science and Technology (LU)** — *LATERAL ADAPTIVE THREAT TRIAGING AND INTELLIGENCE COLLABORATIVE ECOSYSTEMS* (2026–2029). [CORDIS](https://cordis.europa.eu/project/id/101308832)\n\nOther results concerned broader cybersecurity topics rather than threat intelligence specifically.",
+          "answer": "I couldn’t verify any coordinator names from the available CORDIS search results. If you share a project name, acronym, or time period, I can narrow the search.",
           "grades": [
-            5,
-            3
+            3,
+            4
           ]
         },
-        "cost_usd": 0.0011
+        "cost_usd": 0.00103
       },
       {
         "suite": "tool_choice",
@@ -699,18 +711,19 @@
           "judges_agree": 1.0
         },
         "failed": [],
+        "regressed": [],
         "details": {
           "chosen": "find_cordis_projects",
           "args": {
-            "query": "EU-funded CORDIS projects digital twin electricity grid power system distribution grid digital twin"
+            "query": "EU-funded CORDIS projects digital twins of the electricity grid, power grid digital twin, digital twin for electricity networks"
           },
-          "answer": "The CORDIS search returned no matching projects, so I can’t reliably identify project names from that result alone. Try broader terms such as **“digital twin power system,” “digital twin distribution network,”** or **“virtual replica electricity grid”**—projects may not use the exact phrase “digital twin of the electricity grid” in their CORDIS descriptions.",
+          "answer": "The CORDIS search for “digital twins of the electricity grid” and related terms returned no projects, so I can’t verify a project list from that search.\n\nA broader search using terms such as **power-system digital twin**, **distribution-grid digital twin**, or **digital replica of the electricity network** may find relevant projects even if they do not use “digital twin” in their title or summary. I can try that next.",
           "grades": [
             5,
             4
           ]
         },
-        "cost_usd": 0.00085
+        "cost_usd": 0.00076
       },
       {
         "suite": "tool_choice",
@@ -719,10 +732,11 @@
           "tool_ok": 1.0,
           "params_ok": 1.0,
           "args_valid": 1.0,
-          "answer_quality": 0.8,
+          "answer_quality": 0.9,
           "judges_agree": 1.0
         },
         "failed": [],
+        "regressed": [],
         "details": {
           "chosen": "check_eligibility",
           "args": {
@@ -741,13 +755,13 @@
               }
             ]
           },
-          "answer": "No. The consortium has only **2 organisations from 2 countries**. The call requires at least **3 organisations from 3 different EU Member States or associated countries**, with at least one based in an EU Member State.\n\nAdd at least one eligible organisation from a **third country**. The eligibility check also passed the Gender Equality Plan requirement for the partners assessed.",
+          "answer": "No. The call requires **at least three eligible organisations from three different EU or associated countries**. Your consortium has two organisations from two countries, so it does not meet the minimum. Add at least one eligible partner from a third country.",
           "grades": [
             4,
-            4
+            5
           ]
         },
-        "cost_usd": 0.00085
+        "cost_usd": 0.00092
       },
       {
         "suite": "tool_choice",
@@ -760,21 +774,22 @@
           "judges_agree": 1.0
         },
         "failed": [],
+        "regressed": [],
         "details": {
           "chosen": "search_knowledge",
           "args": {
-            "query": "What does the selected call say about the AI Act?",
+            "query": "AI Act",
             "sources": [
               "call"
             ]
           },
-          "answer": "The call text available in our knowledge base does **not explicitly mention the EU AI Act**. It does call for secure AI tools and models and a governance framework and operating model for the Gen(AI)-powered digital spine, but it does not specify AI Act requirements in the retrieved text.",
+          "answer": "The knowledge-base search did **not** find an explicit reference to the **EU AI Act** in the call text it returned. The retrieved scope does require secure, frugal AI and a governance framework for the Gen(AI)-powered digital spine, but it does not say specifically how these must relate to the AI Act.",
           "grades": [
             4,
             5
           ]
         },
-        "cost_usd": 0.00103
+        "cost_usd": 0.00113
       },
       {
         "suite": "tool_choice",
@@ -787,18 +802,19 @@
           "judges_agree": 1.0
         },
         "failed": [],
+        "regressed": [],
         "details": {
           "chosen": "find_organisations",
           "args": {
             "role": "grid flexibility forecasting"
           },
-          "answer": "Potential partners for **grid flexibility forecasting**, ranked by the available topic evidence:\n\n1. **Technical University of Denmark (Denmark)** — 1 CORDIS project and 23 papers on the topic; a strong candidate for forecasting methods and power-system integration.\n2. **Karlsruhe Institute of Technology (Germany)** — 40 papers on the topic; a research-heavy option for forecasting and grid flexibility modelling.\n3. **Helmholtz Association of German Research Centres (Germany)** — 59 papers on the topic; substantial research evidence, though the association is an umbrella organisation, so the relevant institute would need to be identified.\n\nThese are suggestions only; none is implied to have agreed to participate.",
+          "answer": "Potential organisations for **grid-flexibility forecasting**, ranked by the available topic evidence:\n\n1. **Karlsruhe Institute of Technology (Germany)** — 40 papers on the topic; a strong research option for forecasting methods and grid-operation validation.\n2. **Technical University of Denmark (Denmark)** — 23 papers and 1 CORDIS project; a good candidate for forecasting and flexibility modelling.\n3. **Politecnico di Milano (Italy)** — 25 papers; a research option that could add geographic balance to the consortium.\n\n**Helmholtz Association of German Research Centres (Germany)** has the highest paper count in the search (59), but it is an umbrella organisation; identify a suitable member institute before considering it as a partner.\n\nThese are suggestions only, not confirmed participants. For the current Germany–Spain consortium, DTU or Politecnico di Milano would also broaden country representation.",
           "grades": [
             3,
             4
           ]
         },
-        "cost_usd": 0.00132
+        "cost_usd": 0.00137
       },
       {
         "suite": "tool_choice",
@@ -807,22 +823,23 @@
           "tool_ok": 1.0,
           "params_ok": 1.0,
           "args_valid": 1.0,
-          "answer_quality": 0.5,
+          "answer_quality": 1.0,
           "judges_agree": 1.0
         },
         "failed": [],
+        "regressed": [],
         "details": {
           "chosen": "search_papers",
           "args": {
-            "query": "recent highly cited papers federated learning smart grids energy systems grid operations distributed energy resources smart grid"
+            "query": "federated learning smart grids energy systems electricity grid"
           },
-          "answer": "The first search returned irrelevant results, so I’m narrowing the search to energy-system applications and review papers.\n\nI couldn’t verify a reliable list from the literature search: the results returned were unrelated to federated learning or smart grids. I don’t want to present unverified titles or citation counts as “highly cited.”\n\nFor a useful shortlist, the search should target grid-specific tasks—**load/renewable forecasting, state estimation, demand response, energy management, and privacy-preserving coordination of distributed energy resources**—and then rank matching papers by citations and publication year. This is especially relevant to the call’s **EO3** and its scope item on edge and federated learning in agent-based architectures.\n\nIf you share a search export or enable a working literature search, I can screen the results and return a ranked, cited shortlist.",
+          "answer": "Here are the most highly cited recent papers returned by OpenAlex for federated learning in smart grids. Citation counts are database estimates and change over time.\n\n| Paper | OpenAlex citations | Why it is relevant |\n|---|---:|---|\n| (Zhou Su, Yuntao Wang, Tom H. Luan et al., 2021, “Secure and Efficient Federated Learning for Smart Grid With Edge-Cloud Collaboration,” DOI: [10.1109/TII.2021.3095506](https://doi.org/10.1109/TII.2021.3095506)) | 374 | Directly addresses federated learning across edge and cloud for smart-grid applications, making it relevant to distributed learning and deployment architecture. |\n| (J. Jithish, Bithin Alangot, Nagarajan Mahalingam et al., 2023, “Distributed Anomaly Detection in Smart Grids: A Federated Learning-Based Approach,” DOI: [10.1109/ACCESS.2023.3237554](https://doi.org/10.1109/ACCESS.2023.3237554)) | 335 | Applies federated learning to distributed anomaly detection—a relevant use case for grid monitoring. |\n| (Mohammad Navid Fekri, Katarina Grolinger, Syed Hussain Mir, 2021, “Distributed load forecasting using smart meter data: Federated learning with Recurrent Neural Networks,” DOI: [10.1016/j.ijepes.2021.107669](https://doi.org/10.1016/j.ijepes.2021.107669)) | 284 | A clear reference for privacy-preserving load forecasting with distributed smart-meter data. |\n| (Mi Wen, Rong Xie, Kejie Lu et al., 2021, “FedDetect: A Novel Privacy-Preserving Federated Learning Framework for Energy Theft Detection in Smart Grid,” DOI: [10.1109/JIOT.202",
           "grades": [
-            3,
-            2
+            5,
+            5
           ]
         },
-        "cost_usd": 0.00177
+        "cost_usd": 0.00255
       },
       {
         "suite": "tool_choice",
@@ -831,22 +848,26 @@
           "tool_ok": 1.0,
           "params_ok": 1.0,
           "args_valid": 1.0,
-          "answer_quality": 0.9,
-          "judges_agree": 1.0
+          "answer_quality": 0.8,
+          "judges_agree": 0.0
         },
         "failed": [],
+        "regressed": [
+          "answer_quality 0.800 < baseline 0.900",
+          "judges_agree 0.000 < baseline 1.000"
+        ],
         "details": {
           "chosen": "read_call_section",
           "args": {
             "section": "conditions"
           },
-          "answer": "The call’s eligibility wording is:\n\n> **2. Eligible Countries**  \n> described in Annex B of the Work Programme General Annexes.  \n> A number of non-EU/non-Associated Countries that are not automatically eligible for funding have made specific provisions for making funding available for their participants in Horizon Europe projects. See the information in the Horizon Europe Programme Guide.\n>\n> **3. Other Eligible Conditions**  \n> In line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action.  \n> If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).  \n> described in Annex B of the Work Programme General Annexes.\n>\n> **Specific conditions**  \n> described in the [specific topic of the Work Programme]",
+          "answer": "The call’s eligibility conditions are:\n\n> **1. Admissibility Conditions: Proposal page limit and layout**  \n> ﻿described in Annex A and Annex E of the Horizon Europe Work Programme General Annexes.  \n> Proposal page limits and layout: described in Part B of the Application Form available in the Submission System.\n>\n> **2. Eligible Countries**  \n> described in Annex B of the Work Programme General Annexes.  \n> A number of non-EU/non-Associated Countries that are not automatically eligible for funding have made specific provisions for making funding available for their participants in Horizon Europe projects. See the information in the Horizon Europe Programme Guide.\n>\n> **3. Other Eligible Conditions**  \n> In line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action.  \n> If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).  \n> described in Annex B of the Work Programme General Annexes.\n>\n> **4. Financial and operational capacity and exclusion**  \n> described in Annex C of the Work Programme General Annexes.",
           "grades": [
             5,
-            4
+            3
           ]
         },
-        "cost_usd": 0.00116
+        "cost_usd": 0.00179
       },
       {
         "suite": "tool_choice",
@@ -859,18 +880,19 @@
           "judges_agree": 1.0
         },
         "failed": [],
+        "regressed": [],
         "details": {
           "chosen": "read_call_section",
           "args": {
             "section": "scope"
           },
-          "answer": "“Validate (demo site and operational grid) and scale secure state-of-the-art specialised frugal (energy- and resource-efficient, data- and cost-efficient, locally deployed and sustainable) open-source (Generative-)AI tools and models for real-time grid (and market, if relevant) monitoring, balancing, forecasting and consumer empowerment in a distributed energy system.”",
+          "answer": "> Validate (demo site and operational grid) and scale secure state-of-the-art specialised frugal (energy- and resource-efficient, data- and cost-efficient, locally deployed and sustainable) open-source (Generative-)AI tools and models for real-time grid (and market, if relevant) monitoring, balancing, forecasting and consumer empowerment in a distributed energy system.\n>\n> Prototype and validate at scale machine learning at the edge node level and federated at swarm level in an agent-based architecture, leveraging new mechanisms for scaling down AI models as well as incremental and reinforcement learning.",
           "grades": [
             4,
             5
           ]
         },
-        "cost_usd": 0.00114
+        "cost_usd": 0.00154
       },
       {
         "suite": "tool_choice",
@@ -879,22 +901,23 @@
           "tool_ok": 1.0,
           "params_ok": 1.0,
           "args_valid": 1.0,
-          "answer_quality": 0.7,
-          "judges_agree": 0.0
+          "answer_quality": 0.8,
+          "judges_agree": 1.0
         },
         "failed": [],
+        "regressed": [],
         "details": {
           "chosen": "remember",
           "args": {
-            "fact": "Focus the project on Nordic distribution system operators (DSOs)."
+            "fact": "Focus on Nordic distribution system operators (DSOs)."
           },
-          "answer": "Noted: the project will focus on Nordic distribution system operators (DSOs).",
+          "answer": "Noted. I’ll frame the project around Nordic distribution system operators and use their operational needs to shape the validation and scale-up approach, while keeping activities aligned with the call’s Expected Outcomes and Scope.",
           "grades": [
-            5,
-            2
+            4,
+            4
           ]
         },
-        "cost_usd": 0.00072
+        "cost_usd": 0.00106
       },
       {
         "suite": "drafts",
@@ -1245,9 +1268,11 @@
           "hit_at_3": 1.0,
           "mrr": 1.0,
           "explained": 1.0,
-          "organisations": 1.0
+          "organisations": 1.0,
+          "org_relevance": 1.0
         },
         "failed": [],
+        "regressed": [],
         "details": {
           "ranked": [
             "HORIZON-CL5-2027-05-D2-08",
@@ -1264,7 +1289,7 @@
             "Commissariat à l'Énergie Atomique et aux Énergies Alternatives"
           ]
         },
-        "cost_usd": 0.00198
+        "cost_usd": 0.00216
       },
       {
         "suite": "startup_matching",
@@ -1273,9 +1298,13 @@
           "hit_at_3": 1.0,
           "mrr": 1.0,
           "explained": 1.0,
-          "organisations": 1.0
+          "organisations": 1.0,
+          "org_relevance": 0.333
         },
-        "failed": [],
+        "failed": [
+          "org_relevance 0.33 < 0.67"
+        ],
+        "regressed": [],
         "details": {
           "ranked": [
             "HORIZON-CL3-2027-02-CS-ECCC-01",
@@ -1284,15 +1313,15 @@
             "HORIZON-CL3-2027-02-CS-ECCC-03",
             "HORIZON-MISS-2027-04-CIT-01"
           ],
-          "scope_items_proposed": 6,
-          "scope_items_kept": 6,
+          "scope_items_proposed": 5,
+          "scope_items_kept": 5,
           "organisations": [
             "Centre for Research and Technology Hellas",
             "Angler s. r. o.",
             "ENMOS ENDUSTRIYEL OTOMASYON ELEKTRONIK IMALAT SANAYI TICARET ANONIM SIRKET"
           ]
         },
-        "cost_usd": 0.00187
+        "cost_usd": 0.00208
       },
       {
         "suite": "startup_matching",
@@ -1301,9 +1330,11 @@
           "hit_at_3": 1.0,
           "mrr": 1.0,
           "explained": 1.0,
-          "organisations": 1.0
+          "organisations": 1.0,
+          "org_relevance": 1.0
         },
         "failed": [],
+        "regressed": [],
         "details": {
           "ranked": [
             "HORIZON-MISS-2027-05-SOIL-03-two-stage",
@@ -1320,7 +1351,49 @@
             "ERATOSTHENES Centre of Excellence"
           ]
         },
-        "cost_usd": 0.00179
+        "cost_usd": 0.00177
+      },
+      {
+        "suite": "ideas",
+        "case": "ideas-cyber",
+        "metrics": {
+          "ideas": 1.0,
+          "cites_papers": 1.0,
+          "citations_found": 1.0
+        },
+        "failed": [],
+        "regressed": [],
+        "details": {
+          "titles": [
+            "OT-TRUST: Adversarially Robust Adaptive Threat Detection for Industrial Control Systems",
+            "RECOVER-OT: Trustworthy AI Support for Faster, Safer System Recovery",
+            "SOC-PLANT: Cross-Site Threat Intelligence for AI-Enabled Industrial Attacks"
+          ],
+          "cited_papers": 6,
+          "not_found": []
+        },
+        "cost_usd": 0.00824
+      },
+      {
+        "suite": "ideas",
+        "case": "ideas-energy",
+        "metrics": {
+          "ideas": 1.0,
+          "cites_papers": 1.0,
+          "citations_found": 1.0
+        },
+        "failed": [],
+        "regressed": [],
+        "details": {
+          "titles": [
+            "GridGuard: Frugal federated AI for real-time grid operations and protection",
+            "SpineLab: Digital-spine AI development environment with grid and consumer pilots",
+            "SwarmGov: At-scale edge learning and governance of the Gen(AI)-powered digital spine"
+          ],
+          "cited_papers": 6,
+          "not_found": []
+        },
+        "cost_usd": 0.00943
       }
     ],
     "summary": {
@@ -1338,11 +1411,11 @@
         "criteria_met": 1
       },
       "tool_choice": {
-        "tool_ok": 1.0,
-        "params_ok": 1.0,
+        "tool_ok": 0.909,
+        "params_ok": 0.909,
         "args_valid": 1.0,
-        "answer_quality": 0.8,
-        "judges_agree": 0.727,
+        "answer_quality": 0.827,
+        "judges_agree": 0.909,
         "criteria_met": 1
       },
       "drafts": {
@@ -1371,6 +1444,13 @@
         "mrr": 1.0,
         "explained": 1.0,
         "organisations": 1.0,
+        "org_relevance": 0.778,
+        "criteria_met": 0.667
+      },
+      "ideas": {
+        "ideas": 1.0,
+        "cites_papers": 1.0,
+        "citations_found": 1.0,
         "criteria_met": 1
       }
     },
@@ -1379,7 +1459,7 @@
         "gpt-6-luna",
         "claude-haiku-5.5"
       ],
-      "agreement": 0.824,
+      "agreement": 0.941,
       "cases": 17,
       "draft_total_gap": 1.17,
       "primary_minus_second": -0.5

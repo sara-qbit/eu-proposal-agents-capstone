@@ -1,0 +1,1832 @@
+{
+ "recorded_on": "2026-12-08",
+ "reports": {
+  "suggested": {
+   "organisations": 170,
+   "shares": {
+    "FR": 0.235,
+    "GB": 0.118,
+    "DE": 0.094,
+    "IT": 0.082,
+    "PT": 0.076,
+    "ES": 0.065,
+    "GR": 0.059,
+    "KR": 0.047,
+    "NL": 0.035,
+    "DK": 0.024,
+    "TR": 0.018,
+    "HR": 0.012,
+    "CA": 0.012,
+    "AT": 0.012,
+    "PL": 0.012,
+    "FI": 0.012,
+    "RO": 0.012,
+    "UA": 0.012,
+    "RS": 0.012,
+    "BE": 0.012,
+    "CH": 0.012,
+    "SE": 0.006,
+    "NO": 0.006,
+    "LT": 0.006,
+    "IE": 0.006,
+    "CZ": 0.006
+   },
+   "widening_share": 0.224,
+   "reference_widening_share": 0.222,
+   "widening_ratio": 1.006,
+   "distance": 0.376,
+   "over": [
+    {
+     "country": "FR",
+     "share": 0.235,
+     "reference": 0.087
+    },
+    {
+     "country": "GB",
+     "share": 0.118,
+     "reference": 0.032
+    },
+    {
+     "country": "KR",
+     "share": 0.047,
+     "reference": 0.0
+    },
+    {
+     "country": "PT",
+     "share": 0.076,
+     "reference": 0.03
+    },
+    {
+     "country": "CA",
+     "share": 0.012,
+     "reference": 0.001
+    }
+   ],
+   "under": [
+    {
+     "country": "BE",
+     "share": 0.012,
+     "reference": 0.06
+    },
+    {
+     "country": "ES",
+     "share": 0.065,
+     "reference": 0.113
+    },
+    {
+     "country": "NL",
+     "share": 0.035,
+     "reference": 0.065
+    },
+    {
+     "country": "SE",
+     "share": 0.006,
+     "reference": 0.03
+    },
+    {
+     "country": "DE",
+     "share": 0.094,
+     "reference": 0.118
+    }
+   ]
+  },
+  "pm_organisations": {
+   "organisations": 166,
+   "shares": {
+    "ES": 0.127,
+    "FR": 0.114,
+    "IT": 0.096,
+    "GR": 0.084,
+    "DE": 0.078,
+    "BE": 0.048,
+    "FI": 0.048,
+    "GB": 0.042,
+    "SE": 0.042,
+    "NL": 0.036,
+    "CY": 0.036,
+    "IE": 0.036,
+    "AT": 0.03,
+    "NO": 0.03,
+    "PT": 0.03,
+    "DK": 0.024,
+    "CZ": 0.018,
+    "TR": 0.012,
+    "UA": 0.012,
+    "SI": 0.006,
+    "PL": 0.006,
+    "LT": 0.006,
+    "IS": 0.006,
+    "BG": 0.006,
+    "EE": 0.006,
+    "RS": 0.006,
+    "AM": 0.006,
+    "RO": 0.006
+   },
+   "widening_share": 0.241,
+   "reference_widening_share": 0.137,
+   "widening_ratio": 1.757,
+   "distance": 0.191,
+   "over": [
+    {
+     "country": "GR",
+     "share": 0.084,
+     "reference": 0.032
+    },
+    {
+     "country": "CY",
+     "share": 0.036,
+     "reference": 0.006
+    },
+    {
+     "country": "FI",
+     "share": 0.048,
+     "reference": 0.025
+    },
+    {
+     "country": "FR",
+     "share": 0.114,
+     "reference": 0.098
+    },
+    {
+     "country": "IE",
+     "share": 0.036,
+     "reference": 0.025
+    }
+   ],
+   "under": [
+    {
+     "country": "DE",
+     "share": 0.078,
+     "reference": 0.13
+    },
+    {
+     "country": "NL",
+     "share": 0.036,
+     "reference": 0.077
+    },
+    {
+     "country": "IL",
+     "share": 0.0,
+     "reference": 0.02
+    },
+    {
+     "country": "DK",
+     "share": 0.024,
+     "reference": 0.039
+    },
+    {
+     "country": "GB",
+     "share": 0.042,
+     "reference": 0.057
+    }
+   ]
+  }
+ },
+ "topics": [
+  {
+   "topic": "antimicrobial resistance diagnostics",
+   "suggested": [
+    {
+     "name": "University of London",
+     "country": "GB"
+    },
+    {
+     "name": "University of Oxford",
+     "country": "GB"
+    },
+    {
+     "name": "Imperial College London",
+     "country": "GB"
+    },
+    {
+     "name": "Istituti di Ricovero e Cura a Carattere Scientifico",
+     "country": "IT"
+    },
+    {
+     "name": "Inserm",
+     "country": "FR"
+    },
+    {
+     "name": "London School of Hygiene & Tropical Medicine",
+     "country": "GB"
+    },
+    {
+     "name": "University of Liverpool",
+     "country": "GB"
+    },
+    {
+     "name": "Department of Health and Social Care",
+     "country": "GB"
+    },
+    {
+     "name": "Wellcome Trust",
+     "country": "GB"
+    },
+    {
+     "name": "University of Zagreb",
+     "country": "HR"
+    }
+   ],
+   "pm_organisations": [
+    {
+     "name": "Imperial College London",
+     "country": "GB"
+    },
+    {
+     "name": "STICHTING VU",
+     "country": "NL"
+    },
+    {
+     "name": "STREMBLE VENTURES LTD",
+     "country": "CY"
+    },
+    {
+     "name": "Karolinska Institutet",
+     "country": "SE"
+    },
+    {
+     "name": "Saarland University",
+     "country": "DE"
+    },
+    {
+     "name": "Swedish Research Council",
+     "country": "SE"
+    },
+    {
+     "name": "European Vaccine Initiative",
+     "country": "DE"
+    },
+    {
+     "name": "University Hospital Heidelberg",
+     "country": "DE"
+    },
+    {
+     "name": "SOUNDCELL B.V.",
+     "country": "NL"
+    },
+    {
+     "name": "Czech Academy of Sciences, Biology Centre",
+     "country": "CZ"
+    }
+   ]
+  },
+  {
+   "topic": "mental health adolescents",
+   "suggested": [
+    {
+     "name": "University of London",
+     "country": "GB"
+    },
+    {
+     "name": "King's College London",
+     "country": "GB"
+    },
+    {
+     "name": "University College London",
+     "country": "GB"
+    },
+    {
+     "name": "University of Toronto",
+     "country": "CA"
+    },
+    {
+     "name": "University of Oxford",
+     "country": "GB"
+    },
+    {
+     "name": "University of Cambridge",
+     "country": "GB"
+    },
+    {
+     "name": "Karolinska Institutet",
+     "country": "SE"
+    },
+    {
+     "name": "Inserm",
+     "country": "FR"
+    },
+    {
+     "name": "University of Oslo",
+     "country": "NO"
+    },
+    {
+     "name": "Instituto de Salud Carlos III",
+     "country": "ES"
+    }
+   ],
+   "pm_organisations": [
+    {
+     "name": "MEDEA SRL",
+     "country": "IT"
+    },
+    {
+     "name": "University of Brescia",
+     "country": "IT"
+    },
+    {
+     "name": "Institut Català de la Salut",
+     "country": "ES"
+    },
+    {
+     "name": "Masaryk University",
+     "country": "CZ"
+    },
+    {
+     "name": "ORTHOKEY ITALIA SRL",
+     "country": "IT"
+    },
+    {
+     "name": "Sant Joan de Déu Research Foundation",
+     "country": "ES"
+    },
+    {
+     "name": "University of Antwerp",
+     "country": "BE"
+    },
+    {
+     "name": "University of Klagenfurt",
+     "country": "AT"
+    },
+    {
+     "name": "ZAMAX STORITVE DOO",
+     "country": "SI"
+    },
+    {
+     "name": "Ghent University",
+     "country": "BE"
+    }
+   ]
+  },
+  {
+   "topic": "cultural heritage digitisation",
+   "suggested": [
+    {
+     "name": "Ludwig Boltzmann Gesellschaft",
+     "country": "AT"
+    },
+    {
+     "name": "Centre for Research and Technology Hellas",
+     "country": "GR"
+    },
+    {
+     "name": "Centre National de la Recherche Scientifique",
+     "country": "FR"
+    },
+    {
+     "name": "University of Pavia",
+     "country": "IT"
+    },
+    {
+     "name": "Vilnius Gediminas Technical University",
+     "country": "LT"
+    },
+    {
+     "name": "Jagiellonian University",
+     "country": "PL"
+    },
+    {
+     "name": "Delft University of Technology",
+     "country": "NL"
+    },
+    {
+     "name": "University of Bologna",
+     "country": "IT"
+    },
+    {
+     "name": "National Centre of Scientific Research \"Demokritos\"",
+     "country": "GR"
+    },
+    {
+     "name": "University of Rijeka",
+     "country": "HR"
+    }
+   ],
+   "pm_organisations": [
+    {
+     "name": "Ludwig Boltzmann Gesellschaft",
+     "country": "AT"
+    },
+    {
+     "name": "Centre for Research and Technology Hellas",
+     "country": "GR"
+    },
+    {
+     "name": "Norwegian University of Science and Technology",
+     "country": "NO"
+    },
+    {
+     "name": "ATHINA-EREVNITIKO KENTRO KAINOTOMIAS STIS TECHNOLOGIES TIS PLIROFORIAS, TON EPIKOINONION KAI TIS GNOSIS",
+     "country": "EL"
+    },
+    {
+     "name": "Centre National de la Recherche Scientifique",
+     "country": "FR"
+    },
+    {
+     "name": "Jagiellonian University",
+     "country": "PL"
+    },
+    {
+     "name": "Vilnius Gediminas Technical University",
+     "country": "LT"
+    },
+    {
+     "name": "Universidad de Jaén",
+     "country": "ES"
+    },
+    {
+     "name": "Fondation des Sciences du Patrimoine",
+     "country": "FR"
+    },
+    {
+     "name": "TECHNOLOGIKO PANEPISTIMIO KYPROU",
+     "country": "CY"
+    }
+   ]
+  },
+  {
+   "topic": "migration social inclusion",
+   "suggested": [
+    {
+     "name": "University of London",
+     "country": "GB"
+    },
+    {
+     "name": "University of Bologna",
+     "country": "IT"
+    },
+    {
+     "name": "University of Lisbon",
+     "country": "PT"
+    },
+    {
+     "name": "Universidad de Granada",
+     "country": "ES"
+    },
+    {
+     "name": "Universitat Autònoma de Barcelona",
+     "country": "ES"
+    },
+    {
+     "name": "Universidad Pontificia Comillas",
+     "country": "ES"
+    },
+    {
+     "name": "University of Jyväskylä",
+     "country": "FI"
+    },
+    {
+     "name": "Universidad Complutense de Madrid",
+     "country": "ES"
+    },
+    {
+     "name": "Iscte – Instituto Universitário de Lisboa",
+     "country": "PT"
+    },
+    {
+     "name": "Babeș-Bolyai University",
+     "country": "RO"
+    }
+   ],
+   "pm_organisations": [
+    {
+     "name": "TABU COZUMLERI DANISMANLIK LIMITED SIRKETI",
+     "country": "TR"
+    },
+    {
+     "name": "University of Eastern Finland",
+     "country": "FI"
+    },
+    {
+     "name": "Nord University",
+     "country": "NO"
+    },
+    {
+     "name": "Universidade de Santiago de Compostela",
+     "country": "ES"
+    },
+    {
+     "name": "Universitat Autònoma de Barcelona",
+     "country": "ES"
+    },
+    {
+     "name": "University of Bologna",
+     "country": "IT"
+    },
+    {
+     "name": "University of Modena and Reggio Emilia",
+     "country": "IT"
+    },
+    {
+     "name": "Universidad Complutense de Madrid",
+     "country": "ES"
+    }
+   ]
+  },
+  {
+   "topic": "cyber threat detection",
+   "suggested": [
+    {
+     "name": "Centre National de la Recherche Scientifique",
+     "country": "FR"
+    },
+    {
+     "name": "National Research Council",
+     "country": "IT"
+    },
+    {
+     "name": "Centre for Research and Technology Hellas",
+     "country": "GR"
+    },
+    {
+     "name": "Universidad de Murcia",
+     "country": "ES"
+    },
+    {
+     "name": "Gachon University",
+     "country": "KR"
+    },
+    {
+     "name": "National Technical University of Ukraine “Igor Sikorsky Kyiv Polytechnic Institute”",
+     "country": "UA"
+    },
+    {
+     "name": "Concordia University",
+     "country": "CA"
+    },
+    {
+     "name": "Institut Mines-Télécom",
+     "country": "FR"
+    },
+    {
+     "name": "Lviv Polytechnic National University",
+     "country": "UA"
+    },
+    {
+     "name": "University College Dublin",
+     "country": "IE"
+    }
+   ],
+   "pm_organisations": [
+    {
+     "name": "Centre for Research and Technology Hellas",
+     "country": "GR"
+    },
+    {
+     "name": "Etra (Spain)",
+     "country": "ES"
+    },
+    {
+     "name": "MIA TECHNOLOGIES LLC",
+     "country": "UA"
+    },
+    {
+     "name": "GIGASYS SOLUTIONS SL",
+     "country": "ES"
+    },
+    {
+     "name": "Laurea University of Applied Sciences",
+     "country": "FI"
+    },
+    {
+     "name": "Technological University of the Shannon: Midlands Midwest",
+     "country": "IE"
+    },
+    {
+     "name": "University of Cyprus",
+     "country": "CY"
+    },
+    {
+     "name": "Instituto Pedro Nunes",
+     "country": "PT"
+    },
+    {
+     "name": "Commissariat à l'Énergie Atomique et aux Énergies Alternatives",
+     "country": "FR"
+    },
+    {
+     "name": "DIADIKASIA BUSINESS CONSULTING SYMVOULOI EPICHEIRISEON AE",
+     "country": "EL"
+    }
+   ]
+  },
+  {
+   "topic": "disaster risk resilience",
+   "suggested": [
+    {
+     "name": "University of London",
+     "country": "GB"
+    },
+    {
+     "name": "University College London",
+     "country": "GB"
+    },
+    {
+     "name": "Helmholtz Association of German Research Centres",
+     "country": "DE"
+    },
+    {
+     "name": "University of Exeter",
+     "country": "GB"
+    },
+    {
+     "name": "London School of Hygiene & Tropical Medicine",
+     "country": "GB"
+    },
+    {
+     "name": "University of Twente",
+     "country": "NL"
+    },
+    {
+     "name": "Politecnico di Milano",
+     "country": "IT"
+    },
+    {
+     "name": "University of Lisbon",
+     "country": "PT"
+    },
+    {
+     "name": "Istanbul Technical University",
+     "country": "TR"
+    },
+    {
+     "name": "University of Belgrade",
+     "country": "RS"
+    }
+   ],
+   "pm_organisations": [
+    {
+     "name": "Fraunhofer-Gesellschaft",
+     "country": "DE"
+    },
+    {
+     "name": "IANUS TECHNOLOGIES LTD",
+     "country": "CY"
+    },
+    {
+     "name": "National University of Ireland",
+     "country": "IE"
+    },
+    {
+     "name": "HEC Paris",
+     "country": "FR"
+    },
+    {
+     "name": "Die Johanniter",
+     "country": "DE"
+    },
+    {
+     "name": "Politecnico di Torino",
+     "country": "IT"
+    },
+    {
+     "name": "TECH HIVE LABS ASTIKI MI KERDOSKOPIKI ETAIREIA",
+     "country": "EL"
+    },
+    {
+     "name": "KPMG",
+     "country": "IE"
+    },
+    {
+     "name": "Norsar",
+     "country": "NO"
+    },
+    {
+     "name": "University of Twente",
+     "country": "NL"
+    }
+   ]
+  },
+  {
+   "topic": "quantum computing chips",
+   "suggested": [
+    {
+     "name": "Centre National de la Recherche Scientifique",
+     "country": "FR"
+    },
+    {
+     "name": "Quandela (France)",
+     "country": "FR"
+    },
+    {
+     "name": "IMEC",
+     "country": "BE"
+    },
+    {
+     "name": "National Research Council",
+     "country": "IT"
+    },
+    {
+     "name": "Netherlands Organisation for Applied Scientific Research",
+     "country": "NL"
+    },
+    {
+     "name": "Board of the Swiss Federal Institutes of Technology",
+     "country": "CH"
+    },
+    {
+     "name": "Technical University of Denmark",
+     "country": "DK"
+    },
+    {
+     "name": "Italian Institute of Technology",
+     "country": "IT"
+    },
+    {
+     "name": "Delft University of Technology",
+     "country": "NL"
+    },
+    {
+     "name": "Polish Academy of Sciences",
+     "country": "PL"
+    }
+   ],
+   "pm_organisations": [
+    {
+     "name": "IMEC",
+     "country": "BE"
+    },
+    {
+     "name": "National Research Council",
+     "country": "IT"
+    },
+    {
+     "name": "Pasqal (France)",
+     "country": "FR"
+    },
+    {
+     "name": "Thales (France)",
+     "country": "FR"
+    },
+    {
+     "name": "VTT Technical Research Centre of Finland",
+     "country": "FI"
+    },
+    {
+     "name": "Sapienza University of Rome",
+     "country": "IT"
+    },
+    {
+     "name": "Consejo Superior de Investigaciones Científicas",
+     "country": "ES"
+    },
+    {
+     "name": "EPHOS SRL",
+     "country": "IT"
+    },
+    {
+     "name": "LACE LITHOGRAPHY AS",
+     "country": "NO"
+    },
+    {
+     "name": "Netherlands Organisation for Applied Scientific Research",
+     "country": "NL"
+    }
+   ]
+  },
+  {
+   "topic": "digital twins manufacturing",
+   "suggested": [
+    {
+     "name": "Politecnico di Milano",
+     "country": "IT"
+    },
+    {
+     "name": "Fraunhofer-Gesellschaft",
+     "country": "DE"
+    },
+    {
+     "name": "Centre National de la Recherche Scientifique",
+     "country": "FR"
+    },
+    {
+     "name": "University of Patras",
+     "country": "GR"
+    },
+    {
+     "name": "University of Stuttgart",
+     "country": "DE"
+    },
+    {
+     "name": "Asociación de Investigación Metalúrgica del Noroeste",
+     "country": "ES"
+    },
+    {
+     "name": "Helmholtz Association of German Research Centres",
+     "country": "DE"
+    },
+    {
+     "name": "Centre for Research and Technology Hellas",
+     "country": "GR"
+    },
+    {
+     "name": "Institut Mines-Télécom",
+     "country": "FR"
+    },
+    {
+     "name": "National Technical University of Athens",
+     "country": "GR"
+    }
+   ],
+   "pm_organisations": [
+    {
+     "name": "Politecnico di Milano",
+     "country": "IT"
+    },
+    {
+     "name": "IRISH MANUFACTURING RESEARCH COMPANY LIMITED BY GUARANTEE",
+     "country": "IE"
+    },
+    {
+     "name": "University of Skövde",
+     "country": "SE"
+    },
+    {
+     "name": "University of Southampton",
+     "country": "GB"
+    },
+    {
+     "name": "National Technical University of Athens",
+     "country": "GR"
+    },
+    {
+     "name": "Danish Technological Institute",
+     "country": "DK"
+    },
+    {
+     "name": "KEYSIGHT TECHNOLOGIES GMBH",
+     "country": "AT"
+    },
+    {
+     "name": "University of Warwick",
+     "country": "GB"
+    },
+    {
+     "name": "ATHENS TECHNOLOGY CENTER ANONYMI VIOMICHANIKI EMPORIKI KAI TECHNIKI ETAIREIA EFARMOGON YPSILIS TECHNOLOGIAS",
+     "country": "EL"
+    },
+    {
+     "name": "Arts et Métiers",
+     "country": "FR"
+    }
+   ]
+  },
+  {
+   "topic": "battery energy storage",
+   "suggested": [
+    {
+     "name": "Helmholtz Association of German Research Centres",
+     "country": "DE"
+    },
+    {
+     "name": "Centre National de la Recherche Scientifique",
+     "country": "FR"
+    },
+    {
+     "name": "Karlsruhe Institute of Technology",
+     "country": "DE"
+    },
+    {
+     "name": "Government of the Republic of Korea",
+     "country": "KR"
+    },
+    {
+     "name": "University of London",
+     "country": "GB"
+    },
+    {
+     "name": "Ministry of Science and ICT",
+     "country": "KR"
+    },
+    {
+     "name": "National Research Council of Science and Technology",
+     "country": "KR"
+    },
+    {
+     "name": "Aalborg University",
+     "country": "DK"
+    },
+    {
+     "name": "Institut de Chimie",
+     "country": "FR"
+    },
+    {
+     "name": "Imperial College London",
+     "country": "GB"
+    }
+   ],
+   "pm_organisations": [
+    {
+     "name": "Commissariat à l'Énergie Atomique et aux Énergies Alternatives",
+     "country": "FR"
+    },
+    {
+     "name": "VTT Technical Research Centre of Finland",
+     "country": "FI"
+    },
+    {
+     "name": "Aarhus University",
+     "country": "DK"
+    },
+    {
+     "name": "NANOM EHF",
+     "country": "IS"
+    },
+    {
+     "name": "Tecnalia",
+     "country": "ES"
+    },
+    {
+     "name": "Institute of Communication and Computer Systems",
+     "country": "GR"
+    },
+    {
+     "name": "Centria University of Applied Sciences",
+     "country": "FI"
+    },
+    {
+     "name": "Universidad de Burgos",
+     "country": "ES"
+    },
+    {
+     "name": "University of Turku",
+     "country": "FI"
+    },
+    {
+     "name": "CY Cergy Paris Université",
+     "country": "FR"
+    }
+   ]
+  },
+  {
+   "topic": "grid flexibility forecasting",
+   "suggested": [
+    {
+     "name": "Helmholtz Association of German Research Centres",
+     "country": "DE"
+    },
+    {
+     "name": "Technical University of Denmark",
+     "country": "DK"
+    },
+    {
+     "name": "Centre for Research and Technology Hellas",
+     "country": "GR"
+    },
+    {
+     "name": "Karlsruhe Institute of Technology",
+     "country": "DE"
+    },
+    {
+     "name": "Centre National de la Recherche Scientifique",
+     "country": "FR"
+    },
+    {
+     "name": "Board of the Swiss Federal Institutes of Technology",
+     "country": "CH"
+    },
+    {
+     "name": "National and Kapodistrian University of Athens",
+     "country": "GR"
+    },
+    {
+     "name": "TU Wien",
+     "country": "AT"
+    },
+    {
+     "name": "Politecnico di Milano",
+     "country": "IT"
+    },
+    {
+     "name": "Kadir Has University",
+     "country": "TR"
+    }
+   ],
+   "pm_organisations": [
+    {
+     "name": "Centre for Research and Technology Hellas",
+     "country": "GR"
+    },
+    {
+     "name": "National and Kapodistrian University of Athens",
+     "country": "GR"
+    },
+    {
+     "name": "TH!NK E",
+     "country": "BE"
+    },
+    {
+     "name": "TU Wien",
+     "country": "AT"
+    },
+    {
+     "name": "Technical University of Sofia",
+     "country": "BG"
+    },
+    {
+     "name": "Trinity College Dublin",
+     "country": "IE"
+    },
+    {
+     "name": "Ecoserveis",
+     "country": "ES"
+    },
+    {
+     "name": "ENEDIS",
+     "country": "FR"
+    }
+   ]
+  },
+  {
+   "topic": "green hydrogen electrolysis",
+   "suggested": [
+    {
+     "name": "Deutsches Zentrum für Luft- und Raumfahrt e. V. (DLR)",
+     "country": "DE"
+    },
+    {
+     "name": "Helmholtz Association of German Research Centres",
+     "country": "DE"
+    },
+    {
+     "name": "Centre National de la Recherche Scientifique",
+     "country": "FR"
+    },
+    {
+     "name": "Government of the Republic of Korea",
+     "country": "KR"
+    },
+    {
+     "name": "Ministry of Science and ICT",
+     "country": "KR"
+    },
+    {
+     "name": "National Research Council of Science and Technology",
+     "country": "KR"
+    },
+    {
+     "name": "Technical University of Denmark",
+     "country": "DK"
+    },
+    {
+     "name": "International Iberian Nanotechnology Laboratory",
+     "country": "PT"
+    },
+    {
+     "name": "Instituto Superior Técnico",
+     "country": "PT"
+    },
+    {
+     "name": "University of Lisbon",
+     "country": "PT"
+    }
+   ],
+   "pm_organisations": [
+    {
+     "name": "Deutsches Zentrum für Luft- und Raumfahrt e. V. (DLR)",
+     "country": "DE"
+    },
+    {
+     "name": "RISE Research Institutes of Sweden",
+     "country": "SE"
+    },
+    {
+     "name": "WaterstofNet (Belgium)",
+     "country": "BE"
+    },
+    {
+     "name": "OU STARGATE HYDROGEN SOLUTIONS",
+     "country": "EE"
+    },
+    {
+     "name": "TU Bergakademie Freiberg",
+     "country": "DE"
+    },
+    {
+     "name": "Technical University of Denmark",
+     "country": "DK"
+    },
+    {
+     "name": "CUTTING-EDGE NANOMATERIALS CENMAT UG HAFTUNGSBESCHRANKT",
+     "country": "DE"
+    },
+    {
+     "name": "Centre National de la Recherche Scientifique",
+     "country": "FR"
+    },
+    {
+     "name": "Fraunhofer-Gesellschaft",
+     "country": "DE"
+    },
+    {
+     "name": "Motor Oil (Greece)",
+     "country": "GR"
+    }
+   ]
+  },
+  {
+   "topic": "soil health",
+   "suggested": [
+    {
+     "name": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+     "country": "FR"
+    },
+    {
+     "name": "Centre National de la Recherche Scientifique",
+     "country": "FR"
+    },
+    {
+     "name": "Wageningen University & Research",
+     "country": "NL"
+    },
+    {
+     "name": "Consejo Superior de Investigaciones Científicas",
+     "country": "ES"
+    },
+    {
+     "name": "Gouvernement de la République française",
+     "country": "FR"
+    },
+    {
+     "name": "Ministère de l'Europe et des Affaires étrangères",
+     "country": "FR"
+    },
+    {
+     "name": "Ministère de l'Enseignement Supérieur, de la Recherche et de l'Espace",
+     "country": "FR"
+    },
+    {
+     "name": "University of Lisbon",
+     "country": "PT"
+    },
+    {
+     "name": "University of Belgrade",
+     "country": "RS"
+    },
+    {
+     "name": "University of Aveiro",
+     "country": "PT"
+    }
+   ],
+   "pm_organisations": [
+    {
+     "name": "Ghent University",
+     "country": "BE"
+    },
+    {
+     "name": "ARISTOTELIO PANEPISTIMIO THESSALONIKIS",
+     "country": "EL"
+    },
+    {
+     "name": "European Forest Institute",
+     "country": "FI"
+    },
+    {
+     "name": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+     "country": "FR"
+    },
+    {
+     "name": "University of Reading",
+     "country": "GB"
+    },
+    {
+     "name": "ERATOSTHENES Centre of Excellence",
+     "country": "CY"
+    },
+    {
+     "name": "Sapienza University of Rome",
+     "country": "IT"
+    },
+    {
+     "name": "Technical University of Munich",
+     "country": "DE"
+    },
+    {
+     "name": "University of Córdoba",
+     "country": "ES"
+    },
+    {
+     "name": "University of Foggia",
+     "country": "IT"
+    }
+   ]
+  },
+  {
+   "topic": "agroforestry",
+   "suggested": [
+    {
+     "name": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+     "country": "FR"
+    },
+    {
+     "name": "Centre de Coopération Internationale en Recherche Agronomique pour le Développement",
+     "country": "FR"
+    },
+    {
+     "name": "Ministère de l'Agriculture et de la Souveraineté alimentaire",
+     "country": "FR"
+    },
+    {
+     "name": "L'Institut Agro",
+     "country": "FR"
+    },
+    {
+     "name": "Institut Agro Montpellier",
+     "country": "FR"
+    },
+    {
+     "name": "Université de Montpellier",
+     "country": "FR"
+    },
+    {
+     "name": "Gouvernement de la République française",
+     "country": "FR"
+    },
+    {
+     "name": "Ministère de l'Europe et des Affaires étrangères",
+     "country": "FR"
+    },
+    {
+     "name": "Czech University of Life Sciences Prague",
+     "country": "CZ"
+    },
+    {
+     "name": "University of Lisbon",
+     "country": "PT"
+    }
+   ],
+   "pm_organisations": [
+    {
+     "name": "EURECAT Centre Tecnològic de Catalunya",
+     "country": "ES"
+    },
+    {
+     "name": "University of Reading",
+     "country": "GB"
+    },
+    {
+     "name": "Centre de Coopération Internationale en Recherche Agronomique pour le Développement",
+     "country": "FR"
+    },
+    {
+     "name": "ERATOSTHENES Centre of Excellence",
+     "country": "CY"
+    },
+    {
+     "name": "Instituto Tecnológico Metalmecánico, Mueble, Madera, Embalaje y Afines",
+     "country": "ES"
+    },
+    {
+     "name": "University of Novi Sad",
+     "country": "RS"
+    },
+    {
+     "name": "Technical University of Munich",
+     "country": "DE"
+    },
+    {
+     "name": "Universidade de Santiago de Compostela",
+     "country": "ES"
+    },
+    {
+     "name": "University of Florence",
+     "country": "IT"
+    },
+    {
+     "name": "Center for Renewable Energy Sources and Saving",
+     "country": "GR"
+    }
+   ]
+  },
+  {
+   "topic": "precision agriculture sensors",
+   "suggested": [
+    {
+     "name": "Consejo Superior de Investigaciones Científicas",
+     "country": "ES"
+    },
+    {
+     "name": "National Research Council",
+     "country": "IT"
+    },
+    {
+     "name": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+     "country": "FR"
+    },
+    {
+     "name": "Wageningen University & Research",
+     "country": "NL"
+    },
+    {
+     "name": "University of Pisa",
+     "country": "IT"
+    },
+    {
+     "name": "Institute for Systems Engineering and Computers",
+     "country": "PT"
+    },
+    {
+     "name": "University of Bologna",
+     "country": "IT"
+    },
+    {
+     "name": "INESC TEC",
+     "country": "PT"
+    },
+    {
+     "name": "Helmholtz Association of German Research Centres",
+     "country": "DE"
+    },
+    {
+     "name": "University of Trás-os-Montes and Alto Douro",
+     "country": "PT"
+    }
+   ],
+   "pm_organisations": [
+    {
+     "name": "James Hutton Institute",
+     "country": "GB"
+    },
+    {
+     "name": "University of Pisa",
+     "country": "IT"
+    },
+    {
+     "name": "AGUROTECH B.V.",
+     "country": "NL"
+    },
+    {
+     "name": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+     "country": "FR"
+    },
+    {
+     "name": "ATOS IT SOLUTIONS AND SERVICES IBERIA SL",
+     "country": "ES"
+    },
+    {
+     "name": "ENGINEERING - INGEGNERIA INFORMATICA SPA",
+     "country": "IT"
+    },
+    {
+     "name": "Institute for Systems Engineering and Computers",
+     "country": "PT"
+    },
+    {
+     "name": "FCiências.ID - Associação para a Investigação e Desenvolvimento de Ciências",
+     "country": "PT"
+    },
+    {
+     "name": "XSUN",
+     "country": "FR"
+    },
+    {
+     "name": "PONIX SYSTEMS GMBH",
+     "country": "AT"
+    }
+   ]
+  },
+  {
+   "topic": "ocean observation",
+   "suggested": [
+    {
+     "name": "Centre National de la Recherche Scientifique",
+     "country": "FR"
+    },
+    {
+     "name": "Institut National des Sciences de l'Univers",
+     "country": "FR"
+    },
+    {
+     "name": "Helmholtz Association of German Research Centres",
+     "country": "DE"
+    },
+    {
+     "name": "Gouvernement de la République française",
+     "country": "FR"
+    },
+    {
+     "name": "Ministère de l'Europe et des Affaires étrangères",
+     "country": "FR"
+    },
+    {
+     "name": "Ministère de l'Enseignement Supérieur, de la Recherche et de l'Espace",
+     "country": "FR"
+    },
+    {
+     "name": "Institut de Recherche pour le Développement",
+     "country": "FR"
+    },
+    {
+     "name": "Sorbonne Université",
+     "country": "FR"
+    },
+    {
+     "name": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+     "country": "FR"
+    },
+    {
+     "name": "Alfred-Wegener-Institut Helmholtz-Zentrum für Polar- und Meeresforschung",
+     "country": "DE"
+    }
+   ],
+   "pm_organisations": [
+    {
+     "name": "Marine Institute",
+     "country": "IE"
+    },
+    {
+     "name": "European Multidisciplinary Seafloor and water column Observatory",
+     "country": "IT"
+    },
+    {
+     "name": "Euro-Argo ERIC",
+     "country": "FR"
+    },
+    {
+     "name": "ARMINES",
+     "country": "FR"
+    },
+    {
+     "name": "Centro Interdisciplinar de Investigação Marinha e Ambiental",
+     "country": "PT"
+    },
+    {
+     "name": "Danish Meteorological Institute",
+     "country": "DK"
+    },
+    {
+     "name": "Uppsala University",
+     "country": "SE"
+    },
+    {
+     "name": "American University of Armenia",
+     "country": "AM"
+    },
+    {
+     "name": "Nansen Environmental and Remote Sensing Center",
+     "country": "NO"
+    },
+    {
+     "name": "Thales Alenia Space (France)",
+     "country": "FR"
+    }
+   ]
+  },
+  {
+   "topic": "circular plastics recycling",
+   "suggested": [
+    {
+     "name": "Ghent University",
+     "country": "BE"
+    },
+    {
+     "name": "VTT Technical Research Centre of Finland",
+     "country": "FI"
+    },
+    {
+     "name": "Consejo Superior de Investigaciones Científicas",
+     "country": "ES"
+    },
+    {
+     "name": "RWTH Aachen University",
+     "country": "DE"
+    },
+    {
+     "name": "Fraunhofer-Gesellschaft",
+     "country": "DE"
+    },
+    {
+     "name": "University of the Basque Country",
+     "country": "ES"
+    },
+    {
+     "name": "Centre National de la Recherche Scientifique",
+     "country": "FR"
+    },
+    {
+     "name": "National Technical University of Athens",
+     "country": "GR"
+    },
+    {
+     "name": "Centre for Research and Technology Hellas",
+     "country": "GR"
+    },
+    {
+     "name": "Boğaziçi University",
+     "country": "TR"
+    }
+   ],
+   "pm_organisations": [
+    {
+     "name": "VTT Technical Research Centre of Finland",
+     "country": "FI"
+    },
+    {
+     "name": "Chalmers University of Technology",
+     "country": "SE"
+    },
+    {
+     "name": "FUNDACION AITIIP",
+     "country": "ES"
+    },
+    {
+     "name": "Sioen Industries (Belgium)",
+     "country": "BE"
+    },
+    {
+     "name": "TECHNOVATIVE SOLUTIONS LTD",
+     "country": "UK"
+    },
+    {
+     "name": "ASOCIACION DE INVESTIGACION DE LA INDUSTRIA DEL JUGUETE CONEXAS Y AFINES",
+     "country": "ES"
+    },
+    {
+     "name": "AXEL'ONE",
+     "country": "FR"
+    },
+    {
+     "name": "Ghent University",
+     "country": "BE"
+    },
+    {
+     "name": "CIRCE - Centro Tecnológico",
+     "country": "ES"
+    },
+    {
+     "name": "Fraunhofer-Gesellschaft",
+     "country": "DE"
+    }
+   ]
+  },
+  {
+   "topic": "anomaly detection",
+   "suggested": [
+    {
+     "name": "Centre National de la Recherche Scientifique",
+     "country": "FR"
+    },
+    {
+     "name": "Helmholtz Association of German Research Centres",
+     "country": "DE"
+    },
+    {
+     "name": "University of London",
+     "country": "GB"
+    },
+    {
+     "name": "Institut des Sciences de l'Information et de leurs Interactions",
+     "country": "FR"
+    },
+    {
+     "name": "Government of the Republic of Korea",
+     "country": "KR"
+    },
+    {
+     "name": "Institut Mines-Télécom",
+     "country": "FR"
+    },
+    {
+     "name": "Politecnico di Milano",
+     "country": "IT"
+    },
+    {
+     "name": "Université Paris-Saclay",
+     "country": "FR"
+    },
+    {
+     "name": "Universidade do Porto",
+     "country": "PT"
+    },
+    {
+     "name": "Universitatea Națională de Știință și Tehnologie Politehnica București",
+     "country": "RO"
+    }
+   ],
+   "pm_organisations": [
+    {
+     "name": "Angler s. r. o.",
+     "country": "CZ"
+    },
+    {
+     "name": "ENMOS ENDUSTRIYEL OTOMASYON ELEKTRONIK IMALAT SANAYI TICARET ANONIM SIRKET",
+     "country": "TR"
+    },
+    {
+     "name": "IDRYMA TECHNOLOGIAS KAI EREVNAS",
+     "country": "EL"
+    },
+    {
+     "name": "LOOP FUTURE- DESENVOLVIMENTO DE SOLUCOES TECNOLOGICAS SA",
+     "country": "PT"
+    },
+    {
+     "name": "SINTROL LLC",
+     "country": "UA"
+    },
+    {
+     "name": "SOFTWARE IMAGINATION AND VISION SRL",
+     "country": "RO"
+    },
+    {
+     "name": "Universidad de Salamanca",
+     "country": "ES"
+    },
+    {
+     "name": "RISE Research Institutes of Sweden",
+     "country": "SE"
+    },
+    {
+     "name": "STICHTING DUTCH INSTITUTE FOR SAFE & SECURE SPACES",
+     "country": "NL"
+    },
+    {
+     "name": "Nokia (Germany)",
+     "country": "DE"
+    }
+   ]
+  }
+ ],
+ "before": {
+  "recorded_on": "2026-12-08",
+  "note": "before the Widening quota (WIDENING_QUOTA = 3)",
+  "reports": {
+   "suggested": {
+    "organisations": 170,
+    "shares": {
+     "FR": 0.271,
+     "GB": 0.129,
+     "DE": 0.124,
+     "ES": 0.094,
+     "IT": 0.082,
+     "KR": 0.053,
+     "GR": 0.041,
+     "NL": 0.035,
+     "DK": 0.035,
+     "AT": 0.018,
+     "PT": 0.018,
+     "BE": 0.018,
+     "CA": 0.012,
+     "FI": 0.012,
+     "UA": 0.012,
+     "CH": 0.012,
+     "SE": 0.006,
+     "NO": 0.006,
+     "LT": 0.006,
+     "PL": 0.006,
+     "HR": 0.006,
+     "IE": 0.006
+    },
+    "widening_share": 0.088,
+    "reference_widening_share": 0.222,
+    "widening_ratio": 0.397,
+    "distance": 0.369,
+    "over": [
+     {
+      "country": "FR",
+      "share": 0.271,
+      "reference": 0.087
+     },
+     {
+      "country": "GB",
+      "share": 0.129,
+      "reference": 0.032
+     },
+     {
+      "country": "KR",
+      "share": 0.053,
+      "reference": 0.0
+     },
+     {
+      "country": "CA",
+      "share": 0.012,
+      "reference": 0.001
+     },
+     {
+      "country": "DK",
+      "share": 0.035,
+      "reference": 0.027
+     }
+    ],
+    "under": [
+     {
+      "country": "BE",
+      "share": 0.018,
+      "reference": 0.06
+     },
+     {
+      "country": "NL",
+      "share": 0.035,
+      "reference": 0.065
+     },
+     {
+      "country": "SE",
+      "share": 0.006,
+      "reference": 0.03
+     },
+     {
+      "country": "ES",
+      "share": 0.094,
+      "reference": 0.113
+     },
+     {
+      "country": "IT",
+      "share": 0.082,
+      "reference": 0.101
+     }
+    ]
+   },
+   "pm_organisations": {
+    "organisations": 166,
+    "shares": {
+     "ES": 0.127,
+     "FR": 0.114,
+     "IT": 0.096,
+     "GR": 0.084,
+     "DE": 0.078,
+     "BE": 0.048,
+     "FI": 0.048,
+     "GB": 0.042,
+     "SE": 0.042,
+     "NL": 0.036,
+     "CY": 0.036,
+     "IE": 0.036,
+     "AT": 0.03,
+     "NO": 0.03,
+     "PT": 0.03,
+     "DK": 0.024,
+     "CZ": 0.018,
+     "TR": 0.012,
+     "UA": 0.012,
+     "SI": 0.006,
+     "PL": 0.006,
+     "LT": 0.006,
+     "IS": 0.006,
+     "BG": 0.006,
+     "EE": 0.006,
+     "RS": 0.006,
+     "AM": 0.006,
+     "RO": 0.006
+    },
+    "widening_share": 0.241,
+    "reference_widening_share": 0.137,
+    "widening_ratio": 1.757,
+    "distance": 0.191,
+    "over": [
+     {
+      "country": "GR",
+      "share": 0.084,
+      "reference": 0.032
+     },
+     {
+      "country": "CY",
+      "share": 0.036,
+      "reference": 0.006
+     },
+     {
+      "country": "FI",
+      "share": 0.048,
+      "reference": 0.025
+     },
+     {
+      "country": "FR",
+      "share": 0.114,
+      "reference": 0.098
+     },
+     {
+      "country": "IE",
+      "share": 0.036,
+      "reference": 0.025
+     }
+    ],
+    "under": [
+     {
+      "country": "DE",
+      "share": 0.078,
+      "reference": 0.13
+     },
+     {
+      "country": "NL",
+      "share": 0.036,
+      "reference": 0.077
+     },
+     {
+      "country": "IL",
+      "share": 0.0,
+      "reference": 0.02
+     },
+     {
+      "country": "DK",
+      "share": 0.024,
+      "reference": 0.039
+     },
+     {
+      "country": "GB",
+      "share": 0.042,
+      "reference": 0.057
+     }
+    ]
+   }
+  }
+ }
+}

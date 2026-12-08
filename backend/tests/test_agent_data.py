@@ -202,7 +202,10 @@ def test_stored_rows_accept_every_field_the_agents_write(stored, produced):
     from app.agents import schemas
     from app.domain import agent_data
 
-    stored_fields = set(getattr(agent_data, stored).model_fields)
+    written_by_code = {"StoredIdea": {"unverified_citations"}}  # the citation check (ticket 24)
+    stored_fields = set(getattr(agent_data, stored).model_fields) - written_by_code.get(
+        stored, set()
+    )
     assert set(getattr(schemas, produced).model_fields) == stored_fields
 
 

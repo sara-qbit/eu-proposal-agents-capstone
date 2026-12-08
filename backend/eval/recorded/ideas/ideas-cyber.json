@@ -1,0 +1,388 @@
+{
+ "recorded_on": "2026-12-08",
+ "seconds": 89,
+ "cost_usd": 0.00824,
+ "metrics": {
+  "ideas": 1.0,
+  "cites_papers": 1.0,
+  "citations_found": 1.0
+ },
+ "details": {
+  "titles": [
+   "OT-TRUST: Adversarially Robust Adaptive Threat Detection for Industrial Control Systems",
+   "RECOVER-OT: Trustworthy AI Support for Faster, Safer System Recovery",
+   "SOC-PLANT: Cross-Site Threat Intelligence for AI-Enabled Industrial Attacks"
+  ],
+  "cited_papers": 6,
+  "not_found": []
+ },
+ "recording": {
+  "structured_call": [
+   {
+    "schema": "ExtractedConditions",
+    "model": null,
+    "output": {
+     "conditions": [
+      {
+       "kind": "no_other_countries",
+       "value": "",
+       "label": "Only entities established in EU Member States or Associated Countries may participate",
+       "quote": "In order to achieve the expected outcomes, and safeguard the Union’s strategic assets, interests, autonomy, and security, participation in this topic is limited to legal entities established in Member States and Associated Countries.",
+       "confident": true
+      },
+      {
+       "kind": "other",
+       "value": "",
+       "label": "Entities controlled by a non-eligible country or entity may not participate",
+       "quote": "In order to guarantee the protection of the strategic interests of the Union and its Member States, entities established in an eligible country listed above, but which are directly or indirectly controlled by a non-eligible country or by a non-eligible country entity, shall not participate in the action.",
+       "confident": true
+      }
+     ]
+    }
+   },
+   {
+    "schema": "CallBrief",
+    "model": null,
+    "output": {
+     "expected_outcomes": [
+      "AI-driven solutions for real-time cyber threat detection.",
+      "Advanced adaptive AI systems that evolve with dynamic cybersecurity challenges.",
+      "Contribute to drastically reduce reaction time for the recovery of systems."
+     ],
+     "scope_items": [
+      "Advance AI-based cybersecurity applications while ensuring solutions are resilient, transparent and compliant with regulatory frameworks such as the AI Act.",
+      "Explore all types of AI, including generative AI, for automated threat detection, adaptive cyber defence and AI-driven cyber threat intelligence.",
+      "Develop trustworthy AI solutions for cybersecurity, addressing adversarial AI risks and complying with the provisions of the AI Act.",
+      "Develop real-time AI-driven threat detection tools using novel machine-learning techniques to detect anomalies, malicious activity and AI-powered cyber threats, improving situational awareness and response times.",
+      "Develop adaptive AI systems that continuously learn from new cyber threats and adapt to emerging attack patterns while maintaining robustness and explainability.",
+      "Support future enhancements of Security Operation Centres/Cyber Hubs through AI-enhanced frameworks integrating predictive analytics, automation and threat intelligence to strengthen proactive defence."
+     ],
+     "required_activities": [
+      "Develop AI-driven solutions and tools for real-time cyber threat detection.",
+      "Investigate novel machine-learning techniques for detecting anomalies, malicious activity and AI-powered cyber threats.",
+      "Develop adaptive AI systems that continuously learn from new threats and adapt to emerging attack patterns.",
+      "Address adversarial AI risks and maintain robustness, transparency and explainability.",
+      "Develop AI-enhanced SOC/Cyber Hub frameworks integrating predictive analytics, automation and threat intelligence.",
+      "Design solutions in compliance with the AI Act.",
+      "Account for the possibility that activities may use classified background information or produce security-sensitive results (EUCI and SEN)."
+     ],
+     "linked_items": [],
+     "regulations": [
+      {
+       "name": "AI Act",
+       "why": "Proposals must ensure that trustworthy AI cybersecurity solutions address adversarial AI risks and comply with the Act’s provisions."
+      }
+     ],
+     "cross_cutting": [
+      "Ensure AI-driven solutions are trustworthy, resilient, transparent and explainable, and address adversarial manipulation and bias.",
+      "Some activities may involve classified background information or produce security-sensitive results (EUCI and SEN)."
+     ]
+    }
+   },
+   {
+    "schema": "SelfCheck",
+    "model": null,
+    "output": {
+     "ok": false,
+     "issues": [
+      "Add a concrete approach for complying with the AI Act; mapping ideas to S1 alone does not explain how compliance will be ensured.",
+      "Address the call’s requirement to account for classified background information and security-sensitive results (EUCI/SEN), for example through appropriate handling and access controls.",
+      "Explicitly include detection of AI-powered cyber threats, which the call names alongside anomalies and malicious activity.",
+      "Substantiate or remove the claims about CORDIS searches and the cited publications; the provided call material says no projects or publications were given, not that searches were conducted."
+     ]
+    }
+   }
+  ],
+  "chat": [
+   {
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "search_papers",
+      "args": {
+       "query": "adaptive AI real-time intrusion detection operational technology industrial control systems adversarial robustness explainable cybersecurity"
+      },
+      "id": "call_16044cc9e4b044bd8734924421242afa"
+     },
+     {
+      "name": "find_cordis_projects",
+      "args": {
+       "query": "AI cybersecurity adaptive intrusion detection industrial control systems SOC threat detection"
+      },
+      "id": "call_406276efb4b445789d7e3735d05df055"
+     },
+     {
+      "name": "search_knowledge",
+      "args": {
+       "query": "consortium Funded Projects publications project list intrusion detection adversarial machine learning OT security",
+       "sources": [
+        "funded_project",
+        "publication",
+        "project_list"
+       ]
+      },
+      "id": "call_08c495435b9a46a79dadd76b3483de3d"
+     }
+    ]
+   },
+   {
+    "content": "The consortium’s stated expertise—intrusion detection, adversarial machine learning and OT security—fits the call’s focus on adaptive, trustworthy cyber defence. The knowledge-base search found **no consortium funded projects, publications or project-list entries** to build on, and the CORDIS search returned **no relevant projects**. The ideas below therefore build on the stated expertise and the research sources retrieved, rather than claiming prior consortium results.\n\n## 1. OT-Resilient: adaptive detection with adversarial stress-testing\n\n**Concept.** Develop an AI-based detection and response system for industrial control systems that combines real-time anomaly detection with an ongoing adversarial stress-testing loop. The system would identify malicious activity and AI-generated or AI-assisted attacks, while testing whether data manipulation, evasion or changing operating conditions could fool the detector. Where safe and appropriate, it would adapt its detection models to emerging patterns, with operators able to inspect the reasons behind alerts and adaptation decisions.\n\n**Why it advances the state of the art.** Research has explored lightweight adaptive intrusion detection for Industrial IoT, but this proposal would make adversarial robustness, explainability and safe adaptation part of one OT-focused operational cycle—not separate evaluation concerns. It would test performance under realistic changes in plant behaviour as well as deliberate attempts to deceive the AI. The ambition is credible if adaptation is gated by validation and human oversight, rather than allowing an unchecked model to change production-system decisions.\n\n**Core outputs.** An OT-tailored detection and adversarial evaluation toolkit; validated monitoring and adaptation methods; and operator-facing explanations and procedures for assessing model changes.\n\n**Call fit:** **EO1, EO2**; **S1, S3, S4, S5**. It could also contribute to **S6** by feeding verified alerts and risk assessments into SOC workflows.\n\n**Research grounding:** (Mohammad Al Rawajbeh, M. Amala Jayanthi, Lakshmana Kumar Ramasamy et al., 2025, “Trustworthy Adaptive AI for Real-Time Intrusion Detection in Industrial IoT Security,” DOI: [10.3390/iot6030053](https://doi.org/10.3390/iot6030053)).\n\n## 2. Recovery-Aware Defence: AI that prioritises safe restoration\n\n**Concept.** Link real-time threat detection to recovery planning for industrial control systems. The AI would combine evidence from detections, asset dependencies and threat intelligence to help SOC operators prioritise containment and restoration actions after an incident. Rather than autonomously changing control-system configurations, it would recommend and rank recovery options, show supporting evidence and uncertainty, and support human approval.\n\n**Why it advances the state of the art.** Detection systems often focus on identifying an attack, while this idea makes the path from detection to recovery the research challenge. It would evaluate whether AI-supported prioritisation can reduce the time to select and execute a safe recovery plan, without compromising operational safety. The proposal should measure that benefit in controlled exercises or suitable pilots, rather than assume that automation alone speeds recovery.\n\n**Core outputs.** A recovery-decision support framework; methods to connect threat alerts with industrial asset dependencies and recovery priorities; and evidence from incident-response exercises on decision and recovery times.\n\n**Call fit:** **EO1, EO3**; **S1, S4, S6**. **S3** applies to trustworthy recommendations, adversarial risks and regulatory compliance.\n\n**Research grounding:** The retrieved literature highlights real-time adaptive IDS as an active research direction, but does not itself establish an integrated, validated AI-to-recovery workflow for OT. This idea is therefore a proposed extension of that direction, not a claim that the cited paper already delivers it: (Mohammad Al Rawajbeh, M. Amala Jayanthi, Lakshmana Kumar Ramasamy et al., 2025, “Trustworthy Adaptive AI for Real-Time Intrusion Detection in Industrial IoT Security,” DOI: [10.3390/iot6030053](https://doi.org/10.3390/iot6030053)).\n\n## 3. SOC–Plant Threat Intelligence Loop: learning across sites without sharing raw data\n\n**Concept.** Develop an AI-enhanced SOC/Cyber Hub framework that helps industrial operators detect and respond to emerging threats across multiple sites. Local detection models would identify suspicious activity, while privacy- and security-conscious methods could support sharing validated threat patterns or model updates between sites without requiring routine transfer of raw operational data. Generative AI could be investigated as an analyst-support tool—for example, to summarise alerts or draft incident briefs—with outputs checked against evidence and clearly marked as machine-generated.\n\n**Why it advances the state of the art.** This idea combines adaptive detection with cross-site threat intelligence and analyst workflow support. Its novelty would be in evaluating whether learning and intelligence sharing improve detection of emerging threats across differing OT environments, while controlling for false alerts, model poisoning, information leakage and unsupported generative outputs. It should treat generative AI as an assistive component to test—not as an assumed source of reliable intelligence.\n\n**Core outputs.** A SOC/Cyber Hub integration design; tested methods for exchanging threat indicators or model updates; and safeguards and evaluation procedures for analyst-facing AI functions.\n\n**Call fit:** **EO1, EO2**; **S1, S2, S3, S5, S6**. **EO3** is served where the framework demonstrably helps shorten incident triage and recovery workflows.\n\n**Research grounding:** (Mohammad Al Rawajbeh, M. Amala Jayanthi, Lakshmana Kumar Ramasamy et al., 2025, “Trustworthy Adaptive AI for Real-Time Intrusion Detection in Industrial IoT Security,” DOI: [10.3390/iot6030053](https://doi.org/10.3390/iot6030053)); (Murali Krishna Pasupuleti, 2026, “Quantum-AI Models for Real-Time Cybersecurity Threat Detection and Adaptive Defense,” DOI: [10.62311/nesx/rp1-30052026](https://doi.org/10.62311/nesx/rp1-30052026)). The latter is relevant as a reported direction in real-time adaptive defence, not as evidence that quantum AI is necessary or appropriate for this project.\n\n**Evidence limits:** No relevant CORDIS project was returned by the search, and no consortium funded projects or publications were found in the knowledge base. The proposals should therefore present their novelty against the cited research directions and validate it through targeted literature review and pilot evidence; they should not claim a comprehensive review of EU-funded work.",
+    "tool_calls": []
+   },
+   {
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "search_papers",
+      "args": {
+       "query": "industrial control systems intrusion detection adversarial machine learning concept drift explainability survey AI cybersecurity"
+      },
+      "id": "call_5e66aea34cf74bafbe05df7fb1cf25c8"
+     },
+     {
+      "name": "search_papers",
+      "args": {
+       "query": "AI-powered cyber threats detection machine learning generated attacks threat intelligence SOC recovery industrial control systems"
+      },
+      "id": "call_1cf1f096898a4218bd4dd39dbfaa354e"
+     },
+     {
+      "name": "find_cordis_projects",
+      "args": {
+       "query": "industrial control systems AI cybersecurity intrusion detection adaptive machine learning threat detection SOC"
+      },
+      "id": "call_e2d77f9460cc4af69bdf4e149479001b"
+     },
+     {
+      "name": "search_knowledge",
+      "args": {
+       "query": "consortium funded projects publications related to OT security intrusion detection adversarial machine learning",
+       "sources": [
+        "funded_project",
+        "publication"
+       ]
+      },
+      "id": "call_7171b910f16b406f885c902b3df8d44a"
+     }
+    ]
+   },
+   {
+    "content": "## Three project ideas\n\nThe consortium has relevant stated expertise in intrusion detection, adversarial machine learning and OT security. The knowledge-base search found no relevant consortium funded projects or publications to build on. The CORDIS search returned no matching projects; this is a search result, not evidence that no related EU-funded work exists.\n\nThe ideas below build on research that identifies both the security potential of AI-based industrial detection and its vulnerabilities to adversarial manipulation. They go beyond that work by making detection of AI-enabled attacks, controlled adaptation, operational recovery or SOC integration, and trustworthy deployment central parts of the proposed research.\n\n### 1. OT-TRUST: Adversarially robust, adaptive threat detection for industrial control systems\n\n**Idea.** Develop a real-time detection system for industrial control systems that combines network, process and asset-context signals to identify anomalies, malicious activity and **AI-powered cyber threats**—including attacks that use AI to vary, disguise or scale malicious behaviour. The system would adapt to changing threats and operating conditions, but only through a controlled update process: candidate model updates are tested against historical and adversarial cases, checked for unsafe behaviour, and approved before deployment. Operators receive explanations of alerts and adaptation decisions.\n\n**Beyond the state of the art.** Research has examined machine-learning intrusion detection in industrial control systems and shown that such defences can themselves be targeted by adversarial attacks. This project would move beyond detection accuracy on static datasets by evaluating adaptive detection under operational change and deliberate evasion, with robustness and operator review built into the update process. (Eirini Anthi, Lowri Williams, Matilda Rhode et al., 2021, “Adversarial attacks on machine learning cybersecurity defences in Industrial Control Systems,” DOI: [10.1016/j.jisa.2020.102717](https://doi.org/10.1016/j.jisa.2020.102717); Muhammad Umer, Khurum Nazir Junejo, Muhammad Taha Jilani et al., 2022, “Machine learning for intrusion detection in industrial control systems: Applications, challenges, and recommendations,” DOI: [10.1016/j.ijcip.2022.100516](https://doi.org/10.1016/j.ijcip.2022.100516)).\n\n**Main outputs.** An OT-tailored detection and adversarial evaluation toolkit; a governed model adaptation pipeline; and evidence from controlled test environments and pilots on detection, robustness, explainability and response-time performance.\n\n**Call fit:** **EO1, EO2**; **S1, S3, S4, S5**. It can also support **S6** by providing trusted alerts to SOC/Cyber Hub workflows.\n\n### 2. RECOVER-OT: Trustworthy AI support for faster, safer system recovery\n\n**Idea.** Connect AI-driven detection to recovery decision support for industrial control systems. Following an incident, the system would combine validated alerts, asset dependencies, threat intelligence and operational constraints to help SOC staff prioritise containment and restoration steps. It would recommend actions and explain the evidence, uncertainty and potential operational impact; authorised personnel retain approval of consequential actions. The project would test whether this support reduces time to a safe recovery decision and system restoration, rather than assume that automation necessarily speeds recovery.\n\n**Beyond the state of the art.** Industrial-control security research has addressed detection and mitigation, but the proposed focus is to evaluate the transition from identifying an incident to prioritising safe recovery. A key research challenge is balancing speed with safety and uncertainty: recommendations must not treat a plausible AI-generated alert or unsupported model inference as sufficient grounds for disruptive action. (Sohrab Mokhtari, Alireza Abbaspour, Kang K. Yen et al., 2021, “A Machine Learning Approach for Anomaly Detection in Industrial Control Systems Based on Measurement Data,” DOI: [10.3390/electronics10040407](https://doi.org/10.3390/electronics10040407); Panagiotis I. Radoglou Grammatikis, Konstantinos Rompolos, Panagiotis G. Sarigiannidis et al., 2021, “Modeling, Detecting, and Mitigating Threats Against Industrial Healthcare Systems: A Combined Software Defined Networking and Reinforcement Learning Approach,” DOI: [10.1109/TII.2021.3093905](https://doi.org/10.1109/TII.2021.3093905)).\n\n**Main outputs.** A recovery-decision support framework; methods for connecting threat evidence with asset and operational dependencies; and exercise-based evidence on incident triage and recovery times, including false-positive and unsafe-recommendation rates.\n\n**Call fit:** **EO1, EO3**; **S1, S3, S4, S6**. It supports **EO2** and **S5** where updated threat knowledge improves recovery recommendations without weakening robustness or explainability.\n\n### 3. SOC-PLANT: Cross-site threat intelligence for AI-enabled industrial attacks\n\n**Idea.** Develop an AI-enhanced SOC/Cyber Hub framework for industrial operators that combines predictive analytics, adaptive detection and threat intelligence. Sites could share validated indicators or suitably protected model updates to help identify emerging attacks across differing OT environments. Detection should explicitly include **AI-powered cyber threats**, alongside anomalies and other malicious activity. Generative AI may be tested for bounded analyst-support tasks—such as summarising evidence or drafting incident briefs—but its outputs must be labelled, checked against source evidence and never treated as authoritative threat intelligence without validation.\n\n**Beyond the state of the art.** Existing research considers industrial control system testbeds and datasets, and work on federated learning explores anomaly detection across heterogeneous IoT environments. This project would extend those directions to evaluate whether cross-site learning and intelligence sharing improve detection of new and AI-enabled threats in OT settings, while testing for poisoning, leakage, false alerts and poor transfer between sites. (Mauro Conti, Denis Donadel, Federico Turrin, 2021, “A Survey on Industrial Control System Testbeds and Datasets for Security Research,” DOI: [10.1109/COMST.2021.3094360](https://doi.org/10.1109/COMST.2021.3094360); Xabier Sáez-de-Cámara, José Luis Flores, Cristóbal Arellano et al., 2023, “Clustered federated learning architecture for network anomaly detection in large scale heterogeneous IoT networks,” DOI: [10.1016/j.cose.2023.103299](https://doi.org/10.1016/j.cose.2023.103299)).\n\n**Main outputs.** A SOC/Cyber Hub integration design; tested cross-site intelligence and learning methods; and assurance procedures for analyst-facing AI, including a measured assessment of detection performance and information-security risks.\n\n**Call fit:** **EO1, EO2**; **S1, S2, S3, S5, S6**. It can contribute to **EO3** if pilots show that improved triage helps reduce incident recovery time.\n\n## AI Act compliance and security handling across all three ideas\n\nCompliance should be a project workstream, not inferred from a scope mapping. At project start, the consortium should maintain an **AI-system inventory and use-case assessment**: describe each system’s intended purpose, identify the relevant provider/deployer roles, assess whether and which AI Act requirements apply, and record the rationale. The team should screen for prohibited practices and assess whether any use case falls within a regulated category, including high-risk classification where relevant; cybersecurity use alone does not determine that classification.\n\nFor systems subject to applicable requirements, the project should establish proportionate controls for risk management, data and model governance, technical documentation, logging, transparency, human oversight, robustness, accuracy and cybersecurity. It should test these controls throughout design and pilots, document changes and residual risks, and monitor performance after deployment. Where a system is classified as high-risk, the consortium should determine and follow the applicable conformity-assessment and other obligations before placing it on the market or putting it into service. Legal and regulatory review should verify the assessment against the legislation and guidance applicable at the time.\n\nFor **EUCI and security-sensitive information (SEN)**, the project should screen planned inputs, test data, deliverables and dissemination outputs with the relevant security authority or designated security officer. It should use non-classified, synthetic or appropriately sanitised data by default. If classified information is required, work should proceed only under the applicable security arrangements, using authorised systems and facilities, need-to-know access, appropriate personnel authorisations, access logging and approved transfer and storage procedures. Security-sensitive results should be reviewed before sharing or publication; public outputs should not disclose sensitive operational details or exploitable vulnerabilities.\n\n**Search limits:** The CORDIS search returned no matching projects, and the knowledge-base search found no relevant consortium projects or publications. The citations above are research papers returned by the state-of-the-art search; they are used as grounding, not as consortium outputs or endorsements.",
+    "tool_calls": []
+   }
+  ],
+  "tool": [
+   {
+    "name": "find_cordis_projects",
+    "args": {
+     "query": "AI cybersecurity adaptive intrusion detection industrial control systems SOC threat detection"
+    },
+    "output": "<data source=\"CORDIS Projects\">\nNo CORDIS Projects found.\n</data>"
+   },
+   {
+    "name": "search_knowledge",
+    "args": {
+     "query": "consortium Funded Projects publications project list intrusion detection adversarial machine learning OT security",
+     "sources": [
+      "funded_project",
+      "publication",
+      "project_list"
+     ]
+    },
+    "output": "<data source=\"knowledge base\">\nNothing relevant found.\n</data>"
+   },
+   {
+    "name": "search_papers",
+    "args": {
+     "query": "adaptive AI real-time intrusion detection operational technology industrial control systems adversarial robustness explainable cybersecurity",
+     "eu_funded": false
+    },
+    "output": "<data source=\"OpenAlex papers\">\n- Murali Krishna Pasupuleti (2026). Quantum-AI Models for Real-Time Cybersecurity Threat Detection and Adaptive Defense. https://doi.org/10.62311/nesx/rp1-30052026 | cited 118x | This study investigates a hybrid Quantum-AI framework for real-time cybersecurity threat detection and adaptive defense in high-velocity network environments. The central research problem concerns the increasing mismatch between dynamic cyberattacks and conventional intrusion-detection pipelines that are accurate under benchmark conditions but insufficiently reliable under latency, drift, explaina\n- Mohammad Al Rawajbeh, M. Amala Jayanthi, Lakshmana Kumar Ramasamy et al. (2025). Trustworthy Adaptive AI for Real-Time Intrusion Detection in Industrial IoT Security. https://doi.org/10.3390/iot6030053 | cited 70x | Traditional security methods fail to match the speed of evolving threats because Industrial Internet of Things (IIoT) technologies have become more widely adopted. A lightweight adaptive AI-based intrusion detection system (IDS) for IIoT environments is presented in this paper. The proposed system detects cyber threats in real time through an ensemble of online learning models that also adapt to c\n- Aliyu Enemosah, Ogbonna George Ifeanyi (2024). Cloud security frameworks for protecting IoT devices and SCADA systems in automated environments. https://doi.org/10.30574/wjarr.2024.22.3.1485 | cited 69x | As automation increasingly relies on the Internet of Things (IoT) and Supervisory Control and Data Acquisition (SCADA) systems, cloud security frameworks have emerged as critical components for safeguarding data integrity and operational resilience. IoT devices and SCADA systems, widely deployed in industrial automation, energy management, and critical infrastructure, generate vast amounts of data\n- Simon Elias Bibri, Jeffrey Huang (2025). Generative AI of things for sustainable smart cities: Synergizing cognitive augmentation, resource efficiency, network traffic, cybersecurity, and anomaly detection for environmental performance. https://doi.org/10.1016/j.scs.2025.106826 | cited 61x | Artificial Intelligence of Things (AIoT) has emerged as a transformative technology driving environmental sustainability in smart city development. However, the integration of Generative Artificial Intelligence (GenAI) within AIoT ecosystems remains largely unexplored. Current research predominantly addresses conventional AIoT frameworks, overlooking the innovative potential of advanced deep gener\n- Philip Olaseni Shoetan, Olukunle Oladipupo Amoo, Enyinaya Stefano Okafor et al. (2024). SYNTHESIZING AI'S IMPACT ON CYBERSECURITY IN TELECOMMUNICATIONS: A CONCEPTUAL FRAMEWORK. https://doi.org/10.51594/csitrj.v5i3.908 | cited 61x | As the telecommunications sector increasingly relies on interconnected digital infrastructure, the proliferation of cyber threats poses significant challenges to security and operational integrity. This review presents a conceptual framework for understanding and harnessing the potential of artificial intelligence (AI) in fortifying cybersecurity within the telecommunications industry. The framewo\n- Kefan Fan, Kun Li, Zhiqiang Wang et al. (2025). An unprecedented strategy with electric double layer and adaptive ionic liquid in fully ionogel fiber-based TENG for enhanced output and dynamic stability. https://doi.org/10.1016/j.nanoen.2025.110658 | cited 54x | \n- Mohammad Aldossary, Ibrahim Alzamil, Jaber Almutairi (2025). Enhanced Intrusion Detection in Drone Networks: A Cross-Layer Convolutional Attention Approach for Drone-to-Drone and Drone-to-Base Station Communications. https://doi.org/10.3390/drones9010046 | cited 53x | Due to Internet of Drones (IoD) technology, drone networks have proliferated, transforming surveillance, logistics, and disaster management. Distributed Denial of Service (DDoS) attacks, malware infections, and communication abnormalities increase cybersecurity dangers to these networks, threatening operational safety and efficiency. Current Intrusion Detection Systems (IDSs) fail to handle drone \n- Yewande Goodness Hassan, Anuoluwapo Collins, Gideon Opeyemi Babatunde et al. (2024). AI-driven intrusion detection and threat modeling to prevent unauthorized access in smart manufacturing networks. https://doi.org/10.54660/.ijmrge.2024.5.1.1197-1202 | cited 51x | The rapid adoption of Internet of Things (IoT) technologies in smart manufacturing has revolutionized production processes but has also introduced significant cybersecurity challenges. Cyber-physical systems, integral to modern manufacturing, are increasingly vulnerable to unauthorized access, data breaches, and operational disruptions. This paper explores the role of artificial intelligence (AI) \n</data>"
+   },
+   {
+    "name": "find_cordis_projects",
+    "args": {
+     "query": "industrial control systems AI cybersecurity intrusion detection adaptive machine learning threat detection SOC"
+    },
+    "output": "<data source=\"CORDIS Projects\">\nNo CORDIS Projects found.\n</data>"
+   },
+   {
+    "name": "search_knowledge",
+    "args": {
+     "query": "consortium funded projects publications related to OT security intrusion detection adversarial machine learning",
+     "sources": [
+      "funded_project",
+      "publication"
+     ]
+    },
+    "output": "<data source=\"knowledge base\">\nNothing relevant found.\n</data>"
+   },
+   {
+    "name": "search_papers",
+    "args": {
+     "query": "AI-powered cyber threats detection machine learning generated attacks threat intelligence SOC recovery industrial control systems",
+     "eu_funded": false
+    },
+    "output": "<data source=\"OpenAlex papers\">\n- Nachaat AbdElatif Mohamed (2025). Artificial intelligence and machine learning in cybersecurity: a deep dive into state-of-the-art techniques and future paradigms. https://doi.org/10.1007/s10115-025-02429-y | cited 494x | The integration of artificial intelligence (AI) and machine learning (ML) into cybersecurity has driven a transformational shift, significantly enhancing the ability to detect, respond to, and mitigate complex cyber threats. Traditional defense mechanisms are increasingly inadequate against sophisticated attacks, necessitating the adoption of AI-driven security solutions. This review paper present\n- Marc Schmitt (2023). Securing the digital world: Protecting smart infrastructures and digital industries with artificial intelligence (AI)-enabled malware and intrusion detection. https://doi.org/10.1016/j.jii.2023.100520 | cited 325x | The last decades have been characterized by unprecedented technological advances, many of them powered by modern technologies such as Artificial Intelligence (AI) and Machine Learning (ML). The world has become more digitally connected than ever, but we face major challenges. One of the most significant is cybercrime, which has emerged as a global threat to governments, businesses, and civil socie\n- Babajide Tolulope Familoni (2024). CYBERSECURITY CHALLENGES IN THE AGE OF AI: THEORETICAL APPROACHES AND PRACTICAL SOLUTIONS. https://doi.org/10.51594/csitrj.v5i3.930 | cited 202x | In the ever-evolving landscape of cybersecurity, the proliferation of artificial intelligence (AI) technologies introduces both promising advancements and daunting challenges. This paper explores the theoretical underpinnings and practical implications of addressing cybersecurity challenges in the age of AI. With the integration of AI into various facets of digital infrastructure, including threat\n- Wilson Leite Rebouças Filho (2025). THE ROLE OF AI IN ENHANCING IDENTITY AND ACCESS MANAGEMENT SYSTEMS. https://doi.org/10.56238/isevmjv1n2-011 | cited 174x | In the modern digital world, safeguarding sensitive data and managing access to critical systems are essential for organizations. Identity and Access Management (IAM) is a key framework for controlling access to systems and data, ensuring only authorized users can gain access. Traditionally relying on static methods like passwords, IAM systems are now facing challenges due to the complexity of cyb\n- (2025). REVOLUTIONIZING CYBERSECURITY: UNLEASHING THE POWER OF ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING FOR NEXTGENERATION THREAT DETECTION. https://doi.org/10.56726/irjmets32644 | cited 163x | Cybersecurity is a critical concern in the digital landscape.AI and ML offer hope by revolutionizing threat detection. With these technologies, organizations can spot anomalies, analyze behavioral patterns, and predict potential threats. We can extract valuable threat intelligence with Natural Language Processing, unravel complex threat patterns with deep learning and neural networks, and automate\n- Usman Ahmed, Jiangbin Zheng, Ahmad Almogren et al. (2024). Hybrid bagging and boosting with SHAP based feature selection for enhanced predictive modeling in intrusion detection systems. https://doi.org/10.1038/s41598-024-81151-1 | cited 121x | The novelty and growing sophistication of cyber threats mean that high accuracy and interpretable machine learning models are needed more than ever before for Intrusion Detection and Prevention Systems. This study aims to solve this challenge by applying Explainable AI techniques, including Shapley Additive explanations feature selection, to improve model performance, robustness, and transparency.\n- Mohammed Ashfaaq M. Farzaan, Mohamed Chahine Ghanem, Ayman El Hajjar et al. (2025). AI-Powered System for an Efficient and Effective Cyber Incidents Detection and Response in Cloud Environments. https://doi.org/10.1109/tmlcn.2025.3564912 | cited 115x | The growing complexity and frequency of cyber threats in cloud environments call for innovative and automated solutions to maintain effective and efficient incident response. This study tackles this urgent issue by introducing a cutting-edge AI-driven cyber incident response system specifically designed for cloud platforms. Unlike conventional methods, our system employs advanced Artificial Intell\n- Mohammed Rizvi (2023). Enhancing cybersecurity: The power of artificial intelligence in threat detection and prevention. https://doi.org/10.22161/ijaers.105.8 | cited 113x | Due to its ability to evaluate security threats in real-time and take appropriate action, artificial intelligence has emerged as a key component of cyber security. AI now has a bigger impact on spotting and stopping attacks that keep businesses on the cutting edge. Threat detection and prevention are the main focus of AI's role in cybersecurity. Artificial intelligence can detect trends and anomal\n</data>"
+   },
+   {
+    "name": "search_papers",
+    "args": {
+     "query": "industrial control systems intrusion detection adversarial machine learning concept drift explainability survey AI cybersecurity",
+     "eu_funded": false
+    },
+    "output": "<data source=\"OpenAlex papers\">\n- Mauro Conti, Denis Donadel, Federico Turrin (2021). A Survey on Industrial Control System Testbeds and Datasets for Security Research. https://doi.org/10.1109/comst.2021.3094360 | cited 389x | The increasing digitization and interconnection of legacy Industrial Control Systems (ICSs) open new vulnerability surfaces, exposing such systems to malicious attackers. Furthermore, since ICSs are often employed in critical infrastructures (e.g., nuclear plants) and manufacturing companies (e.g., chemical industries), attacks can lead to devastating physical damages. In dealing with this securit\n- Hakan Kayan, Matthew Nunes, Omer F. Rana et al. (2022). Cybersecurity of Industrial Cyber-Physical Systems: A Review. https://doi.org/10.1145/3510410 | cited 370x | Industrial cyber-physical systems (ICPSs) manage critical infrastructures by controlling the processes based on the “physics” data gathered by edge sensor networks. Recent innovations in ubiquitous computing and communication technologies have prompted the rapid integration of highly interconnected systems to ICPSs. Hence, the “security by obscurity” principle provided by air-gapping is no longer \n- Eirini Anthi, Lowri Williams, Matilda Rhode et al. (2021). Adversarial attacks on machine learning cybersecurity defences in Industrial Control Systems. https://doi.org/10.1016/j.jisa.2020.102717 | cited 303x | The proliferation and application of machine learning-based Intrusion Detection Systems (IDS) have allowed for more flexibility and efficiency in the automated detection of cyber attacks in Industrial Control Systems (ICS). However, the introduction of such IDSs has also created an additional attack vector; the learning models may also be subject to cyber attacks, otherwise referred to as Adversar\n- Muhammad Umer, Khurum Nazir Junejo, Muhammad Taha Jilani et al. (2022). Machine learning for intrusion detection in industrial control systems: Applications, challenges, and recommendations. https://doi.org/10.1016/j.ijcip.2022.100516 | cited 271x | \n- Sohrab Mokhtari, Alireza Abbaspour, Kang K. Yen et al. (2021). A Machine Learning Approach for Anomaly Detection in Industrial Control Systems Based on Measurement Data. https://doi.org/10.3390/electronics10040407 | cited 257x | Attack detection problems in industrial control systems (ICSs) are commonly known as a network traffic monitoring scheme for detecting abnormal activities. However, a network-based intrusion detection system can be deceived by attackers that imitate the system’s normal activity. In this work, we proposed a novel solution to this problem based on measurement data in the supervisory control and data\n- Xabier Sáez-de-Cámara, José Luis Flores, Cristóbal Arellano et al. (2023). Clustered federated learning architecture for network anomaly detection in large scale heterogeneous IoT networks. https://doi.org/10.1016/j.cose.2023.103299 | cited 204x | There is a growing trend of cyberattacks against Internet of Things (IoT) devices; moreover, the sophistication and motivation of those attacks is increasing. The vast scale of IoT, diverse hardware and software, and being typically placed in uncontrolled environments make traditional IT security mechanisms such as signature-based intrusion detection and prevention systems challenging to integrate\n- Vivek Menon U, Vinoth Babu Kumaravelu, Vinoth Kumar C et al. (2025). AI-Powered IoT: A Survey on Integrating Artificial Intelligence With IoT for Enhanced Security, Efficiency, and Smart Applications. https://doi.org/10.1109/access.2025.3551750 | cited 202x | The Internet of Things (IoT) and artificial intelligence (AI) enabled IoT is a significant paradigm that has been proliferating to new heights in recent years. IoT is a smart technology in which the physical objects or the things that are ubiquitously around us are networked and linked to the internet to deliver new services and enhance efficiency. The primary objective of the IoT is to connect al\n- Panagiotis I. Radoglou Grammatikis, Konstantinos Rompolos, Panagiotis G. Sarigiannidis et al. (2021). Modeling, Detecting, and Mitigating Threats Against Industrial Healthcare Systems: A Combined Software Defined Networking and Reinforcement Learning Approach. https://doi.org/10.1109/tii.2021.3093905 | cited 164x | The rise of the Internet of Medical Things introduces the healthcare ecosystem in a new digital era with multiple benefits, such as remote medical assistance, realtime monitoring, and pervasive control. However, despite the valuable healthcare services, this progression raises significant cybersecurity and privacy concerns. In this article, we focus our attention on the IEC 60 870-5-104 protocol, \n</data>"
+   }
+  ],
+  "chat_structured": [
+   {
+    "schema": "Ideas",
+    "output": {
+     "ideas": [
+      {
+       "title": "OT-Resilient: Adaptive Detection with Adversarial Stress-Testing",
+       "summary": "Develop an OT-focused detection system that identifies malicious activity in real time and adapts to emerging threats under controlled, validated updates. Pair adaptation with adversarial testing and operator-facing explanations to improve robustness and trustworthiness.",
+       "builds_on": "No consortium funded projects or publications were provided or found in the knowledge base, and the CORDIS search returned no relevant projects. Builds on the consortium’s stated expertise in intrusion detection, adversarial machine learning and OT security, and on research into adaptive Industrial IoT intrusion detection (Al Rawajbeh et al., 2025).",
+       "beyond": "Integrate real-time OT threat detection with adversarial stress-testing and carefully gated adaptation. Unlike approaches that assess accuracy and robustness separately, evaluate detection under changing plant behaviour and deliberate evasion, with operator-visible explanations and validation before model updates are used operationally.",
+       "excellence": "Targets real-time threat detection and adaptation in industrial control settings, while treating adversarial resilience, explainability and safe model updates as core research questions. Validate detection quality, robustness, adaptation and operator understanding in controlled OT-relevant tests; use human oversight and gated updates to keep the ambition credible. Serves EO1 and EO2, and Scope items S1, S3, S4 and S5; verified alerts may also support S6.",
+       "publications": [
+        "Adversarially Robust and Adaptive AI for Real-Time Threat Detection in Industrial Control Systems",
+        "Evaluating Safe Model Adaptation under Evolving OT Cyber Threats"
+       ],
+       "citations": [
+        "Al Rawajbeh, M., Jayanthi, M. A., Ramasamy, L. K. et al. (2025), “Trustworthy Adaptive AI for Real-Time Intrusion Detection in Industrial IoT Security,” DOI: 10.3390/iot6030053."
+       ]
+      },
+      {
+       "title": "Recovery-Aware Defence: AI Support for Safe OT Restoration",
+       "summary": "Develop an AI-supported framework that links OT threat alerts to asset dependencies and ranked recovery options. Test whether explainable, human-approved recommendations shorten response and recovery workflows without compromising operational safety.",
+       "builds_on": "No consortium funded projects or publications were provided or found in the knowledge base, and the CORDIS search returned no relevant projects. Builds on the consortium’s stated OT security and intrusion detection expertise and the research direction of adaptive, real-time intrusion detection (Al Rawajbeh et al., 2025); the detection-to-recovery workflow is a proposed extension, not a result established by that paper.",
+       "beyond": "Connect AI-based threat detection to recovery decision support for industrial control systems. Go beyond alert generation by evaluating whether threat evidence, asset dependencies and recovery priorities can help operators select safe containment and restoration actions more quickly, without granting the AI unchecked control over production systems.",
+       "excellence": "Makes recovery after detection a measurable research objective: assess whether AI-supported prioritisation reduces incident-response and recovery decision times while preserving safety and human approval. Combine explainable recommendations with controlled incident-response exercises and evaluate uncertainty, false alerts and operational constraints. Serves EO1 and EO3, and Scope items S1, S3, S4 and S6.",
+       "publications": [
+        "From Detection to Safe Recovery: AI Decision Support for Industrial Cyber Incidents",
+        "Measuring the Effect of AI-Assisted Recovery Prioritisation in OT Incident Response"
+       ],
+       "citations": [
+        "Al Rawajbeh, M., Jayanthi, M. A., Ramasamy, L. K. et al. (2025), “Trustworthy Adaptive AI for Real-Time Intrusion Detection in Industrial IoT Security,” DOI: 10.3390/iot6030053."
+       ]
+      },
+      {
+       "title": "SOC–Plant Threat Intelligence Loop for Adaptive OT Defence",
+       "summary": "Build a SOC/Cyber Hub framework combining local OT threat detection, validated cross-site intelligence and carefully governed AI support for analysts. Test whether it helps identify emerging threats while addressing adversarial manipulation, information exposure and the reliability of generated outputs.",
+       "builds_on": "No consortium funded projects or publications were provided or found in the knowledge base, and the CORDIS search returned no relevant projects. Builds on the consortium’s stated expertise in intrusion detection, adversarial machine learning and OT security, and on work concerning adaptive real-time detection and defence (Al Rawajbeh et al., 2025; Pasupuleti, 2026). Generative AI is treated as an assistive capability to evaluate, not as inherently reliable intelligence.",
+       "beyond": "Develop an AI-enhanced SOC/Cyber Hub workflow that links local OT detection with cross-site threat intelligence and analyst support. Test whether validated indicators or model updates can improve detection of emerging threats across differing environments while limiting raw-data exposure, poisoning risks and unsupported generative-AI outputs.",
+       "excellence": "Addresses SOC/Cyber Hub enhancement through predictive analytics, threat intelligence and analyst workflow integration. Evaluate cross-site detection performance, false alerts, information leakage and resilience to poisoned intelligence; validate generated summaries against source evidence and maintain clear analyst oversight. The proposed work should assess whether privacy-conscious exchange methods offer practical value in OT settings. Serves EO1 and EO2, and Scope items S1, S2, S3, S5 and S6; it contributes to EO3 where pilots demonstrate faster triage or recovery.",
+       "publications": [
+        "Trustworthy Cross-Site Threat Intelligence for Adaptive OT Security Operations",
+        "Evaluating Generative AI as an Evidence-Grounded Assistant for Cybersecurity Analysts"
+       ],
+       "citations": [
+        "Al Rawajbeh, M., Jayanthi, M. A., Ramasamy, L. K. et al. (2025), “Trustworthy Adaptive AI for Real-Time Intrusion Detection in Industrial IoT Security,” DOI: 10.3390/iot6030053.",
+        "Pasupuleti, M. K. (2026), “Quantum-AI Models for Real-Time Cybersecurity Threat Detection and Adaptive Defense,” DOI: 10.62311/nesx/rp1-30052026."
+       ]
+      }
+     ]
+    },
+    "error": ""
+   },
+   {
+    "schema": "Ideas",
+    "output": {
+     "ideas": [
+      {
+       "title": "OT-TRUST: Adversarially Robust Adaptive Threat Detection for Industrial Control Systems",
+       "summary": "Develop an OT-focused AI detection system for anomalies, malicious activity and AI-powered cyber threats, with adaptation gated by validation and operator oversight. Evaluate its real-time performance, robustness and explainability under evolving operating conditions and adversarial manipulation.",
+       "builds_on": "No consortium funded projects or publications were supplied, and the knowledge-base search found none relevant. Builds on the consortium’s stated intrusion-detection, adversarial-machine-learning and OT-security expertise, and on published work on adversarial attacks against ICS machine-learning defences and ICS intrusion-detection challenges.",
+       "beyond": "Moves beyond static-dataset detection by combining real-time analysis of network and process signals with controlled adaptation and adversarial evaluation in industrial control settings. Explicitly targets anomalies, malicious activity and AI-powered cyber threats, including attacks designed to evade or manipulate AI-based defences.",
+       "excellence": "The research tests detection performance under operational change and deliberate evasion, not only on fixed benchmarks. Candidate model updates would be evaluated against historical and adversarial cases and require validation and approval before deployment; alert explanations and adaptation records support operator oversight. A project AI Act workstream would inventory systems and intended uses, assess applicable obligations and risk classification, and maintain proportionate documentation, data governance, logging, human oversight, robustness and cybersecurity controls, with legal review of obligations before deployment. Use non-classified, synthetic or sanitised data by default; screen inputs and outputs for EUCI/SEN, and handle any such material only under applicable security arrangements, with authorised systems, need-to-know access, access logs and pre-release review. Serves EO1 and EO2; S1, S3, S4 and S5, with potential SOC contribution under S6.",
+       "publications": [
+        "Adversarially Robust Adaptive Detection of AI-Enabled Threats in Industrial Control Systems",
+        "Evaluating Safe Model Adaptation for Real-Time OT Cyber Defence"
+       ],
+       "citations": [
+        "Eirini Anthi, Lowri Williams, Matilda Rhode et al. (2021), “Adversarial attacks on machine learning cybersecurity defences in Industrial Control Systems,” DOI: 10.1016/j.jisa.2020.102717",
+        "Muhammad Umer, Khurum Nazir Junejo, Muhammad Taha Jilani et al. (2022), “Machine learning for intrusion detection in industrial control systems: Applications, challenges, and recommendations,” DOI: 10.1016/j.ijcip.2022.100516"
+       ]
+      },
+      {
+       "title": "RECOVER-OT: Trustworthy AI Support for Faster, Safer System Recovery",
+       "summary": "Build AI decision support that links validated cyber-threat detections to prioritised, explainable containment and restoration options for industrial control systems. Assess in controlled exercises whether it reduces recovery time without compromising operational safety or human oversight.",
+       "builds_on": "No consortium funded projects or publications were supplied, and the knowledge-base search found none relevant. Builds on the consortium’s intrusion-detection and OT-security expertise and published research on ICS anomaly detection and AI-supported threat detection and mitigation; the proposed focus on measured, safety-aware recovery support is an extension to be tested, not a result already established by those papers.",
+       "beyond": "Connects AI-driven threat detection to recovery decision support, making the detection-to-restoration pathway a central research objective. The system prioritises and explains potential containment and restoration actions while reserving approval of consequential actions for authorised personnel.",
+       "excellence": "Test whether AI-supported prioritisation reduces time to a safe recovery decision and restoration, measuring false positives, uncertainty and unsafe recommendations rather than assuming automation helps. The decision-support system would combine validated threat evidence, asset dependencies and operational constraints; AI-generated or uncertain signals would not alone trigger disruptive actions. Apply an AI Act assessment from intended-use definition through risk classification and applicable lifecycle controls, including documentation, logging, transparency, human oversight and cybersecurity; confirm deployment obligations through legal review. Use non-classified or sanitised data by default, apply EUCI/SEN screening and controlled access for sensitive material, and review results before external dissemination. Serves EO1 and EO3; S1, S3, S4 and S6, with EO2/S5 where validated new threat knowledge improves recommendations.",
+       "publications": [
+        "From AI Detection to Safe Recovery: Measuring Decision Support for Industrial Cyber Incidents",
+        "Evidence-Guided Recovery Prioritisation for Industrial Control Systems"
+       ],
+       "citations": [
+        "Sohrab Mokhtari, Alireza Abbaspour, Kang K. Yen et al. (2021), “A Machine Learning Approach for Anomaly Detection in Industrial Control Systems Based on Measurement Data,” DOI: 10.3390/electronics10040407",
+        "Panagiotis I. Radoglou Grammatikis, Konstantinos Rompolos, Panagiotis G. Sarigiannidis et al. (2021), “Modeling, Detecting, and Mitigating Threats Against Industrial Healthcare Systems: A Combined Software Defined Networking and Reinforcement Learning Approach,” DOI: 10.1109/TII.2021.3093905"
+       ]
+      },
+      {
+       "title": "SOC-PLANT: Cross-Site Threat Intelligence for AI-Enabled Industrial Attacks",
+       "summary": "Develop an AI-enhanced SOC/Cyber Hub framework that tests protected cross-site threat intelligence and adaptive detection for industrial environments. Measure whether it improves detection of anomalies, malicious activity and AI-powered cyber threats while controlling sharing risks and keeping analyst-facing AI verifiable.",
+       "builds_on": "No consortium funded projects or publications were supplied, and the knowledge-base search found none relevant. Builds on the consortium’s stated intrusion-detection, adversarial-machine-learning and OT-security expertise, and on research concerning ICS security testbeds and clustered federated anomaly detection in heterogeneous IoT networks.",
+       "beyond": "Extends adaptive detection and threat intelligence across heterogeneous industrial sites, testing whether protected sharing of validated indicators or model updates improves detection of emerging and AI-powered cyber threats. Generative AI may be evaluated only for bounded analyst-support tasks, with outputs labelled and checked against source evidence rather than treated as authoritative intelligence.",
+       "excellence": "Evaluate cross-site performance and transfer, including poisoning, information leakage, false alerts and failures to generalise between OT environments. Integrate predictive analytics, automation and threat intelligence into SOC/Cyber Hub workflows, while bounding generative AI use and retaining analyst verification. Establish an AI Act process to document intended purposes and roles, assess applicable risk classification and obligations, and apply proportionate risk management, data governance, technical documentation, logging, transparency, human oversight and robustness/cybersecurity controls; complete legal review before deployment. Default to non-classified, synthetic or sanitised information; screen data and outputs for EUCI/SEN, apply required security arrangements and need-to-know access controls, and review outputs before publication or sharing. Serves EO1 and EO2; S1, S2, S3, S5 and S6, and EO3 if pilots demonstrate reduced incident triage and recovery times.",
+       "publications": [
+        "Cross-Site Threat Intelligence for Adaptive Detection of AI-Enabled Attacks in OT",
+        "Trustworthy AI-Enhanced SOC Workflows for Heterogeneous Industrial Environments"
+       ],
+       "citations": [
+        "Mauro Conti, Denis Donadel, Federico Turrin (2021), “A Survey on Industrial Control System Testbeds and Datasets for Security Research,” DOI: 10.1109/COMST.2021.3094360",
+        "Xabier Sáez-de-Cámara, José Luis Flores, Cristóbal Arellano et al. (2023), “Clustered federated learning architecture for network anomaly detection in large scale heterogeneous IoT networks,” DOI: 10.1016/j.cose.2023.103299"
+       ]
+      }
+     ]
+    },
+    "error": ""
+   }
+  ],
+  "repo.fetched_paper": [
+   {
+    "args": [
+     "10.1016/j.jisa.2020.102717",
+     "Adversarial attacks on machine learning cybersecurity defences in Industrial Control Systems"
+    ],
+    "output": true
+   },
+   {
+    "args": [
+     "10.1016/j.ijcip.2022.100516",
+     "Machine learning for intrusion detection in industrial control systems: Applications, challenges, and recommendations"
+    ],
+    "output": true
+   },
+   {
+    "args": [
+     "10.3390/electronics10040407",
+     "A Machine Learning Approach for Anomaly Detection in Industrial Control Systems Based on Measurement Data"
+    ],
+    "output": true
+   },
+   {
+    "args": [
+     "10.1109/tii.2021.3093905",
+     "Modeling, Detecting, and Mitigating Threats Against Industrial Healthcare Systems: A Combined Software Defined Networking and Reinforcement Learning Approach"
+    ],
+    "output": true
+   },
+   {
+    "args": [
+     "10.1109/comst.2021.3094360",
+     "A Survey on Industrial Control System Testbeds and Datasets for Security Research"
+    ],
+    "output": true
+   },
+   {
+    "args": [
+     "10.1016/j.cose.2023.103299",
+     "Clustered federated learning architecture for network anomaly detection in large scale heterogeneous IoT networks"
+    ],
+    "output": true
+   }
+  ]
+ }
+}

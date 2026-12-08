@@ -81,19 +81,20 @@ Scores of drafts that went through the review loop (total out of 15; threshold 1
 <!-- regression:start -->
 ## Regression suite (ticket 23)
 
-Recorded live on 2026-12-08 with `uv run --group eval python -m eval.live` (cost $0.07). Every case runs through the app's own code; the normal test run (`uv run pytest`, `tests/test_evals.py`) replays these recordings on every change and fails when a score falls below its baseline. Judges: `gpt-6-luna` (the Evaluator) and `claude-haiku-5.5` (another provider), same rubric.
+Recorded live on 2026-12-08 with `uv run --group eval python -m eval.live` (cost $0.09). Every case runs through the app's own code; the normal test run (`uv run pytest`, `tests/test_evals.py`) replays these recordings on every change and fails when a score falls below its baseline. Judges: `gpt-6-luna` (the Evaluator) and `claude-haiku-5.5` (another provider), same rubric.
 
 | Suite | What it checks | Cases | Criteria met | Scores (mean) |
 |---|---|---|---|---|
 | search_ranking | Search ranks the fixed pool of 14 real calls for an idea (hybrid score). | 3 | 100% | hit_at_3 1.00, mrr 1.00 |
 | rag_answer | Hybrid search over two calls' texts, then the agent answers the question. | 3 | 100% | right_call 1.00, context_recall 1.00, answer_facts 0.72, answer_quality 0.93, judges_agree 1.00 |
-| tool_choice | The agent picks a tool and its arguments, runs it, and answers with it. | 11 | 100% | tool_ok 1.00, params_ok 1.00, args_valid 1.00, answer_quality 0.80, judges_agree 0.73 |
+| tool_choice | The agent picks a tool and its arguments, runs it, and answers with it. | 11 | 100% | tool_ok 0.91, params_ok 0.91, args_valid 1.00, answer_quality 0.83, judges_agree 0.91 |
 | drafts | Pager and Four Page drafts scored by the Evaluator and by the second judge. | 3 | 33% | primary_total 0.53, second_total 0.57, judges_agree 1.00, b3_names_tables 1.00 |
 | work_plan | The PM agent's 'Draft work plan' (all section 3 tables, partner numbers). | 2 | 100% | valid 1.00, partners_with_effort 1.00, wps_with_deliverable 1.00, pilot_keyed_right 1.00 |
 | budget_justification | The PM agent justifies each main cost item of the budget. | 2 | 100% | coverage 1.00, wps_valid 1.00, personnel_wps_match 1.00, grounded 1.00 |
-| startup_matching | Find matches: calls and PM Organisations for a Startup Profile. | 3 | 100% | hit_at_3 1.00, mrr 1.00, explained 1.00, organisations 1.00 |
+| startup_matching | Find matches: calls and PM Organisations for a Startup Profile. | 3 | 67% | hit_at_3 1.00, mrr 1.00, explained 1.00, organisations 1.00, org_relevance 0.78 |
+| ideas | The SEA's three Ideas; every cited paper is looked up in OpenAlex (grounding). | 2 | 100% | ideas 1.00, cites_papers 1.00, citations_found 1.00 |
 
-**Judge agreement:** 82% of 17 judged cases (answers within 1 point of 5; drafts within 2 points of 15 with the same recommendation). Drafts: mean gap 1.17 points of 15; `gpt-6-luna` minus `claude-haiku-5.5`: -0.5 points.
+**Judge agreement:** 94% of 17 judged cases (answers within 1 point of 5; drafts within 2 points of 15 with the same recommendation). Drafts: mean gap 1.17 points of 15; `gpt-6-luna` minus `claude-haiku-5.5`: -0.5 points.
 
 ### Before and after
 
@@ -101,15 +102,25 @@ Before: the run of 2026-12-08. After: this run.
 
 | Suite | Metric | Before | After |
 |---|---|---|---|
-| tool_choice | answer_quality | 0.78 | 0.80 |
-| tool_choice | judges_agree | 1.00 | 0.73 |
+| tool_choice | tool_ok | 1.00 | 0.91 |
+| tool_choice | params_ok | 1.00 | 0.91 |
+| tool_choice | answer_quality | 0.78 | 0.83 |
+| tool_choice | judges_agree | 1.00 | 0.91 |
 | drafts | primary_total | 0.54 | 0.53 |
 | drafts | second_total | 0.53 | 0.57 |
+| startup_matching | criteria_met | 1.00 | 0.67 |
 
 ### Cases below their success criteria
 
 - `drafts/four-energy-b3`: primary_total 0.53 < 0.6
 - `drafts/pager-energy`: primary_total 0.47 < 0.6
+- `startup_matching/cyber-sme`: org_relevance 0.33 < 0.67
+
+### Lower than the previous live run
+
+- `tool_choice/add-ai-act`: answer_quality 0.700 < baseline 0.900
+- `tool_choice/cordis-threat`: tool_ok 0.000 < baseline 1.000; params_ok 0.000 < baseline 1.000; answer_quality 0.700 < baseline 0.800
+- `tool_choice/quote-conditions`: answer_quality 0.800 < baseline 0.900; judges_agree 0.000 < baseline 1.000
 
 ### How the cases were chosen and judged
 
@@ -157,6 +168,13 @@ Before: the run of 2026-12-08. After: this run.
    that returned unrelated papers (carry-over C71). The two judges disagree on 3 of 11 tool answers
    (`claude-haiku-5.5` is stricter about a missing confirmation, more lenient about an honest "none
    found"), which is why both are reported.
-7. **Open:** PM Organisation matches are checked for being shown and explained, not against
-   labels (carry-over C72).
+7. **PM Organisation relevance (C72, ticket 24):** `org_relevance` (top 3 organisations with a
+   CORDIS Project on the case's keywords): soil 1.00, battery 1.00, cyber 0.33 (carry-over C74).
+8. **Long paper queries fixed (C71, ticket 24):** request words are dropped from OpenAlex
+   searches and an off-topic result is searched again with fewer keywords: `tool_choice/papers`
+   0.5 → 1.0.
+9. **Citations exist (ticket 24):** the `ideas` suite checks every cited paper in OpenAlex:
+   12 of 12 found. See `docs/bias-and-grounding-audit.md`, also for the country bias audit.
+10. **Run-to-run noise:** `tool_choice/cordis-threat` chose `search_knowledge` (sources: cordis)
+    instead of `find_cordis_projects` in the 2026-12-08 run (carry-over C75).
 <!-- regression:end -->

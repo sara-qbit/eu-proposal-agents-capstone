@@ -20,6 +20,7 @@ from app.agents import preview
 from app.agents import project_list as plist
 from app.agents.call_brief import brief_text, get_call_brief
 from app.agents.call_rules import resolve_target
+from app.agents.citations import flag_ideas
 from app.agents.context import (
     KEY_QUESTIONS,
     AgentContext,
@@ -171,6 +172,7 @@ AGENT_LABEL = {
     "draft": "⚛️🤖 and 🧭🤖 are writing; then the 🧑‍⚖️ Evaluator scores the draft…",
 }
 DRAFT_STAGES = {"pager", "four"}
+CHECKING_CITATIONS = "🔎 Checking that every cited paper exists in OpenAlex…"
 
 GUARD_DOWN_NOTE = (
     "⚠️ The safety check is unavailable right now, so this answer uses only your Workspace "
@@ -608,7 +610,11 @@ async def _run_action(
             }
             await repo.save_workspace(ws)
         else:
-            apply_result(ws, stage.key, values.get("result"), params, ctx.target.call)
+            result = values.get("result")
+            if stage.key == "ideas" and result:  # grounding: cited papers exist (ticket 24)
+                yield {"type": "progress", "text": CHECKING_CITATIONS}
+                result = await flag_ideas(result)
+            apply_result(ws, stage.key, result, params, ctx.target.call)
             await save_for_call(ws, stage, thread_id)
         # later stages read earlier results (e.g. PM reads SEA's partners)
         ctx = await run_context()

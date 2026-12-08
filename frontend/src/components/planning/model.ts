@@ -69,6 +69,7 @@ export type Idea = {
   excellence: string;
   publications: string[];
   citations: string[];
+  unverified_citations?: string[]; // cited papers not found in OpenAlex (ticket 24)
 };
 type RolePlan = { role: string; org_type: string; why: string; skills: string[] };
 export type SeaPartners = {

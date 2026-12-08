@@ -1,12 +1,13 @@
 {
  "recorded_on": "2026-12-08",
- "seconds": 13,
- "cost_usd": 0.00179,
+ "seconds": 12,
+ "cost_usd": 0.00177,
  "metrics": {
   "hit_at_3": 1.0,
   "mrr": 1.0,
   "explained": 1.0,
-  "organisations": 1.0
+  "organisations": 1.0,
+  "org_relevance": 1.0
  },
  "details": {
   "ranked": [
@@ -31,7 +32,7 @@
     "model": null,
     "output": {
      "allowed": true,
-     "reason": "This relates to soil health, agroforestry, and a potential research project."
+     "reason": "This concerns research and project topics for agroforestry living labs."
     }
    },
    {
@@ -41,66 +42,66 @@
      "items": [
       {
        "call_id": "HORIZON-MISS-2027-05-SOIL-03-two-stage",
-       "why": "Your sensors and satellite data provide practical tools to monitor soil health, matching the call’s expected outcome of boosting soil health in agroforestry. You could contribute monitoring technology for landscape-scale agroforestry.",
-       "role": "Technology provider: you could deploy your soil-carbon and moisture sensors and satellite data to support soil-health monitoring in agroforestry landscapes.",
+       "why": "Your soil organic carbon and moisture monitoring fits the expected outcome of practical tools that boost soil health in agroforestry, and could support landscape-scale adoption.",
+       "role": "Technology provider: you could contribute low-cost soil sensing and satellite monitoring to agroforestry landscape demonstrations.",
        "scope_items": [
         "enhanced access and uptake of agroecological solutions and practical tools that boost soil health in agroforestry by farmers, foresters, advisors and food chain operators;"
        ]
       },
       {
        "call_id": "HORIZON-MISS-2027-05-SOIL-01-two-stage",
-       "why": "Your soil-carbon and moisture measurements directly support improved soil-health monitoring and local or regional soil data. Your technology could be tested with farmers in the call’s living labs.",
-       "role": "Technology provider: you could contribute soil sensors and satellite data to monitoring activities at agricultural or agroforestry living-lab sites.",
+       "why": "Your sensors and satellite data directly match the expected outcome of improved soil health monitoring and more high-quality, standardised local and regional soil data.",
+       "role": "Data provider: you could provide soil organic carbon and moisture data for living-lab monitoring and evaluation.",
        "scope_items": [
         "improved soil health monitoring and increased availability of high quality, standardised soil data at local and regional levels;"
        ]
       },
       {
        "call_id": "HORIZON-NATURE-2027-02-05",
-       "why": "The call focuses on biodiversity monitoring, including soil organisms and biodiversity indicators. Your profile describes soil carbon and moisture measurements, not biodiversity monitoring methods or data.",
-       "role": "No clear role: your soil-carbon and moisture measurements do not monitor biodiversity or identify soil organisms.",
+       "why": "The call focuses on biodiversity monitoring, including soil fungi and bacteria, while your profile describes soil carbon and moisture measurements rather than biodiversity data.",
+       "role": "No clear role: your profile covers soil carbon and moisture, not biodiversity monitoring of species or soil organisms.",
        "scope_items": []
       },
       {
        "call_id": "HORIZON-CL5-2027-05-D2-08",
-       "why": "The call seeks demonstrations of long-duration battery storage systems and related operational data. Your soil sensors and satellite data do not address battery technologies or energy storage.",
-       "role": "No clear role: your expertise is in soil monitoring, not long-duration battery storage.",
+       "why": "The call is about demonstrating long-duration battery energy storage and reducing reliance on critical raw materials; your soil sensing and agroforestry expertise does not address that scope.",
+       "role": "No clear role: the call requires long-duration battery storage expertise, which your profile does not describe.",
        "scope_items": []
       },
       {
        "call_id": "HORIZON-CL4-2027-SPACE-03-71",
-       "why": "The call focuses on developing quantum gravimetry technology for space. Your soil-carbon and moisture monitoring expertise does not match that technology scope.",
-       "role": "No clear role: your expertise is in soil monitoring, not quantum space gravimetry.",
+       "why": "The call focuses on maturing quantum gravimetry technology for space, which is outside your soil sensing and agroforestry expertise.",
+       "role": "No clear role: the call requires quantum gravimetry technology expertise, which your profile does not describe.",
        "scope_items": []
       },
       {
        "call_id": "HORIZON-NEB-2027-01-REGEN-01",
-       "why": "The call seeks hybrid solutions combining conventional and innovative construction materials, products or techniques. Your profile does not cover buildings or construction.",
-       "role": "No clear role: your expertise is in soil monitoring and agroforestry, not construction materials or building techniques.",
+       "why": "The call seeks hybrid building solutions combining conventional and innovative construction materials, products or techniques; your soil sensing expertise does not match this scope.",
+       "role": "No clear role: the call requires expertise in construction materials, products or techniques, which your profile does not describe.",
        "scope_items": []
       },
       {
        "call_id": "HORIZON-CL5-2027-02-D3-24",
-       "why": "The call focuses on AI for grid and market operations and consumer empowerment in distributed energy systems. Your soil sensors and satellite data do not address these energy-system needs.",
-       "role": "No clear role: your expertise is in soil monitoring, not AI tools for energy-system operations.",
+       "why": "The call focuses on AI for grid and market operations and consumer empowerment in distributed energy systems, rather than soil monitoring or agroforestry.",
+       "role": "No clear role: the call requires AI tools for energy-system operations, which your profile does not describe.",
        "scope_items": []
       },
       {
        "call_id": "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME",
-       "why": "The call seeks AI-powered cybersecurity products, tools and services for SMEs. Your profile does not describe cybersecurity capabilities or solutions.",
-       "role": "No clear role: your expertise is in soil monitoring, not cybersecurity or AI-powered cyber tools.",
+       "why": "The call is about deploying cybersecurity solutions for SMEs; your soil sensors and satellite monitoring expertise does not address its expected outcomes or scope.",
+       "role": "No clear role: the call requires AI-powered cybersecurity tools and services, which your profile does not describe.",
        "scope_items": []
       },
       {
        "call_id": "HORIZON-MISS-2027-02-CANCER-05",
-       "why": "The call concerns affordable cancer technologies, medical devices or medicines for healthcare systems. Your expertise does not address cancer care.",
-       "role": "No clear role: your expertise is in soil monitoring and agroforestry, not cancer healthcare solutions.",
+       "why": "The call targets cancer technologies, medical devices or medicines for healthcare systems, which is unrelated to your soil health and agroforestry expertise.",
+       "role": "No clear role: the call requires affordable cancer healthcare solutions, which your profile does not describe.",
        "scope_items": []
       },
       {
        "call_id": "HORIZON-MISS-2027-04-CIT-01",
-       "why": "The call focuses on LVDC microgrids, energy efficiency and integration of renewables and storage in urban contexts. Your soil sensors and satellite data do not match this scope.",
-       "role": "No clear role: your expertise is in soil monitoring, not LVDC microgrids or urban energy systems.",
+       "why": "The call focuses on LVDC microgrids for urban energy systems, while your profile concerns soil monitoring and agroforestry.",
+       "role": "No clear role: the call requires low-voltage direct-current microgrid expertise, which your profile does not describe.",
        "scope_items": []
       }
      ]
@@ -657,8 +658,8 @@
     ],
     "output": {
      "I62916508": "https://www.tum.de",
-     "I204337017": "https://www.au.dk",
      "I4210088668": "https://www.inrae.fr/",
+     "I204337017": "https://www.au.dk",
      "I32597200": "https://www.ugent.be",
      "I71052956": "https://www.reading.ac.uk",
      "I200284239": "https://www.usc.gal/",

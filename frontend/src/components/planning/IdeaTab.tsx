@@ -137,6 +137,7 @@ export default function IdeaTab() {
       beyond: d.beyond,
       excellence: d.excellence,
       citations: d.citations || [],
+      unverifiedCitations: d.unverified_citations || [],
       pubList: (d.publications || []).map((t) => ({ t })),
       discuss: () => {
         saveAgentData({ focus_idea: i });

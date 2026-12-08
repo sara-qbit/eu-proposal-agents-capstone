@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 
 from app.clients.http_cache import cached_get
 from app.config import get_settings
+from app.domain.startups import WIDENING_ISO
 
 BASE = "https://api.openalex.org"
 TTL = timedelta(days=30)
@@ -86,6 +87,7 @@ class Organisation(BaseModel):
     type: str = ""  # our org type (HE/RES/PUB/SME/COMP/NGO)
     cordis_projects: int = 0
     papers: int = 0
+    widening: bool = False  # in a Widening country (ticket 24)
 
 
 # EU Member States + main Horizon Europe associated countries (ISO-2), for partner suggestions
@@ -138,6 +140,10 @@ ELIGIBLE_COUNTRIES = [
     "CA",
     "KR",
 ]
+# Bias mitigation (ticket 24, the user's choice): the evidence ranking favours large Western
+# organisations (audit: 8.8% Widening vs 22.2% of Horizon Europe beneficiaries), so at least
+# WIDENING_QUOTA of the suggestions come from Widening countries when the evidence has them.
+WIDENING_QUOTA = 3
 STOP = set(
     [
         "and",
@@ -164,12 +170,28 @@ STOP = set(
     ]
 )
 
+# Words of a request, not of a topic ("recent highly cited papers on ..."): kept, they chose an
+# unrelated OpenAlex topic (C71).
+FILLER = {
+    "recent", "latest", "new", "novel", "highly", "cited", "citation", "citations", "top",
+    "best", "most", "important", "key", "relevant", "find", "show", "list", "give", "search",
+    "paper", "papers", "article", "articles", "publication", "publications", "work", "works",
+    "study", "studies", "research", "review", "reviews", "survey", "literature", "state", "art",
+    "approaches", "methods", "advances", "trends", "about", "using", "related", "topic",
+}  # fmt: skip
+
 
 def keywords(text: str, n: int = 4) -> str:
     """OpenAlex search ANDs every word: keep a few distinctive keywords."""
     words = [w.strip(",.;:()/") for w in text.split()]
-    kept = [w for w in words if len(w) > 2 and w.lower() not in STOP]
+    kept = [w for w in words if len(w) > 2 and w.lower() not in STOP | FILLER]
     return " ".join(dict.fromkeys(kept[:n]))
+
+
+def shares_keyword(title: str, text: str) -> bool:
+    """Whether a title has one of the text's keywords (case ignored)."""
+    words = {w.lower() for w in keywords(text, 8).split()}
+    return bool(words & {w.strip(",.;:()/?").lower() for w in title.split()})
 
 
 def abstract_from_index(index: dict[str, list[int]] | None) -> str:
@@ -184,6 +206,20 @@ def abstract_from_index(index: dict[str, list[int]] | None) -> str:
 
 def short_id(openalex_id: str) -> str:
     return openalex_id.rsplit("/", 1)[-1]
+
+
+def with_widening_quota(ranked: list[Organisation], limit: int) -> list[Organisation]:
+    """The top `limit` by evidence, with the best-evidenced Widening organisations in place of
+    the last others until WIDENING_QUOTA of them are in (as far as the list has them). Each
+    keeps its place in the evidence order."""
+    top = ranked[:limit]
+    missing = WIDENING_QUOTA - sum(o.widening for o in top)
+    extra = [o for o in ranked[limit:] if o.widening][: max(missing, 0)]
+    if not extra:
+        return top
+    others = [i for i, o in enumerate(top) if not o.widening]
+    dropped = set(others[len(others) - len(extra) :])
+    return [o for i, o in enumerate(top) if i not in dropped] + extra
 
 
 class OpenAlexClient:
@@ -251,6 +287,15 @@ class OpenAlexClient:
                 )
             )
         return papers
+
+    async def work_titles(self, doi: str = "", title: str = "") -> list[str]:
+        """The titles of the works OpenAlex has with this DOI, or whose title matches (a filter
+        request, cached). Used to check that a cited paper exists (ticket 24)."""
+        flt = f"doi:{doi.lower()}" if doi else f"title.search:{title.replace(',', ' ')[:200]}"
+        body = await self._get(
+            "/works", {"filter": flt, "per_page": "5", "select": "id,doi,display_name"}
+        )
+        return [w.get("display_name") or "" for w in body.get("results") or []]
 
     async def find_cordis_projects(self, text: str, *, limit: int = 8) -> list[CordisProject]:
         year = datetime.now(UTC).year
@@ -329,7 +374,7 @@ class OpenAlexClient:
             org.papers = g.get("count", 0)
         ranked = sorted(
             scores.values(), key=lambda o: o.cordis_projects * 20 + o.papers, reverse=True
-        )[: limit * 3]
+        )[: limit * 5]
         if ranked:
             details = await self._get(
                 "/institutions",
@@ -345,7 +390,9 @@ class OpenAlexClient:
                 org.country = i.get("country_code") or ""
                 org.type = ORG_TYPE.get(i.get("type") or "", "RES")
         ranked = [o for o in ranked if o.country in countries]
-        return ranked[:limit]
+        for org in ranked:
+            org.widening = org.country in WIDENING_ISO
+        return with_widening_quota(ranked, limit)
 
     async def coordinated_projects(self, text: str, *, limit: int = 25) -> list[CoordinatedProject]:
         """CORDIS Projects matching `text` by filters only (`text.search`, cheaper than search),

@@ -25,6 +25,7 @@ from pydantic import BaseModel, Field
 
 from app.agents import actions
 from app.agents.call_rules import resolve_target
+from app.agents.citations import is_paper
 from app.agents.context import AgentContext, agent_context, arxiv_gate
 from app.agents.drafting import judge_draft
 from app.agents.planner import work_plan_detail_checks, work_plan_tips
@@ -35,7 +36,7 @@ from app.config import DEFAULT_MODEL
 from app.db import repositories as repo
 from app.db.database import get_pool
 from app.domain.calls import Call
-from app.domain.startups import StartupProfile
+from app.domain.startups import PMOrganisation, StartupProfile
 from app.domain.work_plan import section3_text
 from app.domain.workspace import Workspace, partner_numbers
 from app.errors import AppError
@@ -54,7 +55,7 @@ PRIMARY_JUDGE = DEFAULT_MODEL  # the app's default model: the Evaluator
 SECOND_JUDGE = "claude-haiku-5.5"  # another provider (the user's choice, ticket 23)
 JUDGES = (PRIMARY_JUDGE, SECOND_JUDGE)
 SUITES = ("search_ranking", "rag_answer", "tool_choice", "drafts", "work_plan",
-          "budget_justification", "startup_matching")  # fmt: skip
+          "budget_justification", "startup_matching", "ideas")  # fmt: skip
 TABLES = ("workspaces", "api_cache", "calls", "call_rules", "usage_log", "documents", "users",
           "sessions", "memberships", "share_tokens", "startup_profiles",
           "cordis_participants")  # fmt: skip
@@ -413,6 +414,14 @@ def portal_pool():
         FundingTendersClient.current_calls = real  # type: ignore[method-assign]
 
 
+def org_relevance(orgs: list[PMOrganisation], words: list[str]) -> float:
+    """The share of the top 3 PM Organisations with a CORDIS Project whose title has one of the
+    case's keywords (C72): a worse organisation ranking scores lower."""
+    top = orgs[:3]
+    hits = [o for o in top if any(w.lower() in p.title.lower() for p in o.projects for w in words)]
+    return round(len(hits) / len(top), 3) if top else 0.0
+
+
 async def startup_matching(case: dict, rec: Recording) -> tuple[dict, dict]:
     with portal_pool():
         found_ = await find_matches(StartupProfile.model_validate(case["profile"]), "eval", None)
@@ -426,10 +435,32 @@ async def startup_matching(case: dict, rec: Recording) -> tuple[dict, dict]:
         if found_.calls
         else 0.0,
         "organisations": float(bool(found_.organisations)),
+        "org_relevance": org_relevance(found_.organisations, case["org_keywords"]),
     }
     details = {"ranked": ranked[:5], "scope_items_proposed": proposed, "scope_items_kept": kept,
                "organisations": [o.name for o in found_.organisations[:3]]}  # fmt: skip
     return metrics, details
+
+
+# --- 8. Ideas: every cited paper exists in OpenAlex (ticket 24, grounding audit) --------------
+
+
+async def ideas(case: dict, rec: Recording) -> tuple[dict, dict]:
+    ws = await new_workspace(case["workspace"], case["call"])
+    await index_calls([pool_call(case["call"])])
+    await run_events(actions.run_action(ws, "ideas", None, {}))
+    ws = await repo.get_workspace(ws.id)
+    assert ws is not None
+    written = ws.agent_data.get("ideas") or []
+    papers = [c for i in written for c in i.get("citations", []) if is_paper(c)]
+    flagged = [c for i in written for c in i.get("unverified_citations", [])]
+    metrics = {
+        "ideas": float(bool(written)),
+        "cites_papers": float(bool(papers)),
+        "citations_found": round(1 - len(flagged) / len(papers), 3) if papers else 0.0,
+    }
+    return metrics, {"titles": [i["title"] for i in written], "cited_papers": len(papers),
+                     "not_found": flagged}  # fmt: skip
 
 
 RUNNERS: dict[str, Callable[[dict, Recording], Awaitable[tuple[dict, dict]]]] = {
@@ -440,6 +471,7 @@ RUNNERS: dict[str, Callable[[dict, Recording], Awaitable[tuple[dict, dict]]]] = 
     "work_plan": work_plan,
     "budget_justification": budget_justification,
     "startup_matching": startup_matching,
+    "ideas": ideas,
 }
 
 

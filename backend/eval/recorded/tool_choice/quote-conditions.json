@@ -1,23 +1,23 @@
 {
  "recorded_on": "2026-12-08",
- "seconds": 11,
- "cost_usd": 0.00116,
+ "seconds": 18,
+ "cost_usd": 0.00179,
  "metrics": {
   "tool_ok": 1.0,
   "params_ok": 1.0,
   "args_valid": 1.0,
-  "answer_quality": 0.9,
-  "judges_agree": 1.0
+  "answer_quality": 0.8,
+  "judges_agree": 0.0
  },
  "details": {
   "chosen": "read_call_section",
   "args": {
    "section": "conditions"
   },
-  "answer": "The call’s eligibility wording is:\n\n> **2. Eligible Countries**  \n> described in Annex B of the Work Programme General Annexes.  \n> A number of non-EU/non-Associated Countries that are not automatically eligible for funding have made specific provisions for making funding available for their participants in Horizon Europe projects. See the information in the Horizon Europe Programme Guide.\n>\n> **3. Other Eligible Conditions**  \n> In line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action.  \n> If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).  \n> described in Annex B of the Work Programme General Annexes.\n>\n> **Specific conditions**  \n> described in the [specific topic of the Work Programme]",
+  "answer": "The call’s eligibility conditions are:\n\n> **1. Admissibility Conditions: Proposal page limit and layout**  \n> ﻿described in Annex A and Annex E of the Horizon Europe Work Programme General Annexes.  \n> Proposal page limits and layout: described in Part B of the Application Form available in the Submission System.\n>\n> **2. Eligible Countries**  \n> described in Annex B of the Work Programme General Annexes.  \n> A number of non-EU/non-Associated Countries that are not automatically eligible for funding have made specific provisions for making funding available for their participants in Horizon Europe projects. See the information in the Horizon Europe Programme Guide.\n>\n> **3. Other Eligible Conditions**  \n> In line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action.  \n> If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).  \n> described in Annex B of the Work Programme General Annexes.\n>\n> **4. Financial and operational capacity and exclusion**  \n> described in Annex C of the Work Programme General Annexes.",
   "grades": [
    5,
-   4
+   3
   ]
  },
  "recording": {
@@ -30,14 +30,14 @@
       {
        "kind": "other",
        "value": "",
-       "label": "China-controlled entities may not participate",
+       "label": "China-controlled entities are not eligible to participate",
        "quote": "In line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action.",
        "confident": true
       },
       {
        "kind": "other",
        "value": "",
-       "label": "Use Copernicus and/or Galileo/EGNOS for satellite-based data and services",
+       "label": "Use Copernicus and/or Galileo/EGNOS when using satellite-based data or services",
        "quote": "If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).",
        "confident": true
       }
@@ -49,15 +49,15 @@
     "model": "gpt-6-luna",
     "output": {
      "score": 5,
-     "reason": "The answer quotes the call’s eligible-country, other-eligible-conditions, and specific-conditions wording verbatim without adding conditions."
+     "reason": "The answer quotes the call’s admissibility, eligible-country, other-eligibility, and financial/operational-capacity conditions verbatim, without adding unsupported conditions."
     }
    },
    {
     "schema": "Grade",
     "model": "claude-haiku-5.5",
     "output": {
-     "score": 4,
-     "reason": "The agent quotes the eligibility-related sections (Eligible Countries and Other Eligible Conditions) verbatim from the tool output without paraphrasing or adding conditions, though it omits the 'Admissibility' and other numbered items and includes the Specific conditions placeholder."
+     "score": 3,
+     "reason": "The agent quotes the eligibility conditions verbatim but stops at condition 4, omitting the evaluation, legal, and set-up conditions (5a-6) that the reference's full quotation would cover, so it answers only in part."
     }
    }
   ],
@@ -70,12 +70,12 @@
       "args": {
        "section": "conditions"
       },
-      "id": "call_79d64f70283f4d29aee9a72e697c7409"
+      "id": "call_W8wxsvMTBFxS0yfIBP3Gsr1l"
      }
     ]
    },
    {
-    "content": "The call’s eligibility wording is:\n\n> **2. Eligible Countries**  \n> described in Annex B of the Work Programme General Annexes.  \n> A number of non-EU/non-Associated Countries that are not automatically eligible for funding have made specific provisions for making funding available for their participants in Horizon Europe projects. See the information in the Horizon Europe Programme Guide.\n>\n> **3. Other Eligible Conditions**  \n> In line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action.  \n> If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).  \n> described in Annex B of the Work Programme General Annexes.\n>\n> **Specific conditions**  \n> described in the [specific topic of the Work Programme]",
+    "content": "The call’s eligibility conditions are:\n\n> **1. Admissibility Conditions: Proposal page limit and layout**  \n> ﻿described in Annex A and Annex E of the Horizon Europe Work Programme General Annexes.  \n> Proposal page limits and layout: described in Part B of the Application Form available in the Submission System.\n>\n> **2. Eligible Countries**  \n> described in Annex B of the Work Programme General Annexes.  \n> A number of non-EU/non-Associated Countries that are not automatically eligible for funding have made specific provisions for making funding available for their participants in Horizon Europe projects. See the information in the Horizon Europe Programme Guide.\n>\n> **3. Other Eligible Conditions**  \n> In line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action.  \n> If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).  \n> described in Annex B of the Work Programme General Annexes.\n>\n> **4. Financial and operational capacity and exclusion**  \n> described in Annex C of the Work Programme General Annexes.",
     "tool_calls": []
    }
   ],

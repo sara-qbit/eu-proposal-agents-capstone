@@ -71,7 +71,7 @@ ticket leaves, always with an owner ticket.
 | C58 | A rank-only run (guard down, model failed) replaces fuller saved matches | 21 | 17 | solved (ticket 21 commit) |
 | C59 | Startup labels, the outreach limit and the disclaimer are written in the backend and the frontend | 21 | 16, 18 | solved (ticket 21 commit) |
 | C60 | Find matches and Draft outreach repeat the same run steps (limit, run, usage log) | 21 | 17, 18 | solved (ticket 21 commit) |
-| C61 | Removing contact data misses phone numbers without "+" | 24 | 17, 18 | open |
+| C61 | Removing contact data misses phone numbers without "+" | 24 | 17, 18 | solved (ticket 24 commit: measured, none found) |
 | C62 | A guard refusal's token use is not logged (Find matches, Draft outreach) | 22 | 17, 18 | solved (ticket 22 commit) |
 | C63 | The CORDIS participant data must be imported on each server (and refreshed monthly) | 25 | 27 | open |
 | C64 | The typical SME contribution is one figure for the profile, not one per matching call | 21 | 19 | decided (ticket 21) |
@@ -81,8 +81,11 @@ ticket leaves, always with an owner ticket.
 | C68 | Small timing edges: the closed-call clock (browser vs UTC) and a late overtaken search clearing the newer one's toast | 22 | 21 | solved (ticket 22 commit); the flaky backend test moved to 25 with C22 |
 | C69 | The C15 test closes `_sse` directly, not through a real HTTP disconnect | 25 | 22 | open |
 | C70 | With an affiliated entity before an unnamed beneficiary, the agent sees two numbers for one partner | 23 | 22 | solved (ticket 23 commit) |
-| C71 | A long OpenAlex query from the agent can return unrelated papers | 24 | 23 | open |
-| C72 | The Startup matching eval does not label which PM Organisations are relevant | 24 | 23 | open |
+| C71 | A long OpenAlex query from the agent can return unrelated papers | 24 | 23 | solved (ticket 24 commit) |
+| C72 | The Startup matching eval does not label which PM Organisations are relevant | 24 | 23 | solved (ticket 24 commit) |
+| C73 | Suggested organisations still over-represent France, the UK and Korea | 27 | 24 | open |
+| C74 | The cyber startup case's top PM Organisations coordinate projects on other topics (org_relevance 0.33) | 27 | 24, 17 | open |
+| C75 | `tool_choice/cordis-threat` chose `search_knowledge` instead of `find_cordis_projects` in one live run | 27 | 24, 23 | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -940,7 +943,7 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Solve in 24:** the grounding audit checks live outputs for national phone numbers; if any appear, widen the pattern without removing call IDs, years or budgets, and add a recorded case.
 
-**Status:** open
+**Status:** solved in ticket 24 (measured): a national-format pattern (a leading 0, then digit groups) found no phone number in the live outputs re-recorded on 2026-12-08 (`eval/recorded/startup_matching`, 3 profiles) nor in the recorded Find matches and Draft outreach answers (`tests/fixtures/startup_matches.json`, `startup_outreach.json`). The prompts' rule holds, so the pattern was not widened (a wider one would risk removing call IDs, years and budgets).
 
 ## C62: A guard refusal's token use is not logged (Find matches, Draft outreach)
 
@@ -1046,7 +1049,7 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Solve in 24:** in the grounding audit, check `search_papers` with long queries (for example, keep the 6 strongest keywords, or retry with a shorter query when no title shares a keyword) and re-run `python -m eval.live tool_choice` to compare. Owner set provisionally to 24, the ticket that audits grounding; the user may move it.
 
-**Status:** open
+**Status:** solved in ticket 24. The topic was chosen from the query's first 5 words ("recent highly cited papers federated"). Request words (`FILLER` in `clients/openalex.py`) are now dropped from every OpenAlex search, and when no paper title shares a keyword with the query, `search_papers` searches again with 3 keywords and no topic. Tests: `test_a_chatty_paper_query_picks_the_topic_from_its_strong_keywords`, `test_papers_unrelated_to_the_query_are_searched_again_with_fewer_keywords`. Live re-run: `tool_choice/papers` answer quality 0.5 → 1.0.
 
 ## C72: The Startup matching eval does not label which PM Organisations are relevant
 
@@ -1055,5 +1058,35 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 **Problem:** `startup_matching` scores the calls against labels (hit@3, MRR), but for PM Organisations it only checks that some are shown and explained. No case says which organisations are relevant, so a worse organisation ranking would not fail the eval.
 
 **Solve in 24:** add `org_keywords` to each case in `backend/eval/cases/startup_matching.json` and an `org_relevance` metric (the share of the top 3 organisations whose CORDIS project titles contain a keyword), then re-record with `python -m eval.live startup_matching` (about $0.02). Owner set provisionally to 24; the user may move it.
+
+**Status:** solved in ticket 24: `org_keywords` per case, `org_relevance` in `eval/suites.py` (criterion 0.67), re-recorded 2026-12-08: soil 1.00, battery 1.00, cyber 0.33 (the low cyber score is C74).
+
+## C73: Suggested organisations still over-represent France, the UK and Korea
+
+**Found in:** 24: Bias and grounding audit
+
+**Problem:** after the Widening quota (the user's choice), the agents' suggested organisations match the Widening share of Horizon Europe beneficiaries (22.4% vs 22.2%), but the distance to the reference stays 0.38: France 23.5% (reference 8.7%), the UK 11.8% (3.2%), the Republic of Korea 4.7% (0%). OpenAlex groups papers by an institution's whole lineage, so national networks with many institutes (CNRS) collect large counts; Korea is associated to Pillar II only. See `docs/bias-and-grounding-audit.md`.
+
+**Solve in 27:** state the remaining skew and why in the ethics and AI audit document's risk table (linked to `eval/bias.py` and `eval/recorded/bias/audit.json`); ask the user whether a further mitigation is wanted (for example a per-country cap). Owner set provisionally to 27.
+
+**Status:** open
+
+## C74: The cyber startup case's top PM Organisations coordinate projects on other topics
+
+**Found in:** 24: Bias and grounding audit (C72's new metric)
+
+**Problem:** for the cyber Startup Profile, 1 of the top 3 PM Organisations has a matching CORDIS Project title with a cyber keyword (`org_relevance` 0.33, criterion 0.67). Organisations are ranked by the number of matching projects, and OpenAlex's `text.search` also matches projects that only mention a keyword in their abstract.
+
+**Solve in 27:** report it in the evaluation report as a known limit, or ask the user whether to rank organisations by projects whose title has a keyword first. Owner set provisionally to 27.
+
+**Status:** open
+
+## C75: `tool_choice/cordis-threat` chose another tool in one live run
+
+**Found in:** 24: Bias and grounding audit (live re-run of `tool_choice`)
+
+**Problem:** asked "Which coordinators led EU-funded CORDIS projects on cybersecurity threat intelligence?", the agent chose `search_knowledge` with `sources: ["cordis"]` instead of `find_cordis_projects` (tool_ok 1 → 0). That tool's description did not change in ticket 24; the earlier run chose the expected tool, so this looks like run-to-run noise.
+
+**Solve in 27:** re-run `python -m eval.live tool_choice` before submission; if it repeats, sharpen the two tools' descriptions and ask the user. Owner set provisionally to 27.
 
 **Status:** open

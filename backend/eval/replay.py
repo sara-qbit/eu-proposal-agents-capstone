@@ -21,6 +21,7 @@ from pydantic import BaseModel
 
 from app import llm
 from app.clients.openalex import CoordinatedProject, OpenAlexClient
+from app.db import repositories
 from app.llm import Usage
 
 RERECORD = "re-record the case with `uv run --group eval python -m eval.live`"
@@ -57,6 +58,7 @@ class Recording:
         self.calls: dict[str, list[dict]] = {k: list(v) for k, v in (data or {}).items()}
         self.vectors: dict[str, str] = vectors if vectors is not None else {}
         self._next: dict[str, int] = {}
+        self._used: dict[str, set[int]] = {}
         self.usage = Usage()  # what a live recording cost
 
     def add(self, name: str, entry: dict) -> None:
@@ -72,6 +74,17 @@ class Recording:
             raise ReplayMismatch(f"{name} answer {i + 1} is a {entry.get('schema')}, not {kind}")
         self._next[name] = i + 1
         return entry
+
+    def take_matching(self, name: str, wanted: dict) -> dict:
+        """The first answer of `name` not given back yet whose keys match `wanted`: tools the
+        agent calls in parallel finish in any order (ticket 24)."""
+        used = self._used.setdefault(name, set())
+        for i, entry in enumerate(self.calls.get(name) or []):
+            if i not in used and all(entry.get(k) == v for k, v in wanted.items()):
+                used.add(i)
+                self._next[name] = len(used)
+                return entry
+        raise ReplayMismatch(f"no recorded answer for {name} {wanted}")
 
     def taken(self, name: str) -> list[dict]:
         """The entries of `name` given back (or recorded) so far."""
@@ -188,7 +201,12 @@ METHODS: dict[str, tuple[type, str, Callable[[Any], Any], Callable[[Any], Any]]]
         lambda data: [CoordinatedProject.model_validate(p) for p in data],
     ),
     "openalex.homepages": (OpenAlexClient, "homepages", dict, dict),
+    "openalex.work_titles": (OpenAlexClient, "work_titles", list, list),  # cited papers (24)
 }  # fmt: skip
+# Database reads that depend on what the replaced tools would have stored.
+FUNCTIONS: dict[str, tuple[Any, str]] = {
+    "repo.fetched_paper": (repositories, "fetched_paper"),  # papers search_papers stored (24)
+}
 
 
 def _method(rec: Recording, name: str, real: Callable, dump: Callable, load: Callable):
@@ -205,6 +223,20 @@ def _method(rec: Recording, name: str, real: Callable, dump: Callable, load: Cal
     return call
 
 
+def _function(rec: Recording, name: str, real: Callable) -> Callable:
+    async def call(*args: Any):
+        if rec.live:
+            out = await real(*args)
+            rec.add(name, {"args": list(args), "output": out})
+            return out
+        entry = rec.take(name)
+        if entry["args"] != list(args):
+            raise ReplayMismatch(f"{name} was asked {list(args)}, recorded {entry['args']}")
+        return entry["output"]
+
+    return call
+
+
 def _tool(rec: Recording, name: str, real: Callable) -> Callable:
     """An agent tool: live, the real one runs in the run's agent context."""
 
@@ -213,10 +245,10 @@ def _tool(rec: Recording, name: str, real: Callable) -> Callable:
             out = str(await real(**args))
             rec.add("tool", {"name": name, "args": args, "output": out})
             return out
-        entry = rec.take("tool")
-        if entry["name"] != name:
-            raise ReplayMismatch(f"tool {name} was run, {entry['name']} recorded")
-        return entry["output"]
+        try:  # the same tool and arguments first (tools run in parallel), else the same tool
+            return rec.take_matching("tool", {"name": name, "args": args})["output"]
+        except ReplayMismatch:
+            return rec.take_matching("tool", {"name": name})["output"]
 
     return run
 
@@ -253,6 +285,10 @@ def boundaries(rec: Recording) -> Iterator[Recording]:
         original = getattr(cls, attr)
         swapped.append((cls, attr, original))
         setattr(cls, attr, _method(rec, name, original, dump, load))
+    for name, (module, attr) in FUNCTIONS.items():
+        original = getattr(module, attr)
+        swapped.append((module, attr, original))
+        setattr(module, attr, _function(rec, name, original))
     for tool in agent_tools():  # the graphs' ToolNodes hold these same objects
         swapped.append((tool, "coroutine", tool.coroutine))
         tool.coroutine = _tool(rec, tool.name, tool.coroutine)
