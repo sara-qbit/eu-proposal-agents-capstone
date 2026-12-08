@@ -43,7 +43,7 @@ export default function EligibilityPage() {
   );
   const data = check.data?.elig ?? null;
   const options = check.data?.options ?? [];
-  const { loading, error } = check;
+  const { loading } = check;
 
   if (!ws) return <main style={{ flex: 1, padding: "40px 32px" }}>Loading…</main>;
 
@@ -65,7 +65,7 @@ export default function EligibilityPage() {
     onGep: (e: React.ChangeEvent<HTMLInputElement>) => upd(p.id, "gep", e.target.checked),
     role: p.role || "beneficiary",
     isAffiliated: p.role === "affiliated",
-    affiliatedTo: p.affiliated_to ?? "",
+    affiliatedTo: p.affiliated_to ?? ("" as const),
     beneficiaries: partners
       .map((x, j) => ({ id: x.id, label: partnerLabel(partners, j), role: x.role || "beneficiary" }))
       .filter((x) => x.id !== p.id && x.role === "beneficiary"),
@@ -119,7 +119,7 @@ export default function EligibilityPage() {
       />
     ),
     targetTitle: data?.title || (loading ? "Reading the call…" : ""),
-    targetMeta: error || data?.meta || "",
+    targetMeta: data?.meta || "", // C20: an error shows once, in its toast (with Retry)
     modelNotice: data?.model_notice || "",
     targetUrl: data?.call?.url || "",
     targetExample: data?.call?.source === "example",

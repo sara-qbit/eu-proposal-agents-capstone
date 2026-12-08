@@ -1,9 +1,15 @@
 // Converted from the mockup by scripts/mockup_to_jsx.py (texts word for word), then adapted.
 // One Planning & Preparation tab, split out of PlanView (ticket 06).
-// @ts-nocheck
 import React from "react";
 
-export default function FundingView({ v }: { v: any }) {
+import type { OnClick, ViewProps } from "../viewProps";
+
+export type FundingVals = {
+  fr: Record<string, string | number | boolean | undefined>;
+  goFin: OnClick;
+};
+
+export default function FundingView({ v }: ViewProps<FundingVals>) {
   return (
     <>
 

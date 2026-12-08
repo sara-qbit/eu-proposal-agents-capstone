@@ -284,4 +284,18 @@ export type Shortlist = { calls: MatchedCall[]; organisations: PMOrganisation[] 
 /** The new matches with the IDs of their calls first seen since the last visit. */
 export type MatchesView = Matches & { new_calls: string[] };
 
+/** C53, C59: the Startup Profile's limits and labels, the outreach limit and the disclaimer. */
+export type StartupOptions = {
+  countries: StartupCountry[];
+  limits: { name: number; expertise: number; keyword: number; keywords: number; country: number; grants: number };  // prettier-ignore
+  roles: { id: StartupProfile["roles"][number]; label: string; help: string }[];
+  times: { id: StartupProfile["available_time"]; label: string }[];
+  sme_labels: Record<Glance["sme"]["size"], string>;
+  status_labels: Record<StartupCountry["status"], string>;
+  outreach_max: number;
+  disclaimer: string;
+};
+/** C34: the share-link lengths the backend accepts, and the default. */
+export type ShareOptions = { days: number[]; default: number };
+
 export type ProfileView = { profile: StartupProfile | null; glance: Glance | null; matches?: Matches | null; outreach?: Outreach | null; shortlist: Shortlist; new_calls: string[] };  // prettier-ignore

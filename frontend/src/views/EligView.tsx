@@ -1,8 +1,49 @@
 // Converted from the mockup by scripts/mockup_to_jsx.py (texts word for word), then adapted.
-// @ts-nocheck
 import React from "react";
 
-export default function EligView({ v }: { v: any }) {
+import type { Partner } from "@/lib/api";
+import type { CallOption, OnChange, OnClick, Slot, ViewProps } from "./viewProps";
+
+export type EligPartnerRow = Partner & {
+  num: number;
+  label: string;
+  needsGep: boolean;
+  onName: OnChange;
+  onCountry: OnChange;
+  onStatus: OnChange<HTMLSelectElement>;
+  onType: OnChange<HTMLSelectElement>;
+  onGep: OnChange;
+  role: NonNullable<Partner["role"]>;
+  isAffiliated: boolean;
+  affiliatedTo: number | "";
+  beneficiaries: { id: number; label: string }[];
+  onRole: OnChange<HTMLSelectElement>;
+  onAffiliatedTo: OnChange<HTMLSelectElement>;
+  remove: () => void;
+};
+export type EligCheck = { title: string; detail: string; pass: boolean; fail: boolean; warn: boolean };
+export type EligVals = {
+  isElig: boolean;
+  target: string;
+  callOptions: CallOption[];
+  onTarget: OnChange<HTMLSelectElement>;
+  saveSection: Slot;
+  targetTitle: string;
+  targetMeta: string;
+  modelNotice: string;
+  targetUrl: string;
+  targetExample: boolean;
+  conditions: { text: string }[];
+  partners: EligPartnerRow[];
+  addPartner: () => void;
+  checks: EligCheck[];
+  allPass: boolean;
+  notPass: boolean;
+  targetClosed: boolean;
+  goSearch: OnClick;
+};
+
+export default function EligView({ v }: ViewProps<EligVals>) {
   return (
     <>
   {v.isElig && (<>
@@ -46,14 +87,14 @@ export default function EligView({ v }: { v: any }) {
                   <option value="gen-CSA">General rules · CSA</option>
                 </optgroup>
                 <optgroup label="A specific call">
-                  {(v.callOptions || []).map((o: any) => (<option key={o.id} value={o.id}>{o.label}</option>))}
+                  {(v.callOptions || []).map((o) => (<option key={o.id} value={o.id}>{o.label}</option>))}
                 </optgroup>
               </select>
             </label>
           </div>
 
           <div style={{marginTop: "16px", display: "flex", flexDirection: "column", gap: "12px"}}>
-            {(v.partners || []).map((p: any, p_i: number) => (<React.Fragment key={p_i}>
+            {(v.partners || []).map((p, p_i) => (<React.Fragment key={p_i}>
               <div style={{border: "1px solid #e5e7eb", borderRadius: "14px", padding: "14px", background: "#ffffff"}}>
                 <div style={{display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px"}}>
                   <span style={{fontSize: "13px", fontWeight: "700", color: "#0b56cc", letterSpacing: "0.04em", textTransform: "uppercase"}}>{p.label}</span>
@@ -95,7 +136,7 @@ export default function EligView({ v }: { v: any }) {
                     <label style={{flex: "1 1 190px", display: "flex", flexDirection: "column", gap: "4px", fontSize: "13px", fontWeight: "600", color: "#374151"}}>Affiliated to
                       <select value={p.affiliatedTo} onChange={p.onAffiliatedTo} style={{height: "40px", border: "1px solid #d1d5db", borderRadius: "8px", padding: "0 8px", font: "inherit", fontSize: "15px", fontWeight: "400", color: "#111827", background: "#ffffff"}}>
                         <option value="">Pick a beneficiary</option>
-                        {p.beneficiaries.map((b: any) => (<option key={b.id} value={b.id}>{b.label}</option>))}
+                        {p.beneficiaries.map((b) => (<option key={b.id} value={b.id}>{b.label}</option>))}
                       </select>
                     </label>
                   )}
@@ -119,7 +160,7 @@ export default function EligView({ v }: { v: any }) {
             <p style={{margin: "4px 0 0", fontSize: "13px", color: "#c7d4f5"}}>{v.targetMeta}</p>
             {v.modelNotice && (<p role="status" style={{margin: "6px 0 0", fontSize: "13px", color: "#fcd34d"}}>⚠️ {v.modelNotice}</p>)}
             <ul style={{margin: "10px 0 0", paddingLeft: "18px", fontSize: "14px", lineHeight: "1.55", color: "#e6ecff"}}>
-              {(v.conditions || []).map((r: any, r_i: number) => (<React.Fragment key={r_i}><li>{r.text}</li></React.Fragment>))}
+              {(v.conditions || []).map((r, r_i) => (<React.Fragment key={r_i}><li>{r.text}</li></React.Fragment>))}
             </ul>
           </div>
           <div aria-live="polite">
@@ -146,7 +187,7 @@ export default function EligView({ v }: { v: any }) {
           </div>
 
           <div style={{border: "1px solid #e5e7eb", borderRadius: "16px", padding: "6px 16px"}}>
-            {(v.checks || []).map((c: any, c_i: number) => (<React.Fragment key={c_i}>
+            {(v.checks || []).map((c, c_i) => (<React.Fragment key={c_i}>
               <div style={{display: "flex", gap: "12px", padding: "12px 0", borderBottom: "1px solid #f1f2f4"}}>
                 {c.pass && (<><span aria-label="Passed" style={{flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "26px", height: "26px", borderRadius: "999px", background: "#dcfce7", color: "#15803d", fontWeight: "700"}}>✓</span></>)}
                 {c.fail && (<><span aria-label="Failed" style={{flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "26px", height: "26px", borderRadius: "999px", background: "#fee2e2", color: "#b91c1c", fontWeight: "700"}}>✕</span></>)}

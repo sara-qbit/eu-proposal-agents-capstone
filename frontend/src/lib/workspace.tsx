@@ -10,7 +10,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { api, ApiError, FORBIDDEN_EVENT, JOIN_PATH, type Role, type Workspace, type WorkspaceEntry } from "./api";
 import { ERROR_KEYS, type ErrorKey } from "./errorKeys";
 import { describeError, useErrors } from "./errors";
-import { useLatest } from "./useReportedLoad";
+import { useLatest, useReportedStep } from "./useReportedLoad";
 
 const MODEL_KEY = "eu-agents.model";
 export const DEFAULT_MODEL = "gpt-6-luna";
@@ -204,6 +204,7 @@ function myWorkspaces(): Promise<WorkspaceEntry[]> {
 
 export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const { report, dismiss } = useErrors();
+  const attempt = useReportedStep();
   const [ws, setWs] = useState<Workspace | null>(null);
   const [error, setError] = useState("");
   const [model, setModelState] = useState(DEFAULT_MODEL);
@@ -261,16 +262,14 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     setModelState(stored || DEFAULT_MODEL);
     if (stored && stored !== DEFAULT_MODEL) {
       // a saved model the backend no longer offers (e.g. blocked by the OpenRouter guardrail)
-      const check = () =>
-        api<{ models: { key: string }[] }>("/api/models")
-          .then((r) => {
-            if (!r.models.some((m) => m.key === stored)) {
-              setModelState(DEFAULT_MODEL);
-              writeStorage(MODEL_KEY, DEFAULT_MODEL);
-            }
-          })
-          .catch((e) => report(ERROR_KEYS.savedModel, "Your chosen model could not be checked", e, check));
-      check();
+      // C12: the shared hook reports a failure, and its Retry checks again
+      attempt(ERROR_KEYS.savedModel, "Your chosen model could not be checked", async () => {
+        const r = await api<{ models: { key: string }[] }>("/api/models");
+        if (!r.models.some((m) => m.key === stored)) {
+          setModelState(DEFAULT_MODEL);
+          writeStorage(MODEL_KEY, DEFAULT_MODEL);
+        }
+      });
     }
     // an old `?ws=` link opens nothing any more (ticket 07): drop it from the address
     if (new URLSearchParams(window.location.search).has("ws")) {

@@ -1,12 +1,12 @@
 "use client";
 
 // Ticket 09: an owner invites people with a share link: one role (viewer or editor) in this
-// Workspace, until it expires (1, 7 or 30 days) or is revoked. The link is shown once, right
+// Workspace, until it expires (the lengths the backend offers, C34) or is revoked. The link is shown once, right
 // after it is made; the backend keeps only a hash of it. The token travels after `#`, so it
 // never reaches a server log or a Referer header.
 
 import { useState } from "react";
-import { api, JOIN_PATH, type CreatedShareLink, type ShareLink } from "@/lib/api";
+import { api, JOIN_PATH, type CreatedShareLink, type ShareLink, type ShareOptions } from "@/lib/api";
 import { ERROR_KEYS } from "@/lib/errorKeys";
 import { useErrors } from "@/lib/errors";
 import { useReportedLoad, useReportedStep } from "@/lib/useReportedLoad";
@@ -15,7 +15,6 @@ const INPUT = { height: "40px", border: "1px solid #d1d5db", borderRadius: "10px
 const BUTTON = { minHeight: "40px", padding: "0 14px", borderRadius: "10px", border: "1px solid #0b62e8", background: "#ffffff", font: "inherit", fontSize: "14px", fontWeight: 600, color: "#0b56cc", cursor: "pointer" } as const;  // prettier-ignore
 const DANGER = { ...BUTTON, border: "1px solid #fecaca", color: "#b91c1c" } as const;
 const LABEL = { display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", color: "#374151" } as const;  // prettier-ignore
-const DAYS = [1, 7, 30];
 
 const date = (iso: string) =>
   new Date(iso).toLocaleString(undefined, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });  // prettier-ignore
@@ -31,7 +30,14 @@ export default function ShareLinks({ workspaceId }: { workspaceId: string }) {
   const attempt = useReportedStep();
   const { report, dismiss } = useErrors();
   const [role, setRole] = useState<ShareLink["role"]>("viewer");
-  const [days, setDays] = useState(7);
+  const [picked, setPicked] = useState<number | null>(null); // null: the backend's default
+  const offered = useReportedLoad<ShareOptions>(
+    ERROR_KEYS.shareOptions,
+    "The share link lengths could not be loaded",
+    () => api<ShareOptions>("/api/share-links/options"),
+    [],
+  ).data;
+  const days = picked ?? offered?.default ?? null;
   const [created, setCreated] = useState<{ url: string; role: string } | null>(null);
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -94,15 +100,15 @@ export default function ShareLinks({ workspaceId }: { workspaceId: string }) {
         </label>
         <label style={LABEL}>
           Expires after
-          <select aria-label="Share link expiry" value={days} onChange={(e) => setDays(Number(e.target.value))} style={INPUT}>  {/* prettier-ignore */}
-            {DAYS.map((d) => (
+          <select aria-label="Share link expiry" value={days ?? ""} onChange={(e) => setPicked(Number(e.target.value))} style={INPUT}>  {/* prettier-ignore */}
+            {(offered?.days ?? []).map((d) => (
               <option key={d} value={d}>
                 {d === 1 ? "1 day" : `${d} days`}
               </option>
             ))}
           </select>
         </label>
-        <button type="submit" disabled={busy} style={BUTTON}>
+        <button type="submit" disabled={busy || days === null} style={BUTTON}>
           Create share link
         </button>
       </form>

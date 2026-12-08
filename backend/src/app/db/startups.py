@@ -37,9 +37,18 @@ async def get_saved(user_id: str) -> tuple[dict | None, dict | None]:
     return (row[0], row[1]) if row else (None, None)
 
 
-async def get_matches(user_id: str) -> dict | None:
-    """The latest Find matches result saved with the profile (ticket 17)."""
-    return (await get_saved(user_id))[0]
+async def get_profile_and_saved(
+    user_id: str,
+) -> tuple[StartupProfile | None, dict | None, dict | None]:
+    """The profile with its saved matches and outreach drafts, in one query (C60)."""
+    async with get_pool().connection() as conn:
+        cur = await conn.execute(
+            "SELECT data, matches, outreach FROM startup_profiles WHERE user_id = %s", (user_id,)
+        )
+        row = await cur.fetchone()
+    if not row:
+        return None, None, None
+    return StartupProfile.model_validate(row[0]), row[1], row[2]
 
 
 async def save_matches(user_id: str, matches: dict) -> None:

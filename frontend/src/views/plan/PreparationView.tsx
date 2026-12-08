@@ -1,9 +1,23 @@
 // Converted from the mockup by scripts/mockup_to_jsx.py (texts word for word), then adapted.
 // One Planning & Preparation tab, split out of PlanView (ticket 06).
-// @ts-nocheck
 import React from "react";
 
-export default function PreparationView({ v }: { v: any }) {
+import type { OnChange, ViewProps } from "../viewProps";
+
+export type PrepStep = { title: string; detail: string; done: boolean; when: string; late: boolean; toggle: OnChange };
+export type PreparationVals = {
+  deadlineIso: string;
+  onDeadline: OnChange;
+  daysLeftLabel: string;
+  deadlineNote: string;
+  steps: PrepStep[];
+  prepDone: number;
+  prepTotal: number;
+  prepPct: number;
+  prepHint: string;
+};
+
+export default function PreparationView({ v }: ViewProps<PreparationVals>) {
   return (
     <>
         <div style={{marginTop: "28px", display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "stretch"}}>
@@ -20,7 +34,7 @@ export default function PreparationView({ v }: { v: any }) {
               <p style={{margin: "0", fontSize: "15px", fontWeight: "600"}}>Preparation progress</p>
               <p style={{margin: "0", fontSize: "14px", color: "#4b5563"}}>{v.prepDone} of {v.prepTotal} done</p>
             </div>
-            <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={v.prepPct} aria-label="Preparation progress" style={{marginTop: "10px", height: "12px", borderRadius: "999px", background: "#f3f4f6", overflow: "hidden"}}>
+            <div role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={v.prepPct} aria-label="Preparation progress" style={{marginTop: "10px", height: "12px", borderRadius: "999px", background: "#f3f4f6", overflow: "hidden"}}>
               <div style={{height: "100%", width: `${v.prepPct}%`, borderRadius: "999px", background: "#16a34a"}}></div>
             </div>
             <p style={{margin: "10px 0 0", fontSize: "14px", lineHeight: "1.5", color: "#374151"}}>{v.prepHint}</p>
@@ -30,7 +44,7 @@ export default function PreparationView({ v }: { v: any }) {
         <h2 style={{margin: "28px 0 0", fontSize: "20px", fontWeight: "600"}}>Countdown plan</h2>
         <p style={{margin: "6px 0 0", fontSize: "14px", color: "#4b5563"}}>Working back from your deadline. Tick each step when it’s done.</p>
         <ol style={{margin: "12px 0 0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "10px"}}>
-          {(v.steps || []).map((st: any, st_i: number) => (<React.Fragment key={st_i}>
+          {(v.steps || []).map((st, st_i) => (<React.Fragment key={st_i}>
             <li style={{border: "1px solid #e5e7eb", borderRadius: "14px", padding: "12px 14px", display: "flex", gap: "12px", alignItems: "flex-start"}}>
               <input type="checkbox" checked={st.done} onChange={st.toggle} aria-label={`Done: ${st.title}`} style={{flex: "none", marginTop: "3px", width: "20px", height: "20px", accentColor: "#16a34a"}} />
               <div style={{flex: "1", minWidth: "0"}}>

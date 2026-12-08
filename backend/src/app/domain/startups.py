@@ -12,12 +12,20 @@ import statistics
 from datetime import date
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field, ValidationError, field_validator
+from pydantic import (
+    BaseModel,
+    Field,
+    ModelWrapValidatorHandler,
+    ValidationError,
+    field_validator,
+    model_validator,
+)
+from pydantic_core import PydanticCustomError
 
 from app.domain.budget import funding_for
 from app.domain.calls import CallStatus
 from app.domain.workspace import CountryStatus
-from app.errors import UserInputError
+from app.errors import USER_MESSAGE_ERROR
 
 SmeSize = Literal["micro", "small", "medium", "not_sme", "check"]
 
@@ -208,11 +216,37 @@ ROLE_LABELS: dict[StartupRole, str] = {
     "data": "Data provider",
     "exploitation": "Exploitation or market partner",
 }
+
+
+def role_labels_text() -> str:
+    """The startup roles for the prompts (C59): '"A", "B" or "C"'."""
+    labels = [f'"{label}"' for label in ROLE_LABELS.values()]
+    return ", ".join(labels[:-1]) + " or " + labels[-1]
+
+
+ROLE_HELP: dict[StartupRole, str] = {
+    "technology": "You build the technology the project develops or uses.",
+    "pilot": "You test or show the results in real conditions.",
+    "data": "You bring data sets, sensors or access to data.",
+    "exploitation": "You take the results to customers and markets.",
+}
 TIME_LABELS: dict[AvailableTime, str] = {
     "days": "a few days a month",
     "quarter": "about a quarter of one person",
     "half": "about half of one person",
     "full": "one person or more",
+}
+SME_LABELS: dict[SmeSize, str] = {
+    "micro": "SME: micro enterprise",
+    "small": "SME: small enterprise",
+    "medium": "SME: medium-sized enterprise",
+    "not_sme": "Not an SME",
+    "check": "SME status to confirm",
+}
+STATUS_LABELS: dict[CountryStatus, str] = {
+    "MS": "EU Member State",
+    "AC": "Associated Country",
+    "OTHER": "Other country",
 }
 NAME_MAX = 120
 EXPERTISE_MAX = 2000
@@ -260,6 +294,20 @@ class StartupProfile(BaseModel):
             raise ValueError("the founding year is in the future")
         return value
 
+    @model_validator(mode="wrap")
+    @classmethod
+    def _field_message(
+        cls, data: object, handler: ModelWrapValidatorHandler["StartupProfile"]
+    ) -> "StartupProfile":
+        """Name the first wrong field with its own message (shown by the API's handler)."""
+        try:
+            return handler(data)
+        except ValidationError as e:
+            loc = e.errors()[0]["loc"]
+            field = str(loc[0]) if loc else ""
+            message = _FIELD_MESSAGES.get(field, "The Startup Profile could not be read.")
+            raise PydanticCustomError(USER_MESSAGE_ERROR, message, {"field": field}) from e
+
 
 _FIELD_MESSAGES = {
     "name": f"The startup name can be at most {NAME_MAX} characters.",
@@ -277,17 +325,6 @@ _FIELD_MESSAGES = {
     "turnover": "The turnover is an amount in euro, 0 or more.",
     "balance_sheet": "The balance-sheet total is an amount in euro, 0 or more.",
 }
-
-
-def parse_profile(data: object) -> StartupProfile:
-    """The profile the user sent, or a UserInputError naming the first field it gets wrong."""
-    try:
-        return StartupProfile.model_validate(data)
-    except ValidationError as e:
-        loc = e.errors()[0]["loc"]
-        field = str(loc[0]) if loc else ""
-        message = _FIELD_MESSAGES.get(field, "The Startup Profile could not be read.")
-        raise UserInputError(message, field=field) from e
 
 
 # --- eligibility at a glance ------------------------------------------------------------------
@@ -416,3 +453,49 @@ class PMOrganisation(BaseModel):
     projects: list[Evidence]
     latest_year: int | None = None
     disclaimer: str = DISCLAIMER
+
+
+# --- C53, C59: what the page shows, from one source -----------------------------------------------
+
+
+class Limits(BaseModel):
+    name: int = NAME_MAX
+    expertise: int = EXPERTISE_MAX
+    keyword: int = KEYWORD_MAX
+    keywords: int = KEYWORDS_MAX
+    country: int = COUNTRY_MAX
+    grants: int = GRANTS_MAX
+
+
+class RoleOption(BaseModel):
+    id: StartupRole
+    label: str
+    help: str
+
+
+class TimeOption(BaseModel):
+    id: AvailableTime
+    label: str
+
+
+class StartupOptions(BaseModel):
+    """The Startup Profile's limits and labels, the outreach limit and the disclaimer, so the
+    page never keeps its own copy (C53, C59). Public, like the country list it carries."""
+
+    countries: list[CountryResult]
+    limits: Limits = Field(default_factory=Limits)
+    roles: list[RoleOption]
+    times: list[TimeOption]
+    sme_labels: dict[SmeSize, str] = Field(default_factory=lambda: dict(SME_LABELS))
+    status_labels: dict[CountryStatus, str] = Field(default_factory=lambda: dict(STATUS_LABELS))
+    outreach_max: int
+    disclaimer: str = DISCLAIMER
+
+
+def startup_options(outreach_max: int) -> StartupOptions:
+    return StartupOptions(
+        countries=[country_status(c) for c in MEMBER_STATES + ASSOCIATED_COUNTRIES],
+        roles=[RoleOption(id=r, label=ROLE_LABELS[r], help=ROLE_HELP[r]) for r in ROLE_LABELS],
+        times=[TimeOption(id=t, label=label) for t, label in TIME_LABELS.items()],
+        outreach_max=outreach_max,
+    )

@@ -7,8 +7,7 @@ For each call below, return one item with the call's `call_id` exactly as given,
   expertise, or what is missing. Name the outcome or scope element that matches. Base it only on
   the call's Expected Outcome and Scope and on the Startup Profile.
 - `role`: the role the startup could play in a consortium for this call, in one sentence (max 30
-  words). Start with one of the startup's possible roles when one fits: "Technology provider",
-  "Pilot or demonstration site", "Data provider" or "Exploitation or market partner".
+  words). Start with one of the startup's possible roles when one fits: $role_labels.
 - `scope_items`: one to three items of the call's Scope or Expected Outcome that the startup's
   expertise answers. Copy each item word for word from the call text (one bullet or one
   sentence); never paraphrase and never invent items.

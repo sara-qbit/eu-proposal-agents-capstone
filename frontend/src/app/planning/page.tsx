@@ -18,9 +18,9 @@ import { PlanningProvider, usePlanningState, type Tab } from "@/components/plann
 import PreparationTab from "@/components/planning/PreparationTab";
 import ProjectsTab from "@/components/planning/ProjectsTab";
 import { useWorkspace } from "@/lib/workspace";
-import PlanView from "@/views/PlanView";
+import PlanView, { tabFlags as flagsOf, type TabFlag } from "@/views/PlanView";
 
-const TABS: Record<Tab, { flag: string; render: () => React.ReactNode }> = {
+const TABS: Record<Tab, { flag: TabFlag; render: () => React.ReactNode }> = {
   partners: { flag: "Partners", render: () => <PartnersTab /> },
   idea: { flag: "Opp", render: () => <IdeaTab /> },
   projects: { flag: "Projects", render: () => <ProjectsTab /> },
@@ -39,12 +39,8 @@ export default function PlanningPage() {
   const { ws, tab, setTab, options, agent } = planning;
 
   // header and tab bar: tabX / notTabX / goX for each tab, with the mockup's names (flag)
-  const tabFlags = Object.fromEntries(
-    (Object.keys(TABS) as Tab[]).flatMap((t) => {
-      const f = TABS[t].flag;
-      return [[`tab${f}`, tab === t], [`notTab${f}`, tab !== t], [`go${f}`, () => setTab(t)]];
-    }),
-  );
+  const tabs = Object.keys(TABS) as Tab[];
+  const tabFlags = flagsOf(tabs.map((t) => TABS[t].flag), TABS[tab].flag, (f) => setTab(tabs.find((t) => TABS[t].flag === f)!));  // prettier-ignore
   const v = {
     isPlan: true,
     readOnly,

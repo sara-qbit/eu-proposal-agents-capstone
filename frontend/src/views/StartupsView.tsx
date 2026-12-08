@@ -7,7 +7,7 @@
 // Signed out, the overview is readable and the profile asks to sign in (the sign-in box is beside).
 
 import { useEffect, useRef, useState } from "react";
-import { api, ApiError, type Glance, type Matches, type MatchedCall, type MatchesView, type Outreach, type PMOrganisation, type ProfileView, type Shortlist, type SmeContribution, type StartupCountry, type StartupProfile } from "@/lib/api";  // prettier-ignore
+import { api, ApiError, type Glance, type Matches, type MatchedCall, type MatchesView, type Outreach, type PMOrganisation, type ProfileView, type Shortlist, type SmeContribution, type StartupOptions, type StartupProfile } from "@/lib/api";  // prettier-ignore
 import { ERROR_KEYS } from "@/lib/errorKeys";
 import { useReportedLoad, useReportedStep } from "@/lib/useReportedLoad";
 import { useWorkspace } from "@/lib/workspace";
@@ -20,29 +20,9 @@ const HELP = { fontWeight: 400, fontSize: "13px", color: "#6b7280" } as const;
 const H3 = { margin: "20px 0 0", fontSize: "18px", fontWeight: 600, color: "#111827" } as const;
 const BUTTON = { minHeight: "44px", padding: "0 20px", borderRadius: "12px", border: "none", background: "#0b62e8", color: "#ffffff", font: "inherit", fontSize: "15px", fontWeight: 600, cursor: "pointer" } as const;  // prettier-ignore
 
-const ROLES: { id: StartupProfile["roles"][number]; label: string; help: string }[] = [
-  { id: "technology", label: "Technology provider", help: "You build the technology the project develops or uses." },  // prettier-ignore
-  { id: "pilot", label: "Pilot or demonstration site", help: "You test or show the results in real conditions." },  // prettier-ignore
-  { id: "data", label: "Data provider", help: "You bring data sets, sensors or access to data." },
-  { id: "exploitation", label: "Exploitation or market partner", help: "You take the results to customers and markets." },  // prettier-ignore
-];
-
-const TIMES: { id: StartupProfile["available_time"]; label: string }[] = [
-  { id: "", label: "Choose…" },
-  { id: "days", label: "A few days a month" },
-  { id: "quarter", label: "About a quarter of one person" },
-  { id: "half", label: "About half of one person" },
-  { id: "full", label: "One person or more" },
-];
-
-const SME_LABEL: Record<Glance["sme"]["size"], string> = {
-  micro: "SME: micro enterprise",
-  small: "SME: small enterprise",
-  medium: "SME: medium-sized enterprise",
-  not_sme: "Not an SME",
-  check: "SME status to confirm",
-};
-const STATUS_LABEL = { MS: "EU Member State", AC: "Associated Country", OTHER: "Other country" };
+// C53, C59: the roles, times, SME and country labels, the limits, the outreach limit and the
+// disclaimer come from the backend (/api/startups/options), so they are written once
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const PARTICIPANT_REGISTER =
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/how-to-participate/participant-register";  // prettier-ignore
@@ -66,8 +46,6 @@ const EMPTY: Form = {
   past_grants: "", available_time: "", turnover: "", balance_sheet: "",  // prettier-ignore
 };
 
-const KEYWORDS_MAX = 15;
-const KEYWORD_MAX = 60;
 
 const numberToField = (n: number | null | undefined) => (n === null || n === undefined ? "" : String(n));  // prettier-ignore
 
@@ -95,11 +73,11 @@ function toForm(p: StartupProfile): Form {
 }
 
 /** The profile to save, or an ApiError naming the first field the browser can already refuse. */
-function toProfile(f: Form): StartupProfile {
+function toProfile(f: Form, limits: StartupOptions["limits"] | undefined): StartupProfile {
   const keywords = f.keywords.split(",").map((k) => k.trim()).filter(Boolean);
-  const long = keywords.find((k) => k.length > KEYWORD_MAX);
-  if (long) throw new ApiError("user_input_error", `The keyword "${long.slice(0, 30)}…" is longer than ${KEYWORD_MAX} characters.`, "keywords");  // prettier-ignore
-  if (keywords.length > KEYWORDS_MAX) throw new ApiError("user_input_error", `Give at most ${KEYWORDS_MAX} domain keywords.`, "keywords");  // prettier-ignore
+  const long = limits && keywords.find((k) => k.length > limits.keyword);
+  if (long) throw new ApiError("user_input_error", `The keyword "${long.slice(0, 30)}…" is longer than ${limits.keyword} characters.`, "keywords");  // prettier-ignore
+  if (limits && keywords.length > limits.keywords) throw new ApiError("user_input_error", `Give at most ${limits.keywords} domain keywords.`, "keywords");  // prettier-ignore
   const money = "an amount in euro as a whole number, such as 900000.";
   return {
     ...f,
@@ -216,12 +194,14 @@ function ProfileSection() {
   const [shortlist, setShortlist] = useState<Shortlist>({ calls: [], organisations: [] });
   const [newCalls, setNewCalls] = useState<string[]>([]);
 
-  const countries = useReportedLoad<StartupCountry[]>(
+  const optionsLoad = useReportedLoad<StartupOptions>(
     ERROR_KEYS.startupCountries,
     "The country list could not be loaded",
-    () => api<StartupCountry[]>("/api/startups/countries"),
+    () => api<StartupOptions>("/api/startups/options"),
     [],
   );
+  const options = optionsLoad.data;
+  const limits = options?.limits;
   // ticket 20: opening the page is a visit (a new one after an hour away), which decides the
   // "new since your last visit" badges
   const profileLoad = useReportedLoad<ProfileView>(
@@ -230,7 +210,7 @@ function ProfileSection() {
     () => api<ProfileView>("/api/startups/visit", { method: "POST" }),
     [],
   );
-  const countryList = countries.data;
+  const countryList = options?.countries ?? null;
   const view = profileLoad.data;
   // a (re)load fills the form only until the user edits it: a Retry never overwrites edits
   const edited = useRef(false);
@@ -261,7 +241,7 @@ function ProfileSection() {
     e.preventDefault();
     setBusy(true);
     const result = await attempt(ERROR_KEYS.startupProfileSave, "Your Startup Profile could not be saved", async () =>  // prettier-ignore
-      api<ProfileView>("/api/startups/profile", { method: "PUT", body: JSON.stringify(toProfile(form)) }),  // prettier-ignore
+      api<ProfileView>("/api/startups/profile", { method: "PUT", body: JSON.stringify(toProfile(form, limits)) }),  // prettier-ignore
     );
     setBusy(false);
     if (!result) return;
@@ -303,12 +283,12 @@ function ProfileSection() {
         <form onSubmit={save} style={{ display: "flex", flexDirection: "column", gap: "16px", marginTop: "16px" }}>  {/* prettier-ignore */}
           <label style={LABEL}>
             Startup name <span style={HELP}>Optional. Shown only to you.</span>
-            <input style={INPUT} value={form.name} maxLength={120} onChange={(e) => set("name", e.target.value)} />  {/* prettier-ignore */}
+            <input style={INPUT} value={form.name} maxLength={limits?.name} onChange={(e) => set("name", e.target.value)} />  {/* prettier-ignore */}
           </label>
           <label style={LABEL}>
             Your expertise
             <span style={HELP}>What your startup is best at, in a few sentences: technology, methods, what you have built.</span>  {/* prettier-ignore */}
-            <textarea style={{ ...INPUT, minHeight: "96px", resize: "vertical" }} value={form.expertise} maxLength={2000} onChange={(e) => set("expertise", e.target.value)} placeholder="e.g. We build low-power quantum magnetometers for medical imaging and have run two hospital pilots." />  {/* prettier-ignore */}
+            <textarea style={{ ...INPUT, minHeight: "96px", resize: "vertical" }} value={form.expertise} maxLength={limits?.expertise} onChange={(e) => set("expertise", e.target.value)} placeholder="e.g. We build low-power quantum magnetometers for medical imaging and have run two hospital pilots." />  {/* prettier-ignore */}
           </label>
           <label style={LABEL}>
             Domain keywords
@@ -341,7 +321,7 @@ function ProfileSection() {
             {otherCountry && (
               <label style={LABEL}>
                 Your country
-                <input style={INPUT} value={form.country} maxLength={60} onChange={(e) => set("country", e.target.value)} />  {/* prettier-ignore */}
+                <input style={INPUT} value={form.country} maxLength={limits?.country} onChange={(e) => set("country", e.target.value)} />  {/* prettier-ignore */}
               </label>
             )}
             <label style={LABEL}>
@@ -371,7 +351,7 @@ function ProfileSection() {
           <fieldset style={{ border: "none", padding: 0, margin: 0 }}>
             <legend style={{ fontSize: "14px", fontWeight: 600, color: "#374151", padding: 0 }}>Roles you could take in a project</legend>  {/* prettier-ignore */}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "8px 16px", marginTop: "8px" }}>  {/* prettier-ignore */}
-              {ROLES.map((r) => (
+              {(options?.roles ?? []).map((r) => (
                 <label key={r.id} style={{ display: "flex", gap: "8px", alignItems: "flex-start", fontSize: "14px" }}>  {/* prettier-ignore */}
                   <input type="checkbox" checked={form.roles.includes(r.id)} onChange={() => toggleRole(r.id)} style={{ marginTop: "4px" }} />  {/* prettier-ignore */}
                   <span><strong style={{ fontWeight: 600 }}>{r.label}</strong><br /><span style={HELP}>{r.help}</span></span>  {/* prettier-ignore */}
@@ -381,12 +361,13 @@ function ProfileSection() {
           </fieldset>
           <label style={LABEL}>
             Past grants <span style={HELP}>Optional: EU, national or regional grants you received.</span>  {/* prettier-ignore */}
-            <input style={INPUT} value={form.past_grants} maxLength={1000} onChange={(e) => set("past_grants", e.target.value)} placeholder="e.g. EIC Pathfinder 2023, national innovation voucher" />  {/* prettier-ignore */}
+            <input style={INPUT} value={form.past_grants} maxLength={limits?.grants} onChange={(e) => set("past_grants", e.target.value)} placeholder="e.g. EIC Pathfinder 2023, national innovation voucher" />  {/* prettier-ignore */}
           </label>
           <label style={LABEL}>
             Available time for a project
             <select style={INPUT} value={form.available_time} onChange={(e) => set("available_time", e.target.value as Form["available_time"])}>  {/* prettier-ignore */}
-              {TIMES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
+              <option value="">Choose…</option>
+              {(options?.times ?? []).map((t) => <option key={t.id} value={t.id}>{capital(t.label)}</option>)}
             </select>
           </label>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
@@ -397,15 +378,15 @@ function ProfileSection() {
           </div>
         </form>
       </section>
-      <GlanceBox glance={glance} />
+      <GlanceBox glance={glance} labels={options} />
       <MatchesSection matches={matches} onFound={found} canSearch={!!glance} follow={follow} />
       <ShortlistSection follow={follow} />
-      <OutreachSection key={matches?.found_at ?? ""} matches={matches} outreach={outreach} onDrafted={setOutreach} />
+      <OutreachSection key={matches?.found_at ?? ""} matches={matches} outreach={outreach} onDrafted={setOutreach} options={options} />
     </>
   );
 }
 
-function GlanceBox({ glance }: { glance: Glance | null }) {
+function GlanceBox({ glance, labels }: { glance: Glance | null; labels: StartupOptions | null | undefined }) {
   return (
     <section aria-labelledby="glance" style={{ ...CARD, background: "#f8fafc" }}>
       <h2 id="glance" style={H2}>Eligibility at a glance</h2>
@@ -414,14 +395,14 @@ function GlanceBox({ glance }: { glance: Glance | null }) {
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: "14px", marginTop: "10px" }}>
           <div>
-            <strong>{SME_LABEL[glance.sme.size]}</strong>
+            <strong>{labels?.sme_labels[glance.sme.size]}</strong>
             <p style={{ margin: "2px 0 0" }}>
               {glance.sme.text}{" "}
               <a href={SME_DEFINITION} target="_blank" rel="noreferrer" style={{ color: "#0b56cc" }}>The EU SME definition</a>  {/* prettier-ignore */}
             </p>
           </div>
           <div>
-            <strong>{glance.country ? `${STATUS_LABEL[glance.country.status]}${glance.country.widening ? " · Widening country" : ""}` : "Country"}</strong>  {/* prettier-ignore */}
+            <strong>{glance.country ? `${labels?.status_labels[glance.country.status] ?? ""}${glance.country.widening ? " · Widening country" : ""}` : "Country"}</strong>  {/* prettier-ignore */}
             <p style={{ margin: "2px 0 0" }}>
               {glance.country ? glance.country.text : "Choose your country to see its status."}{" "}
               <a href={COUNTRY_LIST} target="_blank" rel="noreferrer" style={{ color: "#0b56cc" }}>The Portal&apos;s current list of associated countries</a>  {/* prettier-ignore */}
@@ -459,6 +440,11 @@ function GlanceBox({ glance }: { glance: Glance | null }) {
 // the startup contacts organisations itself, outside the app.
 
 const DAY = 24 * 60 * 60 * 1000;
+
+/** C65: a call closes at the end of its deadline day (the backend refuses it after that). */
+function isClosed(call: MatchedCall): boolean {
+  return !!call.deadline && new Date(call.deadline + "T23:59:59").getTime() < Date.now();
+}
 
 function countdown(call: MatchedCall): string {
   if (!call.deadline) return "Deadline not given";
@@ -572,7 +558,7 @@ function CallCard({ call, follow }: { call: MatchedCall; follow: FollowUp }) {
       )}
       <div style={{ display: "flex", gap: "8px", marginTop: "10px", flexWrap: "wrap" }}>
         <ShortlistButton saved={saved} onClick={() => follow.mark("call", call.id, !saved)} />
-        <OpenWorkspaceButton callId={call.id} />
+        {!isClosed(call) && <OpenWorkspaceButton callId={call.id} />}
       </div>
     </li>
   );
@@ -681,7 +667,7 @@ function ShortlistSection({ follow }: { follow: FollowUp }) {
               {c.why && <p style={{ margin: "4px 0 0", fontSize: "14px" }}><strong>Why it fits:</strong> {c.why}</p>}  {/* prettier-ignore */}
               {c.role && <p style={{ margin: "2px 0 0", fontSize: "14px" }}><strong>Your role:</strong> {c.role}</p>}  {/* prettier-ignore */}
               <div style={{ display: "flex", gap: "8px", marginTop: "8px", flexWrap: "wrap" }}>
-                <OpenWorkspaceButton callId={c.id} />
+                {!isClosed(c) && <OpenWorkspaceButton callId={c.id} />}
                 <button type="button" style={SMALL_BUTTON} onClick={() => follow.mark("call", c.id, false)}>Remove</button>  {/* prettier-ignore */}
               </div>
             </li>
@@ -716,8 +702,6 @@ function ShortlistSection({ follow }: { follow: FollowUp }) {
 // Statement from the profile. The startup copies them and sends them itself: nothing is sent from
 // here. The checklist says what PM Organisations ask partners for.
 
-const MAX_ORGANISATIONS = 5;
-const DISCLAIMER = "Suggestions only: this organisation is not affiliated with this website and has not asked to be listed.";  // prettier-ignore
 const SMALL_BUTTON = { minHeight: "36px", padding: "0 14px", borderRadius: "10px", border: "1px solid #0b62e8", background: "#ffffff", color: "#0b56cc", font: "inherit", fontSize: "14px", fontWeight: 600, cursor: "pointer" } as const;  // prettier-ignore
 
 const CHECKLIST: { item: string; help: string }[] = [
@@ -728,7 +712,9 @@ const CHECKLIST: { item: string; help: string }[] = [
   { item: "References", help: "Past projects, pilots, customers or grants that prove you can deliver your part." },  // prettier-ignore
 ];
 
-function OutreachSection({ matches, outreach, onDrafted }: { matches: Matches | null; outreach: Outreach | null; onDrafted: (o: Outreach) => void }) {  // prettier-ignore
+function OutreachSection({ matches, outreach, onDrafted, options }: { matches: Matches | null; outreach: Outreach | null; onDrafted: (o: Outreach) => void; options: StartupOptions | null }) {  // prettier-ignore
+  const maxOrganisations = options?.outreach_max ?? 0; // 0 until the options load: nothing to draft yet
+  const disclaimer = options?.disclaimer ?? "";
   const attempt = useReportedStep();
   const { model } = useWorkspace();
   const calls = matches?.calls ?? [];
@@ -740,7 +726,7 @@ function OutreachSection({ matches, outreach, onDrafted }: { matches: Matches | 
   const call = calls.some((c) => c.id === callId) ? callId : (calls[0]?.id ?? "");
   const ticked = (chosen ?? organisations.slice(0, 3).map((o) => o.name)).filter((n) => organisations.some((o) => o.name === n));  // prettier-ignore
   const toggle = (name: string) => setChosen(ticked.includes(name) ? ticked.filter((n) => n !== name) : [...ticked, name]);  // prettier-ignore
-  const canDraft = !!call && ticked.length > 0 && ticked.length <= MAX_ORGANISATIONS;
+  const canDraft = !!call && ticked.length > 0 && ticked.length <= maxOrganisations;
   const draft = async () => {
     setBusy(true);
     const result = await attempt(ERROR_KEYS.startupOutreach, "Your outreach could not be drafted", () =>  // prettier-ignore
@@ -768,17 +754,17 @@ function OutreachSection({ matches, outreach, onDrafted }: { matches: Matches | 
           </label>
           <fieldset style={{ border: "none", padding: 0, margin: 0 }}>
             <legend style={{ fontSize: "14px", fontWeight: 600, color: "#374151", padding: 0 }}>
-              PM Organisations to write to <span style={HELP}>At most {MAX_ORGANISATIONS} per draft.</span>  {/* prettier-ignore */}
+              PM Organisations to write to <span style={HELP}>At most {maxOrganisations} per draft.</span>  {/* prettier-ignore */}
             </legend>
             <div style={{ display: "flex", flexDirection: "column", gap: "4px", marginTop: "6px" }}>
               {organisations.map((o) => (
                 <label key={o.name} style={{ display: "flex", gap: "8px", alignItems: "center", fontSize: "14px" }}>  {/* prettier-ignore */}
-                  <input type="checkbox" checked={ticked.includes(o.name)} disabled={!ticked.includes(o.name) && ticked.length >= MAX_ORGANISATIONS} onChange={() => toggle(o.name)} />  {/* prettier-ignore */}
+                  <input type="checkbox" checked={ticked.includes(o.name)} disabled={!ticked.includes(o.name) && ticked.length >= maxOrganisations} onChange={() => toggle(o.name)} />  {/* prettier-ignore */}
                   {o.name}{o.country ? ` (${o.country})` : ""}
                 </label>
               ))}
             </div>
-            <p style={{ ...HELP, margin: "6px 0 0" }}>{DISCLAIMER}</p>
+            <p style={{ ...HELP, margin: "6px 0 0" }}>{disclaimer}</p>
           </fieldset>
           <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
             <button type="button" style={{ ...BUTTON, opacity: busy || !canDraft ? 0.6 : 1 }} disabled={busy || !canDraft} onClick={draft}>  {/* prettier-ignore */}
@@ -809,7 +795,7 @@ function OutreachSection({ matches, outreach, onDrafted }: { matches: Matches | 
                 </div>
                 <p style={{ margin: "6px 0 0", fontSize: "14px" }}><strong>Subject:</strong> {e.subject}</p>
                 <p style={{ margin: "6px 0 0", whiteSpace: "pre-wrap", fontSize: "15px" }}>{e.body}</p>
-                <p style={{ margin: "6px 0 0", fontSize: "13px", color: "#6b7280" }}>{DISCLAIMER}</p>
+                <p style={{ margin: "6px 0 0", fontSize: "13px", color: "#6b7280" }}>{disclaimer}</p>
               </li>
             ))}
           </ol>

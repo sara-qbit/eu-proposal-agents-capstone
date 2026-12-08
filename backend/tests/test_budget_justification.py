@@ -118,6 +118,22 @@ async def test_the_user_edits_the_justification(client, pm):  # noqa: F811
     assert r.status_code == 422 and "category" in r.json()["message"]
 
 
+async def test_a_justified_item_without_work_packages_is_named(client, pm):  # noqa: F811
+    """C49: a justified non-personnel cost must name the work packages it serves."""
+    ws = await planned(client, pm)
+    rows = [{"partner": 12, "category": "b", "wps": [], "justification": "Certification."}]
+
+    r = await client.patch(f"/api/workspaces/{ws}/agent-data", json={"budget_justification": rows})
+
+    assert r.status_code == 200, r.text
+    warnings = (await client.get(f"/api/workspaces/{ws}/planner")).json()["budget"]["warnings"]
+    assert (
+        "B. Subcontracting costs of Partner 2 (Spain) (€40,000) serves no work package yet. "
+        "Pick the work packages in section 5."
+    ) in warnings
+    assert not any("A. Personnel costs of" in w and "work package" in w for w in warnings)
+
+
 # --- the Pager-Proposal costs part reads the new budget -------------------------------------
 
 
@@ -146,8 +162,9 @@ async def test_the_pager_costs_part_uses_the_new_totals_and_main_costs(client, p
     # personnel 555,000 + subcontracting 40,000 + purchases 100,000 + 25% indirect of 655,000
     assert costs == [
         "Duration: 36 months. Total costs: €858,750. Requested EU contribution: €858,750.",
+        # C50: only the three largest categories
         "Main costs: A. Personnel costs €555,000; E. Indirect costs €163,750; C.2 Equipment "
-        "€70,000; B. Subcontracting costs €40,000; C.1 Travel and subsistence €30,000.",
+        "€70,000.",
     ]
 
 

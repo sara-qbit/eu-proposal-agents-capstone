@@ -76,3 +76,19 @@ VIEWER_REFUSED = "Viewers can read this Workspace but cannot change it or run ag
 OWNER_ONLY = "Only an owner can manage the members of this Workspace."
 OWNER_ONLY_PRIVACY = "Only an owner can change whether this Workspace shares traces."
 OWNER_ONLY_DELETE = "Only an owner can delete this Workspace."
+
+
+# A validation error whose message is meant for the user: a model raises it as a
+# PydanticCustomError of this type, with the field in its context (C52).
+USER_MESSAGE_ERROR = "user_message"
+INVALID_VALUES = "Some values are not valid."
+
+
+def from_validation(errors: list[dict]) -> UserInputError:
+    """The first of FastAPI's request validation errors as a UserInputError: the model's own
+    message when it gives one, else a general message naming the field."""
+    first = errors[0] if errors else {}
+    if first.get("type") == USER_MESSAGE_ERROR:
+        return UserInputError(first["msg"], field=str((first.get("ctx") or {}).get("field", "")))
+    loc = [str(x) for x in first.get("loc", ()) if x not in ("body", "query", "path")]
+    return UserInputError(INVALID_VALUES, field=loc[0] if loc else "", detail=str(errors)[:500])

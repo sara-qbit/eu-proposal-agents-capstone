@@ -27,6 +27,7 @@ export const ERROR_KEYS = {
   membersEdit: "members-edit",
   shareLinks: "share-links",
   shareLinksEdit: "share-links-edit",
+  shareOptions: "share-options",
   join: "join",
   role: "role",
   privacy: "privacy",

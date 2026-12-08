@@ -8,6 +8,7 @@ from typing import Any
 
 import psycopg
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
@@ -47,7 +48,7 @@ from app.domain.limits import (
 from app.domain.rules_table import EXAMPLE_CALLS, GENERAL
 from app.domain.work_plan import WORK_PLAN_REPAIRED, renumber_effort
 from app.domain.workspace import Workspace, active_call, switch_call
-from app.errors import AppError, UserInputError
+from app.errors import AppError, UserInputError, from_validation
 from app.graphs import runtime
 from app.llm import Usage, track_fallbacks
 from app.tools.agent_tools import memories_for
@@ -92,6 +93,12 @@ async def app_error_handler(_request: Request, exc: AppError) -> JSONResponse:
     if exc.detail:
         log.warning("%s: %s", exc.code, exc.detail)
     return JSONResponse(status_code=exc.status_code, content=body)
+
+
+@app.exception_handler(RequestValidationError)
+async def request_validation_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
+    """A typed body FastAPI refuses is shown like every other UserInputError (C52)."""
+    return await app_error_handler(request, from_validation(list(exc.errors())))
 
 
 # --- meta -------------------------------------------------------------------------------

@@ -8,7 +8,7 @@ export default function OverviewPage() {
         <div style={{ marginBottom: "24px" }}>
           <ModelSelector />
         </div>
-        <OverviewView v={{}} />
+        <OverviewView />
       </main>
     </div>
   );

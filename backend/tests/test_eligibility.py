@@ -73,3 +73,17 @@ def test_missing_country_warns():
     partners[1].country = ""
     result = evaluate(GENERAL["gen-CSA"]["rules"], partners)
     assert by_title(result, "Missing details")
+
+
+def test_only_beneficiaries_count_towards_the_consortium_composition():
+    """C47: affiliated entities and associated partners do not count (Horizon Europe rules)."""
+    partners = default_partners()
+    partners[1].role = "affiliated"
+    partners[1].affiliated_to = partners[0].id
+    partners[2].role = "associated"
+    result = evaluate(GENERAL["gen-RIA"]["rules"], partners)
+    assert not result.ok
+    assert result.issue == "too few eligible partners"
+    assert by_title(result, "Consortium composition")[0].detail.endswith(
+        "You have 1 eligible from 1 country."
+    )

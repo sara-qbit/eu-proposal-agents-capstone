@@ -1,21 +1,92 @@
 // 🧾 Financial Administration/Budget (ticket 14). The mockup said "coming soon"; this view
 // follows the budget part of the official proposal form, in its order and with its letters.
-// @ts-nocheck
-import React from "react";
+import React, { type CSSProperties } from "react";
+import type { BudgetRow, Money } from "@/components/planning/model";
+import type { Partner } from "@/lib/api";
+import type { OnChange, ViewProps } from "../viewProps";
 
-const h2 = { margin: "32px 0 0", fontSize: "20px", fontWeight: "600" };
-const hint = { margin: "6px 0 0", fontSize: "14px", lineHeight: "1.5", color: "#4b5563" };
-const label = { display: "flex", flexDirection: "column", gap: "4px", fontSize: "13px", fontWeight: "600", color: "#374151" };
-const field = { height: "40px", border: "1px solid #d1d5db", borderRadius: "8px", padding: "0 10px", font: "inherit", fontSize: "15px", fontWeight: "400", color: "#111827", background: "#ffffff" };
-const th = { padding: "8px 6px", fontSize: "12px", fontWeight: "600", color: "#1e3a8a", background: "#dbe8f8", border: "1px solid #b8cbe6", textAlign: "center", verticalAlign: "bottom" };
-const td = { padding: "6px", fontSize: "13px", border: "1px solid #d7dee8", textAlign: "right", whiteSpace: "nowrap" };
-const tdText = { ...td, textAlign: "left", whiteSpace: "normal" };
+const h2: CSSProperties = { margin: "32px 0 0", fontSize: "20px", fontWeight: "600" };
+const hint: CSSProperties = { margin: "6px 0 0", fontSize: "14px", lineHeight: "1.5", color: "#4b5563" };
+const label: CSSProperties = { display: "flex", flexDirection: "column", gap: "4px", fontSize: "13px", fontWeight: "600", color: "#374151" };
+const field: CSSProperties = { height: "40px", border: "1px solid #d1d5db", borderRadius: "8px", padding: "0 10px", font: "inherit", fontSize: "15px", fontWeight: "400", color: "#111827", background: "#ffffff" };
+const th: CSSProperties = { padding: "8px 6px", fontSize: "12px", fontWeight: "600", color: "#1e3a8a", background: "#dbe8f8", border: "1px solid #b8cbe6", textAlign: "center", verticalAlign: "bottom" };
+const td: CSSProperties = { padding: "6px", fontSize: "13px", border: "1px solid #d7dee8", textAlign: "right", whiteSpace: "nowrap" };
+const tdText: CSSProperties = { ...td, textAlign: "left", whiteSpace: "normal" };
 // an associated partner gets no EU funding: the form crosses its cells
-const crossed = { ...td, background: "linear-gradient(to top right, transparent calc(50% - 1px), #94a3b8, transparent calc(50% + 1px))" };
-const total = { ...td, fontWeight: "700", background: "#eef2f7" };
-const money = { width: "110px", height: "34px", border: "1px solid #d1d5db", borderRadius: "6px", padding: "0 6px", font: "inherit", fontSize: "13px", textAlign: "right" };
+const crossed: CSSProperties = { ...td, background: "linear-gradient(to top right, transparent calc(50% - 1px), #94a3b8, transparent calc(50% + 1px))" };
+const total: CSSProperties = { ...td, fontWeight: "700", background: "#eef2f7" };
+const money: CSSProperties = { width: "110px", height: "34px", border: "1px solid #d1d5db", borderRadius: "6px", padding: "0 6px", font: "inherit", fontSize: "13px", textAlign: "right" };
 
-export default function FinView({ v }: { v: any }) {
+/** Each money column formatted in euro: a1Fmt, bFmt... */
+export type MoneyFmt = { [K in keyof Money as `${K}Fmt`]: string };
+type Field = OnChange<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>;
+export type OtherCostCell = { key: string; label: string; value: number | string; onChange: Field; fmt: string }; // value: empty until set
+export type FinRow = BudgetRow & MoneyFmt & {
+  noText: number | string; // an input value: empty until set
+  roleText: string;
+  uText: string;
+  pmText: string;
+  type: Partner["type"];
+  onType: Field;
+  onPic: Field;
+  onSme: OnChange;
+  onNonprofit: OnChange;
+  rateValue: number | string; // an input value: empty until set
+  onRate: Field;
+  requestedValue: number | string; // an input value: empty until set
+  onRequested: Field;
+  incomeValue: number | string; // an input value: empty until set
+  onIncome: Field;
+  contributionsValue: number | string; // an input value: empty until set
+  onContributions: Field;
+  ownValue: number | string; // an input value: empty until set
+  onOwn: Field;
+  others: OtherCostCell[];
+};
+export type JustificationRow = {
+  key: string;
+  name: string;
+  label: string;
+  amountFmt: string;
+  text: string;
+  textLabel: string;
+  onText: Field;
+  wps: { code: string; on: boolean; label: string; toggle: () => void }[];
+};
+export type FinVals = {
+  loading: boolean;
+  closed: boolean;
+  open: boolean;
+  indirect: number;
+  topic: string;
+  action: string;
+  call: string;
+  mga: string;
+  acronym: string;
+  onAcronym: Field;
+  title: string;
+  onTitle: Field;
+  titleCount: string;
+  rows: FinRow[];
+  total: Partial<MoneyFmt>;
+  totalOthers: string[];
+  otherCosts: readonly { key: string; label: string }[];
+  totalCostsFmt: string;
+  totalEuFmt: string;
+  ownShareFmt: string;
+  budgetOk: boolean;
+  budgetOver: boolean;
+  budgetMsg: string;
+  warnings: string[];
+  justification: JustificationRow[];
+  hasCosts: boolean;
+  draftJustification: () => void;
+  draftDisabled: boolean;
+  draftLabel: string;
+  agentStatus: string;
+};
+
+export default function FinView({ v }: ViewProps<FinVals>) {
   return (
     <>
       <h2 style={{margin: "28px 0 0", fontSize: "22px", fontWeight: "600"}}>🧾 Financial Administration/Budget</h2>
@@ -53,7 +124,7 @@ export default function FinView({ v }: { v: any }) {
           <table style={{borderCollapse: "collapse", width: "100%"}}>
             <thead><tr><th style={{...th, width: "48px"}}>#</th><th style={th}>Participating Organisation Legal Name</th><th style={th}>Country</th></tr></thead>
             <tbody>
-              {v.rows.map((r: any) => (
+              {v.rows.map((r) => (
                 <tr key={r.id}><td style={{...td, textAlign: "center"}}>{r.noText}</td><td style={tdText}>{r.legal_name}{r.roleText && <span style={{color: "#6b7280"}}> · {r.roleText}</span>}</td><td style={tdText}>{r.country}</td></tr>
               ))}
             </tbody>
@@ -63,7 +134,7 @@ export default function FinView({ v }: { v: any }) {
         <h2 style={h2}>Administrative data and costs per partner</h2>
         <p style={hint}>Each partner’s PIC, legal status and own figures. Personnel costs are the person-months of table 3.1f times the monthly personnel rate. Leave the requested EU contribution empty to request the maximum, and own resources empty to cover the rest of the costs.</p>
         <div style={{marginTop: "12px", display: "flex", flexDirection: "column", gap: "12px"}}>
-          {v.rows.map((r: any) => (
+          {v.rows.map((r) => (
             <div key={r.id} style={{border: "1px solid #e5e7eb", borderRadius: "14px", padding: "14px"}}>
               <p style={{margin: "0", fontSize: "16px", fontWeight: "600"}}>{r.name}{r.roleText && <span style={{fontWeight: "400", color: "#6b7280"}}> · {r.roleText}</span>}</p>
               <div style={{marginTop: "10px", display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "flex-end"}}>
@@ -132,7 +203,7 @@ export default function FinView({ v }: { v: any }) {
               </tr>
             </thead>
             <tbody>
-              {v.rows.map((r: any) => {
+              {v.rows.map((r) => {
                 const cell = r.crossed ? crossed : td;
                 return (
                   <tr key={r.id} data-testid={`budget-row-${r.id}`}>
@@ -186,23 +257,23 @@ export default function FinView({ v }: { v: any }) {
             <thead>
               <tr>
                 <th style={th}>No</th><th style={th}>Participant name</th><th style={th}>Country</th>
-                {v.otherCosts.map((c: any) => (<th key={c.key} style={th}>{c.label} ({c.key})</th>))}
+                {v.otherCosts.map((c) => (<th key={c.key} style={th}>{c.label} ({c.key})</th>))}
               </tr>
             </thead>
             <tbody>
-              {v.rows.map((r: any) => (
+              {v.rows.map((r) => (
                 <tr key={r.id}>
                   <td style={{...td, textAlign: "center"}}>{r.noText}</td>
                   <td style={tdText}>{r.legal_name}</td>
                   <td style={tdText}>{r.country}</td>
-                  {r.others.map((c: any) => r.crossed ? (<td key={c.key} style={crossed}></td>) : (
+                  {r.others.map((c) => r.crossed ? (<td key={c.key} style={crossed}></td>) : (
                     <td key={c.key} style={td}><input type="number" min="0" step="1000" value={c.value} onChange={c.onChange} aria-label={`${c.label} of ${r.name}`} style={money} /></td>
                   ))}
                 </tr>
               ))}
               <tr>
                 <td style={{...total, textAlign: "center"}} colSpan={3}>Total</td>
-                {v.totalOthers.map((t: string, i: number) => (<td key={i} style={total}>{t}</td>))}
+                {v.totalOthers.map((t, i) => (<td key={i} style={total}>{t}</td>))}
               </tr>
             </tbody>
           </table>
@@ -223,14 +294,14 @@ export default function FinView({ v }: { v: any }) {
             <table aria-label="Budget justification" style={{borderCollapse: "collapse", width: "100%", minWidth: "900px"}}>
               <thead><tr><th style={th}>Participant</th><th style={th}>Cost item</th><th style={th}>Amount</th><th style={th}>Work packages</th><th style={th}>Justification</th></tr></thead>
               <tbody>
-                {v.justification.map((j: any) => (
+                {v.justification.map((j) => (
                   <tr key={j.key} data-testid={`justification-${j.key}`}>
                     <td style={{...tdText, width: "160px"}}>{j.name}</td>
                     <td style={{...tdText, width: "170px"}}>{j.label}</td>
                     <td style={{...td, width: "100px"}}>{j.amountFmt}</td>
                     <td style={{...tdText, width: "150px"}}>
                       <div style={{display: "flex", flexWrap: "wrap", gap: "4px"}}>
-                        {j.wps.map((w: any) => (
+                        {j.wps.map((w) => (
                           <button key={w.code} type="button" aria-pressed={w.on} aria-label={w.label} onClick={w.toggle} style={{minHeight: "30px", padding: "0 8px", borderRadius: "8px", border: w.on ? "1.5px solid #0b62e8" : "1px solid #d1d5db", background: w.on ? "#dbe8f8" : "#ffffff", font: "inherit", fontSize: "12px", fontWeight: w.on ? "600" : "400", color: w.on ? "#0b56cc" : "#6b7280", cursor: "pointer"}}>{w.code}</button>
                         ))}
                       </div>

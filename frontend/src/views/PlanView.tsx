@@ -1,9 +1,33 @@
 // Converted from the mockup by scripts/mockup_to_jsx.py (texts word for word), then adapted.
-// @ts-nocheck
 // The header and tab bar; the active tab is passed as children (ticket 06: one component per tab).
 import React from "react";
 
-export default function PlanView({ v, children }: { v: any; children?: React.ReactNode }) {
+import type { CallOption, OnChange, OnClick, ViewProps } from "./viewProps";
+
+/** The mockup's tab names: each tab gives tabX, notTabX and goX. */
+export type TabFlag = "Partners" | "Opp" | "Projects" | "Impact" | "Planning" | "Preparation" | "Funding" | "Fin";  // prettier-ignore
+export type TabFlags = { [F in TabFlag as `tab${F}`]: boolean } & { [F in TabFlag as `notTab${F}`]: boolean } & { [F in TabFlag as `go${F}`]: () => void };  // prettier-ignore
+export type PlanVals = TabFlags & {
+  isPlan: boolean;
+  readOnly: boolean;
+  target: string;
+  callOptions: CallOption[];
+  onTarget: OnChange<HTMLSelectElement>;
+  goElig: OnClick;
+};
+
+/** The flags of every tab, with `current` selected. */
+export function tabFlags(flags: TabFlag[], current: TabFlag, select: (f: TabFlag) => void): TabFlags {
+  const out: Record<string, boolean | (() => void)> = {};
+  for (const f of flags) {
+    out[`tab${f}`] = f === current;
+    out[`notTab${f}`] = f !== current;
+    out[`go${f}`] = () => select(f);
+  }
+  return out as TabFlags; // every key of TabFlags is set above
+}
+
+export default function PlanView({ v, children }: ViewProps<PlanVals> & { children?: React.ReactNode }) {
   return (
     <>
 {v.isPlan && (<>
@@ -40,7 +64,7 @@ export default function PlanView({ v, children }: { v: any; children?: React.Rea
               <option value="gen-CSA">General rules · CSA</option>
             </optgroup>
             <optgroup label="A specific call">
-              {(v.callOptions || []).map((o: any) => (<option key={o.id} value={o.id}>{o.label}</option>))}
+              {(v.callOptions || []).map((o) => (<option key={o.id} value={o.id}>{o.label}</option>))}
             </optgroup>
           </select>
         </label>

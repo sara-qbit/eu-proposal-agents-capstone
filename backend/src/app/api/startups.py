@@ -8,22 +8,23 @@ user's own profile, so no ID can reach another user's. The country list is publi
 overview is readable signed out).
 """
 
-from datetime import datetime
-from typing import Any
+from datetime import UTC, datetime
 
-from fastapi import APIRouter, Body
+from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
 from app import tracing
-from app.agents.startup_matches import Matches, find_matches
-from app.agents.startup_outreach import Outreach, draft_outreach
+from app.agents.startup_matches import Matches, find_matches, keep_explanations
+from app.agents.startup_outreach import MAX_ORGANISATIONS, Outreach, draft_outreach
 from app.api.auth import CurrentUser
 from app.db import accounts
 from app.db import repositories as repo
 from app.db import startups as store
 from app.domain.startup_follow_up import (
+    CLOSED_CALL,
     Shortlist,
     ShortlistEdit,
+    call_closed,
     edit_shortlist,
     new_since,
     next_visit,
@@ -34,10 +35,11 @@ from app.domain.startups import (
     MEMBER_STATES,
     CountryResult,
     Glance,
+    StartupOptions,
     StartupProfile,
     at_a_glance,
     country_status,
-    parse_profile,
+    startup_options,
 )
 from app.domain.workspace import Workspace
 from app.errors import UserInputError
@@ -99,14 +101,20 @@ async def countries() -> list[CountryResult]:
     return [country_status(c) for c in MEMBER_STATES + ASSOCIATED_COUNTRIES]
 
 
+@router.get("/options")
+async def options() -> StartupOptions:
+    """The page's limits, labels, outreach limit and disclaimer, and the country list."""
+    return startup_options(MAX_ORGANISATIONS)
+
+
 @router.get("/profile")
 async def get_profile(user: CurrentUser) -> ProfileView:
     return await _view(user.id, await store.get_profile(user.id))
 
 
 @router.put("/profile")
-async def save_profile(user: CurrentUser, body: Any = Body(...)) -> ProfileView:  # noqa: B008
-    profile = parse_profile(body)
+async def save_profile(user: CurrentUser, profile: StartupProfile) -> ProfileView:
+    """A wrong field is refused with its own message (the model's, through the API handler)."""
     await store.save_profile(user.id, profile)
     return await _view(user.id, profile)
 
@@ -115,8 +123,9 @@ async def save_profile(user: CurrentUser, body: Any = Body(...)) -> ProfileView:
 async def matches(user: CurrentUser, body: MatchRequest) -> MatchesView:
     """Find matches for the saved profile; the result replaces the saved one. A profile has no
     "share traces" choice, so its runs are never traced."""
+    profile, saved, _ = await store.get_profile_and_saved(user.id)
     with tracing.workspace_tracing(False):
-        result = await find_matches(await store.get_profile(user.id), user.id, body.model)
+        result = keep_explanations(await find_matches(profile, user.id, body.model), saved)
     await store.save_matches(user.id, result.model_dump(mode="json"))
     await store.visit(user.id, next_visit)  # the page is open: the new calls are seen now
     _, since = await store.get_follow_up(user.id)
@@ -127,11 +136,11 @@ async def matches(user: CurrentUser, body: MatchRequest) -> MatchesView:
 async def outreach(user: CurrentUser, body: OutreachRequest) -> Outreach:
     """Draft a pitch email per chosen PM Organisation and a Capability Statement for one saved
     matching call; the result replaces the saved drafts. Never traced, like Find matches."""
+    profile, matches, _ = await store.get_profile_and_saved(user.id)
     with tracing.workspace_tracing(False):
         result = await draft_outreach(
-            await store.get_profile(user.id), await store.get_matches(user.id), body.call_id,
-            body.organisations, user.id, body.model,
-        )  # fmt: skip
+            profile, matches, body.call_id, body.organisations, user.id, body.model
+        )
     await store.save_outreach(user.id, result.model_dump(mode="json"))
     return result
 
@@ -168,16 +177,20 @@ async def shortlist(user: CurrentUser, body: ShortlistEdit) -> Shortlist:
 async def open_workspace(user: CurrentUser, body: WorkspaceRequest) -> Workspace:
     """A new Workspace in the consortium app, owned by this user, with the startup as partner 1
     and the call selected. Only a matching or shortlisted call is accepted."""
-    profile = await store.get_profile(user.id)
-    matches, _ = await store.get_saved(user.id)
+    profile, matches, _ = await store.get_profile_and_saved(user.id)
     saved, _ = await store.get_follow_up(user.id)
     found = Matches.model_validate(matches).calls if matches else []
-    calls = [c.id for c in found + Shortlist.model_validate(saved or {}).calls]
-    if profile is None or body.call_id not in calls:
+    call = next(
+        (c for c in found + Shortlist.model_validate(saved or {}).calls if c.id == body.call_id),
+        None,
+    )
+    if profile is None or call is None:
         raise UserInputError(
             "Only a call from your matching results or shortlist can open a Workspace.",
             field="call_id",
         )
+    if call_closed(call, datetime.now(UTC).date()):
+        raise UserInputError(CLOSED_CALL, field="call_id")
     ws = startup_workspace(await repo.create_workspace(), profile, body.call_id)
     await repo.save_workspace(ws)
     await accounts.add_member(ws.id, user.id, "owner")  # the newest Workspace opens next

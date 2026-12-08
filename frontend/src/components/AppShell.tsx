@@ -34,7 +34,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <div style={{ display: "flex", flexWrap: "wrap", flex: 1, alignItems: "flex-start" }}>
           <main style={{ flex: "999 1 560px", minWidth: 0, padding: "16px 32px 64px" }}>
             {/* ticket 16: the startups overview is readable signed out; the profile needs sign-in */}
-            {path.startsWith("/startups") ? <StartupsView signedIn={false} /> : <OverviewView v={{}} />}  {/* prettier-ignore */}
+            {path.startsWith("/startups") ? <StartupsView signedIn={false} /> : <OverviewView />}  {/* prettier-ignore */}
           </main>
           <aside aria-label="Sign in" style={{ flex: "1 1 360px", position: "sticky", top: 0 }}>
             <SignInScreen />

@@ -36,8 +36,10 @@ def evaluate(rules: Rules, partners: list[Partner]) -> EligibilityResult:
     if rules.closed:
         return EligibilityResult(checks=[], ok=False, closed=True)
 
-    elig = [p for p in partners if p.status == "MS" or (not rules.ms_only and p.status == "AC")]
-    ms = sum(1 for p in partners if p.status == "MS")
+    # C47: only beneficiaries count (not affiliated entities or associated partners)
+    counted = [p for p in partners if p.role == "beneficiary"]
+    elig = [p for p in counted if p.status == "MS" or (not rules.ms_only and p.status == "AC")]
+    ms = sum(1 for p in counted if p.status == "MS")
     distinct = len({p.country.strip().lower() for p in elig if p.country.strip()})
     where = "EU Member State" if rules.ms_only else "EU or associated"
 

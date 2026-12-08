@@ -175,3 +175,60 @@ def test_pillar_ii_only_associated_countries_say_so():
     for country in ("Canada", "Republic of Korea", "New Zealand"):
         assert "Pillar II" in country_status(country).text
     assert "Pillar II" not in country_status("Norway").text
+
+
+async def test_the_page_options_come_from_the_backend(clean_db):
+    """C53, C59: the limits, labels, outreach limit and disclaimer have one source."""
+    from app.agents.startup_outreach import MAX_ORGANISATIONS
+    from app.domain import startups
+
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as anon:
+        r = await anon.get("/api/startups/options")
+    assert r.status_code == 200
+    options = r.json()
+    assert options["limits"] == {
+        "name": 120, "expertise": 2000, "keyword": 60, "keywords": 15, "country": 60,
+        "grants": 1000,
+    }  # fmt: skip
+    assert [r["id"] for r in options["roles"]] == list(startups.ROLE_LABELS)
+    assert options["roles"][0]["label"] == "Technology provider" and options["roles"][0]["help"]
+    assert [t["id"] for t in options["times"]] == list(startups.TIME_LABELS)
+    assert options["times"][0]["label"] == "a few days a month"
+    assert options["sme_labels"]["micro"] == "SME: micro enterprise"
+    assert options["status_labels"] == {
+        "MS": "EU Member State", "AC": "Associated Country", "OTHER": "Other country",
+    }  # fmt: skip
+    assert options["outreach_max"] == MAX_ORGANISATIONS
+    assert options["disclaimer"] == startups.DISCLAIMER
+    assert {"country": "Poland", "status": "MS", "widening": True} in [
+        {k: c[k] for k in ("country", "status", "widening")} for c in options["countries"]
+    ]
+
+
+def test_the_prompts_take_the_role_labels_as_a_variable():
+    """C59: a renamed role label reaches the prompts without editing them."""
+    from app.domain.startups import role_labels_text
+    from app.prompts import PROMPTS_DIR
+
+    for name in ("startup_matches", "startup_outreach"):
+        text = (PROMPTS_DIR / f"{name}.md").read_text(encoding="utf-8")
+        assert "$role_labels" in text and "Technology provider" not in text
+    assert role_labels_text() == (
+        '"Technology provider", "Pilot or demonstration site", "Data provider" or '
+        '"Exploitation or market partner"'
+    )
+
+
+async def test_a_wrong_typed_body_is_refused_in_the_apps_error_shape(clean_db):
+    """C52: FastAPI's validation errors become a UserInputError, and the profile route takes a
+    typed body (so it has a request schema)."""
+    async with signed_in_client() as owner:
+        r = await owner.post("/api/startups/shortlist", json={"kind": "partner", "key": "x"})
+        assert r.status_code == 422
+        assert r.json() == {
+            "error": "user_input_error", "message": "Some values are not valid.", "field": "kind",
+        }  # fmt: skip
+        schema = (await owner.get("/openapi.json")).json()
+        body = schema["paths"]["/api/startups/profile"]["put"]["requestBody"]
+        assert body["content"]["application/json"]["schema"]["$ref"].endswith("StartupProfile")

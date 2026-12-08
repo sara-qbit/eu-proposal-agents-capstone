@@ -3,14 +3,13 @@
 // Search Horizon Projects: port of the mockup's search values (renderVals) onto the Search Agent API.
 
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api, formatUsage, type Call, type SearchResponse, type Workspace } from "@/lib/api";
 import { ERROR_KEYS } from "@/lib/errorKeys";
-import { useErrors } from "@/lib/errors";
 import ReadOnlyArea from "@/components/ReadOnlyArea";
 import SavedCalls from "@/components/SavedCalls";
 import SavePageBar from "@/components/SavePageBar";
-import { useReportedLoad } from "@/lib/useReportedLoad";
+import { useReportedLoad, useReportedStep } from "@/lib/useReportedLoad";
 import { useWorkspace } from "@/lib/workspace";
 import SearchView from "@/views/SearchView";
 
@@ -35,46 +34,38 @@ const CLUSTER_NAMES: Record<string, string> = {
 
 export default function SearchPage() {
   const { ws, update, model, saveNow, readOnly } = useWorkspace();
-  const { report, dismiss } = useErrors();
+  const attempt = useReportedStep();
   const router = useRouter();
   const [result, setResult] = useState<SearchResponse | null>(null);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
   const started = useRef(false);
   const requestId = useRef(0);
-  // Retry runs the latest search (set after render, below)
-  const runRef = useRef<(current: Workspace) => Promise<void>>(async () => undefined);
 
+  // C12: reported through the shared hook (its Retry runs the same search again); C20: the
+  // error shows once, in the toast
   const run = useCallback(
     async (current: Workspace) => {
       if (readOnly) return; // a search is an Action: viewers cannot run it (ticket 08)
       const id = ++requestId.current; // only the latest search may set the results
-      setLoading(true);
-      setError("");
-      try {
-        await saveNow(current, { search: current.search, partners: current.partners });
-        const r = await api<SearchResponse>(`/api/workspaces/${current.id}/search`, {
-          method: "POST",
-          body: JSON.stringify({ model }),
-        });
-        if (id === requestId.current) {
-          setResult(r);
-          dismiss(ERROR_KEYS.search);
+      await attempt(ERROR_KEYS.search, "The search did not finish", async () => {
+        setLoading(true);
+        try {
+          await saveNow(current, { search: current.search, partners: current.partners });
+          const r = await api<SearchResponse>(`/api/workspaces/${current.id}/search`, {
+            method: "POST",
+            body: JSON.stringify({ model }),
+          });
+          if (id === requestId.current) setResult(r);
+        } catch (e) {
+          if (id !== requestId.current) return; // overtaken: a newer search reports its own
+          throw e;
+        } finally {
+          if (id === requestId.current) setLoading(false);
         }
-      } catch (e) {
-        if (id === requestId.current) {
-          setError(e instanceof Error ? e.message : String(e));
-          report(ERROR_KEYS.search, "The search did not finish", e, () => runRef.current(current));
-        }
-      } finally {
-        if (id === requestId.current) setLoading(false);
-      }
+      });
     },
-    [model, report, dismiss, saveNow, readOnly],
+    [model, attempt, saveNow, readOnly],
   );
-  useLayoutEffect(() => {
-    runRef.current = run;
-  });
 
   useEffect(() => {
     if (ws && !started.current) {
@@ -131,7 +122,7 @@ export default function SearchPage() {
     const c = card.call;
     const score = card.score;
     return {
-      score: score ?? "",
+      score: score ?? ("" as const),
       hasScore: score !== null && score !== undefined,
       high: score !== null && score >= 80,
       mid: score !== null && score < 80,
@@ -215,7 +206,7 @@ export default function SearchPage() {
           result && result.total > results.length ? ` · top ${results.length} of ${result.total}` : ""
         }`,
     loading,
-    notice: error || result?.notice || "",
+    notice: result?.notice || "",
     usageLabel: formatUsage(result?.usage),
     runSearch: () => run(ws),
     reset: () =>

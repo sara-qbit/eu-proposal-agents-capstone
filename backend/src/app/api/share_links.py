@@ -30,6 +30,18 @@ class ShareToken(BaseModel):
     token: str = ""
 
 
+class ShareOptions(BaseModel):
+    """The link lengths the page offers (C34): the same ones the backend accepts."""
+
+    days: list[int]
+    default: int
+
+
+@router.get("/api/share-links/options")
+async def share_link_options() -> ShareOptions:
+    return ShareOptions(days=list(rules.SHARE_DAYS), default=rules.SHARE_DAYS_DEFAULT)
+
+
 @router.get("/api/workspaces/{workspace_id}/share-links")
 async def list_share_links(workspace_id: str, me: CurrentMembership) -> list[ShareLink]:
     require_owner(me)

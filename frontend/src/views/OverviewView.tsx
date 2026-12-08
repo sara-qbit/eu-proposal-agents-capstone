@@ -1,8 +1,7 @@
 // Converted from the mockup by scripts/mockup_to_jsx.py (texts word for word), then adapted.
-// @ts-nocheck
 import React from "react";
 
-export default function OverviewView({ v }: { v: any }) {
+export default function OverviewView() {
   return (
     <>
       <article style={{maxWidth: "800px", margin: "0 auto", fontSize: "17px", lineHeight: "1.65", color: "#1f2937"}}>

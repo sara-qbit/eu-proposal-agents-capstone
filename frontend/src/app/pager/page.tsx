@@ -11,7 +11,7 @@ export default function PagerPage() {
   return (
     <div style={{ display: "flex", flex: 1, flexDirection: "column" }}>
       <ReadOnlyArea>
-        <PagerView v={{ isPager: true, ...d.v }} />
+        <PagerView v={{ isPager: true, ...d.v, pagerGen: d.own.gen, pagerBusy: d.own.busy, pagerNote: d.own.note, pagerHas: d.own.has, pagerStale: d.own.stale, pagerTitle: d.own.title, pagerFor: d.own.for, pagerSections: d.own.sections }} />  {/* prettier-ignore */}
       </ReadOnlyArea>
       <SavePageBar />
       {d.dialog}

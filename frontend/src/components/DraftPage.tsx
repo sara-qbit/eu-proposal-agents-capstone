@@ -12,6 +12,7 @@ import { useErrors } from "@/lib/errors";
 import { AGENT_ERROR_TITLE, useAgent } from "@/lib/useAgent";
 import { useReportedLoad, useReportedStep } from "@/lib/useReportedLoad";
 import { useWorkspace } from "@/lib/workspace";
+import type { DraftCommon, DraftOwn } from "@/views/viewProps";
 
 type Draft = {
   kind: string;
@@ -31,7 +32,7 @@ function euro(n: number) {
   return "€" + Math.round(n).toLocaleString("en-US");
 }
 
-export function useDraftValues(kind: "pager" | "four") {
+export function useDraftValues(kind: "pager" | "four"): { v: DraftCommon; own: DraftOwn; dialog: React.ReactNode } | null {
   const { ws, update, setLocal, applyAgentResult, model, saveNow } = useWorkspace();
   const agent = useAgent(ws?.id, model);
   const { report, dismiss } = useErrors();
@@ -150,14 +151,16 @@ export function useDraftValues(kind: "pager" | "four") {
       busyText: agent.status || "⚛️🤖 and 🧭🤖 are writing your draft together…",
       review,
       statusLabel,
-      [`${kind}Gen`]: generate,
-      [`${kind}Busy`]: busy,
-      [`${kind}Note`]: !busy && agent.status ? agent.status : "",
-      [`${kind}Has`]: !!draft,
-      [`${kind}Stale`]: !!draft && draft.for_target !== ws.target,
-      [`${kind}Title`]: clean(draft?.title || ""),
-      [`${kind}For`]: callName,
-      [`${kind}Sections`]: sections,
+    },
+    own: {
+      gen: generate,
+      busy,
+      note: !busy && agent.status ? agent.status : "",
+      has: !!draft,
+      stale: !!draft && draft.for_target !== ws.target,
+      title: clean(draft?.title || ""),
+      for: callName,
+      sections,
     },
     dialog: agent.dialog,
   };

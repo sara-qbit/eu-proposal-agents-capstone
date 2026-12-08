@@ -34,6 +34,7 @@ from app.agents.search import (
     query_words,
     semantic_norm,
 )
+from app.agents.startup_runs import log_guard, run_action
 from app.clients.funding_tenders import FundingTendersClient
 from app.clients.openalex import CoordinatedProject, OpenAlexClient, keywords
 from app.config import get_settings
@@ -47,11 +48,12 @@ from app.domain.startups import (
     PMOrganisation,
     SmeContribution,
     StartupProfile,
+    role_labels_text,
     typical_sme_contribution,
 )
 from app.errors import AppError, ExternalAPIError, UserInputError
 from app.graphs.react import merge_usage
-from app.llm import Usage, embed_texts, resolve_model, structured_call, track_fallbacks
+from app.llm import Usage, embed_texts, structured_call
 from app.prompts import data_block, render
 
 log = logging.getLogger(__name__)
@@ -148,9 +150,7 @@ async def guard(state: MatchState) -> dict:
     check = await check_message(profile_text(state["profile"]), state["model"])
     if not check.checked:
         return {"checked": False, "notices": [GUARD_DOWN]}
-    await repo.log_usage(None, "guard", resolve_model(state["model"]), check.usage.input_tokens,
-                         check.usage.output_tokens, check.usage.cost_usd,
-                         user_id=state["user_id"])  # fmt: skip
+    await log_guard(check, state["model"], state["user_id"])
     return {"checked": True}
 
 
@@ -327,7 +327,7 @@ async def explain(state: MatchState) -> dict:
     about = f"{profile_text(profile)}\nPossible roles: {roles}\nTRL: {profile.trl or 'not given'}"
     try:
         result, usage = await structured_call(
-            CallFits, render("startup_matches"),
+            CallFits, render("startup_matches", role_labels=role_labels_text()),
             data_block("Startup Profile", about) + "\n\n" + data_block("calls", text),
             model_key=state["model"],
         )  # fmt: skip
@@ -346,6 +346,31 @@ async def explain(state: MatchState) -> dict:
             })  # fmt: skip
         out.append(call)
     return {"calls": out, "usage": usage.model_dump()}
+
+
+KEPT_EXPLANATIONS = "The explanations of calls that still match are kept from your previous search."
+
+
+def keep_explanations(found: Matches, saved: dict | None) -> Matches:
+    """C58: a call this run could not explain keeps the why, role and Scope items it had in the
+    saved matches (the notice says so); everything else is the new run's."""
+    if not saved:
+        return found
+    before = {
+        c.id: c for c in Matches.model_validate(saved).calls if c.why or c.role or c.scope_items
+    }
+    calls, kept = [], False
+    for call in found.calls:
+        old = before.get(call.id)
+        if old is not None and not (call.why or call.role or call.scope_items):
+            call = call.model_copy(
+                update={"why": old.why, "role": old.role, "scope_items": old.scope_items}
+            )
+            kept = True
+        calls.append(call)
+    if not kept:
+        return found
+    return found.model_copy(update={"calls": calls, "notices": [*found.notices, KEPT_EXPLANATIONS]})
 
 
 def _explain_or_end(state: MatchState) -> str:
@@ -379,20 +404,11 @@ async def find_matches(profile: StartupProfile | None, user_id: str, model: str 
         raise UserInputError(NO_PROFILE)
     if not profile_text(profile):
         raise UserInputError(NO_EXPERTISE, field="expertise")
-    limit = get_settings().actions_per_hour
-    if await repo.user_actions_last_hour(user_id, "find_matches") >= limit:
-        raise UserInputError(
-            f"You reached the limit of {limit} match searches per hour. "
-            "Please wait a little and try again."
-        )
-    with track_fallbacks() as fallbacks:
-        state = await graph().ainvoke(
-            {"profile": profile, "model": model, "user_id": user_id, "tool_calls": 0,
-             "notices": []}
-        )  # fmt: skip
-    usage = Usage(**{k: state.get("usage", {}).get(k, 0) for k in Usage.model_fields})
-    await repo.log_usage(None, "find_matches", fallbacks.answered_by(model), usage.input_tokens,
-                         usage.output_tokens, usage.cost_usd, user_id=user_id)  # fmt: skip
+    state, fallbacks = await run_action(
+        "find_matches", "match searches", graph(),
+        {"profile": profile, "model": model, "user_id": user_id, "tool_calls": 0, "notices": []},
+        user_id, model,
+    )  # fmt: skip
     return Matches(
         calls=state.get("calls") or [],
         organisations=state.get("organisations") or [],

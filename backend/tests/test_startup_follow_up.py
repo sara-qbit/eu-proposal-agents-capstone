@@ -157,3 +157,29 @@ def test_the_startup_partner_is_an_sme_unless_its_figures_rule_it_out(size, org_
     partner = startup_partner(profile)
     assert partner.type == org_type
     assert (partner.name, partner.status, partner.id) == ("", "AC", 1)
+
+
+async def test_a_call_past_its_deadline_opens_no_workspace(client, matched, db):
+    """C65: a shortlisted copy can outlive its call; once closed it opens no Workspace."""
+    assert (await mark(client, "call", QS)).status_code == 200
+    async with db.connection() as conn:
+        await conn.execute(
+            "UPDATE startup_profiles SET shortlist = jsonb_set(shortlist, '{calls,0,deadline}', "
+            "'\"2020-01-31\"'), matches = jsonb_set(matches, '{calls}', '[]')"
+        )
+    r = await client.post("/api/startups/workspace", json={"call_id": QS})
+    assert r.status_code == 422
+    assert r.json()["message"] == "This call is closed, so it cannot open a Workspace."
+
+
+def test_a_call_is_closed_after_its_deadline_day():
+    from datetime import date
+
+    from app.domain.startup_follow_up import call_closed
+    from app.domain.startups import MatchedCall
+
+    call = MatchedCall(id="x", title="t", programme="p", status="Open", score=1,
+                       deadline="2026-12-08")  # fmt: skip
+    assert not call_closed(call, date(2026, 12, 8))  # it closes at the end of the day
+    assert call_closed(call, date(2026, 12, 9))
+    assert not call_closed(call.model_copy(update={"deadline": ""}), date(2030, 1, 1))

@@ -1,4 +1,4 @@
-# Carry-over: every open problem and when it will be solved
+# Carry-over: every solved (ticket 21 commit) |problem and when it will be solvedsolved (ticket 21 commit) |solved (ticket 21 commit) |solved (ticket 21 commit) |solved (ticket 21 commit) |solved (ticket 21 commit) |solved (ticket 21 commit) |solved (ticket 21 commit) |decided (ticket 21) |solved (ticket 21 commit) |solved (ticket 21 commit) |solved (ticket 21 commit) |decided (ticket 21) |solved (ticket 21 commit) |partly solved (ticket 21); rest in C67 |
 
 Every open problem found while doing a ticket, in one table, each owned by a ticket:
 - Every item is solved inside a capstone ticket (the owner); nothing is left for after the capstone.
@@ -22,7 +22,7 @@ ticket leaves, always with an owner ticket.
 | C9 | The no-silent-catch lint rule misses a comment-only `catch` block | 06 | | solved (0e463a6) |
 | C10 | Refs are updated during render (`useAgent`, Search page) | 06 | | solved (0e463a6) |
 | C11 | Loading the call (save, eligibility, targets) is written three times | 14 | 21 | solved (ticket 14 commit) |
-| C12 | Search page and the saved-model check still report errors by hand | 21 |  | open |
+| C12 | Search page and the saved-model check still report errors by hand | 21 |  | solved (ticket 21 commit) |
 | C13 | The planning context is one wide object every tab reads | 11 | 12, 14 | solved (30b2bf4) |
 | C14 | The shared frontend hooks are tested only through Playwright | 22 |  | open |
 | C15 | Agent context may stay set when a client disconnects mid-run | 22 |  | open |
@@ -30,7 +30,7 @@ ticket leaves, always with an owner ticket.
 | C17 | Safeguard policy is spread over name sets and a path table | 17 | 13, 15 | solved (ticket 17 commit) |
 | C18 | Fallback model gaps (streamed errors, silent paths, retries first) | 03 |  | solved (03 follow-up) |
 | C19 | Model check runs once and blocks startup up to 20 s | 03 |  | solved (03 follow-up) |
-| C20 | Search and Eligibility show an error twice (inline and toast) | 21 |  | open |
+| C20 | Search and Eligibility show an error twice (inline and toast) | 21 |  | solved (ticket 21 commit) |
 | C21 | Reloading the whole Workspace after a work plan hides unsaved edits | 13 | 11 | solved (557221b) |
 | C22 | Playwright journeys can fail for reasons outside the code (parallel load, live model) | 22 | 11, 12, 14 | open |
 | C23 | In private browser mode a reload loses unsaved edits without a warning | 11 |  | solved (30b2bf4) |
@@ -44,7 +44,7 @@ ticket leaves, always with an owner ticket.
 | C31 | A refused share link answers 403, the spec's example says 401 | 26 | 27 | open |
 | C32 | Share-link joins are not rate-limited | 26 |  | open |
 | C33 | A guest invited by share link still needs the invite code to register | 26 | 27 | open |
-| C34 | The share-link lengths (1, 7, 30 days) are written in the frontend and the backend | 21 |  | open |
+| C34 | The share-link lengths (1, 7, 30 days) are written in the frontend and the backend | 21 |  | solved (ticket 21 commit) |
 | C35 | The OpenWiki pages must describe the final code at submission | 27 | 10-26 | open |
 | C36 | An Action running while its Workspace is deleted can leave memories or checkpoints behind | 13 | 17 | solved (7ad3d18) |
 | C37 | The Four Page Proposal's AI label has no Playwright check | 22 |  | open |
@@ -56,27 +56,29 @@ ticket leaves, always with an owner ticket.
 | C43 | A run dropped for a changed call keeps its LangGraph checkpoint | 22 | 17 | open |
 | C44 | B3 naming the section 3 tables is checked only in the prompt, not in a draft | 23 | | open |
 | C45 | The C21 journey checks a Workspace field, not another agent result's unsaved edit | 22 | | open |
-| C46 | Table 3.1f numbers partners by list position, the budget table only beneficiaries | 21 | 14 | open |
-| C47 | Eligibility still counts affiliated entities and associated partners | 21 | 14 | open |
+| C46 | Table 3.1f numbers partners by list position, the budget table only beneficiaries | 21 | 14 | partly solved (ticket 21); rest in C67 |
+| C47 | Eligibility still counts affiliated entities and associated partners | 21 | 14 | solved (ticket 21 commit) |
 | C48 | An autosave flush did not wait for a save already on its way | 15 | 22 | solved (ticket 15 commit) |
-| C49 | A justified non-personnel cost item can be saved with no work package, without a warning | 21 | 15 | open |
-| C50 | The Pager's "Main costs" line lists every cost category, not only the largest few | 21 | 15 | open |
+| C49 | A justified non-personnel cost item can be saved with no work package, without a warning | 21 | 15 | solved (ticket 21 commit) |
+| C50 | The Pager's "Main costs" line lists every cost category, not only the largest few | 21 | 15 | solved (ticket 21 commit) |
 | C51 | The startup country lists must match the Portal's list at submission (Egypt, outermost regions) | 27 | 16, 19 | open |
-| C52 | The Startup Profile route takes an untyped body, so it has no OpenAPI schema | 21 | 16 | open |
-| C53 | The Startup Profile's text limits are written in the backend and the frontend | 21 | 16 | open |
+| C52 | The Startup Profile route takes an untyped body, so it has no OpenAPI schema | 21 | 16 | solved (ticket 21 commit) |
+| C53 | The Startup Profile's text limits are written in the backend and the frontend | 21 | 16 | solved (ticket 21 commit) |
 | C54 | "Team size" stands for the SME headcount, which the EU counts in annual work units | 19 | 16 | open |
-| C55 | Find matches answers in one request, with no progress events | 21 | 17 | open |
+| C55 | Find matches answers in one request, with no progress events | 21 | 17 | decided (ticket 21) |
 | C56 | Scope items the model paraphrased are dropped, so a call can show none | 23 | 17 | open |
 | C57 | The Find matches limit counts finished runs only | 26 | 17, 18 | open |
-| C58 | A rank-only run (guard down, model failed) replaces fuller saved matches | 21 | 17 | open |
-| C59 | Startup labels, the outreach limit and the disclaimer are written in the backend and the frontend | 21 | 16, 18 | open |
-| C60 | Find matches and Draft outreach repeat the same run steps (limit, run, usage log) | 21 | 17, 18 | open |
+| C58 | A rank-only run (guard down, model failed) replaces fuller saved matches | 21 | 17 | solved (ticket 21 commit) |
+| C59 | Startup labels, the outreach limit and the disclaimer are written in the backend and the frontend | 21 | 16, 18 | solved (ticket 21 commit) |
+| C60 | Find matches and Draft outreach repeat the same run steps (limit, run, usage log) | 21 | 17, 18 | solved (ticket 21 commit) |
 | C61 | Removing contact data misses phone numbers without "+" | 24 | 17, 18 | open |
 | C62 | A guard refusal's token use is not logged (Find matches, Draft outreach) | 22 | 17, 18 | open |
 | C63 | The CORDIS participant data must be imported on each server (and refreshed monthly) | 25 | 27 | open |
-| C64 | The typical SME contribution is one figure for the profile, not one per matching call | 21 | 19 | open |
-| C65 | A shortlisted call past its deadline can still open a Workspace | 21 | 20 | open |
+| C64 | The typical SME contribution is one figure for the profile, not one per matching call | 21 | 19 | decided (ticket 21) |
+| C65 | A shortlisted call past its deadline can still open a Workspace | 21 | 20 | solved (ticket 21 commit) |
 | C66 | "New since your last visit" means first stored by the app, and Find matches can start a new visit | 27 | 20 | open |
+| C67 | An unnamed partner is "Partner N" by list position in 3.1f and the budget names, while the budget numbers only beneficiaries | 22 | 14, 21 | open |
+| C68 | Small timing edges: the closed-call clock (browser vs UTC) and a late overtaken search clearing the newer one's toast | 22 | 21 | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -258,7 +260,7 @@ call `report`/`dismiss` by hand. They use the typed error keys, so nothing is lo
 
 **Solve in 21:** while typing the Search view, move the Search page onto `useReportedLoad`/`useReportedStep` (keeping "only the latest search sets the results") and the saved-model check in `workspace.tsx` too. Fixing the Search page's double error (C20) belongs to the same change.
 
-**Status:** open (moved into ticket 21 after ticket 06)
+**Status:** solved in ticket 21: the Search page runs its search through `useReportedStep` (only the latest search sets the results; an overtaken one reports nothing) and the saved-model check in `workspace.tsx` too.
 
 ## C13: The planning context is one wide object every tab reads
 
@@ -382,7 +384,7 @@ and now also show the toast, which adds the Retry. The same message appears twic
 **Solve in 21:** keep only the toast, or show the inline text without the message. Check against the
 mockup texts first (they must stay word for word).
 
-**Status:** open (moved into ticket 21 after ticket 06)
+**Status:** solved in ticket 21 (user: toast only): Search and Eligibility no longer put the error message inline; the toast shows it once, with Retry. The mockup texts are unchanged.
 
 ## C21: Reloading the whole Workspace after a work plan hides unsaved edits
 
@@ -603,7 +605,7 @@ or say on the sign-in screen that the owner also has to send the invite code (an
 **Solve in 21:** with the typed views, send the offered lengths and the default with the share-link list
 (or from `/api/auth/config`), and build the select from them.
 
-**Status:** open
+**Status:** solved in ticket 21: `GET /api/share-links/options` serves the lengths and the default from `SHARE_DAYS`; `ShareLinks.tsx` builds the select from them (test `test_the_offered_link_lengths_come_from_the_backend`).
 
 ## C35: The OpenWiki pages must describe the final code at submission
 
@@ -767,7 +769,7 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Solve in 21:** while typing the views, show partner names (not numbers) in the 3.1f column headers, and check it with a Playwright step that uses an affiliated entity. Decided by the user on 2026-12-07.
 
-**Status:** open
+**Status:** partly solved in ticket 21: the 3.1f rows show the partner's name with its role ("Uni Lab (Germany) · Affiliated entity"), like the budget rows (e2e/v35). An unnamed partner is still "Partner N" by list position: moved to C67.
 
 ## C47: Eligibility still counts affiliated entities and associated partners
 
@@ -777,7 +779,7 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Solve in 21:** ask the user whether Eligibility should count only beneficiaries; if yes, change `evaluate` in `backend/src/app/agents/eligibility.py` with a test (owner set provisionally to 21, the ticket that next touches the Eligibility view; the user may move it).
 
-**Status:** open
+**Status:** solved in ticket 21 (user: only beneficiaries): `evaluate` counts only beneficiaries towards the consortium composition (test `test_only_beneficiaries_count_towards_the_consortium_composition`).
 
 ## C48: An autosave flush did not wait for a save already on its way
 
@@ -797,7 +799,7 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Solve in 21:** ask the user whether the budget should warn "Pick the work packages …" for a justified item without one; if yes, add it to `justification_warnings` in `backend/src/app/domain/budget.py` with a test (owner set provisionally to 21, the ticket that next types the budget view; the user may move it).
 
-**Status:** open
+**Status:** solved in ticket 21 (user: add the warning): a justified item with no work package gets "… serves no work package yet. Pick the work packages in section 5." (test `test_a_justified_item_without_work_packages_is_named`).
 
 ## C50: The Pager's "Main costs" line lists every cost category, not only the largest few
 
@@ -807,7 +809,7 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Solve in 21:** ask the user whether to keep every category or cut the line to the largest three (owner set provisionally to 21; the user may move it).
 
-**Status:** open
+**Status:** solved in ticket 21 (user: largest three): `main_costs_text` names the three largest categories (`MAIN_COSTS_SHOWN`).
 
 ## C51: The startup country lists must match the Portal's list at submission (Egypt, outermost regions)
 
@@ -827,7 +829,7 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Solve in 21:** a shared handler that turns FastAPI's `RequestValidationError` into a `UserInputError` with the field's message, so the route can take `StartupProfile` directly.
 
-**Status:** open
+**Status:** solved in ticket 21: a shared `RequestValidationError` handler (`from_validation`) turns FastAPI's validation errors into a `UserInputError`; `StartupProfile` names its field messages itself, so `PUT /api/startups/profile` takes the typed body and has an OpenAPI schema (test `test_a_wrong_typed_body_is_refused_in_the_apps_error_shape`).
 
 ## C53: The Startup Profile's text limits are written in the backend and the frontend
 
@@ -837,7 +839,7 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Solve in 21:** serve the limits with the country list (or generate them), as for C34.
 
-**Status:** open
+**Status:** solved in ticket 21: `GET /api/startups/options` serves the limits with the country list; the page reads `maxLength` and the keyword checks from it.
 
 ## C54: "Team size" stands for the SME headcount, which the EU counts in annual work units
 
@@ -857,7 +859,7 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Solve in 21:** ask the user whether Find matches (and Search) should stream progress events over SSE like the agent Actions, or keep the single request with the longer timeout.
 
-**Status:** open
+**Status:** decided in ticket 21 (user): keep the single request with the longer proxy timeout; no SSE.
 
 ## C56: Scope items the model paraphrased are dropped, so a call can show none
 
@@ -889,7 +891,7 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Solve in 21:** ask the user whether such a run should keep the earlier explanations for calls that are still matched, or be saved as it is.
 
-**Status:** open
+**Status:** solved in ticket 21 (user: keep earlier explanations): `keep_explanations` gives a call this run could not explain its saved why, role and Scope items, with the notice `KEPT_EXPLANATIONS` (test `test_a_rank_only_run_keeps_the_earlier_explanations_of_calls_still_matched`).
 
 ## C59: Startup labels, the outreach limit and the disclaimer are written in the backend and the frontend
 
@@ -899,7 +901,7 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Solve in 21:** with the typed views (and C53), serve the labels, the limit and the disclaimer from the backend (or generate them into the frontend types), and pass the role labels to the prompts as a variable.
 
-**Status:** open
+**Status:** solved in ticket 21: the role and time labels, role help texts, SME and country-status labels, the outreach limit and the disclaimer come from `/api/startups/options`; the prompts take the role labels as `$role_labels` (`role_labels_text`).
 
 ## C60: Find matches and Draft outreach repeat the same run steps (limit, run, usage log)
 
@@ -909,7 +911,7 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Solve in 21:** one helper for an Action without a Workspace (limit, run, usage log), used by both; read the profile and its saved results in one query.
 
-**Status:** open
+**Status:** solved in ticket 21: `agents/startup_runs.py` (`run_action`, `log_guard`) holds the shared run steps; the routes read the profile and its saved results in one query (`get_profile_and_saved`).
 
 ## C61: Removing contact data misses phone numbers without "+"
 
@@ -949,7 +951,7 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Solve in 21:** ask the user whether one figure per profile is enough, or each call should get its own (for example from projects with the same programme and action type).
 
-**Status:** open
+**Status:** decided in ticket 21 (user): one figure per profile is enough.
 
 ## C65: A shortlisted call past its deadline can still open a Workspace
 
@@ -959,7 +961,7 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Solve in 21:** ask the user whether a closed shortlisted call should hide the button (or open the Workspace with a "this call is closed" note).
 
-**Status:** open
+**Status:** solved in ticket 21 (user: hide the button): a closed shortlisted call shows no "Open a Workspace" button and the backend refuses it (`call_closed`, `CLOSED_CALL`). One clock difference left: see C68.
 
 ## C66: "New since your last visit" means first stored by the app, and Find matches can start a new visit
 
@@ -971,3 +973,22 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Status:** open
 
+## C67: An unnamed partner is "Partner N" by list position, while the budget numbers only beneficiaries
+
+**Found in:** 21: Typed views (spec review of C46)
+
+**Problem:** C46 now shows names with the role in table 3.1f. A partner without a name is still labelled "Partner N (country)" by its list position, in 3.1f and in the budget's name column (backend `partner_label`), while the budget's "No" column counts only beneficiaries. With an affiliated entity at position 2, the unnamed partner at position 3 reads "Partner 3" next to "No 2".
+
+**Solve in 22:** ask the user whether unnamed partners should be labelled by beneficiary number (and affiliated entities as "Affiliated entity of …"), or whether a name should be required in the budget; owner set provisionally to 22.
+
+**Status:** open
+
+## C68: Small timing edges: the closed-call clock and an overtaken search
+
+**Found in:** 21: Typed views (spec review)
+
+**Problem:** (1) The startup page hides "Open a Workspace" after the deadline day in the browser's time zone; the backend uses the UTC date, so around midnight the button can show and be refused ("This call is closed…"). (2) `useReportedStep` clears the error key when a step resolves: a search overtaken by a newer one resolves quietly, so if it ends after the newer one failed, it clears that toast. Also seen in ticket 21: one backend test failed once in a full run and passed on the full rerun (not identified).
+
+**Solve in 22:** use one clock (the backend's `call_closed` result sent with each call, or UTC in the browser), and let an overtaken step skip the dismiss; check the flaky backend test with C22.
+
+**Status:** open

@@ -1,8 +1,62 @@
 // Converted from the mockup by scripts/mockup_to_jsx.py (texts word for word), then adapted.
-// @ts-nocheck
 import React from "react";
 
-export default function SearchView({ v }: { v: any }) {
+import type { OnChange, OnClick, OnKey, Slot, ViewProps } from "./viewProps";
+
+export type Pill = { on: boolean; off: boolean; toggle: () => void };
+export type SearchResult = {
+  score: number | "";
+  hasScore: boolean;
+  high: boolean;
+  mid: boolean;
+  progCode: string;
+  type: string;
+  hasCluster: boolean;
+  cluster: string;
+  clusterName: string;
+  title: string;
+  url: string;
+  idLine: string;
+  why: string;
+  deadline: string;
+  budget: string;
+  ok: boolean;
+  notOk: boolean;
+  closed: boolean;
+  issue: string;
+  saved: boolean;
+  unsaved: boolean;
+  toggleSave: () => void;
+  check: () => void;
+};
+export type SearchVals = {
+  isSearch: boolean;
+  savedSection: Slot;
+  query: string;
+  extra: string;
+  cluster: string;
+  onQuery: OnChange;
+  onQueryKey: OnKey;
+  onExtra: OnChange<HTMLTextAreaElement>;
+  onCluster: OnChange<HTMLSelectElement>;
+  programmes: (Pill & { name: string })[];
+  typePills: (Pill & { label: string; full: string })[];
+  onlyEligible: boolean;
+  onOnlyEligible: OnChange;
+  consortiumSummary: string;
+  results: SearchResult[];
+  empty: boolean;
+  countLabel: string;
+  subtitle: string;
+  loading: boolean;
+  notice: string;
+  usageLabel: string;
+  runSearch: () => void;
+  reset: () => void;
+  goElig: OnClick;
+};
+
+export default function SearchView({ v }: ViewProps<SearchVals>) {
   return (
     <>
   {v.isSearch && (<>
@@ -43,7 +97,7 @@ export default function SearchView({ v }: { v: any }) {
        </div>
        <div style={{background: "#ffffff", border: "1px solid #e5e7eb", borderRadius: "12px", padding: "12px 14px"}}>
         <label htmlFor="sc-extra" style={{display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", fontWeight: "600", color: "#111827"}}><span aria-hidden="true">🧠</span> Other key search and expertise</label>
-        <textarea id="sc-extra" rows="2" value={v.extra} onChange={v.onExtra} placeholder="Add more keywords or your team’s expertise, separated by commas, e.g. machine learning, smart grids, life-cycle assessment" style={{marginTop: "8px", width: "100%", boxSizing: "border-box", resize: "vertical", border: "1px solid #e5e7eb", borderRadius: "10px", padding: "10px 12px", font: "inherit", fontSize: "15px", lineHeight: "1.5", color: "#111827", background: "#fafafa"}}></textarea>
+        <textarea id="sc-extra" rows={2} value={v.extra} onChange={v.onExtra} placeholder="Add more keywords or your team’s expertise, separated by commas, e.g. machine learning, smart grids, life-cycle assessment" style={{marginTop: "8px", width: "100%", boxSizing: "border-box", resize: "vertical", border: "1px solid #e5e7eb", borderRadius: "10px", padding: "10px 12px", font: "inherit", fontSize: "15px", lineHeight: "1.5", color: "#111827", background: "#fafafa"}}></textarea>
         <p style={{margin: "6px 0 0", fontSize: "13px", color: "#4b5563"}}>The Search Agent also uses these keywords and skills when matching calls.</p>
        </div>
       </div>
@@ -53,7 +107,7 @@ export default function SearchView({ v }: { v: any }) {
           <div>
             <p id="sc-funding-label" style={{margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.04em", textTransform: "uppercase", color: "#374151"}}>Funding Type</p>
             <div role="group" aria-labelledby="sc-funding-label" style={{marginTop: "8px", display: "flex", flexDirection: "column", border: "1px solid #e5e7eb", borderRadius: "10px", overflow: "hidden"}}>
-              {(v.programmes || []).map((p: any, p_i: number) => (<React.Fragment key={p_i}>
+              {(v.programmes || []).map((p, p_i) => (<React.Fragment key={p_i}>
                 {p.on && (<>
                   <button type="button" aria-pressed="true" onClick={p.toggle} style={{display: "flex", alignItems: "center", gap: "10px", width: "100%", minHeight: "44px", padding: "8px 10px", border: "none", borderBottom: "1px solid #f1f2f4", background: "#eff6ff", font: "inherit", fontSize: "14px", lineHeight: "1.35", color: "#111827", textAlign: "left", cursor: "pointer"}}>
                     <span style={{flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "16px", height: "16px", borderRadius: "4px", background: "#0b62e8", color: "#ffffff", fontSize: "11px"}}>✓</span>
@@ -84,7 +138,7 @@ export default function SearchView({ v }: { v: any }) {
           <div>
             <p style={{margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.04em", textTransform: "uppercase", color: "#374151"}}>Action type</p>
             <div style={{marginTop: "8px", display: "flex", flexDirection: "column", gap: "8px"}}>
-              {(v.typePills || []).map((t: any, t_i: number) => (<React.Fragment key={t_i}>
+              {(v.typePills || []).map((t, t_i) => (<React.Fragment key={t_i}>
                 {t.on && (<>
                   <button type="button" aria-pressed="true" onClick={t.toggle} style={{display: "flex", alignItems: "center", gap: "10px", minHeight: "44px", padding: "0 12px", borderRadius: "10px", border: "1.5px solid #0b62e8", background: "#eff6ff", font: "inherit", fontSize: "15px", color: "#111827", textAlign: "left", cursor: "pointer"}}>
                     <span style={{display: "inline-flex", alignItems: "center", justifyContent: "center", width: "18px", height: "18px", borderRadius: "5px", background: "#0b62e8", color: "#ffffff", fontSize: "12px"}}>✓</span>
@@ -130,7 +184,7 @@ export default function SearchView({ v }: { v: any }) {
           </>)}
 
           <div style={{marginTop: "16px", display: "flex", flexDirection: "column", gap: "14px"}}>
-            {(v.results || []).map((c: any, c_i: number) => (<React.Fragment key={c_i}>
+            {(v.results || []).map((c, c_i) => (<React.Fragment key={c_i}>
               <article style={{border: "1px solid #e5e7eb", borderRadius: "16px", padding: "20px", display: "flex", flexWrap: "wrap", gap: "18px", alignItems: "flex-start", background: "#ffffff"}}>
                 <div style={{flex: "none", width: "72px", display: "flex", flexDirection: "column", alignItems: "center", gap: "2px"}}>
                   {c.high && (<>

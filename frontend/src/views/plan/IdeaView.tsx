@@ -1,9 +1,54 @@
 // Converted from the mockup by scripts/mockup_to_jsx.py (texts word for word), then adapted.
 // One Planning & Preparation tab, split out of PlanView (ticket 06).
-// @ts-nocheck
 import React from "react";
 
-export default function IdeaView({ v }: { v: any }) {
+import type { ChatMsg, OnChange, Slot, ViewProps } from "../viewProps";
+
+export type IdeaCard = { num: number; title: string; summary: string; buildsOn: string; beyond: string; excellence: string; citations: string[]; pubList: { t: string }[]; discuss: () => void };  // prettier-ignore
+export type KeyQuestion = { num: number; q: string; hint: string; killer: boolean; value: string; onChange: OnChange<HTMLTextAreaElement>; ans: string; hasAns: boolean; busy: boolean; askLabel: string; ask: () => void };  // prettier-ignore
+export type IdeaVals = {
+  targetTitle: string;
+  seaKnows: string;
+  // TRL
+  trlStart: string;
+  trlTarget: string;
+  onTrlStart: OnChange<HTMLSelectElement>;
+  onTrlTarget: OnChange<HTMLSelectElement>;
+  trlNote: string;
+  trlSteps: { n: number; color: string; weight: string }[];
+  trlSummary: string;
+  // what the agents are fed
+  projects: { name: string; result: string; remove: () => void }[];
+  newProjName: string;
+  newProjResult: string;
+  onNewProjName: OnChange;
+  onNewProjResult: OnChange;
+  addProject: () => void;
+  pubs: string;
+  onPubs: OnChange<HTMLTextAreaElement>;
+  extra: string;
+  onExtra: OnChange<HTMLTextAreaElement>;
+  // ideas
+  genIdeas: () => void;
+  ideasThinking: boolean;
+  ideasStatus: string;
+  ideaNote: string;
+  ideas: IdeaCard[];
+  ideaAssessPanel: Slot;
+  // key questions
+  kqs: KeyQuestion[];
+  kqNote: string;
+  kqAskAll: () => void;
+  // chat
+  chat: ChatMsg[];
+  chatEmpty: boolean;
+  chatDraft: string;
+  onChatDraft: OnChange<HTMLTextAreaElement>;
+  sendChat: () => void;
+  chatContext: string;
+};
+
+export default function IdeaView({ v }: ViewProps<IdeaVals>) {
   return (
     <>
         <div style={{marginTop: "28px", display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap"}}>
@@ -49,7 +94,7 @@ export default function IdeaView({ v }: { v: any }) {
             </div>
           </div>
           <div style={{marginTop: "14px", display: "flex", gap: "4px"}} role="img" aria-label={v.trlSummary}>
-            {(v.trlSteps || []).map((t: any, t_i: number) => (<React.Fragment key={t_i}>
+            {(v.trlSteps || []).map((t, t_i) => (<React.Fragment key={t_i}>
               <div style={{flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "4px", alignItems: "stretch"}}>
                 <div style={{height: "14px", borderRadius: "4px", background: t.color}}></div>
                 <span style={{fontSize: "11px", textAlign: "center", color: "#4b5563", fontWeight: t.weight}}>{t.n}</span>
@@ -67,7 +112,7 @@ export default function IdeaView({ v }: { v: any }) {
           <div style={{flex: "1 1 320px", minWidth: "0"}}>
             <p style={{margin: "0", fontSize: "15px", fontWeight: "600"}}>1. Projects whose results you can use</p>
             <div style={{marginTop: "10px", display: "flex", flexDirection: "column", gap: "8px"}}>
-              {(v.projects || []).map((pj: any, pj_i: number) => (<React.Fragment key={pj_i}>
+              {(v.projects || []).map((pj, pj_i) => (<React.Fragment key={pj_i}>
                 <div style={{display: "flex", gap: "10px", alignItems: "flex-start", background: "#f6f7f9", borderRadius: "12px", padding: "10px 12px"}}>
                   <span aria-hidden="true">📁</span>
                   <div style={{flex: "1", minWidth: "0"}}><p style={{margin: "0", fontSize: "14px", fontWeight: "600"}}>{pj.name}</p><p style={{margin: "2px 0 0", fontSize: "13px", lineHeight: "1.45", color: "#4b5563"}}>{pj.result}</p></div>
@@ -87,10 +132,10 @@ export default function IdeaView({ v }: { v: any }) {
           </div>
           <div style={{flex: "1 1 320px", minWidth: "0", display: "flex", flexDirection: "column", gap: "12px"}}>
             <label style={{display: "flex", flexDirection: "column", gap: "6px", fontSize: "15px", fontWeight: "600", color: "#111827"}}>2. Publications (one per line, title or DOI)
-              <textarea rows="4" value={v.pubs} onChange={v.onPubs} placeholder="e.g. Deep learning for short-term load forecasting, 2024" style={{border: "1px solid #d1d5db", borderRadius: "10px", padding: "10px 12px", font: "inherit", fontSize: "14px", fontWeight: "400", lineHeight: "1.5", color: "#111827", resize: "vertical"}}></textarea>
+              <textarea rows={4} value={v.pubs} onChange={v.onPubs} placeholder="e.g. Deep learning for short-term load forecasting, 2024" style={{border: "1px solid #d1d5db", borderRadius: "10px", padding: "10px 12px", font: "inherit", fontSize: "14px", fontWeight: "400", lineHeight: "1.5", color: "#111827", resize: "vertical"}}></textarea>
             </label>
             <label style={{display: "flex", flexDirection: "column", gap: "6px", fontSize: "15px", fontWeight: "600", color: "#111827"}}>3. Team expertise
-              <textarea rows="2" value={v.extra} onChange={v.onExtra} placeholder="e.g. machine learning, smart grids, life-cycle assessment" style={{border: "1px solid #d1d5db", borderRadius: "10px", padding: "10px 12px", font: "inherit", fontSize: "14px", fontWeight: "400", lineHeight: "1.5", color: "#111827", resize: "vertical"}}></textarea>
+              <textarea rows={2} value={v.extra} onChange={v.onExtra} placeholder="e.g. machine learning, smart grids, life-cycle assessment" style={{border: "1px solid #d1d5db", borderRadius: "10px", padding: "10px 12px", font: "inherit", fontSize: "14px", fontWeight: "400", lineHeight: "1.5", color: "#111827", resize: "vertical"}}></textarea>
             </label>
             <p style={{margin: "0", fontSize: "13px", color: "#4b5563"}}>Ideas are tailored to: <strong style={{color: "#111827"}}>{v.targetTitle}</strong></p>
             <button type="button" onClick={v.genIdeas} style={{alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "46px", padding: "0 20px", borderRadius: "12px", border: "none", background: "#6d28d9", font: "inherit", fontSize: "15px", fontWeight: "600", color: "#ffffff", cursor: "pointer"}}>💡 Generate ideas</button>
@@ -106,7 +151,7 @@ export default function IdeaView({ v }: { v: any }) {
           </>)}
         </div>
         <div style={{marginTop: "16px", display: "flex", flexWrap: "wrap", gap: "12px"}}>
-          {(v.ideas || []).map((idea: any, idea_i: number) => (<React.Fragment key={idea_i}>
+          {(v.ideas || []).map((idea, idea_i) => (<React.Fragment key={idea_i}>
             <div style={{flex: "1 1 300px", border: "1px solid #e9d5ff", background: "#ffffff", borderRadius: "16px", padding: "16px", display: "flex", flexDirection: "column", gap: "8px"}}>
               <p style={{margin: "0", fontSize: "12px", fontWeight: "700", letterSpacing: "0.06em", textTransform: "uppercase", color: "#6d28d9"}}>Idea {idea.num}</p>
               <p style={{margin: "0", fontSize: "17px", fontWeight: "700", lineHeight: "1.3"}}>{idea.title}</p>
@@ -117,7 +162,7 @@ export default function IdeaView({ v }: { v: any }) {
               {idea.citations && idea.citations.length > 0 && (<p style={{margin: "0", fontSize: "12px", lineHeight: "1.5", color: "#6b7280"}}><strong>State-of-the-art sources:</strong> {idea.citations.join(" · ")}</p>)}
               <div>
                 <p style={{margin: "0", fontSize: "13px", fontWeight: "700"}}>Possible publications</p>
-                <ul style={{margin: "4px 0 0", paddingLeft: "18px", fontSize: "13px", lineHeight: "1.5", color: "#374151"}}>{(idea.pubList || []).map((pb: any, pb_i: number) => (<React.Fragment key={pb_i}><li>{pb.t}</li></React.Fragment>))}</ul>
+                <ul style={{margin: "4px 0 0", paddingLeft: "18px", fontSize: "13px", lineHeight: "1.5", color: "#374151"}}>{(idea.pubList || []).map((pb, pb_i) => (<React.Fragment key={pb_i}><li>{pb.t}</li></React.Fragment>))}</ul>
               </div>
               <button type="button" onClick={idea.discuss} style={{marginTop: "auto", alignSelf: "flex-start", minHeight: "38px", padding: "0 14px", borderRadius: "10px", border: "1px solid #6d28d9", background: "#faf5ff", font: "inherit", fontSize: "14px", fontWeight: "600", color: "#6d28d9", cursor: "pointer"}}>💬 Discuss this idea</button>
             </div>
@@ -133,7 +178,7 @@ export default function IdeaView({ v }: { v: any }) {
             <button type="button" onClick={v.kqAskAll} style={{minHeight: "42px", padding: "0 16px", borderRadius: "12px", border: "none", background: "#6d28d9", font: "inherit", fontSize: "14px", fontWeight: "600", color: "#ffffff", cursor: "pointer"}}>⚛️🤖 Agent, answer all</button>
           </div>
           <div style={{marginTop: "14px", display: "flex", flexDirection: "column", gap: "14px"}}>
-            {(v.kqs || []).map((q: any, q_i: number) => (<React.Fragment key={q_i}>
+            {(v.kqs || []).map((q, q_i) => (<React.Fragment key={q_i}>
               <div style={{borderRadius: "14px", padding: "14px", background: "#fafafa", border: "1px solid #f1f2f4"}}>
                 <div style={{display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "8px"}}>
                   <span style={{fontSize: "16px", fontWeight: "700"}}>{q.num}. {q.q}</span>
@@ -142,7 +187,7 @@ export default function IdeaView({ v }: { v: any }) {
                 <p style={{margin: "2px 0 0", fontSize: "13px", color: "#4b5563"}}>{q.hint}</p>
                 <div style={{marginTop: "10px", display: "flex", flexWrap: "wrap", gap: "12px"}}>
                   <label style={{flex: "1 1 300px", display: "flex", flexDirection: "column", gap: "4px", fontSize: "13px", fontWeight: "600", color: "#374151"}}>Partners’ answer (optional)
-                    <textarea rows="3" value={q.value} onChange={q.onChange} placeholder="Write your answer…" style={{border: "1px solid #d1d5db", borderRadius: "10px", padding: "9px 12px", font: "inherit", fontSize: "14px", fontWeight: "400", lineHeight: "1.5", color: "#111827", background: "#ffffff", resize: "vertical"}}></textarea>
+                    <textarea rows={3} value={q.value} onChange={q.onChange} placeholder="Write your answer…" style={{border: "1px solid #d1d5db", borderRadius: "10px", padding: "9px 12px", font: "inherit", fontSize: "14px", fontWeight: "400", lineHeight: "1.5", color: "#111827", background: "#ffffff", resize: "vertical"}}></textarea>
                   </label>
                   <div style={{flex: "1 1 300px", display: "flex", flexDirection: "column", gap: "6px"}}>
                     <span style={{fontSize: "13px", fontWeight: "600", color: "#6d28d9"}}>⚛️🤖 Agent’s answer</span>
@@ -167,14 +212,14 @@ export default function IdeaView({ v }: { v: any }) {
             {v.chatEmpty && (<>
               <p style={{margin: "0", fontSize: "14px", color: "#6b7280"}}>Ask anything, for example: “How can we make the objectives more ambitious?” or “Which methodology would convince evaluators?”</p>
             </>)}
-            {(v.chat || []).map((m: any, m_i: number) => (<React.Fragment key={m_i}>
+            {(v.chat || []).map((m, m_i) => (<React.Fragment key={m_i}>
               {m.isUser && (<><div style={{alignSelf: "flex-end", maxWidth: "80%", background: "#0b62e8", color: "#ffffff", borderRadius: "14px 14px 4px 14px", padding: "10px 12px", fontSize: "14px", lineHeight: "1.5", whiteSpace: "pre-wrap"}}>{m.text}</div></>)}
               {m.isAgent && (<><div style={{alignSelf: "flex-start", maxWidth: "85%", background: "#f3f4f6", color: "#111827", borderRadius: "14px 14px 14px 4px", padding: "10px 12px", fontSize: "14px", lineHeight: "1.5", whiteSpace: "pre-wrap"}}><span aria-hidden="true">🔬 </span>{m.text}</div></>)}
             </React.Fragment>))}
           </div>
           <div style={{padding: "12px", borderTop: "1px solid #f1f2f4", display: "flex", gap: "8px", alignItems: "flex-end"}}>
             <label style={{flex: "1", minWidth: "0"}}><span style={{position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)"}}>Message to the agent</span>
-              <textarea rows="2" value={v.chatDraft} onChange={v.onChatDraft} placeholder="Write your question or idea… the agent always knows what you fed it" style={{width: "100%", boxSizing: "border-box", border: "1px solid #d1d5db", borderRadius: "10px", padding: "10px 12px", font: "inherit", fontSize: "14px", lineHeight: "1.5", color: "#111827", resize: "vertical"}}></textarea>
+              <textarea rows={2} value={v.chatDraft} onChange={v.onChatDraft} placeholder="Write your question or idea… the agent always knows what you fed it" style={{width: "100%", boxSizing: "border-box", border: "1px solid #d1d5db", borderRadius: "10px", padding: "10px 12px", font: "inherit", fontSize: "14px", lineHeight: "1.5", color: "#111827", resize: "vertical"}}></textarea>
             </label>
             <button type="button" onClick={v.sendChat} style={{flex: "none", minHeight: "46px", padding: "0 18px", borderRadius: "12px", border: "none", background: "#6d28d9", font: "inherit", fontSize: "15px", fontWeight: "600", color: "#ffffff", cursor: "pointer"}}>Send</button>
           </div>

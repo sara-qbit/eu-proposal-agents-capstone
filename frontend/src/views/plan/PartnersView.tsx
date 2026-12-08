@@ -1,9 +1,51 @@
 // Converted from the mockup by scripts/mockup_to_jsx.py (texts word for word), then adapted.
 // One Planning & Preparation tab, split out of PlanView (ticket 06).
-// @ts-nocheck
 import React from "react";
 
-export default function PartnersView({ v }: { v: any }) {
+import type { PmPartners } from "@/components/planning/model";
+import type { ChatMsg, OnChange, ViewProps } from "../viewProps";
+
+type Text = { t: string };
+export type CoreRole = { num: number; role: string; org: string; why: string; skills: Text[] };
+export type OptionalRole = { num: number; role: string; org: string; why: string };
+export type PartnersVals = {
+  targetTitle: string;
+  targetUrl: string;
+  trlLabel: string;
+  agNoCall: boolean;
+  agHasCall: boolean;
+  scopeText: string;
+  scopeSource: string;
+  scopeNeeds: Text[];
+  runPartners: () => void;
+  partnersBusy: boolean;
+  partnersButton: string;
+  partnersStatus: string;
+  pMin: number;
+  pMax: number;
+  bandName: string;
+  bandText: string;
+  legalRule: string;
+  coreRoles: CoreRole[];
+  optRoles: OptionalRole[];
+  pmNotes: Text[];
+  hasSuggestions: boolean;
+  suggestions: PmPartners["suggestions"];
+  // the two agents' chats
+  seaKnows: string;
+  seaList: ChatMsg[];
+  seaEmpty: boolean;
+  seaDraft: string;
+  seaOnDraft: OnChange<HTMLTextAreaElement>;
+  seaSend: () => void;
+  pmList: ChatMsg[];
+  pmEmpty: boolean;
+  pmDraft: string;
+  pmOnDraft: OnChange<HTMLTextAreaElement>;
+  pmSend: () => void;
+};
+
+export default function PartnersView({ v }: ViewProps<PartnersVals>) {
   return (
     <>
         <div style={{marginTop: "28px"}}>
@@ -62,7 +104,7 @@ export default function PartnersView({ v }: { v: any }) {
             <p style={{margin: "8px 0 0", fontSize: "14px", lineHeight: "1.6", color: "#dbe4ff", fontStyle: "italic"}}>“{v.scopeText}”</p>
             <p style={{margin: "12px 0 0", fontSize: "13px", fontWeight: "600", color: "#c7d4f5"}}>Expertise this scope demands:</p>
             <div style={{marginTop: "6px", display: "flex", flexWrap: "wrap", gap: "6px"}}>
-              {(v.scopeNeeds || []).map((n: any, n_i: number) => (<React.Fragment key={n_i}><span style={{fontSize: "12px", fontWeight: "600", padding: "4px 10px", borderRadius: "999px", background: "rgba(252,211,77,0.16)", color: "#fde68a", border: "1px solid rgba(252,211,77,0.4)"}}>{n.t}</span></React.Fragment>))}
+              {(v.scopeNeeds || []).map((n, n_i) => (<React.Fragment key={n_i}><span style={{fontSize: "12px", fontWeight: "600", padding: "4px 10px", borderRadius: "999px", background: "rgba(252,211,77,0.16)", color: "#fde68a", border: "1px solid rgba(252,211,77,0.4)"}}>{n.t}</span></React.Fragment>))}
             </div>
             <p style={{margin: "10px 0 0", fontSize: "12px", color: "#a5b4dc"}}>{v.scopeSource}{v.targetUrl && (<> · <a href={v.targetUrl} target="_blank" rel="noopener noreferrer" style={{color: "#fcd34d"}}>Open the topic ↗</a></>)}</p>
           </div>
@@ -93,7 +135,7 @@ export default function PartnersView({ v }: { v: any }) {
 
         <h3 style={{margin: "24px 0 0", fontSize: "17px", fontWeight: "600"}}>⚛️🤖 Core partners, the minimum optimum</h3>
         <div style={{marginTop: "10px", display: "flex", flexWrap: "wrap", gap: "12px"}}>
-          {(v.coreRoles || []).map((r: any, r_i: number) => (<React.Fragment key={r_i}>
+          {(v.coreRoles || []).map((r, r_i) => (<React.Fragment key={r_i}>
             <div style={{flex: "1 1 280px", border: "1px solid #ddd6fe", borderRadius: "16px", padding: "16px", display: "flex", flexDirection: "column", gap: "7px"}}>
               <div style={{display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px"}}>
                 <span style={{fontSize: "17px", fontWeight: "700"}}>Partner {r.num}</span>
@@ -102,14 +144,14 @@ export default function PartnersView({ v }: { v: any }) {
               <p style={{margin: "0", fontSize: "15px", fontWeight: "600"}}>{r.role}</p>
               <p style={{margin: "0", fontSize: "13px", color: "#4b5563"}}>Type: {r.org}</p>
               <p style={{margin: "0", fontSize: "13px", lineHeight: "1.5", color: "#4c1d95", background: "#faf5ff", borderRadius: "8px", padding: "6px 8px"}}>Why: {r.why}</p>
-              <div style={{display: "flex", flexWrap: "wrap", gap: "6px"}}>{(r.skills || []).map((k: any, k_i: number) => (<React.Fragment key={k_i}><span style={{fontSize: "12px", padding: "3px 9px", borderRadius: "999px", background: "#f3f4f6", color: "#374151"}}>{k.t}</span></React.Fragment>))}</div>
+              <div style={{display: "flex", flexWrap: "wrap", gap: "6px"}}>{(r.skills || []).map((k, k_i) => (<React.Fragment key={k_i}><span style={{fontSize: "12px", padding: "3px 9px", borderRadius: "999px", background: "#f3f4f6", color: "#374151"}}>{k.t}</span></React.Fragment>))}</div>
             </div>
           </React.Fragment>))}
         </div>
 
         <h3 style={{margin: "24px 0 0", fontSize: "17px", fontWeight: "600"}}>🧭🤖 Optional partners, up to the manageable maximum</h3>
         <div style={{marginTop: "10px", display: "flex", flexWrap: "wrap", gap: "10px"}}>
-          {(v.optRoles || []).map((r: any, r_i: number) => (<React.Fragment key={r_i}>
+          {(v.optRoles || []).map((r, r_i) => (<React.Fragment key={r_i}>
             <div style={{flex: "1 1 240px", border: "1px dashed #67e8f9", borderRadius: "14px", padding: "12px 14px"}}>
               <p style={{margin: "0", fontSize: "14px", fontWeight: "700"}}>Partner {r.num} <span style={{fontWeight: "500", color: "#0e7490"}}>· optional</span></p>
               <p style={{margin: "4px 0 0", fontSize: "14px", fontWeight: "600"}}>{r.role}</p>
@@ -121,17 +163,17 @@ export default function PartnersView({ v }: { v: any }) {
           <h3 style={{margin: "24px 0 0", fontSize: "17px", fontWeight: "600"}}>🧭🤖 Organisations you could approach</h3>
           <p style={{margin: "4px 0 0", fontSize: "13px", color: "#6b7280"}}>Data from OpenAlex and CORDIS. Organisations listed are suggestions only and are not affiliated with this website.</p>
           <div style={{marginTop: "10px", display: "flex", flexWrap: "wrap", gap: "10px"}}>
-            {(v.suggestions || []).map((g: any, g_i: number) => (<div key={g_i} style={{flex: "1 1 300px", border: "1px solid #a5f3fc", borderRadius: "14px", padding: "12px 14px", background: "#ffffff"}}>
+            {(v.suggestions || []).map((g, g_i) => (<div key={g_i} style={{flex: "1 1 300px", border: "1px solid #a5f3fc", borderRadius: "14px", padding: "12px 14px", background: "#ffffff"}}>
               <p style={{margin: "0", fontSize: "14px", fontWeight: "700", color: "#0e7490"}}>{g.role}</p>
               <ul style={{margin: "6px 0 0", paddingLeft: "18px", fontSize: "13px", lineHeight: "1.5", color: "#374151"}}>
-                {(g.organisations || []).map((o: any, o_i: number) => (<li key={o_i}><strong>{o.name}</strong> ({o.country}) · {o.type}<br /><span style={{color: "#6b7280"}}>{o.evidence}</span></li>))}
+                {(g.organisations || []).map((o, o_i) => (<li key={o_i}><strong>{o.name}</strong> ({o.country}) · {o.type}<br /><span style={{color: "#6b7280"}}>{o.evidence}</span></li>))}
               </ul>
             </div>))}
           </div>
         </>)}
         <div style={{marginTop: "14px", borderRadius: "16px", padding: "16px", background: "#ecfeff", border: "1px solid #cffafe"}}>
           <p style={{margin: "0", fontSize: "15px", fontWeight: "600"}}>🧭🤖 Project Manager’s notes</p>
-          <ul style={{margin: "8px 0 0", paddingLeft: "20px", fontSize: "14px", lineHeight: "1.6", color: "#164e63"}}>{(v.pmNotes || []).map((t: any, t_i: number) => (<React.Fragment key={t_i}><li>{t.t}</li></React.Fragment>))}</ul>
+          <ul style={{margin: "8px 0 0", paddingLeft: "20px", fontSize: "14px", lineHeight: "1.6", color: "#164e63"}}>{(v.pmNotes || []).map((t, t_i) => (<React.Fragment key={t_i}><li>{t.t}</li></React.Fragment>))}</ul>
         </div>
 
         <div style={{marginTop: "20px", display: "flex", flexWrap: "wrap", gap: "14px", alignItems: "stretch"}}>
@@ -143,14 +185,14 @@ export default function PartnersView({ v }: { v: any }) {
             </div>
             <div style={{flex: "1", padding: "14px", display: "flex", flexDirection: "column", gap: "10px", minHeight: "160px", maxHeight: "360px", overflowY: "auto"}} aria-live="polite">
               {v.seaEmpty && (<><p style={{margin: "0", fontSize: "14px", color: "#6b7280"}}>Try: “Do we need a social sciences partner for this scope?”</p></>)}
-              {(v.seaList || []).map((m: any, m_i: number) => (<React.Fragment key={m_i}>
+              {(v.seaList || []).map((m, m_i) => (<React.Fragment key={m_i}>
                 {m.isUser && (<><div style={{alignSelf: "flex-end", maxWidth: "85%", background: "#0b62e8", color: "#ffffff", borderRadius: "14px 14px 4px 14px", padding: "9px 12px", fontSize: "14px", lineHeight: "1.5", whiteSpace: "pre-wrap"}}>{m.text}</div></>)}
                 {m.isAgent && (<><div style={{alignSelf: "flex-start", maxWidth: "90%", background: "#f5f3ff", color: "#111827", borderRadius: "14px 14px 14px 4px", padding: "9px 12px", fontSize: "14px", lineHeight: "1.5", whiteSpace: "pre-wrap"}}><span aria-hidden="true">⚛️🤖 </span>{m.text}</div></>)}
               </React.Fragment>))}
             </div>
             <div style={{padding: "10px", borderTop: "1px solid #f1f2f4", display: "flex", gap: "8px", alignItems: "flex-end"}}>
               <label style={{flex: "1", minWidth: "0"}}><span style={{position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)"}}>Message to ⚛️🤖 Scientific Excellence Agent</span>
-                <textarea rows="2" value={v.seaDraft} onChange={v.seaOnDraft} placeholder="Write to the agent…" style={{width: "100%", boxSizing: "border-box", border: "1px solid #d1d5db", borderRadius: "10px", padding: "9px 12px", font: "inherit", fontSize: "14px", lineHeight: "1.5", color: "#111827", resize: "vertical"}}></textarea>
+                <textarea rows={2} value={v.seaDraft} onChange={v.seaOnDraft} placeholder="Write to the agent…" style={{width: "100%", boxSizing: "border-box", border: "1px solid #d1d5db", borderRadius: "10px", padding: "9px 12px", font: "inherit", fontSize: "14px", lineHeight: "1.5", color: "#111827", resize: "vertical"}}></textarea>
               </label>
               <button type="button" onClick={v.seaSend} style={{flex: "none", minHeight: "44px", padding: "0 16px", borderRadius: "12px", border: "none", background: "#6d28d9", font: "inherit", fontSize: "15px", fontWeight: "600", color: "#ffffff", cursor: "pointer"}}>Send</button>
             </div>
@@ -163,14 +205,14 @@ export default function PartnersView({ v }: { v: any }) {
             </div>
             <div style={{flex: "1", padding: "14px", display: "flex", flexDirection: "column", gap: "10px", minHeight: "160px", maxHeight: "360px", overflowY: "auto"}} aria-live="polite">
               {v.pmEmpty && (<><p style={{margin: "0", fontSize: "14px", color: "#6b7280"}}>Try: “Who should coordinate, and how do we split work packages?”</p></>)}
-              {(v.pmList || []).map((m: any, m_i: number) => (<React.Fragment key={m_i}>
+              {(v.pmList || []).map((m, m_i) => (<React.Fragment key={m_i}>
                 {m.isUser && (<><div style={{alignSelf: "flex-end", maxWidth: "85%", background: "#0b62e8", color: "#ffffff", borderRadius: "14px 14px 4px 14px", padding: "9px 12px", fontSize: "14px", lineHeight: "1.5", whiteSpace: "pre-wrap"}}>{m.text}</div></>)}
                 {m.isAgent && (<><div style={{alignSelf: "flex-start", maxWidth: "90%", background: "#ecfeff", color: "#111827", borderRadius: "14px 14px 14px 4px", padding: "9px 12px", fontSize: "14px", lineHeight: "1.5", whiteSpace: "pre-wrap"}}><span aria-hidden="true">🧭🤖 </span>{m.text}</div></>)}
               </React.Fragment>))}
             </div>
             <div style={{padding: "10px", borderTop: "1px solid #f1f2f4", display: "flex", gap: "8px", alignItems: "flex-end"}}>
               <label style={{flex: "1", minWidth: "0"}}><span style={{position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)"}}>Message to 🧭🤖 Project Manager Agent</span>
-                <textarea rows="2" value={v.pmDraft} onChange={v.pmOnDraft} placeholder="Write to the agent…" style={{width: "100%", boxSizing: "border-box", border: "1px solid #d1d5db", borderRadius: "10px", padding: "9px 12px", font: "inherit", fontSize: "14px", lineHeight: "1.5", color: "#111827", resize: "vertical"}}></textarea>
+                <textarea rows={2} value={v.pmDraft} onChange={v.pmOnDraft} placeholder="Write to the agent…" style={{width: "100%", boxSizing: "border-box", border: "1px solid #d1d5db", borderRadius: "10px", padding: "9px 12px", font: "inherit", fontSize: "14px", lineHeight: "1.5", color: "#111827", resize: "vertical"}}></textarea>
               </label>
               <button type="button" onClick={v.pmSend} style={{flex: "none", minHeight: "44px", padding: "0 16px", borderRadius: "12px", border: "none", background: "#0e7490", font: "inherit", fontSize: "15px", fontWeight: "600", color: "#ffffff", cursor: "pointer"}}>Send</button>
             </div>

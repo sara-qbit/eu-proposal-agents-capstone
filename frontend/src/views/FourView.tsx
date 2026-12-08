@@ -1,8 +1,11 @@
 // Converted from the mockup by scripts/mockup_to_jsx.py (texts word for word), then adapted.
-// @ts-nocheck
 import React from "react";
 
-export default function FourView({ v }: { v: any }) {
+import type { DraftVals, ViewProps } from "./viewProps";
+
+export type FourVals = DraftVals<"four"> & { isFour: boolean };
+
+export default function FourView({ v }: ViewProps<FourVals>) {
   return (
     <>
 {v.isFour && (<>
@@ -19,7 +22,7 @@ export default function FourView({ v }: { v: any }) {
               <option value="gen-CSA">General rules · CSA</option>
             </optgroup>
             <optgroup label="A specific call">
-              {(v.callOptions || []).map((o: any) => (<option key={o.id} value={o.id}>{o.label}</option>))}
+              {(v.callOptions || []).map((o) => (<option key={o.id} value={o.id}>{o.label}</option>))}
             </optgroup>
           </select>
         </label>
@@ -44,7 +47,7 @@ export default function FourView({ v }: { v: any }) {
           <h2 style={{margin: "6px 0 0", fontSize: "24px", fontWeight: "700", lineHeight: "1.3"}}>{v.fourTitle}</h2>
           <p style={{margin: "4px 0 0", fontSize: "13px", color: "#6b7280"}}>For: {v.fourFor}</p>
           <p role="note" style={{margin: "10px 0 0", display: "inline-block", fontSize: "12px", fontWeight: "700", padding: "4px 10px", borderRadius: "999px", background: "#fef3c7", color: "#92400e"}}>⚠️ AI-generated draft, check before submitting</p>
-          {(v.fourSections || []).map((sec: any, sec_i: number) => (<React.Fragment key={sec_i}>
+          {(v.fourSections || []).map((sec, sec_i) => (<React.Fragment key={sec_i}>
             <section style={{marginTop: "20px"}}>
               <div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px"}}>
                 <h3 style={{margin: "0", fontSize: "17px", fontWeight: "700", color: "#111827"}}>{sec.heading}</h3>
@@ -52,7 +55,7 @@ export default function FourView({ v }: { v: any }) {
                 {sec.byAuto && (<><span style={{fontSize: "11px", fontWeight: "700", padding: "3px 8px", borderRadius: "999px", background: "#f3f4f6", color: "#374151"}}>📊 From your call and budget data</span></>)}
                 {sec.byPm && (<><span style={{fontSize: "11px", fontWeight: "700", padding: "3px 8px", borderRadius: "999px", background: "#cffafe", color: "#155e75"}}>🧭🤖 Project Manager Agent</span></>)}
               </div>
-              {(sec.paras || []).map((pa: any, pa_i: number) => (<React.Fragment key={pa_i}><p style={{margin: "6px 0 0", fontSize: "15px", lineHeight: "1.65", color: "#1f2937", whiteSpace: "pre-wrap"}}>{pa.t}</p></React.Fragment>))}
+              {(sec.paras || []).map((pa, pa_i) => (<React.Fragment key={pa_i}><p style={{margin: "6px 0 0", fontSize: "15px", lineHeight: "1.65", color: "#1f2937", whiteSpace: "pre-wrap"}}>{pa.t}</p></React.Fragment>))}
             </section>
           </React.Fragment>))}
         </article>

@@ -294,3 +294,22 @@ async def test_when_the_model_fails_the_ranking_still_stands(client, llm, servic
     found = r.json()
     assert [c["id"] for c in found["calls"]] == [QS, ECCC] and not found["calls"][0]["why"]
     assert any(n.startswith(startup_matches.NO_EXPLANATIONS) for n in found["notices"])
+
+
+async def test_a_rank_only_run_keeps_the_earlier_explanations_of_calls_still_matched(
+    client, llm, services
+):
+    """C58: with the guard down, the saved why, role and Scope items of a call stay."""
+    first = (await find(client)).json()
+    llm.guard = "down"
+
+    again = (await client.post("/api/startups/matches", json={})).json()
+
+    assert [c["id"] for c in again["calls"]] == [QS, ECCC]
+    for before, after in zip(first["calls"], again["calls"], strict=True):
+        assert (after["why"], after["role"], after["scope_items"]) == (
+            before["why"], before["role"], before["scope_items"],
+        )  # fmt: skip
+    assert startup_matches.KEPT_EXPLANATIONS in again["notices"]
+    saved = (await client.get("/api/startups/profile")).json()["matches"]
+    assert saved["calls"][0]["why"] == first["calls"][0]["why"]

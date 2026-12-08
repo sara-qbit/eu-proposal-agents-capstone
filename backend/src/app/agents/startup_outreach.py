@@ -22,8 +22,8 @@ from pydantic import BaseModel, Field
 
 from app.agents.guard import check_message
 from app.agents.startup_matches import Matches, profile_text, without_contacts
+from app.agents.startup_runs import log_guard, run_action
 from app.config import get_settings
-from app.db import repositories as repo
 from app.domain.startups import (
     ROLE_LABELS,
     TIME_LABELS,
@@ -31,10 +31,11 @@ from app.domain.startups import (
     PMOrganisation,
     StartupProfile,
     country_status,
+    role_labels_text,
     sme_status,
 )
 from app.errors import ExternalAPIError, UserInputError
-from app.llm import Usage, resolve_model, structured_call, track_fallbacks
+from app.llm import structured_call
 from app.prompts import data_block, render
 
 log = logging.getLogger(__name__)
@@ -160,9 +161,7 @@ async def guard(state: OutreachState) -> dict:
     check = await check_message(text, state["model"])
     if not check.checked:
         raise ExternalAPIError("guard", GUARD_DOWN)
-    await repo.log_usage(None, "guard", resolve_model(state["model"]), check.usage.input_tokens,
-                         check.usage.output_tokens, check.usage.cost_usd,
-                         user_id=state["user_id"])  # fmt: skip
+    await log_guard(check, state["model"], state["user_id"])
     return {}
 
 
@@ -185,7 +184,7 @@ async def draft(state: OutreachState) -> dict:
         for o in state["organisations"]
     )
     result, usage = await structured_call(
-        OutreachDraft, render("startup_outreach"),
+        OutreachDraft, render("startup_outreach", role_labels=role_labels_text()),
         data_block("Startup Profile", about) + "\n\n" + data_block("call", call_text) + "\n\n"
         + data_block("PM Organisations", orgs_text),
         model_key=state["model"],
@@ -316,20 +315,12 @@ async def draft_outreach(
     call, organisations = chosen(matches, call_id, names)
     if not get_settings().llm_available:
         raise ExternalAPIError("openrouter", NO_AI)
-    limit = get_settings().actions_per_hour
-    if await repo.user_actions_last_hour(user_id, "draft_outreach") >= limit:
-        raise UserInputError(
-            f"You reached the limit of {limit} outreach drafts per hour. "
-            "Please wait a little and try again."
-        )
-    with track_fallbacks() as fallbacks:
-        state = await graph().ainvoke(
-            {"profile": profile, "call": call, "organisations": organisations, "model": model,
-             "user_id": user_id}
-        )  # fmt: skip
-    usage = Usage(**state["usage"])
-    await repo.log_usage(None, "draft_outreach", fallbacks.answered_by(model), usage.input_tokens,
-                         usage.output_tokens, usage.cost_usd, user_id=user_id)  # fmt: skip
+    state, fallbacks = await run_action(
+        "draft_outreach", "outreach drafts", graph(),
+        {"profile": profile, "call": call, "organisations": organisations, "model": model,
+         "user_id": user_id},
+        user_id, model,
+    )  # fmt: skip
     result: OutreachDraft = state["draft"]
     statement = ground_statement(result.statement, profile, call)
     role = role_label(statement.role, profile)

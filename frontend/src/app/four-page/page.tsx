@@ -11,7 +11,7 @@ export default function FourPagePage() {
   return (
     <div style={{ display: "flex", flex: 1, flexDirection: "column" }}>
       <ReadOnlyArea>
-        <FourView v={{ isFour: true, ...d.v }} />
+        <FourView v={{ isFour: true, ...d.v, fourGen: d.own.gen, fourBusy: d.own.busy, fourNote: d.own.note, fourHas: d.own.has, fourStale: d.own.stale, fourTitle: d.own.title, fourFor: d.own.for, fourSections: d.own.sections }} />  {/* prettier-ignore */}
       </ReadOnlyArea>
       <SavePageBar />
       {d.dialog}

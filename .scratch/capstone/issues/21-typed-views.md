@@ -6,12 +6,12 @@
 
 **Blocked by:** 06: Split the planning page, 14: Financial Administration/Budget tab, 20: EU Funding for Startups: follow-up (extension)
 
-**Status:** ready-for-agent (in the agreed cut order; only the user decides to cut)
+**Status:** done
 
-- [ ] No ts-nocheck left in the frontend
-- [ ] Type check and Playwright green
+- [x] No ts-nocheck left in the frontend
+- [x] Type check and Playwright green
 
 ## Carried over (see `.scratch/capstone/carry-over.md`)
 
-- [ ] C12: the Search page and the saved-model check use the shared error hooks
-- [ ] C20: Search and Eligibility show each error once (toast or inline, not both)
+- [x] C12: the Search page and the saved-model check use the shared error hooks
+- [x] C20: Search and Eligibility show each error once (toast or inline, not both)

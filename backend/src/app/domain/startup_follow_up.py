@@ -11,7 +11,7 @@ your last visit" badge and the Workspace a startup opens from a matching call.
   with the call selected; the two example partners stay, so the default work plan still works.
 """
 
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -29,6 +29,7 @@ from app.errors import UserInputError
 
 VISIT_GAP = timedelta(hours=1)
 NO_NAME = "My startup"
+CLOSED_CALL = "This call is closed, so it cannot open a Workspace."
 
 
 class Shortlist(BaseModel):
@@ -88,6 +89,15 @@ def new_since(first_seen: dict[str, datetime], call_ids: list[str],
     if since is None:
         return []
     return [c for c in call_ids if c in first_seen and first_seen[c] > since]
+
+
+def call_closed(call: MatchedCall, today: date) -> bool:
+    """C65: a call closes at the end of its deadline day (the page's countdown says "closed").
+    A call with no ISO deadline is never taken as closed."""
+    try:
+        return date.fromisoformat(call.deadline) < today
+    except ValueError:
+        return False
 
 
 def startup_partner(profile: StartupProfile) -> Partner:

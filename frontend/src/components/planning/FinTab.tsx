@@ -9,7 +9,7 @@
 
 import type { Partner, PartnerBudget } from "@/lib/api";
 import { useWorkspace } from "@/lib/workspace";
-import FinView from "@/views/plan/FinView";
+import FinView, { type MoneyFmt } from "@/views/plan/FinView";
 import { euro, type BudgetRow, type CostItem, type Justification, type Money } from "./model";
 import { usePlanning } from "./PlanningContext";
 
@@ -43,7 +43,7 @@ export default function FinTab() {
     update({ partners: ws.partners.map((p) => (p.id === id ? { ...p, ...patch } : p)) });
   const input = (handler: (value: string) => void) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => handler(e.target.value);  // prettier-ignore
 
-  const fmt = (m: Money) => Object.fromEntries(MONEY.map((k) => [`${k}Fmt`, euro(m[k])]));
+  const fmt = (m: Money) => Object.fromEntries(MONEY.map((k) => [`${k}Fmt`, euro(m[k])])) as MoneyFmt; // every column of MONEY
   const rows = (b?.rows || []).map((r: BudgetRow) => {
     const o = own(r.id);
     const partner = ws.partners.find((p) => p.id === r.id);

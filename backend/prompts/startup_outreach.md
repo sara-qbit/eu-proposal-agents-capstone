@@ -10,8 +10,7 @@ Write in the startup's voice ("we"), in plain, friendly, professional English.
 - `summary`: two or three sentences (max 60 words) on what the startup does and has achieved.
 - `capabilities`: three to five short items, each one capability from the Startup Profile.
 - `role`: the role the startup would play in a consortium for this call, in one sentence (max
-  30 words). Start with one of the startup's possible roles: "Technology provider", "Pilot or
-  demonstration site", "Data provider" or "Exploitation or market partner".
+  30 words). Start with one of the startup's possible roles: $role_labels.
 - `track_record`: one or two sentences from the profile (pilots, past grants, products). Empty
   when the profile says nothing about it.
 - `why_this_call`: two or three sentences (max 70 words) that name the call by its title and

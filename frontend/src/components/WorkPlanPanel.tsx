@@ -355,9 +355,12 @@ export default function WorkPlanPanel({
           <tbody>
             {ws.partners.map((p, pi) => {
               const values = codes.map((c) => plan.effort[c]?.[String(pi + 1)] || 0);
+              // C46: named like the budget's rows, with the role the budget shows (an affiliated
+              // entity or associated partner has no beneficiary number there)
+              const role = p.role === "affiliated" ? " · Affiliated entity" : p.role === "associated" ? " · Associated partner" : "";  // prettier-ignore
               return (
                 <tr key={p.id}>
-                  <td style={cell}>{partnerLabel(ws.partners, pi)}</td>
+                  <td style={cell} data-testid={`effort-partner-${p.id}`}>{partnerLabel(ws.partners, pi)}{role}</td>
                   {codes.map((c, ci) => (
                     <td key={c} style={cell}>
                       <input

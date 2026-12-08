@@ -220,3 +220,12 @@ def test_a_link_is_usable_until_it_expires_or_is_revoked():
     assert not share_usable(later, True, NOW)
     assert not share_usable(NOW, False, NOW)  # the moment of expiry is already too late
     assert not share_usable(NOW - timedelta(seconds=1), False, NOW)
+
+
+async def test_the_offered_link_lengths_come_from_the_backend(clean_db):
+    """C34: the page builds its expiry select from these, so it never offers a refused length."""
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as anon:
+        r = await anon.get("/api/share-links/options")
+    assert r.status_code == 200
+    assert r.json() == {"days": [1, 7, 30], "default": 7}

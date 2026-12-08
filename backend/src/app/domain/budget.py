@@ -253,24 +253,34 @@ def justification_warnings(ws: Workspace, items: list[CostItem]) -> list[str]:
     saved, _ = read_agent_data("budget_justification", ws.agent_data.get("budget_justification"))
     if not saved:
         return []
-    written = {(r.partner, r.category) for r in saved if r.justification.strip()}
-    return [
+    written = {(r.partner, r.category): r for r in saved if r.justification.strip()}
+    missing = [
         f"{i.label} of {i.name} ({euro(i.amount)}) has no justification yet. "
         "Write it in section 5 or ask the agent again."
         for i in items
         if (i.partner, i.category) not in written
     ]
+    no_wps = [  # C49: a justified cost names the work packages it serves
+        f"{i.label} of {i.name} ({euro(i.amount)}) serves no work package yet. "
+        "Pick the work packages in section 5."
+        for i in items
+        if (row := written.get((i.partner, i.category))) and not row.wps and not i.wps
+    ]
+    return missing + no_wps
 
 
 MAIN_COSTS = {**COST_CATEGORIES, "e": "E. Indirect costs"}
 
 
+MAIN_COSTS_SHOWN = 3  # C50: the Pager names only the largest categories
+
+
 def main_costs_text(total: Money) -> str:
-    """The consortium's cost categories, largest first (the Pager's costs part)."""
+    """The consortium's largest cost categories, largest first (the Pager's costs part)."""
     amounts = sorted(
         ((getattr(total, k), label) for k, label in MAIN_COSTS.items() if getattr(total, k) > 0),
         key=lambda x: -x[0],
-    )
+    )[:MAIN_COSTS_SHOWN]
     if not amounts:
         return ""
     return "Main costs: " + "; ".join(f"{label} {euro(a)}" for a, label in amounts) + "."
