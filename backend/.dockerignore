@@ -1,0 +1,14 @@
+# secrets and local state never enter the image (ticket 25)
+.env
+.env.*
+!.env.example
+private/
+.pgdata*/
+.venv/
+# not needed at run time
+tests/
+eval/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage

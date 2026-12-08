@@ -1,4 +1,4 @@
-import { expect, test } from "./fixtures";
+import { expect, LIVE, test } from "./fixtures";
 
 test("planning: planner, preparation and funding rules work without AI", async ({
   page,
@@ -29,7 +29,7 @@ test("planning: planner, preparation and funding rules work without AI", async (
   });
 });
 
-test("best idea: the Scientific Excellence Agent generates ideas (live)", async ({
+test("best idea: the Scientific Excellence Agent generates ideas (live)", LIVE, async ({
   page,
 }) => {
   test.setTimeout(300_000);
@@ -44,7 +44,7 @@ test("best idea: the Scientific Excellence Agent generates ideas (live)", async 
   await page.screenshot({ path: "e2e-report/ideas.png", fullPage: true });
 });
 
-test("impact and work plan: the agents fill both tabs (live)", async ({
+test("impact and work plan: the agents fill both tabs (live)", LIVE, async ({
   page,
 }) => {
   test.setTimeout(480_000);

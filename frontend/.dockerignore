@@ -1,0 +1,11 @@
+# secrets and local build output never enter the image (ticket 25)
+.env*
+node_modules/
+.next/
+e2e/
+e2e-report/
+test-results/
+playwright-report/
+coverage/
+*.tsbuildinfo
+next-env.d.ts

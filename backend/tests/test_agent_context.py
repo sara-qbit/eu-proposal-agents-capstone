@@ -23,6 +23,10 @@ class ContextEchoModel:
         self.fail = fail
         self.seen: list[tuple[str, str]] = []
         self.log: list[str] = []  # "in"/"out" per call, to show runs overlapped
+        # calls that wait for each other inside the model (C22, ticket 25: a timed sleep let
+        # one run finish before the other started when the machine was busy)
+        self.calls_to_wait_for = 1
+        self._all_in = asyncio.Event()
 
     def bind_tools(self, tools):
         return self
@@ -30,6 +34,9 @@ class ContextEchoModel:
     async def ainvoke(self, messages, config=None):
         before = current_ctx().workspace_id
         self.log.append("in")
+        if self.log.count("in") >= self.calls_to_wait_for:
+            self._all_in.set()
+        await asyncio.wait_for(self._all_in.wait(), timeout=30)
         await asyncio.sleep(0.05)  # let a concurrent run interleave here
         after = current_ctx().workspace_id
         self.log.append("out")
@@ -126,6 +133,7 @@ async def test_a_paused_run_keeps_no_context_and_resumes_with_its_own(agents_on,
 
 
 async def test_concurrent_actions_never_see_each_others_context(agents_on):
+    agents_on.calls_to_wait_for = 2  # each run waits inside the model until the other is there too
     async with signed_in_client() as client:
 
         async def chat(ws_id: str) -> list[dict]:

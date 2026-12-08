@@ -1,4 +1,4 @@
-import { expect, test } from "./fixtures";
+import { expect, LIVE, test } from "./fixtures";
 
 // v1.5: the 📚 Project list tab and the "What idea do you have?" assessment.
 test("project list: add and remove an entry for the selected call", async ({ page }) => {
@@ -14,7 +14,7 @@ test("project list: add and remove an entry for the selected call", async ({ pag
   await expect(page.getByText("high-risk medical AI")).toHaveCount(0, { timeout: 20_000 });
 });
 
-test("best idea: the agent assesses the consortium's own idea (live)", async ({ page }) => {
+test("best idea: the agent assesses the consortium's own idea (live)", LIVE, async ({ page }) => {
   test.setTimeout(300_000);
   await page.goto("/planning");
   await page.getByRole("button", { name: /Scientific Excellence\/Best Idea/ }).first().click();

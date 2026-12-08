@@ -399,7 +399,8 @@ and the partners decide. An accepted Four Page can be revised again at any time.
 
 ## Install and run
 
-Requirements: **Python 3.12 with [uv](https://docs.astral.sh/uv/)** and **Node.js 20+**. No Docker needed.
+Requirements: **Python 3.12 with [uv](https://docs.astral.sh/uv/)** and **Node.js 22.22+ or 24.15+** (Vitest and jsdom need them). No Docker needed
+(or run everything with [Docker Compose](#with-docker-compose)).
 
 ```bash
 # 1. Backend
@@ -424,6 +425,33 @@ leave. A viewer sees every screen read-only. An owner can also invite partners w
 whoever opens it signs in or creates an account and joins with that role.
 
 The first start creates a local PostgreSQL with pgvector in `backend/.pgdata` (or uses `DATABASE_URL`).
+
+### With Docker Compose
+
+Requirements: **Docker** with Compose v2 (Docker Desktop on Windows and macOS). One command starts
+PostgreSQL with pgvector, the backend and the frontend, each with a health check:
+
+```bash
+cp backend/.env.example backend/.env   # fill in OPENROUTER_API_KEY and an INVITE_CODE
+docker compose up --build              # http://localhost:3000; stop with Ctrl+C or `docker compose down`
+```
+
+- **Order and health checks.** `db` is healthy when `pg_isready` answers; `backend` starts after it and
+  is healthy when `GET /api/health` returns 200 (it returns 503 while the database is down); `frontend`
+  starts after the backend and is healthy when its home page answers. `docker compose ps` shows the states.
+- **Configuration.** The backend and the `cordis-import` job read `backend/.env` at run time (the table below). Compose replaces
+  `DATABASE_URL` with its own database; set `POSTGRES_PASSWORD` in a `.env` file next to `compose.yaml`
+  to change the database password (the database is not published to your machine). Keep
+  `COOKIE_SECURE=false` for http://localhost; set it to `true` only behind HTTPS.
+- **No secrets in images.** `.dockerignore` keeps `.env` files, the local database and `backend/private/`
+  out of both images. `backend/private/` (optional drafting guidance) is mounted read-only; when it is missing, Docker
+  creates an empty folder and the drafts use the built-in structure.
+- **CORDIS data.** The one-off `cordis-import` service fills the CORDIS participant table on the first
+  start (~95 MB download, seconds to import) and skips a database that already has it. CORDIS updates its
+  files monthly; refresh with `docker compose run --rm cordis-import python -m app.import_cordis`.
+- **Data** stays in the `pgdata` volume across restarts; `docker compose down -v` deletes it.
+- The frontend image proxies `/api/*` to `http://backend:8000`, fixed when the image is built
+  (`BACKEND_URL` build argument in `compose.yaml`).
 
 ### Configuration (`backend/.env`)
 
@@ -455,7 +483,12 @@ uv run pytest tests/test_failure_paths.py --no-cov   # one file, without the cov
 
 cd ../frontend
 npx tsc --noEmit && npx eslint .
-npx playwright test           # end-to-end click tests against the running app (some call the live agents)
+npm test                      # Vitest: the shared load and step hooks (debounce, polling, Retry, overtaken loads)
+npx playwright test           # end-to-end click tests against the running app (backend + frontend up)
+                              # project "deterministic": recorded agent answers, run in parallel;
+                              # project "live" (@live: live model, Portal, OpenAlex): after it, one at a time, retried once
+npx playwright test --project=deterministic       # only the journeys that cost nothing
+E2E_BASE_URL=http://localhost:3000 npx playwright test   # e.g. against the Docker Compose stack
 
 cd ../backend
 uv run --group eval python -m eval.run   # AI evaluation report → docs/evaluation-report.md

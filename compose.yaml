@@ -1,0 +1,78 @@
+# One command starts the whole app (ticket 25): PostgreSQL + pgvector, the backend, the frontend,
+# and a one-off import of the CORDIS participant data.
+#
+#   cp backend/.env.example backend/.env    # then fill in OPENROUTER_API_KEY and INVITE_CODE
+#   docker compose up --build               # open http://localhost:3000
+#
+# Settings come from backend/.env at run time; no image contains a secret. DATABASE_URL in that
+# file is replaced here by the Compose database. The database password can be changed with
+# POSTGRES_PASSWORD in a .env file next to this one (the database is not published to the host).
+
+name: eu-proposal-agents
+
+x-backend: &backend
+  build: ./backend
+  image: eu-proposal-agents-backend:local
+  env_file: backend/.env
+  environment:
+    DATABASE_URL: postgresql://eu_agents:${POSTGRES_PASSWORD:-eu_agents_local}@db:5432/eu_agents
+  # C26: COOKIE_SECURE stays false (backend/.env) for http://localhost:3000; set it to true only
+  # when this stack is served over HTTPS (the public demo, ticket 26)
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: eu_agents
+      POSTGRES_USER: eu_agents
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-eu_agents_local}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eu_agents -d eu_agents"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    <<: *backend
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      # optional local drafting guidance (git-ignored); never copied into the image. Docker
+      # creates an empty folder when it is missing: the drafts then use the built-in structure
+      - ./backend/private:/app/private:ro
+    restart: unless-stopped
+    # health check: backend/Dockerfile (GET /api/health, 503 while the database is down)
+
+  # C63: fills the CORDIS participant table (~95 MB download, seconds to import) on the first
+  # start only. After the monthly CORDIS update: docker compose run --rm cordis-import
+  #   python -m app.import_cordis
+  cordis-import:
+    <<: *backend
+    # same image as the backend (built once; the second build is a cache hit)
+    command: ["python", "-m", "app.import_cordis", "--if-empty"]
+    healthcheck:
+      disable: true  # a one-off job, not a server
+    depends_on:
+      backend:
+        condition: service_healthy  # the backend created the schema
+    restart: "no"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        BACKEND_URL: http://backend:8000
+    image: eu-proposal-agents-frontend:local
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:

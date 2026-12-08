@@ -364,6 +364,39 @@ async def test_a_draft_paused_after_the_call_changed_leaves_no_checkpoint(
     assert await checkpoints(clean_db, ws) == []
 
 
+async def test_a_dropped_pause_leaves_no_checkpoint_when_checkpoint_writes_are_slow(
+    client, clean_db, drafts, monkeypatch
+):
+    """C22 (ticket 25): the test above failed now and then in full runs. LangGraph writes
+    checkpoints in the background; a pause dropped before the run's stream closed was deleted
+    before its last checkpoint landed. Slow writes (a busy machine) make that certain."""
+    from app.graphs import runtime
+
+    saver = runtime.checkpointer()
+    for name in ("aput", "aput_writes"):
+        real = getattr(saver, name)
+
+        async def slow(*args, _real=real, **kwargs):
+            await asyncio.sleep(0.3)
+            return await _real(*args, **kwargs)
+
+        monkeypatch.setattr(saver, name, slow)
+    ws = (await client.post("/api/workspaces")).json()["id"]
+    evaluate = drafts.call
+
+    async def switch_while_scoring(schema, *args, **kwargs):
+        if schema is drafting.Evaluation:
+            await client.patch(f"/api/workspaces/{ws}", json={"target": "gen-IA"})
+        return await evaluate(schema, *args, **kwargs)
+
+    monkeypatch.setattr(drafting, "structured_call", switch_while_scoring)
+
+    events = await run(client, ws, "pager")
+
+    assert events[-1]["code"] == "user_input_error"
+    assert await checkpoints(clean_db, ws) == []
+
+
 # --- C62: a refused message still logs the guard's own call -----------------------------------
 
 
@@ -423,6 +456,77 @@ async def test_a_run_closed_mid_stream_leaves_no_context(client, monkeypatch):
     await stream.aclose()  # what the SSE handler does when the client disconnects
 
     assert no_context()
+
+
+class LeavingBrowserModel:
+    """Fake chat model: says it is inside the model, then answers after `seconds`."""
+
+    def __init__(self, seconds: float):
+        self.seconds = seconds
+        self.calls = 0
+
+    def bind_tools(self, tools):
+        return self
+
+    async def ainvoke(self, messages, config=None):
+        from langgraph.config import get_stream_writer
+
+        self.calls += 1
+        get_stream_writer()({"type": "progress", "text": "inside the model"})
+        await asyncio.sleep(self.seconds)
+        return AIMessage("nobody reads this")
+
+
+async def test_a_browser_leaving_mid_run_leaves_no_context_warning(client, monkeypatch, caplog):
+    """C69 (ticket 25): a real HTTP server and a real client that disconnects mid-run (the C15
+    test above closes `_sse` by hand). sse-starlette cancels the stream in the request's own
+    task; LangGraph lets the model call in flight finish, then the run stops and its context is
+    removed in the context that set it: no warning, and no second model call."""
+    import socket
+    from contextlib import contextmanager
+
+    import uvicorn
+
+    from app.api.main import app
+
+    model = LeavingBrowserModel(seconds=2)
+    closed = asyncio.Event()
+
+    @contextmanager
+    def watched(ctx):
+        try:
+            with agent_context(ctx):
+                yield
+        finally:
+            closed.set()  # after agent_context's own exit (and its warning, if any)
+
+    monkeypatch.setattr("app.graphs.react.get_chat_model", lambda *a, **k: model)
+    monkeypatch.setattr(actions, "check_message", allowed)
+    monkeypatch.setattr(actions, "agent_context", watched)
+    ws = (await client.post("/api/workspaces")).json()["id"]
+    sock = socket.socket()
+    sock.bind(("127.0.0.1", 0))
+    server = uvicorn.Server(uvicorn.Config(app, lifespan="off", log_level="warning", loop="none"))
+    serving = asyncio.create_task(server.serve(sockets=[sock]))
+    try:
+        while not server.started:
+            await asyncio.sleep(0.05)
+        base = f"http://127.0.0.1:{sock.getsockname()[1]}"
+        with caplog.at_level(logging.WARNING, logger="app.agents.context"):
+            async with httpx.AsyncClient(base_url=base, cookies=dict(client.cookies)) as browser:
+                url = f"/api/workspaces/{ws}/actions/chat_sea"
+                async with browser.stream("POST", url, json={"message": "hello"}) as r:
+                    assert r.status_code == 200
+                    async for line in r.aiter_lines():
+                        if "inside the model" in line:
+                            break  # the run is inside the model: the browser leaves now
+            await asyncio.wait_for(closed.wait(), timeout=15)
+
+        assert "agent context was not reset" not in caplog.text
+        assert model.calls == 1  # the run stopped after the call in flight
+    finally:
+        server.should_exit = True
+        await serving
 
 
 def test_a_context_closed_from_another_context_is_logged(caplog):

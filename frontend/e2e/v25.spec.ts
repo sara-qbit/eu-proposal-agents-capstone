@@ -102,8 +102,19 @@ test("when the browser refuses storage, a failed save says a reload loses the ed
   await expect(alert).toBeVisible();
   await expect(alert).toContainText("Unsaved edits are lost if you reload this page");
 
+  // C39 (ticket 25): reloading now asks first; staying keeps the edit on screen
+  const leaving = page.waitForEvent("dialog");
+  void page.reload({ timeout: 5_000 }).catch(() => {}); // the stay below cancels the reload
+  const dialog = await leaving;
+  expect(dialog.type()).toBe("beforeunload");
+  await dialog.dismiss();
+  await expect(page.getByLabel("WP1 Objectives", { exact: true })).toHaveValue("Kept only in this tab");  // prettier-ignore
+
   failing = false;
   await page.getByRole("alert").filter({ hasText: "not saved" }).getByRole("button", { name: "Retry" }).click();
   await expect(alert).toHaveCount(0);
   await expect.poll(async () => (await savedPlan(page, ws.id))?.descriptions?.WP1?.objectives).toBe("Kept only in this tab");  // prettier-ignore
+  // saved: nothing is left to lose, so the reload goes through without asking (an unhandled
+  // dialog would be dismissed and the reload would never finish)
+  await page.reload({ timeout: 15_000 });
 });

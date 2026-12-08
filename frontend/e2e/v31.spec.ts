@@ -1,11 +1,11 @@
-import { expect, test } from "./fixtures";
+import { expect, LIVE, test } from "./fixtures";
 
 // Ticket 17: EU Funding for Startups, "Find matches". From a saved Startup Profile the page ranks
 // open and forthcoming calls (each with its deadline countdown and budget per project) and lists
 // PM Organisations from CORDIS Projects, each with the "suggestions only" disclaimer. The latest
 // matches are saved with the profile, so they come back after a reload.
 
-test("find matches from a saved profile, see calls and PM Organisations, reload and see them again", async ({ page }) => {  // prettier-ignore
+test("find matches from a saved profile, see calls and PM Organisations, reload and see them again", LIVE, async ({ page }) => {  // prettier-ignore
   test.setTimeout(240_000);
   await page.goto("/startups");
   const find = page.getByRole("button", { name: "Find matches" });

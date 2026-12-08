@@ -1,11 +1,11 @@
-import { expect, test } from "./fixtures";
+import { expect, LIVE, test } from "./fixtures";
 
 // Ticket 19: EU Funding for Startups, knowledge. The guide to other EU routes for startups and the
 // FAQ are always shown, each with official links; the Team size help explains annual work units.
 // After "Find matches", the typical EU contribution an SME partner received in the matching CORDIS
 // Projects is shown (from the CORDIS open data, imported with `python -m app.import_cordis`).
 
-test("read the other EU routes and the FAQ, then see what an SME partner typically received", async ({ page }) => {  // prettier-ignore
+test("read the other EU routes and the FAQ, then see what an SME partner typically received", LIVE, async ({ page }) => {  // prettier-ignore
   test.setTimeout(240_000);
   await page.goto("/startups");
 

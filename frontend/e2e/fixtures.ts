@@ -23,6 +23,10 @@ export const test = base.extend<{ signedIn: void }>({
   ],
 });
 
+/** Journeys that call the live model or outside services: the `live` project runs them after the
+ * others, one at a time, with one retry (C22). Every other journey uses recorded answers. */
+export const LIVE = { tag: "@live" };
+
 /** For journeys that start signed out (the sign-in screens themselves). */
 export const signedOutTest = base;
 

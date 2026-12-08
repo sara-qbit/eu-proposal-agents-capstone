@@ -565,28 +565,30 @@ async def _run_action(
             payload = {"messages": [HumanMessage(text)], "tool_calls": 0, "result": None}
         config = {"configurable": {"thread_id": thread_id}, "recursion_limit": 60}
         yield {"type": "progress", "text": AGENT_LABEL[stage.agent]}
-        paused = False
+        pause: dict | None = None
         events = _stream_stage(stage, payload, config, ctx)
         async with aclosing(events):  # closed with the run (C15)
             async for event in events:
                 if event["type"] == "interrupt":
-                    paused = True
-                    ws.agent_data.setdefault("pending", {})[thread_id] = {
-                        "action": action, "stage": index, "model": model, "params": params,
-                        "target": ws.target, "restricted": restricted,
-                    }  # fmt: skip
-                    value = event["value"]
-                    if isinstance(value, dict) and value.get("type") == "draft_review":
-                        ws.agent_data[stage.key] = {
-                            **value["draft"], "status": "in_review", "thread_id": thread_id,
-                            "for_target": ws.target, "can_revise": value["can_revise"],
-                            "options": value["options"],
-                        }  # fmt: skip
-                    await save_for_call(ws, stage, thread_id)
-                    yield {**event, "thread_id": thread_id}
+                    pause = event
                 else:
                     yield event
-        if paused:
+        # the pause is saved (or dropped with its checkpoint) only after the stream closed:
+        # LangGraph writes checkpoints in the background until then (C22, ticket 25)
+        if pause is not None:
+            ws.agent_data.setdefault("pending", {})[thread_id] = {
+                "action": action, "stage": index, "model": model, "params": params,
+                "target": ws.target, "restricted": restricted,
+            }  # fmt: skip
+            value = pause["value"]
+            if isinstance(value, dict) and value.get("type") == "draft_review":
+                ws.agent_data[stage.key] = {
+                    **value["draft"], "status": "in_review", "thread_id": thread_id,
+                    "for_target": ws.target, "can_revise": value["can_revise"],
+                    "options": value["options"],
+                }  # fmt: skip
+            await save_for_call(ws, stage, thread_id)
+            yield {**pause, "thread_id": thread_id}
             return
         state = await stage.graph.aget_state(config)
         values = state.values

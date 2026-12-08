@@ -24,7 +24,7 @@ ticket leaves, always with an owner ticket.
 | C11 | Loading the call (save, eligibility, targets) is written three times | 14 | 21 | solved (ticket 14 commit) |
 | C12 | Search page and the saved-model check still report errors by hand | 21 |  | solved (ticket 21 commit) |
 | C13 | The planning context is one wide object every tab reads | 11 | 12, 14 | solved (30b2bf4) |
-| C14 | The shared frontend hooks are tested only through Playwright | 25 |  | open (moved to 25 in ticket 22: the user kept 22 to the backend) |
+| C14 | The shared frontend hooks are tested only through Playwright | 25 |  | solved (ticket 25 commit: Vitest, 11 hook tests) |
 | C15 | Agent context may stay set when a client disconnects mid-run | 22 |  | solved (ticket 22 commit) |
 | C16 | Restricted runs and the tools node rely on implicit assumptions | 13 | 17, 22 | solved (7ad3d18) |
 | C17 | Safeguard policy is spread over name sets and a path table | 17 | 13, 15 | solved (ticket 17 commit) |
@@ -32,11 +32,11 @@ ticket leaves, always with an owner ticket.
 | C19 | Model check runs once and blocks startup up to 20 s | 03 |  | solved (03 follow-up) |
 | C20 | Search and Eligibility show an error twice (inline and toast) | 21 |  | solved (ticket 21 commit) |
 | C21 | Reloading the whole Workspace after a work plan hides unsaved edits | 13 | 11 | solved (557221b) |
-| C22 | Playwright journeys can fail for reasons outside the code (parallel load, live model) | 25 | 11, 12, 14 | open (moved to 25 in ticket 22: the user kept 22 to the backend) |
+| C22 | Playwright journeys can fail for reasons outside the code (parallel load, live model) | 25 | 11, 12, 14 | solved (ticket 25 commit: @live project after the others, 1 worker, 1 retry; both flaky backend tests fixed, one a real checkpoint race) |
 | C23 | In private browser mode a reload loses unsaved edits without a warning | 11 |  | solved (30b2bf4) |
 | C24 | Two overlapping Workspace saves can lose an edit | 08 | 11 | solved (7b08314) |
 | C25 | No rate limit on sign-in and register | 26 | 17 | open |
-| C26 | The session cookie must be HTTPS-only on the public demo | 26 | 25 | open |
+| C26 | The session cookie must be HTTPS-only on the public demo | 26 | 25 | open (25: Compose keeps `COOKIE_SECURE` from backend/.env, false for http://localhost) |
 | C27 | Overlapping saves of the same agent-data key still lose one side | 13 | 11 | solved (7ad3d18) |
 | C28 | A changed role shows only after a reload | 09 | 21 | solved (227b876) |
 | C29 | A viewer's reads can spend LLM credit and write a repair | 17 | 26 | solved (ticket 17 commit) |
@@ -47,15 +47,15 @@ ticket leaves, always with an owner ticket.
 | C34 | The share-link lengths (1, 7, 30 days) are written in the frontend and the backend | 21 |  | solved (ticket 21 commit) |
 | C35 | The OpenWiki pages must describe the final code at submission | 27 | 10-26 | open |
 | C36 | An Action running while its Workspace is deleted can leave memories or checkpoints behind | 13 | 17 | solved (7ad3d18) |
-| C37 | The Four Page Proposal's AI label has no Playwright check | 25 |  | open (moved to 25 in ticket 22: the user kept 22 to the backend) |
+| C37 | The Four Page Proposal's AI label has no Playwright check | 25 |  | solved (ticket 25 commit: e2e/v36) |
 | C38 | The agent still writes the old work plan shape and non-form deliverable types | 13 | | solved (bd0d95a) |
-| C39 | The leave warning for unkept edits has no Playwright check | 25 | | open (moved to 25 in ticket 22: the user kept 22 to the backend) |
+| C39 | The leave warning for unkept edits has no Playwright check | 25 | | solved (ticket 25 commit: e2e/v25) |
 | C40 | Section 3 table names are written in the backend and the frontend | 12 | 21 | solved (ticket 12 commit) |
 | C41 | The 3.1h flag reads personnel costs from the old `Costs` model | 14 | | solved (ticket 14 commit) |
 | C42 | Staff effort is keyed by partner position: removing a partner shifts it | 14 | 21 | solved (ticket 14 commit) |
 | C43 | A run dropped for a changed call keeps its LangGraph checkpoint | 22 | 17 | solved (ticket 22 commit) |
 | C44 | B3 naming the section 3 tables is checked only in the prompt, not in a draft | 23 | | solved (ticket 23 commit) |
-| C45 | The C21 journey checks a Workspace field, not another agent result's unsaved edit | 25 | | open (moved to 25 in ticket 22: the user kept 22 to the backend) |
+| C45 | The C21 journey checks a Workspace field, not another agent result's unsaved edit | 25 | | solved (ticket 25 commit: e2e/v27) |
 | C46 | Table 3.1f numbers partners by list position, the budget table only beneficiaries | 21 | 14 | partly solved (ticket 21); rest in C67 |
 | C47 | Eligibility still counts affiliated entities and associated partners | 21 | 14 | solved (ticket 21 commit) |
 | C48 | An autosave flush did not wait for a save already on its way | 15 | 22 | solved (ticket 15 commit) |
@@ -73,19 +73,21 @@ ticket leaves, always with an owner ticket.
 | C60 | Find matches and Draft outreach repeat the same run steps (limit, run, usage log) | 21 | 17, 18 | solved (ticket 21 commit) |
 | C61 | Removing contact data misses phone numbers without "+" | 24 | 17, 18 | solved (ticket 24 commit: measured, none found) |
 | C62 | A guard refusal's token use is not logged (Find matches, Draft outreach) | 22 | 17, 18 | solved (ticket 22 commit) |
-| C63 | The CORDIS participant data must be imported on each server (and refreshed monthly) | 25 | 27 | open |
+| C63 | The CORDIS participant data must be imported on each server (and refreshed monthly) | 25 | 27 | solved (ticket 25 commit: one-off `cordis-import` service; README) |
 | C64 | The typical SME contribution is one figure for the profile, not one per matching call | 21 | 19 | decided (ticket 21) |
 | C65 | A shortlisted call past its deadline can still open a Workspace | 21 | 20 | solved (ticket 21 commit) |
 | C66 | "New since your last visit" means first stored by the app, and Find matches can start a new visit | 27 | 20 | open |
 | C67 | An unnamed partner is "Partner N" by list position in 3.1f and the budget names, while the budget numbers only beneficiaries | 22 | 14, 21 | solved (ticket 22 commit) |
-| C68 | Small timing edges: the closed-call clock (browser vs UTC) and a late overtaken search clearing the newer one's toast | 22 | 21 | solved (ticket 22 commit); the flaky backend test moved to 25 with C22 |
-| C69 | The C15 test closes `_sse` directly, not through a real HTTP disconnect | 25 | 22 | open |
+| C68 | Small timing edges: the closed-call clock (browser vs UTC) and a late overtaken search clearing the newer one's toast | 22 | 21 | solved (ticket 22 commit); the flaky backend test moved to 25 with C22, solved there (ticket 25 commit) |
+| C69 | The C15 test closes `_sse` directly, not through a real HTTP disconnect | 25 | 22 | solved (ticket 25 commit: real uvicorn server and client); finding in C77 |
 | C70 | With an affiliated entity before an unnamed beneficiary, the agent sees two numbers for one partner | 23 | 22 | solved (ticket 23 commit) |
 | C71 | A long OpenAlex query from the agent can return unrelated papers | 24 | 23 | solved (ticket 24 commit) |
 | C72 | The Startup matching eval does not label which PM Organisations are relevant | 24 | 23 | solved (ticket 24 commit) |
 | C73 | Suggested organisations still over-represent France, the UK and Korea | 27 | 24 | open |
 | C74 | The cyber startup case's top PM Organisations coordinate projects on other topics (org_relevance 0.33) | 27 | 24, 17 | open |
 | C75 | `tool_choice/cordis-threat` chose `search_knowledge` instead of `find_cordis_projects` in one live run | 27 | 24, 23 | open |
+| C76 | The Docker Compose stack has not been run yet (Docker is not installed on the development PC) | 25 | 26 | open |
+| C77 | A browser that leaves mid-run still pays for the model call in flight | 27 | 25 | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -299,6 +301,8 @@ pytest; adding a frontend test runner is a scope decision.
 
 **Moved to 25 (ticket 22):** the user kept ticket 22 to the backend (deadline); the frontend tests run with the Docker Compose stack in ticket 25.
 
+**Status (25):** solved. Vitest 5 + React Testing Library + jsdom (`npm test`, `frontend/vitest.config.mts`); `src/lib/useReportedLoad.test.ts` tests `useLatest`, `useReportedLoad` (success, failure + Retry, debounce, overtaken load, polling, disabled, report and Retry after unmount) and `useReportedStep` (value, failure + Retry, `OVERTAKEN`) with fake timers; 11 tests. Mutation check: removing the overtaken guard, the `OVERTAKEN` check or the mounted Retry path fails 3 tests. README Checks lists `npm test`. `@types/node` moved to ^24 (Vitest 5 needs ≥22; Node 24 is the runtime here and in the image).
+
 ## C15: Agent context may stay set when a client disconnects mid-run
 
 **Found in:** 01: Request-scoped agent context (code review)
@@ -454,6 +458,8 @@ before calling it failed.
 **Moved to 25 (ticket 22):** the user kept ticket 22 to the backend (deadline); the frontend tests run with the Docker Compose stack in ticket 25.
 
 **Seen in 23:** the full backend run failed once on `test_failure_paths.py::test_a_draft_paused_after_the_call_changed_leaves_no_checkpoint`; it passed alone, with `test_evals.py`, and in the next full run. Likely the unidentified flaky backend test of C68.
+
+**Status (25):** solved. The 10 journeys that call the live model or outside services carry the `@live` tag (`LIVE` in `e2e/fixtures.ts`). `playwright.config.ts` has two projects: `deterministic` (all others, parallel) and `live` (`workers: 1`, `retries: 1`, `dependencies: ["deterministic"]`), so live calls never load the backend while the deterministic journeys run. The deterministic journeys already used recorded answers (route-fulfilled SSE) or no agent at all; the new v36 does too. v03's guard journey accepts the guard's refusal or the agent's own ("I can't provide …"). The flaky backend test (`test_concurrent_actions_never_see_each_others_context`, from C68) now waits at a barrier inside the fake model until both runs are there, instead of a 50 ms sleep: 3/3 runs green. The flaky test of 23 (`test_a_draft_paused_after_the_call_changed_leaves_no_checkpoint`) failed again in this ticket's full run and was a real race: a pause was saved (and, when the call had changed, its checkpoint deleted) while LangGraph still wrote checkpoints in the background, so a deleted thread could come back. `_run_action` now handles the pause after the stage's stream closed; `test_a_dropped_pause_leaves_no_checkpoint_when_checkpoint_writes_are_slow` reproduces it every time without the fix. Full pytest then 485 passed. Full run against the standalone production server: 41/41 passed first time (7.6 min).
 
 ## C23: In private browser mode a reload loses unsaved edits without a warning
 
@@ -675,6 +681,8 @@ journey that checks the label.
 
 **Moved to 25 (ticket 22):** the user kept ticket 22 to the backend (deadline); the frontend tests run with the Docker Compose stack in ticket 25.
 
+**Status (25):** solved. `e2e/v36.spec.ts`: Generate Four Page Proposal with a recorded run (the pause for review) and the recorded saved draft; checks the title and the "AI-generated draft, check before submitting" note. Fails when the label text changes (mutation check).
+
 ## C38: The agent still writes the old work plan shape and non-form deliverable types
 
 **Found in:** 11: Management and Implementation, part 1 (review)
@@ -703,6 +711,8 @@ checks the toast.
 **Status:** open
 
 **Moved to 25 (ticket 22):** the user kept ticket 22 to the backend (deadline); the frontend tests run with the Docker Compose stack in ticket 25.
+
+**Status (25):** solved. `e2e/v25` (storage refused, save failing): a reload raises the `beforeunload` dialog; staying keeps the edit on screen; after Retry saves it, a reload goes through without asking. Fails when the listener is removed (mutation check).
 
 ## C40: Section 3 table names are written in the backend and the frontend
 
@@ -782,6 +792,8 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 **Status:** open
 
 **Moved to 25 (ticket 22):** the user kept ticket 22 to the backend (deadline); the frontend tests run with the Docker Compose stack in ticket 25.
+
+**Status (25):** solved. `e2e/v27` also adds an Impact row and types an Expected Outcome whose save fails (`impact_plan` PATCH aborted); after the recorded work plan, the Impact tab still shows it.
 
 ## C46: Table 3.1f numbers partners by list position, the budget table only beneficiaries
 
@@ -967,6 +979,8 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Status:** open
 
+**Status (25):** solved, as the user chose: Compose's one-off `cordis-import` service runs `python -m app.import_cordis --if-empty` after the backend is healthy, so the first start fills the table and later starts skip it (`import_once`, tested in `test_startup_knowledge.py`). The monthly refresh is manual: `docker compose run --rm cordis-import python -m app.import_cordis` (README, With Docker Compose). The public demo's import is ticket 26 (C76 related); the README deployment section is extended in 27.
+
 ## C64: The typical SME contribution is one figure for the profile, not one per matching call
 
 **Found in:** 19: EU Funding for Startups: knowledge
@@ -1031,6 +1045,8 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Status:** open
 
+**Status (25):** solved. `test_a_browser_leaving_mid_run_leaves_no_context_warning` (`tests/test_failure_paths.py`) serves the app with a real uvicorn server, starts a chat Action from a real httpx client, leaves once the run is inside the model, and waits until the run's context is removed: no "agent context was not reset" warning, and no second model call. Docker was not available, so the test uses uvicorn directly (the same server the backend image runs). Finding: sse-starlette cancels the stream in the request's own task, and LangGraph lets the node in flight finish before the run stops (C77). Note: with a real disconnect the cancellation reaches the run without C15's `aclosing` (checked by removing it); the C15 test still guards the explicit-close path.
+
 ## C70: The agent sees two numbers for one unnamed partner
 
 **Found in:** 22: Failure-path tests and coverage gate (review of C67)
@@ -1090,5 +1106,25 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 **Problem:** asked "Which coordinators led EU-funded CORDIS projects on cybersecurity threat intelligence?", the agent chose `search_knowledge` with `sources: ["cordis"]` instead of `find_cordis_projects` (tool_ok 1 → 0). That tool's description did not change in ticket 24; the earlier run chose the expected tool, so this looks like run-to-run noise.
 
 **Solve in 27:** re-run `python -m eval.live tool_choice` before submission; if it repeats, sharpen the two tools' descriptions and ask the user. Owner set provisionally to 27.
+
+**Status:** open
+
+## C76: The Docker Compose stack has not been run yet
+
+**Found in:** 25: Docker Compose
+
+**Problem:** Docker is not installed on the development PC (no Docker Desktop, no WSL2), so `docker compose up --build` has not run. Checked without Docker: the standalone Next.js build (`NEXT_OUTPUT=standalone`, `node server.js`, as in the frontend image) serves the pages, proxies `/api` and passed the full Playwright run 41/41; both health-check commands return 200; the backend runs under uvicorn as in its image. Not yet checked: the image builds (uv 0.12.18 image tag, `uv sync --frozen`, editable install path), pgvector's `CREATE EXTENSION` as the Compose user, the `cordis-import` service and the no-secrets check of the images (`docker history`, a file listing).
+
+**Solve in 25:** after the user installs Docker Desktop: from a clean clone, copy the env example, `docker compose up --build`, register with the invite code, run a Search; `docker compose ps` shows every service healthy; list the image files to show no `.env` or `private/` inside. Related: 26 builds the same images for the demo.
+
+**Status:** open
+
+## C77: A browser that leaves mid-run still pays for the model call in flight
+
+**Found in:** 25: Docker Compose (C69 test)
+
+**Problem:** when the browser disconnects, sse-starlette cancels the stream and the run stops, but LangGraph waits for the node in flight to finish first, so the current model call completes (and is paid) after the user left. No further model call starts (the C69 test checks this).
+
+**Solve in 27:** ask the user whether this is acceptable (one model call's cost at most) and, if so, list it in the README's Known limits; otherwise cancel the node task on disconnect. Owner set provisionally to 27.
 
 **Status:** open

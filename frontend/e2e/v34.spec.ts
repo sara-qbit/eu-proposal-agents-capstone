@@ -1,11 +1,11 @@
-import { expect, test } from "./fixtures";
+import { expect, LIVE, test } from "./fixtures";
 
 // Ticket 20: EU Funding for Startups, follow-up. After "Find matches", a call and a PM Organisation
 // are saved to the shortlist (kept after a reload, per account), and "Open a Workspace from this
 // call" opens a new Workspace on the Eligibility page with the startup as partner 1 and the call
 // selected. (The "new since your last visit" badge needs an hour between visits: tested in pytest.)
 
-test("shortlist a call, then open a Workspace from it with the startup as partner 1", async ({ page }) => {  // prettier-ignore
+test("shortlist a call, then open a Workspace from it with the startup as partner 1", LIVE, async ({ page }) => {  // prettier-ignore
   test.setTimeout(240_000);
   await page.goto("/startups");
   await expect(page.getByRole("region", { name: "Your shortlist" }).getByText("Nothing saved yet.")).toBeVisible();  // prettier-ignore

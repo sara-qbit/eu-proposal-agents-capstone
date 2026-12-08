@@ -1,4 +1,4 @@
-import { expect, test } from "./fixtures";
+import { expect, LIVE, test } from "./fixtures";
 
 test("overview shows the hero and the model selector", async ({ page }) => {
   await page.goto("/");
@@ -7,7 +7,7 @@ test("overview shows the hero and the model selector", async ({ page }) => {
   await expect(page.getByRole("option", { name: /Gemini/ })).toBeVisible();
 });
 
-test("search finds live calls and opens eligibility", async ({ page }) => {
+test("search finds live calls and opens eligibility", LIVE, async ({ page }) => {
   await page.goto("/search");
   await page.getByPlaceholder(/Describe your project idea/).fill("AI for flexible electricity grids");
   await page.getByRole("button", { name: /Search with Search Agent/ }).click();

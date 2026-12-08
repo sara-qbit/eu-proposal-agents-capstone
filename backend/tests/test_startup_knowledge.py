@@ -11,6 +11,7 @@ import pytest
 import pytest_asyncio
 import respx
 
+from app import import_cordis
 from app.clients import cordis
 from app.db import cordis as cordis_db
 from app.errors import ExternalAPIError
@@ -54,6 +55,22 @@ async def test_the_import_replaces_earlier_rows(clean_db, tmp_path):
     assert await cordis_db.import_participants([source]) == 94
     assert await cordis_db.import_participants([source]) == 94  # again: replaced, not added
     assert await cordis_db.participant_count() == 94
+
+
+async def test_the_first_start_import_skips_a_server_that_has_the_data(clean_db, tmp_path):
+    """Ticket 25 (C63): Docker Compose imports once at first start (`--if-empty`); a restart
+    keeps the rows it has, and a manual run without the flag still replaces them."""
+    source = zipped(tmp_path)
+
+    assert await import_cordis.import_once([source], if_empty=True) == 94  # empty: imported
+    assert await import_cordis.import_once([source], if_empty=True) is None  # has rows: skipped
+    assert await import_cordis.import_once([source], if_empty=False) == 94  # refresh: replaced
+    assert await cordis_db.participant_count() == 94
+
+
+def test_the_import_command_reads_the_if_empty_flag():
+    assert import_cordis.parse_args(["--if-empty", "a.zip"]) == ([Path("a.zip")], True)
+    assert import_cordis.parse_args([]) == (None, False)
 
 
 async def test_the_import_downloads_the_official_files_when_none_are_given(clean_db, tmp_path):

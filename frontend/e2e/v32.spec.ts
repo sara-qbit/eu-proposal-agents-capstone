@@ -1,4 +1,4 @@
-import { expect, test } from "./fixtures";
+import { expect, LIVE, test } from "./fixtures";
 
 // Ticket 18: EU Funding for Startups, "Get ready to reach out". The checklist of what PM
 // Organisations ask partners for is always shown. From the saved matches, "Draft outreach" writes a
@@ -7,7 +7,7 @@ import { expect, test } from "./fixtures";
 
 test.use({ permissions: ["clipboard-read", "clipboard-write"] });
 
-test("see the checklist, draft outreach for a matching call, copy the drafts, reload and see them again", async ({ page }) => {  // prettier-ignore
+test("see the checklist, draft outreach for a matching call, copy the drafts, reload and see them again", LIVE, async ({ page }) => {  // prettier-ignore
   test.setTimeout(400_000);
   await page.goto("/startups");
   const checklist = page.getByRole("list", { name: "What PM Organisations will ask you" });
