@@ -1067,6 +1067,8 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Problem:** after the Widening quota (the user's choice), the agents' suggested organisations match the Widening share of Horizon Europe beneficiaries (22.4% vs 22.2%), but the distance to the reference stays 0.38: France 23.5% (reference 8.7%), the UK 11.8% (3.2%), the Republic of Korea 4.7% (0%). OpenAlex groups papers by an institution's whole lineage, so national networks with many institutes (CNRS) collect large counts; Korea is associated to Pillar II only. See `docs/bias-and-grounding-audit.md`.
 
+**Seen again in 24 (agents' final picks, 14 calls):** the Project Manager's suggestions are 28.0% Widening (reference 22.2%, distance 0.31); France 18.9% (8.7%) is still over-represented, Germany 5.5% (11.8%) under; the UK and Korea no longer appear.
+
 **Solve in 27:** state the remaining skew and why in the ethics and AI audit document's risk table (linked to `eval/bias.py` and `eval/recorded/bias/audit.json`); ask the user whether a further mitigation is wanted (for example a per-country cap). Owner set provisionally to 27.
 
 **Status:** open

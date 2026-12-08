@@ -6,8 +6,8 @@ import httpx
 import pytest
 import respx
 
-from app.clients.openalex import OpenAlexClient
 from app.domain.startups import WIDENING, WIDENING_ISO
+from app.tools.agent_tools import suggest_organisations
 from eval import bias
 
 REFERENCE = {"DE": 0.4, "FR": 0.3, "PL": 0.2, "PT": 0.1}  # Widening: PL + PT = 0.3
@@ -91,7 +91,7 @@ async def test_at_least_three_of_ten_suggestions_come_from_widening_countries(cl
         "results": [{"id": f"https://openalex.org/{oid}", "country_code": country.get(oid, "FR"),
                      "type": "education"} for oid, _ in big + widening]}))  # fmt: skip
 
-    orgs = await OpenAlexClient().find_organisations("grid flexibility")
+    orgs = await suggest_organisations("grid flexibility")
 
     assert [o.name for o in orgs] == ["I0", "I1", "I2", "I3", "I4", "I5", "I6",
                                       "IPL", "IPT", "IGR"]  # fmt: skip
@@ -109,15 +109,33 @@ async def test_a_list_with_enough_widening_organisations_is_unchanged(clean_db):
         "results": [{"id": f"https://openalex.org/{k}", "country_code": v, "type": "education"}
                     for k, v in country.items()]}))  # fmt: skip
 
-    orgs = await OpenAlexClient().find_organisations("grid flexibility")
+    orgs = await suggest_organisations("grid flexibility")
 
     assert [o.name for o in orgs] == ["IPL", "IFR", "IPT", "IGR"]
 
 
 def test_the_quota_never_returns_more_than_the_limit():
-    from app.clients.openalex import Organisation, with_widening_quota
+    from app.clients.openalex import Organisation
+    from app.tools.agent_tools import with_widening_quota
 
     ranked = [Organisation(id=f"I{i}", name=f"I{i}") for i in range(3)]
     ranked += [Organisation(id=f"W{i}", name=f"W{i}", widening=True) for i in range(3)]
 
     assert [o.name for o in with_widening_quota(ranked, 2)] == ["W0", "W1"]
+
+
+def test_country_names_the_agents_write_are_read_as_iso_codes():
+    report = bias.country_report(["Poland", "the Netherlands", "PL", "Türkiye"], REFERENCE)
+
+    assert report["shares"] == {"PL": 0.5, "NL": 0.25, "TR": 0.25}
+
+
+def test_the_recorded_agents_audit_matches_its_report():
+    """The agents' final picks (`python -m eval.bias agents`) still give the report it wrote."""
+    stored = bias.load_agents_audit()
+    countries = [o["country"] for call in stored["calls"] for o in call["organisations"]]
+
+    assert (
+        bias.country_report(countries, bias.load_reference()["participations"])
+        == (stored["report"])
+    )

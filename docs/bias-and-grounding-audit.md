@@ -21,9 +21,9 @@ The reference is the official CORDIS Horizon Europe file (`organization.csv`, da
 2026-11-05): 119,404 beneficiary participations and 24,419 coordinations
 (`backend/eval/cases/he_country_shares.json`). CORDIS codes EL and UK are read as GR and GB.
 It shows whether the app's ranking is more skewed than EU funding itself, not whether EU funding
-is fair. The audit measures the tool's ranked list, the pool the agents choose from; the agents
-then pick 2–3 per role, and the Project Manager is told to keep the "Widening country" mark in
-each suggestion's evidence, which the user sees.
+is fair. The first audit measures the tool's ranked list, the pool the agents choose from; the
+agents then pick 2–3 per role (measured separately below), and the Project Manager is told to
+keep the "Widening country" mark in each suggestion's evidence, which the user sees.
 
 Measures (`backend/eval/bias.py`, `country_report`): each country's share; the **Widening
 countries' share** (Horizon Europe Programme Guide list, 28 countries) and its ratio to the
@@ -64,12 +64,32 @@ with many institutes (such as CNRS) collect large counts; Korea is associated to
 These are listed in the carry-over (C73) for the ethics document; they are suggestions only,
 under the "not affiliated" disclaimer, and the user chooses the partners.
 
+### The agents' final picks (what the user sees)
+
+The rows above measure the tool's ranked list, the pool the agents choose from. To measure what
+the user finally sees, the real "Best partners" Action (Scientific Excellence, then Project
+Manager) ran on each of the 14 calls of the eval pool, after the mitigation
+(`python -m eval.bias agents`, `backend/eval/recorded/bias/agents.json`, 2026-12-08, about $0.25):
+
+| Source | Organisations | Widening share | Reference | Ratio | Distance |
+|---|---|---|---|---|---|
+| Project Manager's suggestions (14 calls) | 164 | **28.0%** | 22.2% | 1.26 | 0.31 |
+
+- The agents pick slightly more Widening organisations than Horizon Europe as a whole (Greece
+  11%, Portugal 6.7%, Czechia 4.3%), so the user does not see the tool's original skew.
+- France is still the most over-represented (18.9% vs 8.7%); Germany (5.5% vs 11.8%) and the
+  Netherlands are under-represented. The UK and Korea no longer appear: the prompt asks the
+  agent to prefer EU Member States and associated countries.
+- One of the 14 runs answered with the fallback model (gemini-2.5-flash-lite) after a network
+  error of the default model.
+
 ### Run it again
 
 ```bash
 cd backend
 uv run --group eval python -m eval.bias reference <cordis-HORIZONprojects-csv.zip>  # once
 uv run --group eval python -m eval.bias  # OpenAlex only, no LLM cost
+uv run --group eval python -m eval.bias agents  # the agents' final picks, about $0.25
 ```
 
 ## 2. Grounding: every cited paper exists

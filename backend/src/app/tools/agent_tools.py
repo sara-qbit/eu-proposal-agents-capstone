@@ -19,8 +19,15 @@ from app.agents.call_brief import brief_text, cached_brief
 from app.agents.context import AgentContext, current_ctx
 from app.agents.eligibility import evaluate
 from app.clients.arxiv import ArxivClient
-from app.clients.openalex import OpenAlexClient, keywords, paper_keywords, shares_keyword
+from app.clients.openalex import (
+    OpenAlexClient,
+    Organisation,
+    keywords,
+    paper_keywords,
+    shares_keyword,
+)
 from app.config import MODELS, get_settings
+from app.domain.startups import WIDENING_ISO
 from app.domain.workspace import Partner
 from app.errors import ExternalAPIError
 from app.graphs import runtime
@@ -195,6 +202,38 @@ async def remember(fact: str, for_all_calls: bool = False) -> str:
     return "Saved to memory."
 
 
+# Bias mitigation (ticket 24, the user's choice): the evidence ranking favours large Western
+# organisations (audit: 8.8% Widening vs 22.2% of Horizon Europe beneficiaries), so at least
+# WIDENING_QUOTA of the SUGGESTIONS come from Widening countries when the evidence has them.
+SUGGESTIONS = 10
+WIDENING_QUOTA = 3
+
+
+def with_widening_quota(ranked: list[Organisation], limit: int) -> list[Organisation]:
+    """The top `limit` by evidence, with the best-evidenced Widening organisations in place of
+    the last others until WIDENING_QUOTA of them are in (as far as the list has them). Each
+    keeps its place in the evidence order."""
+    top = ranked[:limit]
+    others = [i for i, o in enumerate(top) if not o.widening]
+    missing = min(WIDENING_QUOTA - (len(top) - len(others)), len(others))
+    extra = [o for o in ranked[limit:] if o.widening][: max(missing, 0)]
+    if not extra:
+        return top
+    dropped = set(others[len(others) - len(extra) :])
+    return [o for i, o in enumerate(top) if i not in dropped] + extra
+
+
+async def suggest_organisations(
+    role: str, client: OpenAlexClient | None = None
+) -> list[Organisation]:
+    """The organisations `find_organisations` suggests: by evidence, Widening ones marked and
+    kept to the quota (the bias audit measures this same list)."""
+    ranked = await (client or OpenAlexClient()).find_organisations(role)
+    for org in ranked:
+        org.widening = org.country in WIDENING_ISO
+    return with_widening_quota(ranked, SUGGESTIONS)
+
+
 @tool
 async def find_organisations(role: str) -> str:
     """Find real organisations for an expertise, ranked by evidence (CORDIS Projects and papers on
@@ -203,7 +242,7 @@ async def find_organisations(role: str) -> str:
     keywords as `role`, e.g. "grid flexibility forecasting" (long phrases find nothing)."""
     _progress(f"🏛️ Finding organisations for: {role[:60]}")
     try:
-        orgs = await OpenAlexClient().find_organisations(role)
+        orgs = await suggest_organisations(role)
     except ExternalAPIError as exc:
         return exc.user_message
     lines = [

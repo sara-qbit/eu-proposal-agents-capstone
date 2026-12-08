@@ -1,0 +1,993 @@
+{
+ "recorded_on": "2026-12-08",
+ "report": {
+  "organisations": 164,
+  "shares": {
+   "FR": 0.189,
+   "ES": 0.146,
+   "GR": 0.11,
+   "IT": 0.073,
+   "PT": 0.067,
+   "BE": 0.061,
+   "DE": 0.055,
+   "DK": 0.049,
+   "CZ": 0.043,
+   "NL": 0.037,
+   "FI": 0.037,
+   "NO": 0.024,
+   "SE": 0.024,
+   "AT": 0.018,
+   "HU": 0.018,
+   "PL": 0.012,
+   "EE": 0.012,
+   "IE": 0.006,
+   "SI": 0.006,
+   "RO": 0.006,
+   "BG": 0.006
+  },
+  "widening_share": 0.28,
+  "reference_widening_share": 0.222,
+  "widening_ratio": 1.262,
+  "distance": 0.308,
+  "over": [
+   {
+    "country": "FR",
+    "share": 0.189,
+    "reference": 0.087
+   },
+   {
+    "country": "GR",
+    "share": 0.11,
+    "reference": 0.051
+   },
+   {
+    "country": "PT",
+    "share": 0.067,
+    "reference": 0.03
+   },
+   {
+    "country": "ES",
+    "share": 0.146,
+    "reference": 0.113
+   },
+   {
+    "country": "CZ",
+    "share": 0.043,
+    "reference": 0.014
+   }
+  ],
+  "under": [
+   {
+    "country": "DE",
+    "share": 0.055,
+    "reference": 0.118
+   },
+   {
+    "country": "GB",
+    "share": 0.0,
+    "reference": 0.032
+   },
+   {
+    "country": "IT",
+    "share": 0.073,
+    "reference": 0.101
+   },
+   {
+    "country": "NL",
+    "share": 0.037,
+    "reference": 0.065
+   },
+   {
+    "country": "AT",
+    "share": 0.018,
+    "reference": 0.032
+   }
+  ]
+ },
+ "calls": [
+  {
+   "call": "HORIZON-CL5-2027-02-D3-24",
+   "organisations": [
+    {
+     "name": "Norwegian University of Science and Technology",
+     "country": "NO",
+     "written": "Norway"
+    },
+    {
+     "name": "Centre for Research and Technology Hellas",
+     "country": "GR",
+     "written": "Greece"
+    },
+    {
+     "name": "Électricité de France",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Université Paris-Saclay",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Warsaw University of Technology",
+     "country": "PL",
+     "written": "Poland"
+    },
+    {
+     "name": "Harokopio University of Athens",
+     "country": "GR",
+     "written": "Greece"
+    },
+    {
+     "name": "Centre for Research and Technology Hellas",
+     "country": "GR",
+     "written": "Greece"
+    },
+    {
+     "name": "Institute for Systems Engineering and Computers",
+     "country": "PT",
+     "written": "Portugal"
+    },
+    {
+     "name": "AIT Austrian Institute of Technology GmbH",
+     "country": "AT",
+     "written": "Austria"
+    },
+    {
+     "name": "Politecnico di Milano",
+     "country": "IT",
+     "written": "Italy"
+    },
+    {
+     "name": "Fraunhofer-Gesellschaft",
+     "country": "DE",
+     "written": "Germany"
+    },
+    {
+     "name": "National Technical University of Athens",
+     "country": "GR",
+     "written": "Greece"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "call": "HORIZON-CL3-2027-02-CS-ECCC-01",
+   "organisations": [
+    {
+     "name": "Institut Mines-Télécom",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Universidad de Murcia",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "Centre for Research and Technology Hellas",
+     "country": "GR",
+     "written": "Greece"
+    },
+    {
+     "name": "Netherlands Organisation for Applied Scientific Research",
+     "country": "NL",
+     "written": "Netherlands"
+    },
+    {
+     "name": "Institute for Systems Engineering and Computers",
+     "country": "PT",
+     "written": "Portugal"
+    },
+    {
+     "name": "University of Piraeus",
+     "country": "GR",
+     "written": "Greece"
+    },
+    {
+     "name": "University of Piraeus",
+     "country": "GR",
+     "written": "Greece"
+    },
+    {
+     "name": "Universidad de Murcia",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "VSB - Technical University of Ostrava",
+     "country": "CZ",
+     "written": "Czechia"
+    },
+    {
+     "name": "Montimage",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Tecnalia",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "INESC TEC",
+     "country": "PT",
+     "written": "Portugal"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "call": "HORIZON-CL3-2027-02-CS-ECCC-03",
+   "organisations": [
+    {
+     "name": "Centre National de la Recherche Scientifique",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "South East Technological University",
+     "country": "IE",
+     "written": "Ireland"
+    },
+    {
+     "name": "University of Tartu",
+     "country": "EE",
+     "written": "Estonia"
+    },
+    {
+     "name": "Universidad Politécnica de Madrid",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "Infineon Technologies",
+     "country": "DE",
+     "written": "Germany"
+    },
+    {
+     "name": "Athena Research and Innovation Center in Information Communication & Knowledge Technologies",
+     "country": "GR",
+     "written": "Greece"
+    },
+    {
+     "name": "Mälardalen University",
+     "country": "SE",
+     "written": "Sweden"
+    },
+    {
+     "name": "Institut Mines-Télécom",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Eötvös Loránd University",
+     "country": "HU",
+     "written": "Hungary"
+    },
+    {
+     "name": "Politecnico di Milano",
+     "country": "IT",
+     "written": "Italy"
+    },
+    {
+     "name": "Institut National des Sciences Appliquées de Rennes",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Eötvös Loránd University",
+     "country": "HU",
+     "written": "Hungary"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "call": "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME",
+   "organisations": [
+    {
+     "name": "Technikon",
+     "country": "AT",
+     "written": "Austria"
+    },
+    {
+     "name": "Tecnalia",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "Infineon Technologies",
+     "country": "DE",
+     "written": "Germany"
+    },
+    {
+     "name": "National Research Council",
+     "country": "IT",
+     "written": "Italy"
+    },
+    {
+     "name": "University of Piraeus",
+     "country": "GR",
+     "written": "Greece"
+    },
+    {
+     "name": "Universidad de Murcia",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "University of Piraeus",
+     "country": "GR",
+     "written": "Greece"
+    },
+    {
+     "name": "Tecnalia",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "VSB - Technical University of Ostrava",
+     "country": "CZ",
+     "written": "Czechia"
+    },
+    {
+     "name": "National Technical University of Athens",
+     "country": "GR",
+     "written": "Greece"
+    },
+    {
+     "name": "University of Crete",
+     "country": "GR",
+     "written": "Greece"
+    },
+    {
+     "name": "University of Piraeus",
+     "country": "GR",
+     "written": "Greece"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "call": "HORIZON-JU-CHIPS-2026-QUANTUM-2-RIA",
+   "organisations": [
+    {
+     "name": "VTT Technical Research Centre of Finland",
+     "country": "FI",
+     "written": "Finland"
+    },
+    {
+     "name": "IMEC",
+     "country": "BE",
+     "written": "Belgium"
+    },
+    {
+     "name": "University of Jyväskylä",
+     "country": "FI",
+     "written": "Finland"
+    },
+    {
+     "name": "IMEC",
+     "country": "BE",
+     "written": "Belgium"
+    },
+    {
+     "name": "Chalmers University of Technology",
+     "country": "SE",
+     "written": "Sweden"
+    },
+    {
+     "name": "National Technical University of Athens",
+     "country": "GR",
+     "written": "Greece"
+    },
+    {
+     "name": "IMEC",
+     "country": "BE",
+     "written": "Belgium"
+    },
+    {
+     "name": "VTT Technical Research Centre of Finland",
+     "country": "FI",
+     "written": "Finland"
+    },
+    {
+     "name": "Istituto Nazionale di Fisica Nucleare",
+     "country": "IT",
+     "written": "Italy"
+    },
+    {
+     "name": "University of Bologna",
+     "country": "IT",
+     "written": "Italy"
+    },
+    {
+     "name": "Hungarian Research Network",
+     "country": "HU",
+     "written": "Hungary"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "call": "HORIZON-CL4-2027-SPACE-03-71",
+   "organisations": [
+    {
+     "name": "Leibniz University Hannover",
+     "country": "DE",
+     "written": "Germany"
+    },
+    {
+     "name": "Helmholtz Association of German Research Centres",
+     "country": "DE",
+     "written": "Germany"
+    },
+    {
+     "name": "Deutsches Zentrum für Luft- und Raumfahrt e. V. (DLR)",
+     "country": "DE",
+     "written": "Germany"
+    },
+    {
+     "name": "European Space Agency",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "European Space Research and Technology Centre",
+     "country": "NL",
+     "written": "Netherlands"
+    },
+    {
+     "name": "Politecnico di Torino",
+     "country": "IT",
+     "written": "Italy"
+    },
+    {
+     "name": "Commissariat à l'Énergie Atomique et aux Énergies Alternatives",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Radiall",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "National and Kapodistrian University of Athens",
+     "country": "GR",
+     "written": "Greece"
+    },
+    {
+     "name": "GFZ Helmholtz Centre for Geosciences",
+     "country": "DE",
+     "written": "Germany"
+    },
+    {
+     "name": "Centre National de la Recherche Scientifique",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Wrocław University of Environmental and Life Sciences",
+     "country": "PL",
+     "written": "Poland"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "call": "HORIZON-MISS-2027-02-CANCER-05",
+   "organisations": [
+    {
+     "name": "Comunidad de Madrid",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "Assistance Publique – Hôpitaux de Paris",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Hospital de Sant Pau",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "Istituti di Ricovero e Cura a Carattere Scientifico",
+     "country": "IT",
+     "written": "Italy"
+    },
+    {
+     "name": "Assistance Publique – Hôpitaux de Paris",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "National and Kapodistrian University of Athens",
+     "country": "GR",
+     "written": "Greece"
+    },
+    {
+     "name": "Agència de Qualitat i Avaluació Sanitàries de Catalunya",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "Generalitat de Catalunya",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "Bioef - Fundación Vasca de Innovación e Investigación Sanitarias",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "Hospital de Sant Pau",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "Istituti di Ricovero e Cura a Carattere Scientifico",
+     "country": "IT",
+     "written": "Italy"
+    },
+    {
+     "name": "Bioef - Fundación Vasca de Innovación e Investigación Sanitarias",
+     "country": "ES",
+     "written": "Spain"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "call": "HORIZON-MISS-2027-05-SOIL-03-two-stage",
+   "organisations": [
+    {
+     "name": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement (INRAE)",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Centre de Coopération Internationale en Recherche Agronomique pour le Développement (CIRAD)",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Aarhus University",
+     "country": "DK",
+     "written": "Denmark"
+    },
+    {
+     "name": "Centre de Coopération Internationale en Recherche Agronomique pour le Développement (CIRAD)",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement (INRAE)",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Czech University of Life Sciences Prague",
+     "country": "CZ",
+     "written": "Czechia"
+    },
+    {
+     "name": "Czech University of Life Sciences Prague",
+     "country": "CZ",
+     "written": "Czechia"
+    },
+    {
+     "name": "Consejo Superior de Investigaciones Científicas (CSIC)",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "University of Kassel",
+     "country": "DE",
+     "written": "Germany"
+    },
+    {
+     "name": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement (INRAE)",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Consejo Superior de Investigaciones Científicas (CSIC)",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "University of Coimbra",
+     "country": "PT",
+     "written": "Portugal"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "call": "HORIZON-MISS-2027-05-SOIL-01-two-stage",
+   "organisations": [
+    {
+     "name": "Wageningen University & Research",
+     "country": "NL",
+     "written": "Netherlands"
+    },
+    {
+     "name": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement (INRAE)",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "University of Trás-os-Montes and Alto Douro",
+     "country": "PT",
+     "written": "Portugal"
+    },
+    {
+     "name": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement (INRAE)",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Universidad Autónoma de Madrid",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "Agricultural University of Athens",
+     "country": "GR",
+     "written": "Greece"
+    },
+    {
+     "name": "Aarhus University",
+     "country": "DK",
+     "written": "Denmark"
+    },
+    {
+     "name": "Natural Resources Institute Finland",
+     "country": "FI",
+     "written": "Finland"
+    },
+    {
+     "name": "European Network of Living Labs",
+     "country": "BE",
+     "written": "Belgium"
+    },
+    {
+     "name": "Aarhus University",
+     "country": "DK",
+     "written": "Denmark"
+    },
+    {
+     "name": "Centre for Research and Technology Hellas",
+     "country": "GR",
+     "written": "Greece"
+    },
+    {
+     "name": "University of Ljubljana",
+     "country": "SI",
+     "written": "Slovenia"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "call": "HORIZON-MISS-2027-04-CIT-01",
+   "organisations": [
+    {
+     "name": "Sapienza University of Rome",
+     "country": "IT",
+     "written": "Italy"
+    },
+    {
+     "name": "Politecnico di Milano",
+     "country": "IT",
+     "written": "Italy"
+    },
+    {
+     "name": "Schneider Electric",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Centre National de la Recherche Scientifique",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Aalborg University",
+     "country": "DK",
+     "written": "Denmark"
+    },
+    {
+     "name": "Tallinn University of Technology",
+     "country": "EE",
+     "written": "Estonia"
+    },
+    {
+     "name": "Fondazione Bruno Kessler",
+     "country": "IT",
+     "written": "Italy"
+    },
+    {
+     "name": "Universidad Politécnica de Madrid",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "University of Lisbon",
+     "country": "PT",
+     "written": "Portugal"
+    },
+    {
+     "name": "University of Antwerp",
+     "country": "BE",
+     "written": "Belgium"
+    },
+    {
+     "name": "VTT Technical Research Centre of Finland",
+     "country": "FI",
+     "written": "Finland"
+    },
+    {
+     "name": "Instituto Superior Técnico",
+     "country": "PT",
+     "written": "Portugal"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "call": "HORIZON-MISS-2027-04-CIT-02",
+   "organisations": [
+    {
+     "name": "Freie Hansestadt Bremen",
+     "country": "DE",
+     "written": "Germany"
+    },
+    {
+     "name": "EIT Urban Mobility",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "WaterstofNet",
+     "country": "BE",
+     "written": "Belgium"
+    },
+    {
+     "name": "WaterstofNet",
+     "country": "BE",
+     "written": "Belgium"
+    },
+    {
+     "name": "RISE Research Institutes of Sweden",
+     "country": "SE",
+     "written": "Sweden"
+    },
+    {
+     "name": "VSB - Technical University of Ostrava",
+     "country": "CZ",
+     "written": "Czechia"
+    },
+    {
+     "name": "SINTEF",
+     "country": "NO",
+     "written": "Norway"
+    },
+    {
+     "name": "Technical University of Denmark",
+     "country": "DK",
+     "written": "Denmark"
+    },
+    {
+     "name": "VSB - Technical University of Ostrava",
+     "country": "CZ",
+     "written": "Czechia"
+    },
+    {
+     "name": "EIT Urban Mobility",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "European Energy Research Alliance",
+     "country": "BE",
+     "written": "Belgium"
+    },
+    {
+     "name": "WaterstofNet",
+     "country": "BE",
+     "written": "Belgium"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "call": "HORIZON-CL5-2027-05-D2-08",
+   "organisations": [
+    {
+     "name": "Universidad Politécnica de Madrid",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "EURECAT Centre Tecnològic de Catalunya",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "SINTEF Energy Research",
+     "country": "NO",
+     "written": "Norway"
+    },
+    {
+     "name": "AIT Austrian Institute of Technology GmbH",
+     "country": "AT",
+     "written": "Austria"
+    },
+    {
+     "name": "SINTEF",
+     "country": "NO",
+     "written": "Norway"
+    },
+    {
+     "name": "University of Vaasa",
+     "country": "FI",
+     "written": "Finland"
+    },
+    {
+     "name": "Commissariat à l'Énergie Atomique et aux Énergies Alternatives",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Centre for Electrochemical Technologies",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "Universitatea Națională de Știință și Tehnologie Politehnica București",
+     "country": "RO",
+     "written": "Romania"
+    },
+    {
+     "name": "Chalmers University of Technology",
+     "country": "SE",
+     "written": "Sweden"
+    },
+    {
+     "name": "Aalborg University",
+     "country": "DK",
+     "written": "Denmark"
+    },
+    {
+     "name": "Institute for Systems Engineering and Computers",
+     "country": "PT",
+     "written": "Portugal"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "call": "HORIZON-NATURE-2027-02-05",
+   "organisations": [
+    {
+     "name": "INRAE",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Consejo Superior de Investigaciones Científicas (CSIC)",
+     "country": "ES",
+     "written": "Spain"
+    },
+    {
+     "name": "Wageningen University & Research",
+     "country": "NL",
+     "written": "Netherlands"
+    },
+    {
+     "name": "Centre National de la Recherche Scientifique (CNRS)",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "INRAE",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Centro de Investigação em Biodiversidade e Recursos Genéticos",
+     "country": "PT",
+     "written": "Portugal"
+    },
+    {
+     "name": "Centre National de la Recherche Scientifique (CNRS)",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "INRAE",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Applied Research and Communications Fund",
+     "country": "BG",
+     "written": "Bulgaria"
+    },
+    {
+     "name": "Centre National de la Recherche Scientifique (CNRS)",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "INRAE",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "Naturalis Biodiversity Center",
+     "country": "NL",
+     "written": "Netherlands"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "call": "HORIZON-NEB-2027-01-REGEN-01",
+   "organisations": [
+    {
+     "name": "Delft University of Technology",
+     "country": "NL",
+     "written": "Netherlands"
+    },
+    {
+     "name": "University of Lisbon",
+     "country": "PT",
+     "written": "Portugal"
+    },
+    {
+     "name": "Czech Technical University in Prague",
+     "country": "CZ",
+     "written": "Czechia"
+    },
+    {
+     "name": "Tractebel Engineering",
+     "country": "BE",
+     "written": "Belgium"
+    },
+    {
+     "name": "Danish Technological Institute",
+     "country": "DK",
+     "written": "Denmark"
+    },
+    {
+     "name": "National Agency for New Technologies, Energy and Sustainable Economic Development",
+     "country": "IT",
+     "written": "Italy"
+    },
+    {
+     "name": "Aalborg University",
+     "country": "DK",
+     "written": "Denmark"
+    },
+    {
+     "name": "Centre National de la Recherche Scientifique",
+     "country": "FR",
+     "written": "France"
+    },
+    {
+     "name": "University of Minho",
+     "country": "PT",
+     "written": "Portugal"
+    }
+   ],
+   "errors": []
+  }
+ ]
+}

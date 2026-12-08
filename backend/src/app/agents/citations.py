@@ -15,7 +15,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from app.clients.openalex import STOP, OpenAlexClient
+from app.clients.openalex import OpenAlexClient, content_words
 from app.db import repositories as repo
 from app.errors import ExternalAPIError
 
@@ -62,12 +62,8 @@ def cited_title(citation: str) -> str:
     return max(parts, key=lambda p: len(p.split()), default="")
 
 
-def title_words(title: str) -> set[str]:
-    return {w for w in re.findall(r"[a-z0-9]+", title.lower()) if len(w) > 2 and w not in STOP}
-
-
 def same_title(a: str, b: str) -> bool:
-    wa, wb = title_words(a), title_words(b)
+    wa, wb = content_words(a), content_words(b)
     return bool(wa and wb) and len(wa & wb) / len(wa | wb) >= MIN_TITLE_MATCH
 
 
@@ -75,7 +71,7 @@ async def check_citation(citation: str, client: OpenAlexClient) -> Status:
     if not is_paper(citation):
         return "not_a_paper"
     doi, title = cited_doi(citation), cited_title(citation)
-    if len(title_words(title)) < 3:
+    if len(content_words(title)) < 3:
         title = ""  # too short to tell one paper from another
     if not doi and not title:
         return "unchecked"  # nothing to look up: never flagged without evidence
