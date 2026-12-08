@@ -82,14 +82,17 @@ class Recording:
         for i, entry in enumerate(self.calls.get(name) or []):
             if i not in used and all(entry.get(k) == v for k, v in wanted.items()):
                 used.add(i)
-                self._next[name] = len(used)
                 return entry
         raise ReplayMismatch(f"no recorded answer for {name} {wanted}")
 
     def taken(self, name: str) -> list[dict]:
         """The entries of `name` given back (or recorded) so far."""
         entries = self.calls.get(name) or []
-        return entries if self.live else entries[: self._next.get(name, 0)]
+        if self.live:
+            return entries
+        if name in self._used:  # given back out of order (take_matching)
+            return [entries[i] for i in sorted(self._used[name])]
+        return entries[: self._next.get(name, 0)]
 
     def add_vectors(self, texts: list[str], vectors: list[list[float]]) -> None:
         for text, vector in zip(texts, vectors, strict=True):
@@ -205,7 +208,7 @@ METHODS: dict[str, tuple[type, str, Callable[[Any], Any], Callable[[Any], Any]]]
 }  # fmt: skip
 # Database reads that depend on what the replaced tools would have stored.
 FUNCTIONS: dict[str, tuple[Any, str]] = {
-    "repo.fetched_paper": (repositories, "fetched_paper"),  # papers search_papers stored (24)
+    "repo.fetched_papers": (repositories, "fetched_papers"),  # what search_papers stored (24)
 }
 
 
@@ -245,10 +248,7 @@ def _tool(rec: Recording, name: str, real: Callable) -> Callable:
             out = str(await real(**args))
             rec.add("tool", {"name": name, "args": args, "output": out})
             return out
-        try:  # the same tool and arguments first (tools run in parallel), else the same tool
-            return rec.take_matching("tool", {"name": name, "args": args})["output"]
-        except ReplayMismatch:
-            return rec.take_matching("tool", {"name": name})["output"]
+        return rec.take_matching("tool", {"name": name, "args": args})["output"]
 
     return run
 

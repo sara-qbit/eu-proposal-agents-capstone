@@ -172,25 +172,30 @@ STOP = set(
 
 # Words of a request, not of a topic ("recent highly cited papers on ..."): kept, they chose an
 # unrelated OpenAlex topic (C71).
-FILLER = {
+FILLER = frozenset({
     "recent", "latest", "new", "novel", "highly", "cited", "citation", "citations", "top",
     "best", "most", "important", "key", "relevant", "find", "show", "list", "give", "search",
     "paper", "papers", "article", "articles", "publication", "publications", "work", "works",
     "study", "studies", "research", "review", "reviews", "survey", "literature", "state", "art",
     "approaches", "methods", "advances", "trends", "about", "using", "related", "topic",
-}  # fmt: skip
+})  # fmt: skip
 
 
-def keywords(text: str, n: int = 4) -> str:
+def keywords(text: str, n: int = 4, *, drop: frozenset[str] = frozenset()) -> str:
     """OpenAlex search ANDs every word: keep a few distinctive keywords."""
     words = [w.strip(",.;:()/") for w in text.split()]
-    kept = [w for w in words if len(w) > 2 and w.lower() not in STOP | FILLER]
+    kept = [w for w in words if len(w) > 2 and w.lower() not in STOP | drop]
     return " ".join(dict.fromkeys(kept[:n]))
 
 
+def paper_keywords(text: str, n: int = 8) -> str:
+    """The keywords of a paper request, without its request words (C71)."""
+    return keywords(text, n, drop=FILLER)
+
+
 def shares_keyword(title: str, text: str) -> bool:
-    """Whether a title has one of the text's keywords (case ignored)."""
-    words = {w.lower() for w in keywords(text, 8).split()}
+    """Whether a title has one of the text's paper keywords (case ignored)."""
+    words = {w.lower() for w in paper_keywords(text).split()}
     return bool(words & {w.strip(",.;:()/?").lower() for w in title.split()})
 
 
@@ -213,11 +218,11 @@ def with_widening_quota(ranked: list[Organisation], limit: int) -> list[Organisa
     the last others until WIDENING_QUOTA of them are in (as far as the list has them). Each
     keeps its place in the evidence order."""
     top = ranked[:limit]
-    missing = WIDENING_QUOTA - sum(o.widening for o in top)
+    others = [i for i, o in enumerate(top) if not o.widening]
+    missing = min(WIDENING_QUOTA - (len(top) - len(others)), len(others))
     extra = [o for o in ranked[limit:] if o.widening][: max(missing, 0)]
     if not extra:
         return top
-    others = [i for i, o in enumerate(top) if not o.widening]
     dropped = set(others[len(others) - len(extra) :])
     return [o for i, o in enumerate(top) if i not in dropped] + extra
 

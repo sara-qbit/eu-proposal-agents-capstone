@@ -21,7 +21,9 @@ The reference is the official CORDIS Horizon Europe file (`organization.csv`, da
 2026-11-05): 119,404 beneficiary participations and 24,419 coordinations
 (`backend/eval/cases/he_country_shares.json`). CORDIS codes EL and UK are read as GR and GB.
 It shows whether the app's ranking is more skewed than EU funding itself, not whether EU funding
-is fair.
+is fair. The audit measures the tool's ranked list, the pool the agents choose from; the agents
+then pick 2–3 per role, and the Project Manager is told to keep the "Widening country" mark in
+each suggestion's evidence, which the user sees.
 
 Measures (`backend/eval/bias.py`, `country_report`): each country's share; the **Widening
 countries' share** (Horizon Europe Programme Guide list, 28 countries) and its ratio to the
@@ -98,12 +100,16 @@ on two calls (energy, cyber) and scores `citations_found`, the share of cited pa
 |---|---|---|---|
 | First live run | 6 + 9 | 6 + 8 | 1: a CORDIS project cited in IEEE style |
 | After the fix below | 6 + 6 | **12 of 12 (100%)** | 0 |
+| After the review fixes | 5 + 6 checked | **11 of 11 (100%)** | 0 (none unchecked) |
 
 The first run found a gap in the check, not in the agent: a CORDIS project written as
 "CORDIS (2026–2030), “…,” project 101299877, https://cordis.europa.eu/…" was taken for a paper
 and flagged, and IEEE-style quoted titles were not read. Both are fixed and tested
 (`test_a_cordis_project_in_any_style_is_not_a_paper`, `test_an_ieee_style_quoted_title_is_read`).
-No made-up paper appeared in the live runs; the made-up case is covered by
+After the code review: a fetched paper counts only with the exact DOI and the cited title (a
+real DOI under a made-up title is flagged on both paths), a citation too short to look up stays
+"unchecked" (never flagged), every idea is checked (none is dropped), and the eval's share counts
+only the citations OpenAlex could check. No made-up paper appeared in the live runs; the made-up case is covered by
 `test_a_made_up_citation_is_flagged`.
 
 ### Related fixes
@@ -111,10 +117,11 @@ No made-up paper appeared in the live runs; the made-up case is covered by
 - **C71, long paper queries:** asked for "recent highly cited papers on federated learning for
   smart grids", OpenAlex picked a topic from "recent highly cited papers federated" and returned
   unrelated papers. Request words (recent, highly, cited, papers, …) are now dropped from every
-  OpenAlex search, and when no paper title shares a keyword with the query, the tool searches
-  again with 3 keywords and no topic (`tests/test_grounding.py`).
+  paper search (only there: other OpenAlex searches are unchanged), and when no paper title
+  shares a keyword with the query, the tool searches again with 3 keywords (`tests/test_grounding.py`).
 - **C61, phone numbers:** no national-format phone number appeared in the recorded live outputs
-  of Find matches and Draft outreach, so the contact filter was not widened.
+  of Find matches and Draft outreach, so the contact filter was not widened. The Startup matching
+  eval now checks it on every run (`no_phone_numbers`, 1.00 on all 3 profiles).
 - **C71 result:** `tool_choice/papers` answer quality went from 0.5 to **1.0** in the live re-run.
 - **C72, PM Organisation relevance:** the Startup matching eval now scores `org_relevance`, the
   share of the top 3 PM Organisations with a CORDIS Project whose title has one of the case's

@@ -19,7 +19,7 @@ from app.agents.call_brief import brief_text, cached_brief
 from app.agents.context import AgentContext, current_ctx
 from app.agents.eligibility import evaluate
 from app.clients.arxiv import ArxivClient
-from app.clients.openalex import OpenAlexClient, keywords, shares_keyword
+from app.clients.openalex import OpenAlexClient, keywords, paper_keywords, shares_keyword
 from app.config import MODELS, get_settings
 from app.domain.workspace import Partner
 from app.errors import ExternalAPIError
@@ -47,13 +47,16 @@ async def search_papers(query: str, eu_funded: bool = False) -> str:
     _progress(f"⚛️ Searching OpenAlex papers: {query[:60]}")
     client = OpenAlexClient()
     try:
-        topic = await client.resolve_topic(query)
+        focused = paper_keywords(query) or query  # without "recent highly cited papers" (C71)
+        topic = await client.resolve_topic(focused)
         papers = await client.search_papers(
-            query, topic_id=topic.id if topic else "", eu_funded=eu_funded
+            focused, topic_id=topic.id if topic else "", eu_funded=eu_funded
         )
-        if topic and not any(shares_keyword(p.title, query) for p in papers):
+        if not any(shares_keyword(p.title, query) for p in papers):
             # nothing found, or only papers on another topic (C71): fewer keywords, no topic
-            papers = await client.search_papers(keywords(query, 3), eu_funded=eu_funded)
+            shorter = paper_keywords(query, 3)
+            if shorter and (topic or shorter != keywords(focused, 5)):
+                papers = await client.search_papers(shorter, eu_funded=eu_funded)
     except ExternalAPIError as exc:
         return exc.user_message
     await add_documents(

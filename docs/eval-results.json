@@ -495,7 +495,7 @@
   ],
   "regression": {
     "run_on": "2026-12-08",
-    "cost_usd": 0.0907,
+    "cost_usd": 0.089,
     "cases": [
       {
         "suite": "search_ranking",
@@ -1269,7 +1269,8 @@
           "mrr": 1.0,
           "explained": 1.0,
           "organisations": 1.0,
-          "org_relevance": 1.0
+          "org_relevance": 1.0,
+          "no_phone_numbers": 1.0
         },
         "failed": [],
         "regressed": [],
@@ -1289,7 +1290,7 @@
             "Commissariat à l'Énergie Atomique et aux Énergies Alternatives"
           ]
         },
-        "cost_usd": 0.00216
+        "cost_usd": 0.00239
       },
       {
         "suite": "startup_matching",
@@ -1299,7 +1300,8 @@
           "mrr": 1.0,
           "explained": 1.0,
           "organisations": 1.0,
-          "org_relevance": 0.333
+          "org_relevance": 0.333,
+          "no_phone_numbers": 1.0
         },
         "failed": [
           "org_relevance 0.33 < 0.67"
@@ -1313,15 +1315,15 @@
             "HORIZON-CL3-2027-02-CS-ECCC-03",
             "HORIZON-MISS-2027-04-CIT-01"
           ],
-          "scope_items_proposed": 5,
-          "scope_items_kept": 5,
+          "scope_items_proposed": 3,
+          "scope_items_kept": 3,
           "organisations": [
             "Centre for Research and Technology Hellas",
             "Angler s. r. o.",
             "ENMOS ENDUSTRIYEL OTOMASYON ELEKTRONIK IMALAT SANAYI TICARET ANONIM SIRKET"
           ]
         },
-        "cost_usd": 0.00208
+        "cost_usd": 0.00194
       },
       {
         "suite": "startup_matching",
@@ -1331,7 +1333,8 @@
           "mrr": 1.0,
           "explained": 1.0,
           "organisations": 1.0,
-          "org_relevance": 1.0
+          "org_relevance": 1.0,
+          "no_phone_numbers": 1.0
         },
         "failed": [],
         "regressed": [],
@@ -1351,7 +1354,7 @@
             "ERATOSTHENES Centre of Excellence"
           ]
         },
-        "cost_usd": 0.00177
+        "cost_usd": 0.00188
       },
       {
         "suite": "ideas",
@@ -1365,14 +1368,16 @@
         "regressed": [],
         "details": {
           "titles": [
-            "OT-TRUST: Adversarially Robust Adaptive Threat Detection for Industrial Control Systems",
-            "RECOVER-OT: Trustworthy AI Support for Faster, Safer System Recovery",
-            "SOC-PLANT: Cross-Site Threat Intelligence for AI-Enabled Industrial Attacks"
+            "Physics-aware real-time threat detection for industrial control systems",
+            "Adaptive industrial intrusion detection with adversarial and drift safeguards",
+            "Recovery-oriented AI for industrial SOCs"
           ],
-          "cited_papers": 6,
-          "not_found": []
+          "checked": 6,
+          "not_found": [],
+          "flagged_on_cards": [],
+          "unchecked": 0
         },
-        "cost_usd": 0.00824
+        "cost_usd": 0.00722
       },
       {
         "suite": "ideas",
@@ -1386,14 +1391,16 @@
         "regressed": [],
         "details": {
           "titles": [
-            "GridGuard: Frugal federated AI for real-time grid operations and protection",
-            "SpineLab: Digital-spine AI development environment with grid and consumer pilots",
-            "SwarmGov: At-scale edge learning and governance of the Gen(AI)-powered digital spine"
+            "Open-source federated AI for operational distribution-grid awareness",
+            "Digital-spine AI development environment with digital twin and consumer applications",
+            "Frugal edge learning and governed operation of the Gen(AI)-powered digital spine"
           ],
-          "cited_papers": 6,
-          "not_found": []
+          "checked": 5,
+          "not_found": [],
+          "flagged_on_cards": [],
+          "unchecked": 0
         },
-        "cost_usd": 0.00943
+        "cost_usd": 0.00856
       }
     ],
     "summary": {
@@ -1445,6 +1452,7 @@
         "explained": 1.0,
         "organisations": 1.0,
         "org_relevance": 0.778,
+        "no_phone_numbers": 1.0,
         "criteria_met": 0.667
       },
       "ideas": {

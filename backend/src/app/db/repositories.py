@@ -313,14 +313,15 @@ async def first_seen(call_ids: list[str]) -> dict[str, datetime]:
         return dict(await cur.fetchall())
 
 
-async def fetched_paper(doi: str, title: str) -> bool:
-    """Whether an agent tool already fetched this paper (from OpenAlex or arXiv): by DOI in its
-    citation, or by its exact title (case ignored)."""
+async def fetched_papers(doi: str, title: str) -> list[list[str]]:
+    """[citation, title] of the papers an agent tool already fetched (OpenAlex or arXiv) whose
+    citation contains the DOI (plain text, no wildcards) or whose title is the same (case
+    ignored). The caller checks the DOI exactly."""
     async with get_pool().connection() as conn:
         cur = await conn.execute(
-            """SELECT 1 FROM documents WHERE source IN ('paper', 'arxiv')
-               AND ((%s <> '' AND lower(citation) LIKE '%%' || %s || '%%')
-                    OR (%s <> '' AND lower(title) = %s)) LIMIT 1""",
+            """SELECT DISTINCT citation, title FROM documents WHERE source IN ('paper', 'arxiv')
+               AND ((%s <> '' AND strpos(lower(citation), %s) > 0)
+                    OR (%s <> '' AND lower(title) = %s)) LIMIT 20""",
             (doi, doi.lower(), title, title.lower()),
         )
-        return await cur.fetchone() is not None
+        return [[c, t] for c, t in await cur.fetchall()]

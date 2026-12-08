@@ -23,7 +23,6 @@ log = logging.getLogger(__name__)
 
 Status = Literal["found", "not_found", "not_a_paper", "unchecked"]
 MIN_TITLE_MATCH = 0.6  # share of the title words both titles have (Jaccard)
-MAX_IDEAS = 3
 
 _NOT_A_PAPER = re.compile(
     r"^\s*(CORDIS\b|Consortium|Project list|Funded Project)|cordis\.europa\.eu", re.I
@@ -79,9 +78,11 @@ async def check_citation(citation: str, client: OpenAlexClient) -> Status:
     if len(title_words(title)) < 3:
         title = ""  # too short to tell one paper from another
     if not doi and not title:
-        return "not_found"
-    if await repo.fetched_paper(doi, title):
-        return "found"
+        return "unchecked"  # nothing to look up: never flagged without evidence
+    for stored_citation, stored_title in await repo.fetched_papers(doi, title):
+        same_doi = bool(doi) and cited_doi(stored_citation) == doi
+        if (same_doi or not doi) and (not title or same_title(title, stored_title)):
+            return "found"  # the same DOI with the cited title, or the same title
     try:
         found = await client.work_titles(doi, title)
     except ExternalAPIError as exc:
@@ -108,7 +109,7 @@ async def flag_ideas(result: dict) -> dict:
     does not have (the Idea card flags them)."""
     client = OpenAlexClient()
     ideas = []
-    for idea in (result.get("ideas") or [])[:MAX_IDEAS]:
+    for idea in result.get("ideas") or []:
         checks = await check_citations(list(idea.get("citations") or []), client)
         missing = [c.citation for c in checks if c.status == "not_found"]
         ideas.append({**idea, "unverified_citations": missing})

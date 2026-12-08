@@ -1,7 +1,7 @@
 {
  "recorded_on": "2026-12-08",
- "seconds": 142,
- "cost_usd": 0.00943,
+ "seconds": 117,
+ "cost_usd": 0.00856,
  "metrics": {
   "ideas": 1.0,
   "cites_papers": 1.0,
@@ -9,12 +9,14 @@
  },
  "details": {
   "titles": [
-   "GridGuard: Frugal federated AI for real-time grid operations and protection",
-   "SpineLab: Digital-spine AI development environment with grid and consumer pilots",
-   "SwarmGov: At-scale edge learning and governance of the Gen(AI)-powered digital spine"
+   "Open-source federated AI for operational distribution-grid awareness",
+   "Digital-spine AI development environment with digital twin and consumer applications",
+   "Frugal edge learning and governed operation of the Gen(AI)-powered digital spine"
   ],
-  "cited_papers": 6,
-  "not_found": []
+  "checked": 5,
+  "not_found": [],
+  "flagged_on_cards": [],
+  "unchecked": 0
  },
  "recording": {
   "structured_call": [
@@ -26,7 +28,7 @@
       {
        "kind": "other",
        "value": "",
-       "label": "China-controlled entities are not eligible to participate",
+       "label": "China-controlled entities are ineligible",
        "quote": "In line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action.",
        "confident": true
       },
@@ -51,37 +53,38 @@
       "A governance framework and operating model for the Gen(AI)-powered digital spine."
      ],
      "scope_items": [
-      "Validate at demo sites and operational grids, and scale secure, specialised, frugal, locally deployed and sustainable open-source (Generative-)AI tools and models for real-time grid and, if relevant, market monitoring, balancing, forecasting and consumer empowerment in distributed energy systems.",
+      "Validate at a demo site and operational grid, and scale, secure state-of-the-art specialised frugal open-source (Generative-)AI tools and models for real-time grid and, if relevant, market monitoring, balancing and forecasting, and consumer empowerment in a distributed energy system.",
       "Demonstrate an AI development environment within the enhanced digital spine, including its digital twin and the functionality of the Common Reference Framework for energy-saving applications.",
-      "Prototype and validate at scale machine learning at edge-node and federated swarm levels in an agent-based architecture, using mechanisms to scale down AI models as well as incremental and reinforcement learning.",
-      "Make project deliverables compatible with Common European Energy Data Space principles and consistent with the EU's Apply AI, Competitiveness Compass and Digitalisation of the energy sector initiatives.",
+      "Prototype and validate at scale machine learning at edge-node level and federated at swarm level in an agent-based architecture, using mechanisms for scaling down AI models and incremental and reinforcement learning.",
+      "Ensure deliverables are compatible with Common European Energy Data Space principles and consistent with the EU's Apply AI, Competitiveness Compass and energy-sector digitalisation initiatives.",
       "Where relevant and possible, use European AI factories and AI gigafactories.",
-      "Where available, use and further develop commonly agreed European standards, and actively collaborate with and contribute to established and de facto European standards developing organisations, open-source communities and platforms.",
+      "Where available, use and further develop commonly agreed European standards, and actively collaborate with and contribute to European standards organisations and open-source communities and platforms.",
       "Contribute to the BRIDGE initiative and actively participate in its activities."
      ],
      "required_activities": [
-      "Validate and scale AI tools and models at demo sites and on operational grids.",
-      "Demonstrate an AI development environment integrated with the enhanced digital spine and its digital twin.",
-      "Prototype and validate edge-node and federated swarm learning at scale using agent-based architectures, model scaling, incremental learning and reinforcement learning.",
-      "Use European AI factories and AI gigafactories where relevant and possible.",
-      "Use and further develop commonly agreed European standards where available; collaborate with and contribute to standards organisations, open-source communities and platforms.",
-      "Contribute to BRIDGE and participate actively in its activities."
+      "Validate and scale the AI tools and models at a demonstration site and operational grid.",
+      "Demonstrate the AI development environment within the enhanced digital spine, including its digital twin.",
+      "Prototype and validate at scale edge-node and federated swarm-level machine learning in an agent-based architecture.",
+      "Use AI model scaling-down mechanisms, incremental learning and reinforcement learning.",
+      "Where relevant and possible, make use of European AI factories and AI gigafactories.",
+      "Where available, use and further develop commonly agreed European standards, and collaborate with and contribute to standards organisations and open-source communities and platforms.",
+      "Contribute to and actively participate in BRIDGE activities."
      ],
      "linked_items": [
       {
-       "name": "Digital spine of the energy system in Horizon Europe Cluster 5",
-       "kind": "initiative",
-       "how_to_relate": "Build on previous actions."
+       "name": "Digital spine of the energy system",
+       "kind": "project",
+       "how_to_relate": "Build on previous Horizon Europe actions and integrate the demonstrated AI environment within its enhanced form."
       },
       {
-       "name": "Cloud and edge continuum activities in Horizon Europe Cluster 4",
+       "name": "Cloud and edge continuum",
        "kind": "initiative",
-       "how_to_relate": "Build on previous actions."
+       "how_to_relate": "Build on previous Digital Europe activities."
       },
       {
-       "name": "AI data processing activities in Horizon Europe Cluster 4",
+       "name": "AI data processing activities in Cluster 4",
        "kind": "initiative",
-       "how_to_relate": "Build on previous actions."
+       "how_to_relate": "Build on previous Horizon Europe activities."
       },
       {
        "name": "Common Reference Framework for energy consumer applications across the EU",
@@ -91,10 +94,15 @@
       {
        "name": "Common Energy Data Space",
        "kind": "platform",
-       "how_to_relate": "Build on this Digital Europe action; make project deliverables compatible with the principles of the Common European Energy Data Space."
+       "how_to_relate": "Ensure project deliverables are compatible with its principles."
       },
       {
-       "name": "European AI factories and AI gigafactories",
+       "name": "European AI factories",
+       "kind": "platform",
+       "how_to_relate": "Make use of them where relevant and possible."
+      },
+      {
+       "name": "European AI gigafactories",
        "kind": "platform",
        "how_to_relate": "Make use of them where relevant and possible."
       },
@@ -116,15 +124,10 @@
       {
        "name": "EU Digitalisation of the energy sector initiatives",
        "why": "Deliverables should be consistent with these initiatives."
-      },
-      {
-       "name": "EU AI Act",
-       "why": "It applies to AI tools and models developed and deployed by projects under this topic."
       }
      ],
      "cross_cutting": [
-      "Develop secure, energy- and resource-efficient, data- and cost-efficient, locally deployed and sustainable AI.",
-      "Use open-source tools and models and contribute to open-source communities and platforms."
+      "Actively collaborate with and contribute to established and de facto European standards developing organisations and open-source communities and platforms."
      ]
     }
    },
@@ -134,12 +137,11 @@
     "output": {
      "ok": false,
      "issues": [
-      "Add an explicit consumer-empowerment use case and pilot validation; mentioning Common Reference Framework functionality in the environment alone does not deliver consumer-facing AI tools.",
-      "Include or justify omission of a real-time protection use case, since the expected outcomes explicitly include grid operations including protection.",
-      "Commit to using and releasing open-source AI tools and models, not only contributing to open-source communities.",
-      "Make edge-node and federated swarm learning validation explicitly at scale, with measurable scale criteria and agent-based deployment across the pilots.",
-      "State how deliverables will align with the EU Apply AI policy, Competitiveness Compass, and Digitalisation of the energy sector initiatives; Common Energy Data Space compatibility alone does not cover these requirements.",
-      "Broaden the governance framework and operating model beyond model-update procedures to cover governance of the Gen(AI)-powered digital spine."
+      "Explicitly commit to developing or adapting and releasing the specialised AI tools and models as open source; standards and open-source-community contributions alone do not meet S1.",
+      "Add concrete consumer-empowerment and energy-saving use cases to the pilots, and include grid-protection operations in the real-time grid use cases.",
+      "Extend the governance proposal beyond model-update controls to define an operating model for the Gen(AI)-powered digital spine, including responsibilities and oversight.",
+      "State how deliverables will align with the EU Apply AI, Competitiveness Compass and energy-sector digitalisation initiatives, not only the Common Energy Data Space.",
+      "Assess whether European AI factories or gigafactories are relevant and feasible, and specify their use if appropriate."
      ]
     }
    }
@@ -151,16 +153,16 @@
      {
       "name": "search_papers",
       "args": {
-       "query": "frugal federated edge AI real-time distribution grid operations digital twin agent-based learning energy"
+       "query": "frugal federated edge AI distribution grids real-time power system operations reinforcement learning digital twins"
       },
-      "id": "call_mHzDbZViGBEQSN2XU2uWh0CQ"
+      "id": "call_c0c637aded6744bc8047d014ddca3c56"
      },
      {
       "name": "find_cordis_projects",
       "args": {
-       "query": "AI digital spine energy system edge federated learning distribution grid operations digital twin"
+       "query": "digital energy spine AI federated edge machine learning distribution grid operations digital twin energy data space"
       },
-      "id": "call_dCMePzKPlon7Lb47DLPk9FWz"
+      "id": "call_2599d700387a4cc38fe98dc8f1986780"
      },
      {
       "name": "search_knowledge",
@@ -171,7 +173,7 @@
         "publication"
        ]
       },
-      "id": "call_iJevCRGeflUDSTZMJg0MAbZ2"
+      "id": "call_3381717de0ac4591a9b1aed92e4b256f"
      }
     ]
    },
@@ -181,32 +183,18 @@
      {
       "name": "search_papers",
       "args": {
-       "query": "federated learning smart grids distribution system operator energy management"
+       "query": "federated learning edge computing smart grids distribution system operations energy AI review digital twin"
       },
-      "id": "call_kNVcyiZPELzAKfWIOjM1pfpZ"
-     },
-     {
-      "name": "find_cordis_projects",
-      "args": {
-       "query": "digitalisation electricity distribution grids artificial intelligence federated learning edge computing"
-      },
-      "id": "call_qnLeUZLbcHCkz9fZKIE5owJt"
-     },
-     {
-      "name": "search_papers",
-      "args": {
-       "query": "digital twin distribution grid AI energy management edge computing"
-      },
-      "id": "call_KlIYz9etBmoXr5vtgl7cH0wS"
+      "id": "call_73ba45bf8c1b4ee7a29eebe8323e8edb"
      }
     ]
    },
    {
-    "content": "The strongest project direction is to turn the consortium’s **frugal federated AI for real-time distribution-grid operation** into an operationally validated system—not just a collection of models. I found no relevant consortium publications or funded projects in the available knowledge base, and the CORDIS search returned no matches. The ideas below therefore build on the stated expertise—power systems, edge machine learning and grid operation—and the project concept, rather than on unverified prior results. The proposal should also make clear that the **two DSO pilots are validation sites to be secured**, not current consortium partners.\n\n### State of the art informing the ideas\n\nFederated learning has been applied to smart-grid data, including secure edge–cloud collaboration and distributed anomaly detection. Digital-twin research has also addressed distribution-grid applications and latency-aware resource scheduling. These works provide useful foundations, but the available evidence does not establish an integrated, scaled operational system combining frugal local models, federated swarm learning, a digital-spine development environment and two-DSO validation—the opportunity this project can target.\n\n- Zhou Su, Yuntao Wang, Tom H. Luan et al. (2021), “Secure and Efficient Federated Learning for Smart Grid With Edge-Cloud Collaboration,” DOI: [10.1109/TII.2021.3095506](https://doi.org/10.1109/TII.2021.3095506).\n- J. Jithish, Bithin Alangot, Nagarajan Mahalingam et al. (2023), “Distributed Anomaly Detection in Smart Grids: A Federated Learning-Based Approach,” DOI: [10.1109/ACCESS.2023.3237554](https://doi.org/10.1109/ACCESS.2023.3237554).\n- Zhenyu Zhou, Zehan Jia, Haijun Liao et al. (2021), “Secure and Latency-Aware Digital Twin Assisted Resource Scheduling for 5G Edge Computing-Empowered Distribution Grids,” DOI: [10.1109/TII.2021.3137349](https://doi.org/10.1109/TII.2021.3137349).\n- Md. Mhamud Hussen Sifat, Safwat Mukarrama Choudhury, Sajal K. Das et al. (2022), “Towards electric digital twin grid: Technology and framework review,” DOI: [10.1016/j.egyai.2022.100213](https://doi.org/10.1016/j.egyai.2022.100213).\n\n## Three project ideas\n\n### 1. GridGuard-FL: Safety-bounded federated AI for distribution-grid operations\n\n**Concept.** Develop and operationally validate a set of compact, locally deployed models for selected high-value DSO tasks—for example, anomaly detection, short-horizon forecasting and operational state awareness. Edge nodes learn locally; agents share model updates or other approved information across the two DSO environments, without pooling raw operational data. A safety layer checks AI recommendations against DSO operating constraints and falls back to established procedures when confidence or data quality is inadequate.\n\n**What goes beyond the state of the art.** Existing work provides evidence for federated smart-grid analytics, including anomaly detection and edge–cloud collaboration. This idea goes further by testing whether frugal, privacy-aware models can be **maintained across heterogeneous DSO environments and used in operational workflows**, with explicit safety checks, resource budgets and measurable service performance. It should avoid claiming autonomous protection control unless the pilots and safety case support it; a credible initial target is decision support or bounded operational recommendations.\n\n**Validation and credible ambition.** Use two operational DSO pilots to compare performance with agreed baselines under representative operating conditions, including data gaps and changing grid conditions. Measure model accuracy, latency, availability, communication and compute use, and the rate at which the safety layer rejects or escalates recommendations. Target TRL 8 by project end through validation in the intended operational environment.\n\n**Serves:** **EO1, EO3**; **S1, S3**, with **S6–S7** through open-source contributions, standards engagement and BRIDGE participation.\n\n### 2. SpineLab: A digital-twin-enabled environment for developing and validating grid AI\n\n**Concept.** Build an AI development and validation environment integrated with the enhanced digital spine and a distribution-grid digital twin. The twin supports model development, stress testing and controlled comparison with DSO operational data and pilot conditions. The environment also incorporates the relevant functionality of the Common Reference Framework for energy-saving applications, so grid-facing AI and consumer-facing applications can be tested within a coherent development and validation workflow.\n\n**What goes beyond the state of the art.** Digital-twin research describes grid frameworks and edge-resource scheduling, but the project can aim to demonstrate a connected workflow from development through twin-based testing to controlled operational validation. Its distinguishing contribution would be an **operationally grounded environment for comparing model quality, resource use and deployment readiness**, rather than a digital twin or model-development platform in isolation.\n\n**Validation and credible ambition.** Demonstrate the environment using selected use cases from both DSO pilots. Test model versions against defined operational scenarios before deployment and document the links between twin results and pilot evidence. Agree data interfaces, access controls and interoperability requirements with the pilot DSOs; make deliverables compatible with Common European Energy Data Space principles. Assess access to European AI factories or gigafactories if relevant and feasible, as required by the call where possible—not as a dependency for project success.\n\n**Serves:** **EO2**, supporting **EO1**; **S2, S4**, and **S5** where relevant and possible.\n\n### 3. SwarmOps: Adaptive edge-agent learning with accountable governance\n\n**Concept.** Prototype an agent-based learning architecture in which edge agents adapt models to local conditions and federate learning across a swarm of grid nodes. Combine model compression or scaling-down with incremental learning; test reinforcement learning in a controlled digital-twin or other suitably bounded environment before considering operational use. Pair the technical architecture with a governance and operating model defining model ownership, update approval, monitoring, rollback, incident handling, cybersecurity responsibilities and human oversight.\n\n**What goes beyond the state of the art.** Federated grid-learning and digital-twin studies address important parts of this problem, but the proposed advance is to validate **continued adaptation and coordinated model management as an operational capability**: not only whether models learn, but how updates are tested, governed and safely deployed across multiple edge agents. This directly addresses the call’s combined emphasis on swarm learning and a governance framework for a Gen(AI)-powered digital spine.\n\n**Validation and credible ambition.** Test adaptation to changing data and grid conditions at pilot scale, with pre-agreed acceptance criteria, rollback procedures and comparison against non-adaptive baselines. Use reinforcement learning only where safe evaluation can be demonstrated, with operational protections and human approval. Deliver a governance framework and operating model jointly informed by pilot evidence, the applicable EU AI Act obligations, relevant standards and BRIDGE activities.\n\n**Serves:** **EO3, EO4**, supporting **EO1**; **S3, S4, S6–S7**.\n\n### Overall fit and caveat\n\nThese ideas combine into a coherent 36-month project: develop and design the methods, integrate them into the digital-spine and digital-twin environment, then validate selected functions in two operational DSO pilots, with governance and dissemination running throughout. The principal credibility risk is not the technical concept but **access to suitable DSO sites, operational data and deployment workflows**. Secure these commitments early and limit the TRL 8 claim to the functions actually demonstrated in the operational environment.",
+    "content": "The literature search found relevant **adjacent** work on federated smart-grid anomaly detection and digital twins, but no source establishing end-to-end TRL 8 validation of frugal federated AI across operational distribution grids. The CORDIS search returned no matching projects. The consortium knowledge base contained no relevant funded projects or publications, so the concepts below build on the stated expertise and project idea—not on unverified prior results. Two DSOs are central to the proposed validation, but none are listed among the current partners; secure their participation and access to operational sites before finalising the consortium.\n\n## 1. Federated AI for operational distribution-grid awareness\n\n**Idea:** Deploy a portfolio of compact, specialised AI models at two DSO operational sites for real-time forecasting, balancing support and anomaly detection. Train models across sites through federated learning, keeping sensitive operational data local. Use an agent-based architecture to coordinate model updates and grid-level outputs, with incremental learning to adapt to changing loads and distributed generation. Validate first in a digital twin, then through a staged operational-grid deployment with DSO-defined safety limits and operator oversight.\n\n**Why it goes beyond the state of the art:** Federated learning has been surveyed for smart cities, and a federated approach has been applied to smart-grid anomaly detection. This idea advances beyond those strands by validating a **multi-function, frugal model portfolio** across two operational DSO environments, combining federated and incremental learning with operator-supervised grid deployment. The literature establishes relevant foundations, not proof that this integrated approach is already operationally validated.\n\n**Evidence:** (Jithish et al., 2023, “Distributed Anomaly Detection in Smart Grids: A Federated Learning-Based Approach,” DOI: 10.1109/ACCESS.2023.3237554); (Pandya et al., 2022, “Federated learning for smart cities: A comprehensive survey,” DOI: 10.1016/j.seta.2022.102987).\n\n**Call fit:** **EO1, EO3, EO4; S1, S3, S4, S6, S7.** S1 through operational validation and scaling; S3 through edge and federated swarm learning, model scaling-down and incremental learning; S4 through data-space-compatible data governance; S6–S7 through standards, open-source and BRIDGE contributions. Include reinforcement learning only where safe, relevant to the use case, and validated in the digital twin before any operational use.\n\n**Credibility check:** Keep grid control decisions under DSO-approved protection and operational processes; treat AI initially as decision support. Define TRL 8 evidence with the DSOs: site acceptance, sustained operation, performance under representative grid conditions, and documented fallback and rollback procedures.\n\n## 2. Digital-twin-backed AI development environment for grid operations\n\n**Idea:** Build an AI development and validation environment integrated with the enhanced digital spine: a digital twin, reproducible model-development and deployment workflows, and a controlled path from simulation to DSO pilot. Use it to test candidate models against grid scenarios and operational constraints before deployment, monitor model behaviour after deployment, and support rollback. Include the functionality of the Common Reference Framework for energy-saving applications, using the same environment to test consumer-facing energy-saving services.\n\n**Why it goes beyond the state of the art:** Digital-twin research describes broad industrial capabilities, but the search did not establish a validated environment combining an energy-system digital twin, AI lifecycle management, operator-controlled deployment and consumer-application functionality in one operational energy setting. The proposal’s advance is the integration and operational validation of these functions—not the claim that digital twins or AI development platforms are themselves new.\n\n**Evidence:** (Xu et al., 2023, “A Survey on Digital Twin for Industrial Internet of Things: Applications, Technologies and Tools,” DOI: 10.1109/COMST.2023.3297395).\n\n**Call fit:** **EO2, EO1, EO4; S2, S1, S4, S5, S6, S7.** S2 is the core contribution: the AI development environment, digital twin and energy-saving application functionality. S1 applies the environment to the grid pilots; S4 and S6–S7 guide interoperability and open-source contributions. Assess use of European AI factories where relevant and possible under S5.\n\n**Credibility check:** Define interfaces to the digital spine and Common Energy Data Space principles early, and avoid making the project depend on access to infrastructure not yet secured. The consortium will need credible operational-grid and digital-spine access from the DSOs or other named implementation partners.\n\n## 3. Frugal edge learning with governed model adaptation\n\n**Idea:** Develop a resource-aware learning and deployment framework for edge nodes and federated DSO swarms. It would benchmark compact model variants for accuracy, latency, energy use, communication load and operating cost; select models appropriate to local constraints; and use incremental learning for controlled adaptation. Where reinforcement learning is appropriate, constrain and test it in the digital twin before considering operational use. Pair the technical framework with governance for model updates, data access, monitoring, human oversight and incident response.\n\n**Why it goes beyond the state of the art:** Existing surveyed work covers federated learning and smart-grid AI, but the retrieved evidence does not demonstrate a combined operational approach that treats **model frugality, scaling-down, edge constraints, adaptive learning and governance** as jointly measured deployment requirements. The advance would be an auditable method for comparing and controlling these trade-offs across real DSO sites, rather than simply deploying a smaller model.\n\n**Evidence:** (Pandya et al., 2022, “Federated learning for smart cities: A comprehensive survey,” DOI: 10.1016/j.seta.2022.102987); (Massaoudi et al., 2021, “Deep Learning in Smart Grid Technology: A Review of Recent Advancements and Future Prospects,” DOI: 10.1109/ACCESS.2021.3071269).\n\n**Call fit:** **EO1, EO3, EO4; S1, S3, S4, S6, S7.** S3 is central through edge and swarm learning, model scaling-down and incremental/reinforcement learning; S1 tests frugality and operational performance; EO4 is addressed through the governance framework and operating model. S5 can be included if access to European AI factories is relevant and feasible.\n\n**Credibility check:** Set measurable frugality and operational criteria with the DSOs during WP2, then evaluate them in WP3. Treat any target thresholds as project design choices to agree with the sites—not as established performance claims. Make the governance framework operational: assign update approval, monitoring, fallback and accountability responsibilities.\n\n**Sources used:** The cited papers above. The CORDIS search returned no matching projects, and no consortium-funded projects or publications were available in the knowledge base.",
     "tool_calls": []
    },
    {
-    "content": "## Three revised project ideas\n\nThe three ideas below address the call’s identified gaps while keeping the project centred on **frugal federated AI for real-time distribution-grid operation**. The scientific literature supports federated smart-grid analytics and grid digital twins, but the available search found no matching CORDIS projects and no consortium publications or funded projects to build on. The proposed advance is therefore to integrate and validate these capabilities across operational DSO pilots—not to claim that individual components are unprecedented.\n\nA key delivery condition is still unresolved: **the consortium has no DSO partner listed**. Two operational pilot commitments, including access to grid and consumer-application contexts, must be secured; otherwise the proposed operational validation and TRL 8 target would not be credible.\n\n### 1. GridGuard: Frugal federated AI for real-time grid operations and protection\n\n**Concept.** Develop, deploy and validate compact AI tools for three operational tasks: grid-state anomaly detection, short-horizon forecasting, and **real-time, edge-based fault or disturbance detection to support protection operations**. Edge agents learn locally and exchange approved model updates across the two DSO pilots without centralising raw operational data. AI outputs are bounded by DSO-approved safety rules and presented to operators or protection engineers.\n\n**Protection boundary.** The project will validate AI-assisted detection and classification in the protection workflow, including its inference latency and usefulness to operators. It will **not replace certified protection relays or autonomously issue trip commands**: those functions require safety and certification evidence beyond a 36-month, two-pilot project. Existing protection remains authoritative; AI runs in shadow or decision-support mode, with fallback and escalation procedures.\n\n**Scale and validation.** As a proposed project target, deploy at least **20 edge agents in total, with at least 10 at each DSO pilot**, and demonstrate federated learning across agents at both sites. Test repeated federation rounds under varied data quality, connectivity and grid conditions; report participating-agent rate, convergence or model-performance change, communication volume, edge compute and energy use, inference latency, false alarms and missed events. Set final task-specific acceptance thresholds with the DSOs and protection engineers before pilot validation. The 20-agent target is a project ambition, not a call-prescribed minimum.\n\n**Open source.** Release the reusable AI tools, model implementations and deployment components as open source, with documented licenses, model cards, reproducible evaluation and security limitations. Pilot data and sensitive configurations will not be released; releases will use synthetic, public or appropriately anonymised material where needed.\n\n**Beyond the state of the art.** Prior studies establish federated smart-grid analytics and anomaly detection, but this project will test a combination of resource-bounded local models, cross-DSO federation and protection-workflow validation in operational pilots (Su et al., 2021, “Secure and Efficient Federated Learning for Smart Grid With Edge-Cloud Collaboration,” DOI: 10.1109/TII.2021.3095506; Jithish et al., 2023, “Distributed Anomaly Detection in Smart Grids: A Federated Learning-Based Approach,” DOI: 10.1109/ACCESS.2023.3237554).\n\n**Serves:** **EO1, EO3**; **S1, S3, S6, S7**.\n\n### 2. SpineLab: Digital-spine AI environment with grid and consumer pilots\n\n**Concept.** Demonstrate an AI development environment integrated with the enhanced digital spine and its distribution-grid digital twin. Use it to develop, test and compare grid models before controlled pilot deployment. Include the Common Reference Framework functionality for energy-saving applications, but also deliver an explicit **consumer-facing AI use case**: an opt-in application providing personalised, understandable energy-saving or flexibility recommendations based on a consumer’s approved data and relevant grid signals.\n\n**Consumer pilot validation.** Pilot the application with consumers associated with both DSO demonstration areas, subject to DSO, recruitment and data-access agreements. A proposed target is **at least 200 participating households in total**, with measures including application uptake and continued use, recommendation delivery and comprehension, user-reported usefulness, and energy or flexibility outcomes where they can be reliably measured against an agreed baseline. Recommendations should be transparent, user-controlled and designed not to disadvantage consumers unable to participate digitally. The project should not claim energy savings in advance; it will measure them during the pilot.\n\n**Scale and validation.** The environment will connect to the edge-agent deployments described in Idea 1, so the digital twin can test models and operating scenarios relevant to both pilots. It will document the path from development and twin-based evaluation to shadow testing and operational use, while distinguishing simulated results from measured pilot outcomes. Assess use of European AI factories or AI gigafactories where relevant and feasible.\n\n**Policy and interoperability alignment.** Make deliverables compatible with Common European Energy Data Space principles through documented interfaces, data-access controls, provenance and interoperability. In addition, maintain an explicit policy-alignment matrix: explain how the environment supports **EU Apply AI** through usable, deployable AI assets and adoption evidence; the **Competitiveness Compass** through reusable European capabilities and reduced deployment barriers; and **EU Digitalisation of the energy sector initiatives** through interoperable digital-spine integration and energy-consumer applications. Verify mappings against the applicable policy texts during project design rather than treating these labels as a substitute for compliance.\n\n**Beyond the state of the art.** Digital-twin literature provides frameworks and examples of twin-assisted grid and edge-resource management. The project’s added value is an integrated development-to-validation environment that connects operational grid use cases and consumer-facing energy-saving applications, with evidence from pilots (Sifat et al., 2022, “Towards electric digital twin grid: Technology and framework review,” DOI: 10.1016/j.egyai.2022.100213; Zhou et al., 2021, “Secure and Latency-Aware Digital Twin Assisted Resource Scheduling for 5G Edge Computing-Empowered Distribution Grids,” DOI: 10.1109/TII.2021.3137349).\n\n**Serves:** **EO2**, supporting **EO1**; **S1, S2, S4, S5** where relevant and possible.\n\n### 3. SwarmGov: At-scale adaptive learning and governance of the Gen(AI)-powered digital spine\n\n**Concept.** Prototype and validate an agent-based system for learning at edge nodes and federated swarm level across both pilots. Edge agents adapt compact models to local conditions through incremental learning; federated coordination enables shared improvement without requiring raw-data centralisation. Test reinforcement learning first in the digital twin or another bounded evaluation environment, and only progress to operational decision support if pre-agreed safety criteria are met.\n\n**At-scale validation.** Use the same proposed minimum of **20 deployed edge agents across two DSO pilots**, with at least 10 per pilot, to demonstrate agent registration, local learning, coordinated federation, model-version management and recovery from agent or communication failures. Evaluate federation over repeated rounds and scenarios; report active agents per round, update success and rollback rates, convergence or task-performance change, communication and compute/energy cost, and the effect of changing data distributions. These measurable project targets make “at scale” verifiable within the two-pilot project, without implying continent-wide deployment.\n\n**Whole-digital-spine governance.** Deliver a governance framework and operating model for the **Gen(AI)-powered digital spine as a system**, not just for model updates. Cover decision rights and accountability; data access, quality and provenance; model and agent lifecycle; cybersecurity and incident response; interfaces and interoperability; human oversight and escalation; monitoring, auditability and rollback; operational change management; and sustainability and resource reporting. Specify how responsibilities are shared between DSOs, technology providers and other relevant operators, and how applicable EU AI Act obligations are assessed for the project’s particular systems and uses.\n\n**Open-source and ecosystem practice.** Release the generalisable agent orchestration, model-scaling and evaluation components as open source, subject to security review. Use and further develop applicable commonly agreed European standards where available, document standards gaps, and contribute to relevant open-source communities and platforms. Participate actively in BRIDGE and use that engagement to share non-sensitive results and lessons.\n\n**Beyond the state of the art.** Existing work includes federated learning and digital-twin resource scheduling, but this project will validate at pilot scale the combined operational capability of agent-based edge adaptation, swarm federation, model lifecycle controls and governance across a digital-spine deployment (Zhou et al., 2021, “Secure and Latency-Aware Digital Twin Assisted Resource Scheduling for 5G Edge Computing-Empowered Distribution Grids,” DOI: 10.1109/TII.2021.3137349; Su et al., 2021, “Secure and Efficient Federated Learning for Smart Grid With Edge-Cloud Collaboration,” DOI: 10.1109/TII.2021.3095506).\n\n**Serves:** **EO3, EO4**, supporting **EO1**; **S3, S4, S6, S7**, and **S5** where relevant and possible.\n\nTogether, the ideas target **TRL 8** by validating a defined set of AI functions in the intended operational environments, while keeping protection actions bounded and measurable. Achieving that target depends on securing the two DSO pilot commitments early, including the required operational access and consumer recruitment arrangements.",
+    "content": "## 1. Open-source federated AI for real-time distribution-grid operations\n\n**Idea:** Develop and adapt a specialised, frugal portfolio of AI tools and models for two DSO pilots, including real-time grid monitoring, load and distributed-generation forecasting, balancing support, fault and anomaly detection, and **decision support for grid-protection operations**. Run compact models at edge nodes and coordinate learning across the sites using an agent-based federated architecture. Use incremental learning to adapt to changing conditions; test any reinforcement-learning components in the digital twin before considering operational use. Keep protection actions within DSO-approved protection schemes, with human oversight and fallback procedures.\n\nThe pilots will also test **consumer empowerment and energy-saving applications**, such as personalised advice to shift flexible demand away from peak periods and recommendations to use local renewable generation. Where agreed with each DSO, assess whether these applications measurably reduce peak demand or improve use of local flexibility.\n\n**Open-source commitment:** Develop or adapt the specialised tools and models and release them as open source, with documented interfaces, model cards, evaluation procedures and deployment guidance. Release code and model artefacts under an appropriate open-source licence; use synthetic or suitably anonymised examples where operational data cannot be shared. Contributions to existing communities will complement—not substitute for—these releases.\n\n**Advance beyond the state of the art:** Federated smart-grid anomaly detection and broader federated-learning approaches provide foundations, but the sources found do not establish end-to-end validation of an open-source, frugal model portfolio spanning grid operations, protection decision support and consumer services across two operational DSO sites. The project will test that integrated approach in the digital twin and operational grid, rather than claim that its component techniques are individually new.\n\n**Call fit:** **EO1, EO3; S1, S3, S4, S6, S7.** S1 is addressed through specialised open-source tools, grid and protection use cases, consumer pilots, and operational validation and scaling. S3 is addressed through edge and federated swarm learning, model scaling-down, incremental learning and carefully validated reinforcement learning. S4, S6 and S7 guide compatibility, contributions and participation.\n\n## 2. Digital-spine AI development environment with twin and consumer applications\n\n**Idea:** Demonstrate an AI development environment integrated within the enhanced digital spine, including a digital twin and the functionality of the Common Reference Framework for energy-saving applications. Provide a controlled workflow to develop, test, approve and monitor AI models, progressing from simulation to DSO pilot. Use the twin to test grid-monitoring, forecasting, balancing and protection-support models against representative scenarios and operational limits. Include consumer-facing pilots—such as tailored advice for shifting flexible consumption and making better use of local renewable generation—and evaluate their effects with the DSOs.\n\n**Open-source commitment:** Release project-developed environment components and specialised AI tools and models as open source, with documented APIs, reproducible test procedures and deployment instructions. Protect DSO-sensitive data and infrastructure details; share non-sensitive or synthetic test assets where possible.\n\n**Policy and interoperability alignment:** Design interfaces and data handling to be compatible with Common European Energy Data Space principles. Map the environment’s deployment, documentation and evaluation approach to the EU’s **Apply AI** and **Competitiveness Compass** objectives, and to relevant **energy-sector digitalisation initiatives**: support practical AI adoption, interoperability and European competitiveness, while avoiding dependence on a single vendor or inaccessible data. Translate those commitments into an interoperability and policy-alignment plan, with responsibilities and checks at design reviews and pilot acceptance.\n\n**AI factories and gigafactories:** Assess access, suitability and cost early. If relevant and feasible, use a European AI factory for activities such as model benchmarking or development that benefit from shared compute. A gigafactory is likely to be less necessary for this project’s compact, edge-focused models; use one only if a concrete, justified need and feasible access are identified. Operational inference and sensitive DSO data should remain within approved environments.\n\n**Advance beyond the state of the art:** Digital-twin research establishes relevant capabilities, but the search did not establish an operationally validated energy environment integrating the digital spine, AI development and deployment workflows, and consumer energy-saving application functionality. The project’s contribution is to demonstrate and validate that integration.\n\n**Call fit:** **EO2, EO1; S1, S2, S4, S5, S6, S7.** S2 is the core; S1 covers application in grid pilots; S4 and S6 cover policy alignment, interoperability, standards and open-source contributions; S5 is addressed through a feasibility assessment and conditional use.\n\n## 3. Frugal edge learning and an operating model for the Gen(AI)-powered digital spine\n\n**Idea:** Develop and validate a framework for scaling down specialised models and managing learning across constrained edge nodes and federated DSO swarms. Measure accuracy, latency, energy use, communication demand and operating cost, and select model configurations suited to each site. Use incremental learning for controlled adaptation; test reinforcement learning in the digital twin before any operational use. Apply the framework to the pilots’ grid-monitoring, forecasting and protection-support use cases, as well as consumer energy-saving services.\n\nAlongside the technical framework, define an **operating model for the Gen(AI)-powered digital spine**. Specify responsibilities for the DSOs, system operators, platform operators and model developers; approval and oversight of model development and deployment; monitoring, incident escalation and rollback; data access and stewardship; and review of consumer-facing outputs. The governance should cover the lifecycle and operation of the digital spine, not only model updates.\n\n**Open-source commitment:** Release project-developed model-scaling tools, learning components and relevant specialised models as open source, with documentation of resource-performance trade-offs and safe deployment conditions. Publish non-sensitive benchmarks or synthetic test cases to support reuse.\n\n**Policy alignment and infrastructure:** Use Common Energy Data Space principles to guide data governance and interoperability. Make the operating model and deployment approach consistent with the EU’s Apply AI, Competitiveness Compass and energy-sector digitalisation initiatives, including practical adoption and competitiveness considerations. Assess European AI factory access for development or benchmarking; use it if relevant and feasible. A gigafactory is not assumed necessary for compact edge models, but the project will assess it against a specific workload and access case.\n\n**Advance beyond the state of the art:** Surveys of federated learning and smart-grid AI offer relevant foundations, but the sources found do not demonstrate a jointly evaluated operational approach combining model frugality, edge and swarm learning, consumer services, protection-support use cases and governance of the digital spine. The project will benchmark and validate this combination at the two DSO pilots.\n\n**Call fit:** **EO1, EO3, EO4; S1, S3, S4, S5, S6, S7.** S3 is central; S1 covers operational validation and scaling; EO4 is addressed through the digital-spine operating model and governance framework.\n\n### Evidence used\n\n- (Jithish et al., 2023, “Distributed Anomaly Detection in Smart Grids: A Federated Learning-Based Approach,” DOI: 10.1109/ACCESS.2023.3237554)\n- (Pandya et al., 2022, “Federated learning for smart cities: A comprehensive survey,” DOI: 10.1016/j.seta.2022.102987)\n- (Xu et al., 2023, “A Survey on Digital Twin for Industrial Internet of Things: Applications, Technologies and Tools,” DOI: 10.1109/COMST.2023.3297395)\n- (Massaoudi et al., 2021, “Deep Learning in Smart Grid Technology: A Review of Recent Advancements and Future Prospects,” DOI: 10.1109/ACCESS.2021.3071269)\n\nThe CORDIS search returned no matching projects, and no consortium-funded projects or publications were available in the knowledge base. Therefore, these ideas build on the consortium’s stated power-systems, edge-machine-learning and grid-operation expertise; they do not assume unprovided prior results. The two DSO pilot sites and access to their operational environments remain essential to feasibility and should be secured.",
     "tool_calls": []
    }
   ],
@@ -225,40 +213,25 @@
    {
     "name": "find_cordis_projects",
     "args": {
-     "query": "AI digital spine energy system edge federated learning distribution grid operations digital twin"
+     "query": "digital energy spine AI federated edge machine learning distribution grid operations digital twin energy data space"
     },
     "output": "<data source=\"CORDIS Projects\">\nNo CORDIS Projects found.\n</data>"
    },
    {
     "name": "search_papers",
     "args": {
-     "query": "frugal federated edge AI real-time distribution grid operations digital twin agent-based learning energy",
+     "query": "frugal federated edge AI distribution grids real-time power system operations reinforcement learning digital twins",
      "eu_funded": false
     },
-    "output": "<data source=\"OpenAlex papers\">\nNo papers found.\n</data>"
-   },
-   {
-    "name": "find_cordis_projects",
-    "args": {
-     "query": "digitalisation electricity distribution grids artificial intelligence federated learning edge computing"
-    },
-    "output": "<data source=\"CORDIS Projects\">\nNo CORDIS Projects found.\n</data>"
+    "output": "<data source=\"OpenAlex papers\">\n- Khaldoun Al Agha, Guy Pujolle (2026). Energy-aware urbanisation of edge functions with AI-driven arbitration, flexibility and frugal AI. https://doi.org/10.1007/s12243-026-01209-1 | cited 0x | \n- Xavier Pillet (2026). Rapport stratégique : Ir@C60 en médecine régénérative et longévité. https://doi.org/10.5281/zenodo.18116619 | cited 0x | Résumé FRCe document, produit avec l’assistance de ChatGPT 5.2 Thinking et Gemini 3 Raisonnement, est publié sous licence Apache 2.0. Il constitue une publication défensive (antériorité) et entre dans l’état de la technique au sens des législations applicables (EPC Art. 54(2); French IPC Art. L 611-11; cf. 35 U.S.C. §102(a)). Il divulgue, de manière “enabling”, un portefeuille d’innovations autour\n- Xavier Pillet (2026). Rapport stratégique : Pt@C60. https://doi.org/10.5281/zenodo.18116430 | cited 0x | Résumé FRCe document, produit avec l’assistance de ChatGPT 5.2 Thinking et Gemini 3 Raisonnement, est publié sous licence Apache 2.0. Il constitue une publication défensive (antériorité) et entre de ce fait dans l’état de la technique au sens des législations applicables : (EPC Art. 54(2); French IPC Art. L 611-11; cf. 35 U.S.C. §102(a)). Il divulgue, de manière enabling, un portefeuille structuré\n</data>"
    },
    {
     "name": "search_papers",
     "args": {
-     "query": "federated learning smart grids distribution system operator energy management",
+     "query": "federated learning edge computing smart grids distribution system operations energy AI review digital twin",
      "eu_funded": false
     },
-    "output": "<data source=\"OpenAlex papers\">\n- Zhou Su, Yuntao Wang, Tom H. Luan et al. (2021). Secure and Efficient Federated Learning for Smart Grid With Edge-Cloud Collaboration. https://doi.org/10.1109/tii.2021.3095506 | cited 374x | With the prevalence of smart appliances, smart meters, and Internet of Things (IoT) devices in smart grids, artificial intelligence (AI) built on the rich IoT big data enables various energy data analysis applications and brings intelligent and personalized energy services for users. In conventional AI of Things (AIoT) paradigms, a wealth of individual energy data distributed across users’ IoT dev\n- J. Jithish, Bithin Alangot, Nagarajan Mahalingam et al. (2023). Distributed Anomaly Detection in Smart Grids: A Federated Learning-Based Approach. https://doi.org/10.1109/access.2023.3237554 | cited 335x | The smart grid integrates Information and Communication Technologies (ICT) into the traditional power grid to manage the generation, distribution, and consumption of electrical energy. Despite its many advantages, it faces significant challenges, such as detecting abnormal behaviours in the grid. Identifying anomalous behaviours helps to discover unusual user power consumption, faulty infrastructu\n- Md Al Amin Sarker, Bharanidharan Shanmugam, Sami Azam et al. (2024). Enhancing smart grid load forecasting: An attention-based deep learning model integrated with federated learning and XAI for security and interpretability. https://doi.org/10.1016/j.iswa.2024.200422 | cited 130x | Smart grid is a transformative advancement that modernized the traditional power system for effective electricity management, and involves optimized energy distribution by load forecasting. Precise load forecasting provides the best utilization of energy resources and increases sustainability. Dynamic changes of several connected factors, such as temporal and geographical variability, pose challen\n- Zikai Zhang, Suman Rath, Jiahao Xu et al. (2026). Federated Learning for Smart Grid: A Survey on Applications and Potential Vulnerabilities. https://doi.org/10.1145/3760788 | cited 119x | The Smart Grid (SG) is a critical energy infrastructure that collects real-time electricity usage data to forecast future energy demands using information and communication technologies (ICT). Due to growing concerns about data security and privacy in SGs, federated learning (FL) has emerged as a promising training framework. FL offers a balance between privacy, efficiency, and accuracy in SGs by \n- Muhammad Adnan Khan, Muhammad Sajid Farooq, Muhammad Aamir Saleem et al. (2025). Smart buildings: Federated learning-driven secure, transparent and smart energy management system using XAI. https://doi.org/10.1016/j.egyr.2025.01.063 | cited 91x | In modern smart grids and decentralized systems, smart buildings face several key energy management challenges, including data privacy concerns, the need for accurate real-time decisions, the complexity of managing Distributed Energy Resources (DERs), and the lack of transparency in Artificial Intelligence (AI) systems, which erodes user trust. Traditional energy management systems rely on central\n- Giovanni Cicceri, Giuseppe Tricomi, Luca D’Agati et al. (2023). A Deep Learning-Driven Self-Conscious Distributed Cyber-Physical System for Renewable Energy Communities. https://doi.org/10.3390/s23094549 | cited 79x | The Internet of Things (IoT) is transforming various domains, including smart energy management, by enabling the integration of complex digital and physical components in distributed cyber-physical systems (DCPSs). The design of DCPSs has so far been focused on performance-related, non-functional requirements. However, with the growing power consumption and computation expenses, sustainability is \n- Praveen Kumar Myakala, Chiranjeevi Bura, Anil Kumar Jonnalagadda (2024). Federated Learning and Data Privacy: A Review of Challenges and Opportunities. https://doi.org/10.55248/gengpi.5.1224.3512 | cited 66x | This article provides an extensive review of the challenges and opportunities at the intersection of federated learning (FL) and data privacy. Federated learning is a distributed machine learning paradigm enabling collaborative model training across decentralized devices without transferring raw data to a central repository. This method reduces privacy risks and aligns with regulatory compliance w\n- Rasha Talal Hameed, Omar Abdulwahabe Mohamad (2023). Federated Learning in IoT: A Survey on Distributed Decision Making. https://doi.org/10.58496/bjiot/2023/001 | cited 66x | The proliferation of Internet of Things (IoT) devices has ushered in an era of unprecedented data generation, necessitating innovative approaches to extract valuable insights while respecting privacy and resource constraints. Federated Learning (FL) operates as a transformative decentralized model training solution for networks of multiple edge devices. This paper provides an extensive review of F\n</data>"
-   },
-   {
-    "name": "search_papers",
-    "args": {
-     "query": "digital twin distribution grid AI energy management edge computing",
-     "eu_funded": false
-    },
-    "output": "<data source=\"OpenAlex papers\">\n- Md. Mhamud Hussen Sifat, Safwat Mukarrama Choudhury, Sajal K. Das et al. (2022). Towards electric digital twin grid: Technology and framework review. https://doi.org/10.1016/j.egyai.2022.100213 | cited 241x | The major hindrances in the energy system are ecological consciousness, lack of clean and sustainable energy management, insufficient energy distribution–transmission–optimization, expensive power transfer costs, and increased customer knowledge of energy charges. Thus why, universal access to the grid with high cybersecurity, and reliability is needed to solve all these challenges. The digital tw\n- Ali Qasem Al-Shetwi, Ibrahem E. Atawi, Mohamed A. El‐Hameed et al. (2025). Digital Twin Technology for Renewable Energy, Smart Grids, Energy Storage and Vehicle‐to‐Grid Integration: Advancements, Applications, Key Players, Challenges and Future Perspectives in Modernising Sustainable Grids. https://doi.org/10.1049/stg2.70026 | cited 195x | To address the challenges faced by modern power systems—such as efficiency, dynamics, reliability, control, stability, economy and planning—significant efforts have been made to develop advanced techniques, tools and scientific innovations across various disciplines. Among these, the ‘digital twin’ (DT) has emerged as one of the most reliable and rapidly evolving technologies, now widely integrate\n- Zhenyu Zhou, Zehan Jia, Haijun Liao et al. (2021). Secure and Latency-Aware Digital Twin Assisted Resource Scheduling for 5G Edge Computing-Empowered Distribution Grids. https://doi.org/10.1109/tii.2021.3137349 | cited 190x | Digital twin (DT) provides accurate guidance for multidimensional resource scheduling in 5G edge computing-empowered distribution grids by establishing a digital representation of the physical entities. In this article, we address the critical challenges of DT construction and DT-assisted resource scheduling such as low accuracy, large iteration delay, and security threats. We propose a federated \n- Firas Basim Ismail, Hussein Al-Faiz, Hasril Hasini et al. (2024). A comprehensive review of the dynamic applications of the digital twin technology across diverse energy sectors. https://doi.org/10.1016/j.esr.2024.101334 | cited 159x | The energy supply sector, encompassing vital components such as generation, transmission, and distribution, holds a pivotal role in satisfying the energy demands of modern society. Its intricate web of technologies and infrastructure ensures the reliable provision of electricity from diverse fuel sources, bolstering economic advancement and enhancing overall living standards worldwide. In the cont\n- Jessica B. Heluany, Vasileios Gkioulos (2023). A review on digital twins for power generation and distribution. https://doi.org/10.1007/s10207-023-00784-x | cited 128x | This paper presents a systematic literature review on the application of digital twins in the energy sector. Initially, we generated an overview through a survey of prior reviews, independent of market vertical, then followed by a more detailed review concentrating on the power production and distribution domains, as per the NIST (National Institute of Standards and Technology) smart grid standard\n- Foluke Ekundayo (2024). Leveraging Ai-Driven Decision Intelligence For Complex Systems Engineering. https://doi.org/10.55248/gengpi.5.1124.3343 | cited 117x | Complex industrial systems, encompassing domains such as smart logistics, energy grids, and aerospace systems engineering, present significant challenges in decision-making due to their intricate interdependencies and dynamic nature. Traditional decision-making frameworks often fall short in addressing these complexities, requiring innovative approaches to enhance accuracy, adaptability, and effic\n- Haijun Liao, Zhenyu Zhou, Zehan Jia et al. (2023). Ultra-Low AoI Digital Twin-Assisted Resource Allocation for Multi-Mode Power IoT in Distribution Grid Energy Management. https://doi.org/10.1109/jsac.2023.3310101 | cited 79x | Age of information (AoI) is an important metric of information timeliness, which determines digital twin (DT) consistency and energy management precision. However, AoI guarantee in the time-averaged sense is unreliable to avoid the occurrence of extreme event. In this paper, we propose a novel information timeliness metric named ultra-low AoI (ULAoI). Compared with AoI, ULAoI further considers the\n- Wanlin Cao, Lei Zhou (2024). Resilient microgrid modeling in Digital Twin considering demand response and landscape design of renewable energy. https://doi.org/10.1016/j.seta.2024.103628 | cited 77x | \n</data>"
+    "output": "<data source=\"OpenAlex papers\">\n- Sharnil Pandya, Gautam Srivastava, Rutvij H. Jhaveri et al. (2022). Federated learning for smart cities: A comprehensive survey. https://doi.org/10.1016/j.seta.2022.102987 | cited 402x | \n- Hansong Xu, Jun Wu, Qianqian Pan et al. (2023). A Survey on Digital Twin for Industrial Internet of Things: Applications, Technologies and Tools. https://doi.org/10.1109/comst.2023.3297395 | cited 393x | Digital twin for the industrial Internet of Things (DT-IIoT) creates a high-fidelity, fine-grained, low-cost digital replica of the cyber-physical integrated Internet for industry. Powered by artificial intelligence (AI) and security technologies, DT-IIoT provides advanced features such as real-time monitoring, predictive maintenance, remote diagnostics, and rapid response for smart IIoT systems. \n- J. Jithish, Bithin Alangot, Nagarajan Mahalingam et al. (2023). Distributed Anomaly Detection in Smart Grids: A Federated Learning-Based Approach. https://doi.org/10.1109/access.2023.3237554 | cited 335x | The smart grid integrates Information and Communication Technologies (ICT) into the traditional power grid to manage the generation, distribution, and consumption of electrical energy. Despite its many advantages, it faces significant challenges, such as detecting abnormal behaviours in the grid. Identifying anomalous behaviours helps to discover unusual user power consumption, faulty infrastructu\n- Mohamed Massaoudi, Haitham Abu‐Rub, Shady S. Refaat et al. (2021). Deep Learning in Smart Grid Technology: A Review of Recent Advancements and Future Prospects. https://doi.org/10.1109/access.2021.3071269 | cited 331x | The current electric power system witnesses a significant transition into Smart Grids (SG) as a promising landscape for high grid reliability and efficient energy management. This ongoing transition undergoes rapid changes, requiring a plethora of advanced methodologies to process the big data generated by various units. In this context, SG stands tied very closely to Deep Learning (DL) as an emer\n- Ruijin Wang, Jinshan Lai, Zhiyang Zhang et al. (2022). Privacy-Preserving Federated Learning for Internet of Medical Things Under Edge Computing. https://doi.org/10.1109/jbhi.2022.3157725 | cited 261x | Edge intelligent computing is widely used in the fields, such as the Internet of Medical Things (IoMT), which has advantages, including high data processing efficiency, strong real-time performance and low network delay. However, there are many problems including privacy disclosure, limited calculation force, as well as scheduling and coordination issues. Federated learning can greatly improves tr\n- Trương Thu Hương, Ta Phuong Bac, Dao Minh Long et al. (2021). Detecting cyberattacks using anomaly detection in industrial control systems: A Federated Learning approach. https://doi.org/10.1016/j.compind.2021.103509 | cited 235x | \n- Xiaoming Yuan, Jiahui Chen, Jiayu Yang et al. (2022). FedSTN: Graph Representation Driven Federated Learning for Edge Computing Enabled Urban Traffic Flow Prediction. https://doi.org/10.1109/tits.2022.3157056 | cited 221x | Predicting traffic flow plays an important role in reducing traffic congestion and improving transportation efficiency for smart cities. Traffic Flow Prediction (TFP) in the smart city requires efficient models, highly reliable networks, and data privacy. As traffic data, traffic trajectory can be transformed into a graph representation, so as to mine the spatio-temporal information of the graph f\n- Mohammad Kamrul Hasan, Nusrat Jahan, Mohd Zakree Ahmad Nazri et al. (2024). Federated Learning for Computational Offloading and Resource Management of Vehicular Edge Computing in 6G-V2X Network. https://doi.org/10.1109/tce.2024.3357530 | cited 207x | The Sixth Generation network (6G) can support autonomous driving along with various vehicular applications like Vehicular Edge Computing (VEC), a distributed computing architecture for connected autonomous vehicles. Computational offloading and resource management of Vehicular Edge Computing can help sort out some issues, such as high communication costs, privacy protection, an excessively long tr\n</data>"
    }
   ],
   "chat_structured": [
@@ -267,51 +240,47 @@
     "output": {
      "ideas": [
       {
-       "title": "GridGuard-FL: Safety-bounded federated AI for distribution-grid operations",
-       "summary": "Develop and validate compact, locally deployed AI models for selected DSO tasks such as anomaly detection, short-horizon forecasting and operational state awareness, with federated learning across two operational pilots. A safety layer checks recommendations against agreed operating constraints and supports escalation or fallback when model confidence or data quality is insufficient.",
-       "builds_on": "Builds on the consortium’s stated expertise in power systems, edge machine learning and grid operation, and its project idea of frugal federated AI validated with two DSOs; no consortium funded projects or publications were provided or found in the available knowledge base. Prior research on federated smart-grid learning and distributed anomaly detection provides a technical foundation. Serves EO1 and EO3; S1 and S3, with contributions to S6 and S7.",
-       "beyond": "Moves beyond federated analytics demonstrated in research by targeting operational validation across two heterogeneous DSO environments, with explicit limits for latency, compute and communication resources, and a safety process for reviewing or rejecting AI recommendations. The project should claim decision support or bounded recommendations unless pilot evidence supports more autonomous functions.",
-       "excellence": "The objective is measurable: validate selected frugal models against agreed baselines in two operational DSO pilots, assessing task performance, latency, availability, resource use and safe handling of uncertain outputs. A staged validation plan—from offline evaluation through controlled pilot deployment—supports the TRL 8 target while addressing privacy, robustness and operational constraints.",
+       "title": "Federated AI for Operational Distribution-Grid Awareness",
+       "summary": "Deploy compact, specialised AI models at two DSO operational sites for real-time forecasting, anomaly detection and balancing support, with sensitive data kept local through federated learning. Coordinate model updates through edge agents, use incremental learning for adaptation, and validate the system in a digital twin before staged, operator-supervised deployment on operational grids.",
+       "builds_on": "No consortium funded projects or publications were provided, and the CORDIS search returned no matching projects. Builds on the consortium’s stated power-systems, edge-machine-learning and grid-operation expertise, the project idea of validating frugal federated AI with two DSOs, and literature on federated smart-grid anomaly detection and smart-city federated learning.",
+       "beyond": "Advances beyond literature on federated smart-grid anomaly detection by validating a frugal, multi-function model portfolio across two operational DSO environments, combining edge deployment, federated and incremental learning, and operator-supervised use. The cited research provides foundations, not evidence that this integrated approach has already been validated at the proposed operational scale.",
+       "excellence": "Serves EO1 and EO3 through frugal real-time grid models and scaled edge/federated learning, and EO4 through governed model updates and operational oversight; addresses S1, S3, S4, S6 and S7 through operational validation, agent-based learning, data-space-compatible governance, standards/open-source contributions and BRIDGE participation. Define TRL 8 evidence with the DSOs, including site acceptance, sustained operation, representative grid conditions and documented fallback; secure DSO participation and site access before finalising the consortium.",
        "publications": [
-        "Safety-Bounded Federated Edge Learning for Operational Distribution Grid Decision Support",
-        "Measuring the Operational and Resource Efficiency of Federated AI Across Distribution System Operators",
-        "Safe Deployment and Monitoring of Frugal AI in Distribution Grid Operations"
+        "Federated Edge AI for Operational Distribution-Grid Forecasting and Anomaly Detection",
+        "Incremental Learning Across DSO Sites: A Safe Operational Validation Framework"
        ],
        "citations": [
-        "Zhou Su, Yuntao Wang, Tom H. Luan et al., 2021, “Secure and Efficient Federated Learning for Smart Grid With Edge-Cloud Collaboration,” DOI: 10.1109/TII.2021.3095506",
-        "J. Jithish, Bithin Alangot, Nagarajan Mahalingam et al., 2023, “Distributed Anomaly Detection in Smart Grids: A Federated Learning-Based Approach,” DOI: 10.1109/ACCESS.2023.3237554"
+        "Jithish et al., 2023, Distributed Anomaly Detection in Smart Grids: A Federated Learning-Based Approach, DOI: 10.1109/ACCESS.2023.3237554",
+        "Pandya et al., 2022, Federated learning for smart cities: A comprehensive survey, DOI: 10.1016/j.seta.2022.102987"
        ]
       },
       {
-       "title": "SpineLab: A digital-twin-enabled environment for developing and validating grid AI",
-       "summary": "Demonstrate an AI development and validation environment integrated with the enhanced digital spine and a distribution-grid digital twin. Use it to develop and test grid AI and incorporate relevant Common Reference Framework functionality for energy-saving consumer applications.",
-       "builds_on": "Builds on the consortium’s power-systems and grid-operation expertise and the call’s named digital-spine, digital-twin and Common Reference Framework activities; no relevant consortium projects or publications were provided or found. Prior literature reviews digital twins for electric grids and describes latency-aware digital-twin resource scheduling for distribution grids. Serves EO2 and supports EO1; S2 and S4, with S5 addressed where relevant and possible.",
-       "beyond": "Targets a demonstrated workflow linking model development, twin-based testing and evidence-informed validation in operational DSO pilots, rather than treating the digital twin or AI environment as a standalone component. The environment will make resource use and deployment-readiness evidence part of model assessment and support compatibility with Common European Energy Data Space principles.",
-       "excellence": "The project will validate defined use cases with both DSO pilots, documenting data interfaces, access controls, test scenarios and how twin-based results relate to pilot evidence. It will assess access to European AI factories or gigafactories where relevant and feasible, without making project success dependent on access that is not confirmed.",
+       "title": "Digital-Twin-Backed AI Development Environment for Grid Operations",
+       "summary": "Create an AI development and validation environment integrated with the enhanced digital spine, combining a digital twin, reproducible model workflows and a controlled route from simulation to DSO pilot. Incorporate the functionality of the Common Reference Framework for energy-saving applications, and use the environment to test candidate models, monitor deployed behaviour and support rollback.",
+       "builds_on": "No consortium funded projects or publications were provided, and the CORDIS search returned no matching projects. Builds on the call’s requirement to integrate an AI development environment and digital twin into the enhanced digital spine, include Common Reference Framework functionality, and on published digital-twin research for industrial systems.",
+       "beyond": "Goes beyond treating digital twins or AI development platforms as separate capabilities by integrating them with energy-system model validation, operator-controlled deployment, post-deployment monitoring and energy-saving consumer-application functionality. The advance is this integrated and operationally validated environment, rather than a claim that digital twins or AI platforms are individually novel.",
+       "excellence": "Serves EO2 as its primary outcome, with EO1 and EO4 supported by grid-model validation and controlled governance; addresses S2 directly, and S1, S4, S5, S6 and S7 through pilot use, data-space compatibility, possible AI-factory use, standards/open-source work and BRIDGE participation. Establish interfaces to the digital spine and Common Energy Data Space principles early, and confirm access to DSO operational sites and relevant infrastructure to make the TRL 8 target credible.",
        "publications": [
-        "From Grid Digital Twin to Operational AI Validation: An Integrated Development Environment for Distribution Systems",
-        "Linking Digital-Twin Tests to Operational Evidence for Distribution-Grid AI",
-        "Interoperable AI Development Environments for the Digital Energy Spine"
+        "A Digital-Twin-Backed AI Development Environment for Operational Distribution Grids",
+        "From Simulation to DSO Deployment: Validation and Governance of Grid AI Models"
        ],
        "citations": [
-        "Md. Mhamud Hussen Sifat, Safwat Mukarrama Choudhury, Sajal K. Das et al., 2022, “Towards electric digital twin grid: Technology and framework review,” DOI: 10.1016/j.egyai.2022.100213",
-        "Zhenyu Zhou, Zehan Jia, Haijun Liao et al., 2021, “Secure and Latency-Aware Digital Twin Assisted Resource Scheduling for 5G Edge Computing-Empowered Distribution Grids,” DOI: 10.1109/TII.2021.3137349"
+        "Xu et al., 2023, A Survey on Digital Twin for Industrial Internet of Things: Applications, Technologies and Tools, DOI: 10.1109/COMST.2023.3297395"
        ]
       },
       {
-       "title": "SwarmOps: Adaptive edge-agent learning with accountable governance",
-       "summary": "Prototype an agent-based architecture in which edge nodes adapt models locally and federate learning across a swarm of grid nodes, using model scaling-down and incremental learning. Validate bounded reinforcement-learning applications in a controlled environment and deliver a governance framework and operating model for model updates and deployment.",
-       "builds_on": "Builds on the consortium’s stated edge-machine-learning, power-systems and grid-operation expertise, the project’s federated-AI concept, and the call’s requirements for edge and swarm learning; no consortium funded projects or publications were provided or found. Research on federated smart-grid learning and digital twins informs the technical basis. Serves EO3 and EO4, supporting EO1; S3, S4, S6 and S7.",
-       "beyond": "Goes beyond testing whether distributed models can learn by validating how model updates are evaluated, approved, monitored and rolled back across edge agents. It combines adaptation mechanisms with an operational governance model, using reinforcement learning only where controlled evaluation and appropriate human oversight are in place.",
-       "excellence": "Evaluate adaptive methods against non-adaptive baselines under agreed changing-data and grid-condition scenarios, with acceptance criteria, rollback procedures and operational protections. Co-design the governance framework with pilot stakeholders, address applicable EU AI Act obligations, and contribute to relevant standards, open-source communities and BRIDGE activities.",
+       "title": "Frugal Edge Learning with Governed Model Adaptation",
+       "summary": "Develop a resource-aware framework for deploying and adapting compact AI models across edge nodes and federated DSO swarms, measuring accuracy, latency, energy use, communication load and operating cost. Combine model scaling-down and incremental learning with a governance framework for data access, update approval, monitoring, human oversight and incident response; test any relevant reinforcement-learning functions in the digital twin before considering operational use.",
+       "builds_on": "No consortium funded projects or publications were provided, and the CORDIS search returned no matching projects. Builds on the consortium’s stated expertise in edge machine learning, power systems and grid operation, the call’s explicit requirements for frugal AI, model scaling-down and incremental/reinforcement learning, and literature reviewing federated learning and smart-grid AI.",
+       "beyond": "Advances beyond the retrieved surveys by treating model frugality, edge constraints, adaptive learning and governance as jointly measured deployment requirements for operational DSO settings. The proposed contribution is an auditable method for evaluating these trade-offs across sites, not an unsupported claim that the individual techniques are new.",
+       "excellence": "Serves EO1 through frugal AI, EO3 through edge and swarm-level learning, and EO4 through the governance framework; addresses S1, S3, S4, S6 and S7 through operational testing, model scaling-down and adaptive learning, data-space compatibility, standards/open-source contributions and BRIDGE participation. Agree performance thresholds with the DSOs during WP2, evaluate them in WP3, and make governance responsibilities for updates, monitoring, fallback and accountability explicit.",
        "publications": [
-        "Governed Incremental and Federated Learning Across Distribution-Grid Edge Agents",
-        "Operational Governance for Adaptive AI in the Digital Energy Spine",
-        "Safe Evaluation of Reinforcement Learning for Agent-Based Grid Operations"
+        "Measuring Frugality in Federated Edge AI for Distribution-Grid Operations",
+        "Governed Model Adaptation Across Energy-System Edge Nodes"
        ],
        "citations": [
-        "Zhou Su, Yuntao Wang, Tom H. Luan et al., 2021, “Secure and Efficient Federated Learning for Smart Grid With Edge-Cloud Collaboration,” DOI: 10.1109/TII.2021.3095506",
-        "Zhenyu Zhou, Zehan Jia, Haijun Liao et al., 2021, “Secure and Latency-Aware Digital Twin Assisted Resource Scheduling for 5G Edge Computing-Empowered Distribution Grids,” DOI: 10.1109/TII.2021.3137349"
+        "Pandya et al., 2022, Federated learning for smart cities: A comprehensive survey, DOI: 10.1016/j.seta.2022.102987",
+        "Massaoudi et al., 2021, Deep Learning in Smart Grid Technology: A Review of Recent Advancements and Future Prospects, DOI: 10.1109/ACCESS.2021.3071269"
        ]
       }
      ]
@@ -323,51 +292,47 @@
     "output": {
      "ideas": [
       {
-       "title": "GridGuard: Frugal federated AI for real-time grid operations and protection",
-       "summary": "Develop and validate compact, locally deployed AI for grid anomaly detection, short-horizon forecasting and real-time fault or disturbance detection to support protection workflows across two operational DSO pilots. Keep certified protection relays authoritative: validate AI in shadow or decision-support mode, with DSO-approved safety checks, fallback and escalation rather than autonomous trip commands.",
-       "builds_on": "No consortium funded projects or publications were provided or found in the available search. Builds on the stated consortium expertise in power systems, edge machine learning and grid operation, and on research into federated smart-grid learning and anomaly detection (Su et al., 2021; Jithish et al., 2023).",
-       "beyond": "Moves beyond federated smart-grid analytics in the literature by validating frugal local models and cross-DSO federated learning in operational workflows, including a bounded protection-support use case. Proposes at least 20 edge agents in total, with at least 10 per pilot, and repeated federation rounds; measures task performance, latency, false alarms and missed events, participating-agent rate, communication, compute and energy use. These are project targets to be agreed and refined with the DSOs, not call-prescribed thresholds.",
-       "excellence": "Directly addresses EO1 and EO3 and S1 and S3, with open-source release and ecosystem engagement supporting S6 and S7. Release reusable AI tools, model implementations and deployment components as open source, with licenses, model cards and reproducible evaluation; keep sensitive pilot data and configurations protected. A credible protection boundary and measurable pilot evaluation strengthen feasibility and safety, while the two-DSO validation targets TRL 8 subject to securing pilot commitments.",
+       "title": "Open-source federated AI for operational distribution-grid awareness",
+       "summary": "Develop and adapt a frugal, specialised portfolio of open-source AI tools and models for two DSO pilots, covering real-time monitoring, forecasting, balancing support, fault detection and decision support for grid-protection operations. Validate edge and federated learning in the digital twin and operational grids, alongside consumer applications for shifting flexible demand and making better use of local renewable generation.",
+       "builds_on": "No consortium-funded projects or publications were provided, and the CORDIS search found no matching projects. Builds on the consortium’s stated expertise in power systems, edge machine learning and grid operation, and on published work on federated smart-grid anomaly detection and federated learning; it does not assume unprovided project results.",
+       "beyond": "The cited literature provides foundations for federated learning and smart-grid anomaly detection, but does not establish end-to-end operational validation of an open-source, frugal model portfolio spanning grid operations, protection decision support and consumer services across two DSO sites. The project will develop or adapt and release specialised tools and models as open source, with documented interfaces, model cards and deployment guidance; use synthetic or suitably anonymised examples where operational data cannot be shared. Protection-related AI will support DSO-approved processes, with operator oversight and fallback procedures.",
+       "excellence": "Serves EO1 and EO3; addresses S1, S3, S4, S6 and S7. S1 is met through operational validation and scaling of specialised open-source models for real-time grid use and consumer empowerment; S3 through edge and federated swarm learning, model scaling-down and incremental learning. Include reinforcement learning only where relevant and first validated in the digital twin. Measure accuracy, latency, energy use, communication demand and operational performance against DSO-agreed criteria. Ensure data and interfaces are compatible with Common European Energy Data Space principles, and make the deployment approach consistent with the EU Apply AI, Competitiveness Compass and energy-sector digitalisation initiatives. Contribute to relevant standards and open-source communities and participate in BRIDGE.",
        "publications": [
-        "Frugal Federated Edge AI for Operational Distribution-Grid Monitoring and Protection Support",
-        "Cross-DSO Federated Learning Under Real-Time Grid and Edge Constraints",
-        "Safety-Bounded AI-Assisted Fault Detection in Operational Distribution Networks"
+        "Federated Frugal AI for Real-Time Distribution Grid Monitoring and Protection Support",
+        "Operational Validation of Open-Source Edge Learning for Grid and Consumer Applications"
        ],
        "citations": [
-        "Zhou Su, Yuntao Wang, Tom H. Luan et al. (2021), “Secure and Efficient Federated Learning for Smart Grid With Edge-Cloud Collaboration,” DOI: 10.1109/TII.2021.3095506.",
-        "J. Jithish, Bithin Alangot, Nagarajan Mahalingam et al. (2023), “Distributed Anomaly Detection in Smart Grids: A Federated Learning-Based Approach,” DOI: 10.1109/ACCESS.2023.3237554."
+        "Jithish et al., 2023, Distributed Anomaly Detection in Smart Grids: A Federated Learning-Based Approach, DOI: 10.1109/ACCESS.2023.3237554",
+        "Pandya et al., 2022, Federated learning for smart cities: A comprehensive survey, DOI: 10.1016/j.seta.2022.102987"
        ]
       },
       {
-       "title": "SpineLab: Digital-spine AI development environment with grid and consumer pilots",
-       "summary": "Demonstrate an AI development environment integrated with the enhanced digital spine and its digital twin, connecting model development and testing to controlled operational validation. Include the Common Reference Framework functionality for energy-saving applications and pilot a consumer-facing AI application that provides understandable, opt-in energy-saving or flexibility recommendations.",
-       "builds_on": "No consortium funded projects or publications were provided or found in the available search. Builds on the consortium’s stated power-systems and grid-operation expertise, the call-named digital-spine, digital-twin and Common Reference Framework initiatives, and digital-twin research for energy grids (Sifat et al., 2022; Zhou et al., 2021).",
-       "beyond": "Goes beyond digital-twin frameworks or scheduling in isolation by connecting twin-based model evaluation, operational grid use cases and consumer-facing AI in one pilot workflow. Proposes validation with consumers in both DSO pilot areas, with a target of at least 200 participating households in total, subject to recruitment and data-access agreements; assess uptake, continued use, comprehension, perceived usefulness and measurable energy or flexibility outcomes against an agreed baseline.",
-       "excellence": "Serves EO2 and supports EO1 through S1 and S2; addresses S4 and S5 where relevant and possible. Make deliverables compatible with Common European Energy Data Space principles and document interfaces, access controls, provenance and interoperability. Maintain a policy-alignment matrix explaining how project outputs support EU Apply AI adoption, the Competitiveness Compass objectives for reusable European capabilities and reduced deployment barriers, and EU Digitalisation of the energy sector initiatives; verify these mappings against applicable policy texts during the project. Evaluate European AI factory or AI gigafactory use where relevant and feasible.",
+       "title": "Digital-spine AI development environment with digital twin and consumer applications",
+       "summary": "Demonstrate an AI development environment integrated within the enhanced digital spine, including a digital twin and the functionality of the Common Reference Framework for energy-saving applications. Use it to develop, test and monitor specialised open-source AI models for grid operations and consumer services, with a controlled progression from simulation to DSO pilot.",
+       "builds_on": "No consortium-funded projects or publications were provided, and the CORDIS search found no matching projects. The idea follows the call’s requirement to build on prior digital-spine, cloud-and-edge continuum, AI data-processing and energy-consumer application initiatives; the consortium will need to verify and integrate with relevant existing outputs during WP2 rather than presume access or compatibility.",
+       "beyond": "Digital-twin research describes broad industrial applications, but the sources found do not establish an operationally validated energy environment integrating the digital spine, AI development and deployment workflows, and consumer energy-saving functionality. Develop or adapt and release project-developed environment components and specialised models as open source, with documented APIs, reproducible test procedures and deployment guidance; protect sensitive DSO data and share synthetic or non-sensitive test assets where feasible. Pilot consumer use cases such as tailored advice to shift flexible consumption or use local renewable generation, and assess their outcomes with the DSOs.",
+       "excellence": "Serves EO2 and EO1; addresses S1, S2, S4, S5, S6 and S7. S2 is the core contribution: the AI development environment, digital twin and energy-saving application functionality; S1 is served by validating models and applications in operational pilots. Design for compatibility with Common European Energy Data Space principles and map deployment, interoperability and evaluation to the EU Apply AI, Competitiveness Compass and energy-sector digitalisation initiatives. Assess access, relevance and cost of European AI factories early; use one for suitable development or benchmarking workloads if feasible. A gigafactory is not assumed necessary for compact edge models, but assess it against a concrete workload and access case. Contribute to standards and open-source communities and participate in BRIDGE.",
        "publications": [
-        "A Digital-Spine Development Environment for Validating Grid and Consumer Energy AI",
-        "Digital-Twin-to-Pilot Validation of AI for Distribution Grids and Energy-Saving Applications",
-        "Evaluating Consumer Empowerment Outcomes in AI-Enabled Energy Applications"
+        "A Digital-Twin-Backed AI Development Environment for Operational Energy Systems",
+        "From Simulation to DSO Pilot: Validating Open-Source AI and Energy-Saving Applications in the Digital Spine"
        ],
        "citations": [
-        "Md. Mhamud Hussen Sifat, Safwat Mukarrama Choudhury, Sajal K. Das et al. (2022), “Towards electric digital twin grid: Technology and framework review,” DOI: 10.1016/j.egyai.2022.100213.",
-        "Zhenyu Zhou, Zehan Jia, Haijun Liao et al. (2021), “Secure and Latency-Aware Digital Twin Assisted Resource Scheduling for 5G Edge Computing-Empowered Distribution Grids,” DOI: 10.1109/TII.2021.3137349."
+        "Xu et al., 2023, A Survey on Digital Twin for Industrial Internet of Things: Applications, Technologies and Tools, DOI: 10.1109/COMST.2023.3297395"
        ]
       },
       {
-       "title": "SwarmGov: At-scale edge learning and governance of the Gen(AI)-powered digital spine",
-       "summary": "Prototype and validate agent-based learning across edge nodes and federated swarms at both DSO pilots, using model scaling, incremental learning and reinforcement learning tested first in a digital twin or other bounded environment. Deliver a governance framework and operating model for the Gen(AI)-powered digital spine that covers its data, models, agents, interfaces, operations, accountability and oversight—not only model updates.",
-       "builds_on": "No consortium funded projects or publications were provided or found in the available search. Builds on the consortium’s stated edge-machine-learning, power-systems and grid-operation expertise, the call’s agent-based learning requirements, and published work on federated smart-grid learning and digital-twin-assisted grid resource management (Su et al., 2021; Zhou et al., 2021).",
-       "beyond": "Goes beyond individual federated-learning or digital-twin methods by validating coordinated edge-agent adaptation, swarm federation, model lifecycle controls and system-level governance in the two operational pilots. Proposes at least 20 edge agents in total, with at least 10 per pilot, and repeated federation rounds; measure active agents per round, update success and rollback rates, task-performance change, communication, compute and energy use, and response to changing data or communication failures.",
-       "excellence": "Serves EO3 and EO4, supports EO1, and addresses S3, S4, S6 and S7; assess S5 where relevant and possible. The governance framework will cover decision rights, accountability, data access and provenance, model and agent lifecycle, cybersecurity and incident response, interoperability, human oversight, auditability, rollback, change management and sustainability, while assessing applicable EU AI Act obligations for the project’s specific systems and uses. Release generalisable agent orchestration, model-scaling and evaluation components as open source, engage with applicable standards and open-source communities, and participate actively in BRIDGE.",
+       "title": "Frugal edge learning and governed operation of the Gen(AI)-powered digital spine",
+       "summary": "Develop and validate a framework for scaling down specialised AI models and managing incremental learning across constrained edge nodes and federated DSO swarms. Pair it with an operating model for the Gen(AI)-powered digital spine that defines responsibilities, oversight and lifecycle controls, and apply it to grid, protection-support and consumer energy-saving pilots.",
+       "builds_on": "No consortium-funded projects or publications were provided, and the CORDIS search found no matching projects. Builds on the consortium’s stated expertise and literature on federated learning and smart-grid AI; it responds to the call’s requirements for edge and swarm learning, model scaling-down, incremental and reinforcement learning, and governance.",
+       "beyond": "The retrieved literature does not demonstrate a jointly evaluated operational approach combining model frugality, edge and swarm learning, consumer services, protection-support use cases and governance of the digital spine. Release project-developed scaling and learning components and relevant specialised models as open source, with documentation of resource-performance trade-offs and safe deployment conditions. Define the operating model beyond model-update controls: assign responsibilities for data stewardship, platform operation, model approval, deployment, monitoring, incident escalation, rollback and oversight of consumer-facing outputs across DSOs, platform operators and model developers.",
+       "excellence": "Serves EO1, EO3 and EO4; addresses S1, S3, S4, S5, S6 and S7. S3 is central through edge-node and federated swarm learning, model scaling-down and incremental learning; test reinforcement learning in the digital twin before operational consideration. S1 is served through operational validation and scaling, and EO4 through the governance framework and operating model. Define measurable frugality and operational criteria with the DSOs in WP2 and evaluate them in WP3. Align data governance and interoperability with Common European Energy Data Space principles, and align adoption and competitiveness measures with the EU Apply AI, Competitiveness Compass and energy-sector digitalisation initiatives. Assess European AI factory access for relevant development or benchmarking workloads; use it if feasible. A gigafactory is not assumed necessary for compact edge models, but assess against a justified workload and access case. Contribute to standards and open-source communities and participate in BRIDGE.",
        "publications": [
-        "Governance and Operating Models for Agent-Based AI in the Digital Energy Spine",
-        "At-Scale Federated Swarm Learning Across Distribution-Grid Edge Nodes",
-        "Safe Incremental and Reinforcement Learning for Adaptive Grid Operations"
+        "Measuring Frugality in Federated Edge AI for Distribution Grid Operations",
+        "An Operating Model for Governed Gen(AI) Deployment in the Digital Energy Spine"
        ],
        "citations": [
-        "Zhou Su, Yuntao Wang, Tom H. Luan et al. (2021), “Secure and Efficient Federated Learning for Smart Grid With Edge-Cloud Collaboration,” DOI: 10.1109/TII.2021.3095506.",
-        "Zhenyu Zhou, Zehan Jia, Haijun Liao et al. (2021), “Secure and Latency-Aware Digital Twin Assisted Resource Scheduling for 5G Edge Computing-Empowered Distribution Grids,” DOI: 10.1109/TII.2021.3137349."
+        "Pandya et al., 2022, Federated learning for smart cities: A comprehensive survey, DOI: 10.1016/j.seta.2022.102987",
+        "Massaoudi et al., 2021, Deep Learning in Smart Grid Technology: A Review of Recent Advancements and Future Prospects, DOI: 10.1109/ACCESS.2021.3071269"
        ]
       }
      ]
@@ -375,48 +340,126 @@
     "error": ""
    }
   ],
-  "repo.fetched_paper": [
+  "repo.fetched_papers": [
    {
     "args": [
-     "10.1109/tii.2021.3095506",
-     "Secure and Efficient Federated Learning for Smart Grid With Edge-Cloud Collaboration"
+     "10.1109/access.2023.3237554",
+     "Distributed Anomaly Detection in Smart Grids: A Federated Learning-Based Approach"
     ],
-    "output": true
+    "output": [
+     [
+      "J. Jithish, Bithin Alangot, Nagarajan Mahalingam et al. (2023). Distributed Anomaly Detection in Smart Grids: A Federated Learning-Based Approach. https://doi.org/10.1109/access.2023.3237554",
+      "Distributed Anomaly Detection in Smart Grids: A Federated Learning-Based Approach"
+     ]
+    ]
+   },
+   {
+    "args": [
+     "10.1016/j.seta.2022.102987",
+     "Federated learning for smart cities: A comprehensive survey"
+    ],
+    "output": [
+     [
+      "Sharnil Pandya, Gautam Srivastava, Rutvij H. Jhaveri et al. (2022). Federated learning for smart cities: A comprehensive survey. https://doi.org/10.1016/j.seta.2022.102987",
+      "Federated learning for smart cities: A comprehensive survey"
+     ]
+    ]
+   },
+   {
+    "args": [
+     "10.1109/comst.2023.3297395",
+     "A Survey on Digital Twin for Industrial Internet of Things: Applications"
+    ],
+    "output": [
+     [
+      "Hansong Xu, Jun Wu, Qianqian Pan et al. (2023). A Survey on Digital Twin for Industrial Internet of Things: Applications, Technologies and Tools. https://doi.org/10.1109/comst.2023.3297395",
+      "A Survey on Digital Twin for Industrial Internet of Things: Applications, Technologies and Tools"
+     ]
+    ]
+   },
+   {
+    "args": [
+     "10.1016/j.seta.2022.102987",
+     "Federated learning for smart cities: A comprehensive survey"
+    ],
+    "output": [
+     [
+      "Sharnil Pandya, Gautam Srivastava, Rutvij H. Jhaveri et al. (2022). Federated learning for smart cities: A comprehensive survey. https://doi.org/10.1016/j.seta.2022.102987",
+      "Federated learning for smart cities: A comprehensive survey"
+     ]
+    ]
+   },
+   {
+    "args": [
+     "10.1109/access.2021.3071269",
+     "Deep Learning in Smart Grid Technology: A Review of Recent Advancements and Future Prospects"
+    ],
+    "output": [
+     [
+      "Mohamed Massaoudi, Haitham Abu‐Rub, Shady S. Refaat et al. (2021). Deep Learning in Smart Grid Technology: A Review of Recent Advancements and Future Prospects. https://doi.org/10.1109/access.2021.3071269",
+      "Deep Learning in Smart Grid Technology: A Review of Recent Advancements and Future Prospects"
+     ]
+    ]
    },
    {
     "args": [
      "10.1109/access.2023.3237554",
      "Distributed Anomaly Detection in Smart Grids: A Federated Learning-Based Approach"
     ],
-    "output": true
+    "output": [
+     [
+      "J. Jithish, Bithin Alangot, Nagarajan Mahalingam et al. (2023). Distributed Anomaly Detection in Smart Grids: A Federated Learning-Based Approach. https://doi.org/10.1109/access.2023.3237554",
+      "Distributed Anomaly Detection in Smart Grids: A Federated Learning-Based Approach"
+     ]
+    ]
    },
    {
     "args": [
-     "10.1016/j.egyai.2022.100213",
-     "Towards electric digital twin grid: Technology and framework review"
+     "10.1016/j.seta.2022.102987",
+     "Federated learning for smart cities: A comprehensive survey"
     ],
-    "output": true
+    "output": [
+     [
+      "Sharnil Pandya, Gautam Srivastava, Rutvij H. Jhaveri et al. (2022). Federated learning for smart cities: A comprehensive survey. https://doi.org/10.1016/j.seta.2022.102987",
+      "Federated learning for smart cities: A comprehensive survey"
+     ]
+    ]
    },
    {
     "args": [
-     "10.1109/tii.2021.3137349",
-     "Secure and Latency-Aware Digital Twin Assisted Resource Scheduling for 5G Edge Computing-Empowered Distribution Grids"
+     "10.1109/comst.2023.3297395",
+     "A Survey on Digital Twin for Industrial Internet of Things: Applications"
     ],
-    "output": true
+    "output": [
+     [
+      "Hansong Xu, Jun Wu, Qianqian Pan et al. (2023). A Survey on Digital Twin for Industrial Internet of Things: Applications, Technologies and Tools. https://doi.org/10.1109/comst.2023.3297395",
+      "A Survey on Digital Twin for Industrial Internet of Things: Applications, Technologies and Tools"
+     ]
+    ]
    },
    {
     "args": [
-     "10.1109/tii.2021.3095506",
-     "Secure and Efficient Federated Learning for Smart Grid With Edge-Cloud Collaboration"
+     "10.1016/j.seta.2022.102987",
+     "Federated learning for smart cities: A comprehensive survey"
     ],
-    "output": true
+    "output": [
+     [
+      "Sharnil Pandya, Gautam Srivastava, Rutvij H. Jhaveri et al. (2022). Federated learning for smart cities: A comprehensive survey. https://doi.org/10.1016/j.seta.2022.102987",
+      "Federated learning for smart cities: A comprehensive survey"
+     ]
+    ]
    },
    {
     "args": [
-     "10.1109/tii.2021.3137349",
-     "Secure and Latency-Aware Digital Twin Assisted Resource Scheduling for 5G Edge Computing-Empowered Distribution Grids"
+     "10.1109/access.2021.3071269",
+     "Deep Learning in Smart Grid Technology: A Review of Recent Advancements and Future Prospects"
     ],
-    "output": true
+    "output": [
+     [
+      "Mohamed Massaoudi, Haitham Abu‐Rub, Shady S. Refaat et al. (2021). Deep Learning in Smart Grid Technology: A Review of Recent Advancements and Future Prospects. https://doi.org/10.1109/access.2021.3071269",
+      "Deep Learning in Smart Grid Technology: A Review of Recent Advancements and Future Prospects"
+     ]
+    ]
    }
   ]
  }

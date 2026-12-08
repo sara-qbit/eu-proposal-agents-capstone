@@ -25,7 +25,7 @@ from pydantic import BaseModel, Field
 
 from app.agents import actions
 from app.agents.call_rules import resolve_target
-from app.agents.citations import is_paper
+from app.agents.citations import check_citations
 from app.agents.context import AgentContext, agent_context, arxiv_gate
 from app.agents.drafting import judge_draft
 from app.agents.planner import work_plan_detail_checks, work_plan_tips
@@ -414,6 +414,18 @@ def portal_pool():
         FundingTendersClient.current_calls = real  # type: ignore[method-assign]
 
 
+# A national-format phone number ("030 1234 567", "(01) 234 5678"); `without_contacts` removes
+# only the "+" form, so the eval checks that the model writes none (C61).
+NATIONAL_PHONE = re.compile(
+    r"(?<![\w.+/-])\(?0\d{1,4}\)?[\s/-]?\d{2,4}[\s-]?\d{2,4}(?:[\s-]?\d{2,4})?(?![\w./-])"
+)
+
+
+def phone_numbers(found_: Any) -> list[str]:
+    text = " ".join(f"{c.why} {c.role}" for c in found_.calls)
+    return NATIONAL_PHONE.findall(text)
+
+
 def org_relevance(orgs: list[PMOrganisation], words: list[str]) -> float:
     """The share of the top 3 PM Organisations with a CORDIS Project whose title has one of the
     case's keywords (C72): a worse organisation ranking scores lower."""
@@ -436,6 +448,7 @@ async def startup_matching(case: dict, rec: Recording) -> tuple[dict, dict]:
         else 0.0,
         "organisations": float(bool(found_.organisations)),
         "org_relevance": org_relevance(found_.organisations, case["org_keywords"]),
+        "no_phone_numbers": float(not phone_numbers(found_)),  # C61
     }
     details = {"ranked": ranked[:5], "scope_items_proposed": proposed, "scope_items_kept": kept,
                "organisations": [o.name for o in found_.organisations[:3]]}  # fmt: skip
@@ -452,15 +465,20 @@ async def ideas(case: dict, rec: Recording) -> tuple[dict, dict]:
     ws = await repo.get_workspace(ws.id)
     assert ws is not None
     written = ws.agent_data.get("ideas") or []
-    papers = [c for i in written for c in i.get("citations", []) if is_paper(c)]
-    flagged = [c for i in written for c in i.get("unverified_citations", [])]
+    cited = [c for i in written for c in i.get("citations", [])]
+    checks = await check_citations(cited)  # again, to tell unchecked from found (cached)
+    found_ = [c.citation for c in checks if c.status == "found"]
+    missing = [c.citation for c in checks if c.status == "not_found"]
+    checked = len(found_) + len(missing)  # "unchecked" (OpenAlex down) counts as neither
     metrics = {
         "ideas": float(bool(written)),
-        "cites_papers": float(bool(papers)),
-        "citations_found": round(1 - len(flagged) / len(papers), 3) if papers else 0.0,
+        "cites_papers": float(any(c.status != "not_a_paper" for c in checks)),
+        "citations_found": round(len(found_) / checked, 3) if checked else 0.0,
     }
-    return metrics, {"titles": [i["title"] for i in written], "cited_papers": len(papers),
-                     "not_found": flagged}  # fmt: skip
+    flagged = [c for i in written for c in i.get("unverified_citations", [])]
+    return metrics, {"titles": [i["title"] for i in written], "checked": checked,
+                     "not_found": missing, "flagged_on_cards": flagged,
+                     "unchecked": sum(c.status == "unchecked" for c in checks)}  # fmt: skip
 
 
 RUNNERS: dict[str, Callable[[dict, Recording], Awaitable[tuple[dict, dict]]]] = {

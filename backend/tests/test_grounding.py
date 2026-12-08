@@ -222,3 +222,51 @@ async def test_an_ieee_style_quoted_title_is_read(clean_db):
     assert route.calls[0].request.url.params["filter"] == (
         "title.search:Federated learning for short-term load forecasting in smart grids"
     )
+
+
+# --- review fixes -----------------------------------------------------------------------------
+
+
+@respx.mock
+async def test_a_fetched_doi_under_a_made_up_title_is_flagged(clean_db):
+    paper = DocIn(source="paper", ref="W4391", title=REAL["display_name"], text="abstract",
+                  citation=REAL_CITATION, url=REAL["doi"])  # fmt: skip
+    await add_documents([paper])
+    respx.get(WORKS).mock(return_value=works(REAL))
+    made_up_title = REAL_CITATION.replace(
+        "Federated Learning for Short-Term Load Forecasting in Smart Grids",
+        "Deep Reinforcement Learning for Offshore Wind Turbine Blade Inspection",
+    )
+
+    [check] = await check_citations([made_up_title])
+
+    assert check.status == "not_found"
+
+
+@respx.mock
+async def test_a_doi_that_only_starts_like_a_fetched_one_is_not_taken_for_it(clean_db):
+    paper = DocIn(source="paper", ref="W4391", title=REAL["display_name"], text="abstract",
+                  citation=REAL_CITATION, url=REAL["doi"])  # fmt: skip
+    await add_documents([paper])
+    route = respx.get(WORKS).mock(return_value=works())
+    shorter_doi = REAL_CITATION.replace("3260001", "326000")
+
+    [check] = await check_citations([shorter_doi])
+
+    assert check.status == "not_found" and route.called
+
+
+async def test_a_citation_too_short_to_look_up_stays_unchecked(clean_db):
+    [check] = await check_citations(["Rossi (2023). Grid AI."])
+
+    assert check.status == "unchecked"
+
+
+@respx.mock
+async def test_every_idea_is_kept_and_checked(clean_db):
+    respx.get(WORKS).mock(return_value=works())
+    result = {"ideas": [{"title": str(i), "citations": [MADE_UP]} for i in range(4)]}
+
+    flagged = await flag_ideas(result)
+
+    assert [i["unverified_citations"] for i in flagged["ideas"]] == [[MADE_UP]] * 4

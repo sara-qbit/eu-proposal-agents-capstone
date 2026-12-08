@@ -1,13 +1,14 @@
 {
  "recorded_on": "2026-12-08",
  "seconds": 19,
- "cost_usd": 0.00208,
+ "cost_usd": 0.00194,
  "metrics": {
   "hit_at_3": 1.0,
   "mrr": 1.0,
   "explained": 1.0,
   "organisations": 1.0,
-  "org_relevance": 0.333
+  "org_relevance": 0.333,
+  "no_phone_numbers": 1.0
  },
  "details": {
   "ranked": [
@@ -17,8 +18,8 @@
    "HORIZON-CL3-2027-02-CS-ECCC-03",
    "HORIZON-MISS-2027-04-CIT-01"
   ],
-  "scope_items_proposed": 5,
-  "scope_items_kept": 5,
+  "scope_items_proposed": 3,
+  "scope_items_kept": 3,
   "organisations": [
    "Centre for Research and Technology Hellas",
    "Angler s. r. o.",
@@ -32,7 +33,7 @@
     "model": null,
     "output": {
      "allowed": true,
-     "reason": "This describes a research and project topic relevant to proposal development."
+     "reason": "This describes a research topic suitable for a funding proposal: AI-driven intrusion detection and anomaly detection for industrial networks."
     }
    },
    {
@@ -42,69 +43,67 @@
      "items": [
       {
        "call_id": "HORIZON-CL3-2027-02-CS-ECCC-01",
-       "why": "Your real-time anomaly detection for industrial networks directly fits the call’s real-time cyber threat detection outcome; explainable alerts and incident response playbooks also support faster response and recovery.",
-       "role": "Technology provider: you could contribute your OT anomaly-detection, explainable alerting and automated incident-response capabilities.",
+       "why": "Your real-time OT anomaly detection matches the call’s focus on AI-driven cyber threat detection. Explainable alerts also support trustworthy AI, though your profile does not specify resilience to adversarial manipulation or AI Act compliance.",
+       "role": "Technology provider: You could contribute real-time anomaly detection and explainable alerts to a trustworthy AI cybersecurity solution.",
        "scope_items": [
-        "AI-driven solutions for real-time cyber threat detection;",
-        "Develop AI-driven solutions and tools for real-time cyber threat detection. Investigating novel machine learning techniques to detect anomalies, malicious activity, and AI-powered cyber threats in real time, improving situational awareness and response times.",
-        "Contribute to drastically reduce reaction time for the recovery of systems."
+        "Develop AI-driven solutions and tools for real-time cyber threat detection. Investigating novel machine learning techniques to detect anomalies, malicious activity, and AI-powered cyber threats in real time, improving situational awareness and response times."
        ]
       },
       {
        "call_id": "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME",
-       "why": "Your AI threat detection and incident-response capabilities fit the call’s tools for SMEs. You may need to adapt and validate the solution for SME needs, including the call’s user-friendly, SaaS-based toolkit approach.",
-       "role": "Technology provider: you could supply an AI threat-detection and incident-response component, adapted and validated for SME organisations.",
+       "why": "Your AI-driven threat detection and automated response playbooks match the call’s AI-powered threat detection and incident-response functions. SME-tailored, market-ready deployment is not specified in your profile.",
+       "role": "Technology provider: You could provide AI-based network detection and response tools for deployment to SMEs.",
        "scope_items": [
         "Provide and deploy up to date AI-powered tools and services to organisations (in particular SMEs) to prepare, protect and respond to cybersecurity threats.",
-        "This toolkit should allow SMEs to improve the key aspects of their cybersecurity by providing user-friendly tools for risk management [1], threat detection, incident response and notification, to improve their cyber hygiene and mitigate potential threats while protecting personal data."
+        "Actions in this topic should develop and deploy AI-powered products, tools and services for European SMEs, also enabling the detection/discovery of attack patterns."
        ]
       },
       {
        "call_id": "HORIZON-CL5-2027-02-D3-24",
-       "why": "This call focuses on AI for energy-system operations, such as grid monitoring and balancing. Your profile describes OT network cybersecurity, not energy-system AI or grid operations.",
-       "role": "Your profile does not indicate a consortium role aligned with this call’s energy-system AI focus.",
+       "why": "The call focuses on AI tools and models for energy-system operations, including grid monitoring and balancing. Your profile covers industrial network cybersecurity, not energy-system AI or grid operations.",
+       "role": "Your stated expertise does not provide a clear consortium role for this call.",
        "scope_items": []
       },
       {
        "call_id": "HORIZON-CL3-2027-02-CS-ECCC-03",
-       "why": "This call focuses on post-quantum cryptography, cryptanalysis and digital trust. Your profile describes OT threat detection and incident response, not post-quantum schemes or their implementation security.",
-       "role": "Your profile does not indicate a consortium role aligned with this call’s post-quantum cryptography focus.",
+       "why": "This call focuses on post-quantum cryptography, implementation security, and digital trust. Your profile does not cover PQC schemes, cryptanalysis, or post-quantum protocols.",
+       "role": "Your stated expertise does not provide a clear consortium role for this call.",
        "scope_items": []
       },
       {
        "call_id": "HORIZON-MISS-2027-04-CIT-01",
-       "why": "This call focuses on LVDC microgrid design, safety, energy efficiency and deployment in cities. Your profile describes industrial network cybersecurity, not microgrids or energy systems.",
-       "role": "Your profile does not indicate a consortium role aligned with this call’s LVDC microgrid focus.",
+       "why": "This call focuses on LVDC microgrid design, safety, energy efficiency, and integration of renewables. Your industrial network detection expertise does not address these stated outcomes or scope elements.",
+       "role": "Your stated expertise does not provide a clear consortium role for this call.",
        "scope_items": []
       },
       {
        "call_id": "HORIZON-JU-CHIPS-2026-QUANTUM-2-RIA",
-       "why": "This call targets enabling technologies and subsystems for quantum systems, such as control and readout electronics. Your profile describes OT cybersecurity software, not quantum hardware or enabling subsystems.",
-       "role": "Your profile does not indicate a consortium role aligned with this call’s quantum technology focus.",
+       "why": "The call concerns enabling technologies for quantum systems, such as control electronics, photonics, and cryogenics. Your profile does not cover quantum-system components or integration.",
+       "role": "Your stated expertise does not provide a clear consortium role for this call.",
        "scope_items": []
       },
       {
        "call_id": "HORIZON-NATURE-2027-02-05",
-       "why": "This call focuses on biodiversity monitoring and tools for environmental policy implementation. Your profile describes industrial cybersecurity, not biodiversity data, monitoring methods or environmental tools.",
-       "role": "Your profile does not indicate a consortium role aligned with this call’s biodiversity monitoring focus.",
+       "why": "This call seeks technologies and tools for biodiversity monitoring and environmental policy implementation. Your profile does not cover biodiversity data, ecological monitoring, or related tools.",
+       "role": "Your stated expertise does not provide a clear consortium role for this call.",
        "scope_items": []
       },
       {
        "call_id": "HORIZON-CL5-2027-05-D2-08",
-       "why": "This call focuses on demonstrating long-duration battery storage and assessing its operation and deployment. Your profile describes OT cybersecurity, not battery technologies, storage demonstrations or energy-system analysis.",
-       "role": "Your profile does not indicate a consortium role aligned with this call’s battery storage focus.",
+       "why": "The call focuses on demonstrating long-duration battery storage and assessing its performance, materials, and deployment. Your profile does not cover battery technologies or energy-storage demonstrations.",
+       "role": "Your stated expertise does not provide a clear consortium role for this call.",
        "scope_items": []
       },
       {
        "call_id": "HORIZON-MISS-2027-04-CIT-02",
-       "why": "This call focuses on hydrogen strategies and applications for cities and hard-to-abate sectors. Your profile describes industrial network cybersecurity, not hydrogen deployment or city decarbonisation.",
-       "role": "Your profile does not indicate a consortium role aligned with this call’s hydrogen focus.",
+       "why": "This call focuses on city twinning and renewable hydrogen strategies for hard-to-abate sectors. Your industrial network cybersecurity expertise does not address hydrogen deployment or city decarbonisation planning.",
+       "role": "Your stated expertise does not provide a clear consortium role for this call.",
        "scope_items": []
       },
       {
        "call_id": "HORIZON-MISS-2027-05-SOIL-03-two-stage",
-       "why": "This call focuses on agroforestry, soil health and adoption of agroecological practices. Your profile describes OT cybersecurity, not soil, farming or agroforestry solutions.",
-       "role": "Your profile does not indicate a consortium role aligned with this call’s agroforestry and soil-health focus.",
+       "why": "This call focuses on agroforestry, soil health, and landscape-scale adoption. Your profile does not cover soil, farming, agroforestry, or related business models.",
+       "role": "Your stated expertise does not provide a clear consortium role for this call.",
        "scope_items": []
       }
      ]

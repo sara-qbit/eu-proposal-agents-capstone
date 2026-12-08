@@ -1,13 +1,14 @@
 {
  "recorded_on": "2026-12-08",
- "seconds": 28,
- "cost_usd": 0.00216,
+ "seconds": 39,
+ "cost_usd": 0.00239,
  "metrics": {
   "hit_at_3": 1.0,
   "mrr": 1.0,
   "explained": 1.0,
   "organisations": 1.0,
-  "org_relevance": 1.0
+  "org_relevance": 1.0,
+  "no_phone_numbers": 1.0
  },
  "details": {
   "ranked": [
@@ -32,7 +33,7 @@
     "model": null,
     "output": {
      "allowed": true,
-     "reason": "This describes a project concept related to battery energy storage and management software."
+     "reason": "This describes a battery energy storage research and project idea relevant to proposal development."
     }
    },
    {
@@ -42,69 +43,69 @@
      "items": [
       {
        "call_id": "HORIZON-CL5-2027-05-D2-08",
-       "why": "Your degradation prediction and scheduling software could support grid stability and provide useful operational insights for long-duration storage demonstrations. The consortium would also need partners bringing the required innovative, not-yet-commercialised battery technology.",
-       "role": "Technology provider: you could provide battery management software to predict degradation and schedule storage for grid services.",
+       "why": "Your battery-management software can support long-duration storage demonstrations by predicting degradation and scheduling grid services, aligning with the call’s grid-stability and use-case goals. The call also requires novel, not-yet-commercialised battery technologies, which your profile does not establish.",
+       "role": "Technology provider: you could supply degradation-prediction and dispatch software to support a consortium’s long-duration battery demonstration.",
        "scope_items": [
         "Demonstrated system-level long-duration energy storage (LDES) solutions, explicitly aimed at enhancing grid stability, resilience, and flexibility in Europe.",
-        "Sufficient and reproducible operational data and insights to serve as reliable input towards detailed technoeconomic analyses."
+        "Assessment and definition of use case(s) intended for the proposed technology (front-of-the-meter grid-scale storage, behind-the-meter large industrial energy consumer, firming of renewable generation) along with quantified impact on improved grid resilience, reduced emissions, safety, and lowered energy storage cost."
        ]
       },
       {
        "call_id": "HORIZON-MISS-2027-04-CIT-01",
-       "why": "Your battery management software could help coordinate storage and schedule grid services in LVDC microgrids. The call also requires expertise in LVDC design, safety and DC fault handling, which your profile does not describe.",
-       "role": "Technology provider: you could contribute battery management and storage scheduling software for LVDC microgrid demonstrations.",
+       "why": "Your battery-management software could help optimise storage and dispatch in LVDC microgrids, supporting local renewables, self-consumption and grid services.",
+       "role": "Technology provider: you could provide battery-management software to optimise local storage, self-consumption and demand response in an LVDC microgrid.",
        "scope_items": [
         "Their connection to a LVDC microgrid inside the building would significantly improve energy and materials efficiency (replacing AC/DC converters by simpler DC/DC converters) and optimise local electrical and/or thermal energy storage and self-consumption of local renewables, contribute to (AC) grids stability through demand response and ancillary services (incl. reactive power support), and increase resilience by enabling islanded operation."
        ]
       },
       {
        "call_id": "HORIZON-CL5-2027-02-D3-24",
-       "why": "Your scheduling software could contribute to balancing and real-time grid operations in distributed energy systems. The call specifically seeks AI tools and models, and your profile does not indicate AI expertise.",
-       "role": "Technology provider: you could integrate battery degradation prediction and dispatch scheduling with a consortium’s AI-based grid operations tools.",
+       "why": "Your scheduling software could contribute an energy-storage application for grid balancing, but your profile does not establish the AI development, edge learning or federated-system expertise central to this call.",
+       "role": "Technology provider: you could supply battery-management scheduling as a domain-specific application alongside partners with AI and digital-spine expertise.",
        "scope_items": [
         "Validate (demo site and operational grid) and scale secure state-of-the-art specialised frugal (energy- and resource-efficient, data- and cost-efficient, locally deployed and sustainable) open-source (Generative-)AI tools and models for real-time grid (and market, if relevant) monitoring, balancing, forecasting and consumer empowerment in a distributed energy system."
        ]
       },
       {
        "call_id": "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME",
-       "why": "This call focuses on deploying AI-powered cybersecurity tools and services for SMEs. Your profile describes battery management and grid-service scheduling, not cybersecurity capabilities.",
-       "role": "You have no clear consortium role based on your battery management expertise.",
+       "why": "This call focuses on AI-powered cybersecurity tools and cyber risk management for SMEs. Your profile describes battery-management software, not cybersecurity capabilities.",
+       "role": "Your current battery-management expertise does not indicate a suitable cybersecurity role for this consortium.",
        "scope_items": []
       },
       {
        "call_id": "HORIZON-NEB-2027-01-REGEN-01",
-       "why": "This call concerns hybrid construction materials, products and techniques for sustainable buildings. Your battery management software expertise does not match those construction-focused outcomes or scope.",
-       "role": "You have no clear consortium role based on your battery management expertise.",
+       "why": "This call concerns hybrid construction materials, products and techniques for buildings. Your profile focuses on battery-management software and does not indicate construction expertise.",
+       "role": "Your current battery-management expertise does not indicate a suitable role in this construction-focused consortium.",
        "scope_items": []
       },
       {
        "call_id": "HORIZON-MISS-2027-04-CIT-02",
-       "why": "This call focuses on hydrogen applications and infrastructure for hard-to-abate sectors and city twinning. Your expertise is in battery storage software, rather than hydrogen strategies or applications.",
-       "role": "You have no clear consortium role based on your battery management expertise.",
+       "why": "This call focuses on hydrogen applications and infrastructure for hard-to-abate urban sectors. Your profile covers battery storage management, not hydrogen strategies or applications.",
+       "role": "Your current battery-management expertise does not indicate a suitable role in this hydrogen-focused consortium.",
        "scope_items": []
       },
       {
        "call_id": "HORIZON-NATURE-2027-02-05",
-       "why": "This call seeks technologies and tools for biodiversity monitoring and environmental policy implementation. Your battery management software expertise does not match the stated monitoring needs.",
-       "role": "You have no clear consortium role based on your battery management expertise.",
+       "why": "This call seeks technologies, tools and methods for biodiversity monitoring and environmental policy implementation. Your profile does not indicate biodiversity monitoring expertise.",
+       "role": "Your current battery-management expertise does not indicate a suitable role in this biodiversity-monitoring consortium.",
        "scope_items": []
       },
       {
        "call_id": "HORIZON-MISS-2027-05-SOIL-03-two-stage",
-       "why": "This call focuses on landscape-scale agroforestry, soil health and related business models. Your battery storage and management software expertise does not address those outcomes or scope.",
-       "role": "You have no clear consortium role based on your battery management expertise.",
+       "why": "This call focuses on landscape-scale agroforestry, soil health and related farming business models. Your profile does not indicate expertise in these areas.",
+       "role": "Your current battery-management expertise does not indicate a suitable role in this agroforestry-focused consortium.",
        "scope_items": []
       },
       {
        "call_id": "HORIZON-MISS-2027-05-SOIL-01-two-stage",
-       "why": "This call is about soil health living labs, monitoring and land-management solutions. Your profile does not describe expertise in soil health or the agricultural and environmental work needed.",
-       "role": "You have no clear consortium role based on your battery management expertise.",
+       "why": "This call centres on soil-health living labs, soil monitoring and solutions for land managers. Your profile does not indicate soil-health or land-management expertise.",
+       "role": "Your current battery-management expertise does not indicate a suitable role in this soil-health consortium.",
        "scope_items": []
       },
       {
        "call_id": "HORIZON-CL3-2027-02-CS-ECCC-01",
-       "why": "This call seeks trustworthy AI solutions for cybersecurity, including threat detection and adaptive defence. Your profile focuses on battery management software and does not indicate cybersecurity expertise.",
-       "role": "You have no clear consortium role based on your battery management expertise.",
+       "why": "This call seeks trustworthy AI solutions for cybersecurity, including real-time threat detection and adaptive defence. Your profile describes battery-management software, not cybersecurity expertise.",
+       "role": "Your current battery-management expertise does not indicate a suitable role in this cybersecurity-focused consortium.",
        "scope_items": []
       }
      ]

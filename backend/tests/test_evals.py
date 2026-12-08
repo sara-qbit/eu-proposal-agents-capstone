@@ -52,7 +52,9 @@ async def test_replayed_embeddings_are_found_by_their_text(llm_on):
 async def test_a_replayed_agent_tool_answers_from_the_recording():
     from app.tools import agent_tools as T
 
-    rec = Recording({"tool": [{"name": "search_papers", "args": {}, "output": "3 papers"}]})
+    papers = {"query": "grid", "eu_funded": False}
+    rec = Recording({"tool": [{"name": "search_papers", "args": papers,
+                               "output": "3 papers"}]})  # fmt: skip
     with replay.boundaries(rec):
         out = await T.search_papers.ainvoke({"query": "grid"})
     assert out == "3 papers"
@@ -100,8 +102,9 @@ async def test_parallel_tool_answers_are_replayed_by_name_and_arguments():
     from app.tools import agent_tools as T
 
     rec = Recording({"tool": [
-        {"name": "search_knowledge", "args": {"query": "ai act"}, "output": "kb"},
-        {"name": "search_papers", "args": {"query": "grid"}, "output": "papers"},
+        {"name": "search_knowledge", "args": {"query": "ai act", "sources": None}, "output": "kb"},
+        {"name": "search_papers", "args": {"query": "grid", "eu_funded": False},
+         "output": "papers"},
     ]})  # fmt: skip
     with replay.boundaries(rec):
         first = await T.search_papers.ainvoke({"query": "grid"})

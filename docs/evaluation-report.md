@@ -91,7 +91,7 @@ Recorded live on 2026-12-08 with `uv run --group eval python -m eval.live` (cost
 | drafts | Pager and Four Page drafts scored by the Evaluator and by the second judge. | 3 | 33% | primary_total 0.53, second_total 0.57, judges_agree 1.00, b3_names_tables 1.00 |
 | work_plan | The PM agent's 'Draft work plan' (all section 3 tables, partner numbers). | 2 | 100% | valid 1.00, partners_with_effort 1.00, wps_with_deliverable 1.00, pilot_keyed_right 1.00 |
 | budget_justification | The PM agent justifies each main cost item of the budget. | 2 | 100% | coverage 1.00, wps_valid 1.00, personnel_wps_match 1.00, grounded 1.00 |
-| startup_matching | Find matches: calls and PM Organisations for a Startup Profile. | 3 | 67% | hit_at_3 1.00, mrr 1.00, explained 1.00, organisations 1.00, org_relevance 0.78 |
+| startup_matching | Find matches: calls and PM Organisations for a Startup Profile. | 3 | 67% | hit_at_3 1.00, mrr 1.00, explained 1.00, organisations 1.00, org_relevance 0.78, no_phone_numbers 1.00 |
 | ideas | The SEA's three Ideas; every cited paper is looked up in OpenAlex (grounding). | 2 | 100% | ideas 1.00, cites_papers 1.00, citations_found 1.00 |
 
 **Judge agreement:** 94% of 17 judged cases (answers within 1 point of 5; drafts within 2 points of 15 with the same recommendation). Drafts: mean gap 1.17 points of 15; `gpt-6-luna` minus `claude-haiku-5.5`: -0.5 points.

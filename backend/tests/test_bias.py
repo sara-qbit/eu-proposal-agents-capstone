@@ -112,3 +112,12 @@ async def test_a_list_with_enough_widening_organisations_is_unchanged(clean_db):
     orgs = await OpenAlexClient().find_organisations("grid flexibility")
 
     assert [o.name for o in orgs] == ["IPL", "IFR", "IPT", "IGR"]
+
+
+def test_the_quota_never_returns_more_than_the_limit():
+    from app.clients.openalex import Organisation, with_widening_quota
+
+    ranked = [Organisation(id=f"I{i}", name=f"I{i}") for i in range(3)]
+    ranked += [Organisation(id=f"W{i}", name=f"W{i}", widening=True) for i in range(3)]
+
+    assert [o.name for o in with_widening_quota(ranked, 2)] == ["W0", "W1"]
