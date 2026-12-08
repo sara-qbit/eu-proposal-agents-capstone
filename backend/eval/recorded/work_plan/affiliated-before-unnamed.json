@@ -1,0 +1,648 @@
+{
+ "recorded_on": "2026-12-08",
+ "seconds": 48,
+ "cost_usd": 0.00671,
+ "metrics": {
+  "valid": 1.0,
+  "partners_with_effort": 1.0,
+  "wps_with_deliverable": 1.0,
+  "pilot_keyed_right": 1.0
+ },
+ "details": {
+  "wps": [
+   [
+    "Project management and governance",
+    21
+   ],
+   [
+    "System architecture, requirements and frugal AI design",
+    22
+   ],
+   [
+    "Pilot integration, operational validation and scale-up",
+    23
+   ],
+   [
+    "Dissemination, exploitation, communication and ecosystem engagement",
+    21
+   ]
+  ],
+  "effort": {
+   "WP1": {
+    "1": 24.0,
+    "2": 8.0,
+    "3": 7.0,
+    "4": 6.0
+   },
+   "WP2": {
+    "1": 45.0,
+    "2": 75.0,
+    "3": 30.0,
+    "4": 60.0
+   },
+   "WP3": {
+    "1": 40.0,
+    "2": 35.0,
+    "3": 145.0,
+    "4": 40.0
+   },
+   "WP4": {
+    "1": 28.0,
+    "2": 12.0,
+    "3": 15.0,
+    "4": 10.0
+   }
+  },
+  "planner_issues": [
+   "Partner 3 (Norway) doesn’t lead a work package yet. Evaluators like to see every partner with a clear role.",
+   "Link each work package to your objectives. The work plan is scored under Implementation."
+  ]
+ },
+ "recording": {
+  "structured_call": [
+   {
+    "schema": "ExtractedConditions",
+    "model": null,
+    "output": {
+     "conditions": [
+      {
+       "kind": "other",
+       "value": "",
+       "label": "China-controlled entities may not participate",
+       "quote": "In line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action.",
+       "confident": true
+      },
+      {
+       "kind": "other",
+       "value": "",
+       "label": "Use Copernicus and/or Galileo/EGNOS for satellite-based data and services",
+       "quote": "If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).",
+       "confident": true
+      }
+     ]
+    }
+   },
+   {
+    "schema": "CallBrief",
+    "model": null,
+    "output": {
+     "expected_outcomes": [
+      "Advanced, secure frugal (energy-, resource-, data- and cost-efficient, sustainable) AI tools for real-time grid operations (including protection), market operations (if relevant) and consumer empowerment in distributed energy systems.",
+      "A demonstrated AI development environment integrated with the upgraded digital spine of the energy system and energy-saving consumer applications.",
+      "Scaled-up capabilities for learning at edge nodes and federated systems using agent-based architectures.",
+      "A governance framework and operating model for the Gen(AI)-powered digital spine."
+     ],
+     "scope_items": [
+      "Build on previous Horizon Europe actions on the energy-system digital spine, the cloud and edge continuum and AI data processing, and on Digital Europe actions on the Common Reference Framework and Common Energy Data Space.",
+      "Validate at a demo site and operational grid, and scale secure, state-of-the-art specialised frugal open-source (Generative-)AI tools and models for real-time grid (and market, if relevant) monitoring, balancing, forecasting and consumer empowerment in a distributed energy system.",
+      "Demonstrate an AI development environment within the enhanced digital spine of the energy system, including its digital twin and the functionality of the Common Reference Framework for energy-saving applications.",
+      "Prototype and validate at scale machine learning at edge-node level and federated at swarm level in an agent-based architecture, leveraging mechanisms for scaling down AI models, incremental learning and reinforcement learning.",
+      "Make project deliverables compatible with the principles of the Common European Energy Data Space and consistent with the EU's Apply AI, Competitiveness Compass and Digitalisation of the energy sector initiatives.",
+      "Where relevant and possible, make use of European AI factories and AI gigafactories.",
+      "Where available, use and further develop commonly agreed European standards, and actively collaborate with and contribute to established and de facto European standards developing organisations, open-source communities and platforms.",
+      "Contribute to BRIDGE and actively participate in its activities."
+     ],
+     "required_activities": [
+      "Validate at a demo site and in an operational grid, and scale secure, state-of-the-art, specialised, frugal, open-source AI tools and models.",
+      "Address real-time grid monitoring, balancing and forecasting, and market operations where relevant, as well as consumer empowerment in a distributed energy system.",
+      "Demonstrate an AI development environment within the enhanced digital spine, including its digital twin and the Common Reference Framework functionality for energy-saving applications.",
+      "Prototype and validate at scale machine learning at edge-node level and federated at swarm level in an agent-based architecture.",
+      "Leverage mechanisms for scaling down AI models, incremental learning and reinforcement learning.",
+      "Ensure deliverables are compatible with the principles of the Common European Energy Data Space and consistent with EU Apply AI, the Competitiveness Compass and EU energy-sector digitalisation initiatives.",
+      "Use European AI factories and AI gigafactories where relevant and possible.",
+      "Where available, use and further develop commonly agreed European standards; actively collaborate with and contribute to standards organisations, open-source communities and platforms.",
+      "Contribute to BRIDGE and actively participate in its activities.",
+      "If using satellite-based Earth observation, positioning, navigation or related timing data and services, use Copernicus and/or Galileo/EGNOS; other data and services may also be used."
+     ],
+     "linked_items": [
+      {
+       "name": "Digital spine of the energy system in Cluster 5",
+       "kind": "initiative",
+       "how_to_relate": "Build on previous Horizon Europe actions."
+      },
+      {
+       "name": "Cloud and edge continuum",
+       "kind": "initiative",
+       "how_to_relate": "Build on previous Horizon Europe activities."
+      },
+      {
+       "name": "AI data processing activities in Cluster 4",
+       "kind": "initiative",
+       "how_to_relate": "Build on previous Horizon Europe activities."
+      },
+      {
+       "name": "Common Reference Framework for energy consumer applications across the EU",
+       "kind": "initiative",
+       "how_to_relate": "Incorporate its functionality into the AI development environment."
+      },
+      {
+       "name": "Common Energy Data Space",
+       "kind": "initiative",
+       "how_to_relate": "Ensure project deliverables are compatible with its principles."
+      },
+      {
+       "name": "European AI factories and AI gigafactories",
+       "kind": "platform",
+       "how_to_relate": "Make use of these where relevant and possible."
+      },
+      {
+       "name": "BRIDGE",
+       "kind": "initiative",
+       "how_to_relate": "Contribute to the initiative and actively participate in its activities."
+      },
+      {
+       "name": "European standards developing organisations",
+       "kind": "other",
+       "how_to_relate": "Use and further develop commonly agreed standards where available, and actively collaborate with established and de facto European standards developing organisations."
+      },
+      {
+       "name": "Open-source communities and platforms",
+       "kind": "platform",
+       "how_to_relate": "Actively collaborate with and contribute to these communities and platforms."
+      }
+     ],
+     "regulations": [
+      {
+       "name": "EU Apply AI",
+       "why": "The call requires deliverables to be consistent with it and to promote AI adoption in line with EU policies."
+      },
+      {
+       "name": "Competitiveness Compass",
+       "why": "The call requires deliverables to be consistent with it and to promote competitiveness in line with EU policies."
+      },
+      {
+       "name": "EU Digitalisation of the energy sector initiatives",
+       "why": "The call requires project deliverables to be consistent with these initiatives."
+      }
+     ],
+     "cross_cutting": [
+      "Use sustainable, energy- and resource-efficient AI.",
+      "Use open-source tools and actively collaborate with standards organisations and open-source communities and platforms.",
+      "Align deliverables with EU policies on AI adoption, competitiveness and energy digitalisation."
+     ]
+    }
+   }
+  ],
+  "chat": [
+   {
+    "content": "# 3.1 Work plan and resources\n\nPlanning note: The roles below are proposed from the information provided; confirm them against each partner’s actual facilities and expertise. Person-months and purchase costs are planning estimates, not confirmed budgets. Keep the final requested EU contribution within the call’s €10 million per-project budget. Confirm that the German affiliated entity meets the call’s independence and participation conditions; this draft does not assess eligibility.\n\nProject objectives used below:\nO1. Develop and validate secure, frugal, open-source AI for distributed-grid operations and consumer empowerment.\nO2. Demonstrate an AI development environment integrated with the energy-system digital spine, its digital twin and relevant Common Reference Framework functionality.\nO3. Scale edge and federated learning in an agent-based architecture, including model scaling, incremental learning and reinforcement learning.\nO4. Establish governance and an operating model for the Gen(AI)-powered digital spine, consistent with relevant EU initiatives and standards.\n\n## 3.1a Work package list\n\nWP1. Project management and governance. Lead: Partner 1. M1–M36. Effort: 45 PM.\nWP2. System architecture, requirements and frugal AI design. Lead: Partner 2. M1–M18. Effort: 210 PM.\nWP3. Pilot integration, operational validation and scale-up. Lead: Partner 3. M12–M36. Effort: 260 PM.\nWP4. Dissemination, exploitation, communication and ecosystem engagement. Lead: Partner 1. M1–M36. Effort: 65 PM.\n\n## 3.1b Work package descriptions\n\nWP1. Project management and governance\nLead partner: Partner 1\nStart–end: M1–M36\nObjectives: Provide effective technical, administrative and financial coordination; maintain quality, risk, data, ethics and security oversight; support delivery of O1–O4.\nTasks:\nT1.1 Consortium coordination, reporting and financial administration (M1–M36)\nT1.2 Project governance, quality assurance and decision tracking (M1–M36)\nT1.3 Risk, ethics, data protection and security oversight (M1–M36)\nT1.4 Data management plan and periodic updates (M1–M36)\nT1.5 Technical integration reviews and corrective actions (M3–M36)\nPartner roles:\nPartner 1: Coordinates the project, reporting, governance and integration reviews.\nPartner 2: Supports technical quality reviews, data management and research integrity.\nPartner 3: Reports pilot progress, risks, resource use and operational issues.\nPartner 4: Supports technical reviews, AI security considerations and edge-learning risk assessment.\n\nWP2. System architecture, requirements and frugal AI design\nLead partner: Partner 2\nStart–end: M1–M18\nObjectives: Define the use cases, architecture and baseline; design frugal AI tools and the AI development environment, including digital-twin integration and edge/federated learning; contribute to O1–O4.\nTasks:\nT2.1 Operational use cases, requirements and baseline KPIs (M1–M6)\nT2.2 Digital-spine, data and interoperability architecture (M2–M9)\nT2.3 Frugal AI models for grid monitoring, balancing and forecasting (M3–M15)\nT2.4 Edge and federated agent architecture, model scaling and learning methods (M3–M15)\nT2.5 AI development environment and digital-twin design, including consumer-application functionality (M4–M18)\nT2.6 Security, energy-efficiency and standards-by-design assessment (M6–M18)\nPartner roles:\nPartner 1: Leads grid use-case definition, operational requirements and grid-system integration input.\nPartner 2: Leads architecture, data/interoperability design, research coordination and AI-environment specifications.\nPartner 3: Defines pilot-site requirements, operational constraints and deployment needs.\nPartner 4: Leads technical input on edge learning, federated learning and agent-based AI methods.\n\nWP3. Pilot integration, operational validation and scale-up\nLead partner: Partner 3\nStart–end: M12–M36\nObjectives: Integrate and validate the system at a demo site and in an operational grid; test frugal AI, digital-twin and consumer-facing functions; demonstrate edge and federated learning at scale; contribute to O1–O3.\nTasks:\nT3.1 Pilot implementation plan, site interfaces and validation protocol (M12–M16)\nT3.2 Deployment of AI environment, digital-twin interfaces and edge nodes (M14–M22)\nT3.3 Operational integration and pilot commissioning (M18–M24)\nT3.4 Grid monitoring, balancing, forecasting and relevant market-operation trials (M20–M32)\nT3.5 Federated swarm learning, incremental learning and reinforcement-learning trials (M20–M33)\nT3.6 Consumer-empowerment and energy-saving application validation (M22–M33)\nT3.7 Performance, security, frugality and TRL 8 validation and final evidence (M30–M36)\nPartner roles:\nPartner 1: Provides grid-operation expertise, supports operational integration and co-validates grid KPIs.\nPartner 2: Supports AI-environment integration, data flows, digital-twin interfaces and performance analysis.\nPartner 3: Leads the pilots WP, site coordination, deployment and most pilot execution and reporting.\nPartner 4: Implements and evaluates edge/federated learning components and supports technical validation.\n\nWP4. Dissemination, exploitation, communication and ecosystem engagement\nLead partner: Partner 1\nStart–end: M1–M36\nObjectives: Maximise uptake and sustainability of results; communicate evidence and reusable outputs; contribute to BRIDGE, standards and open-source communities; support O1–O4.\nTasks:\nT4.1 Communication, dissemination and stakeholder engagement plan (M1–M6)\nT4.2 Open-source release, documentation and community engagement (M6–M36)\nT4.3 BRIDGE participation and engagement with relevant standards activities (M6–M36)\nT4.4 Exploitation, business-model and sustainability planning (M6–M36)\nT4.5 Policy alignment and compatibility review for EU energy-data and AI initiatives (M12–M36)\nT4.6 Final exploitation, communication and replication package (M30–M36)\nPartner roles:\nPartner 1: Coordinates communication, exploitation and overall ecosystem engagement.\nPartner 2: Prepares research and technical outputs for publication and reuse.\nPartner 3: Provides pilot evidence, user and operator engagement, and replication input.\nPartner 4: Contributes open-source technical documentation and standards/community input.\n\n## 3.1c Deliverables\n\nNumber | Name | WP | Lead partner | Type | Dissemination | Due\nD1.1 | Project governance, quality and risk-management handbook | WP1 | 1 | R | SEN | M3\nD1.2 | Data management plan | WP1 | 1 | DMP | PU | M6\nD1.3 | Security, ethics and data-protection management plan | WP1 | 1 | SECURITY | SEN | M6\nD2.1 | Use cases, requirements, baseline and validation KPIs | WP2 | 2 | R | PU | M6\nD2.2 | Digital-spine, data and AI development environment architecture | WP2 | 2 | R | PU | M12\nD2.3 | Frugal AI, edge/federated learning and digital-twin design package | WP2 | 2 | OTHER | SEN | M18\nD3.1 | Pilot integration and operational validation protocol | WP3 | 3 | R | SEN | M16\nD3.2 | Interim pilot deployment and validation report | WP3 | 3 | R | PU | M27\nD3.3 | Final operational validation and TRL 8 evidence report | WP3 | 3 | DEM | PU | M36\nD4.1 | Communication, dissemination and exploitation plan | WP4 | 1 | DEC | PU | M6\nD4.2 | BRIDGE, standards and open-source contribution report | WP4 | 1 | R | PU | M24\nD4.3 | Final exploitation, replication and sustainability package | WP4 | 1 | DEC | PU | M36\n\n## 3.1d Milestones\n\nNumber | Name | WP | Due | Means of verification\nMS1 | Governance and project baseline approved | WP1, WP2 | M3 | Consortium approval of governance handbook, work plan and baseline schedule.\nMS2 | Use cases, requirements and validation KPIs agreed | WP2 | M6 | Approved requirements and KPI baseline, with pilot-partner sign-off.\nMS3 | Architecture and pilot design ready for implementation | WP2, WP3 | M18 | Architecture and pilot-readiness review; interfaces and test protocol documented.\nMS4 | Pilot system commissioned at demo site and operational grid | WP3 | M24 | Commissioning records, integration tests and pilot-site acceptance evidence.\nMS5 | Federated edge-learning trials completed | WP2, WP3 | M33 | Trial logs and KPI results covering edge nodes, swarm learning and learning updates.\nMS6 | Final operational validation and TRL 8 evidence accepted | WP3 | M36 | Final validation report with test evidence, KPI results and documented limitations.\nMS7 | Exploitation and replication package completed | WP4 | M36 | Final package, including exploitation actions and replication guidance.\n\n## 3.1e Critical risks\n\nRisk | Likelihood | Severity | Affected WPs | Mitigation\nPilot-site access, data availability or operational approvals are delayed. | Medium | High | WP2, WP3 | Agree site access, data interfaces, approvals and fallback datasets early; track readiness at monthly reviews; use staged commissioning.\nAI performance or frugality does not meet operational KPIs. | Medium | High | WP2, WP3 | Define measurable baselines and acceptance thresholds; profile energy and compute use early; use model compression and fallback models; run iterative tests before operational trials.\nInteroperability with the digital spine, digital twin or data-space principles proves difficult. | Medium | High | WP2, WP3 | Specify interfaces and data governance early; use modular interfaces and standards where available; conduct integration reviews before pilot deployment.\nFederated learning is limited by network, data-quality, privacy or security constraints. | Medium | High | WP2, WP3 | Test realistic edge conditions; minimise and govern data exchange; implement monitoring and rollback; assess security and privacy before trials.\nPilot activities are delayed or cannot demonstrate sufficient operational scale. | Medium | High | WP3 | Maintain a detailed pilot readiness plan, staged deployment and contingency test scenarios; review progress against M24 commissioning milestone.\nProject outputs are not adopted or do not remain sustainable after funding. | Medium | Medium | WP4 | Engage operators and relevant communities throughout; define exploitation owners and open-source maintenance plans; prepare replication guidance and a sustainability plan.\nPartner coordination or resource availability affects delivery. | Low | Medium | WP1–WP4 | Track effort and dependencies quarterly; escalate deviations through the steering committee; agree corrective actions and reallocation where permissible.\n\n## 3.1f Staff effort\n\nEstimated person-months; all partners contribute to each WP, and every WP leader has effort in its WP.\n\nPartner | WP1 | WP2 | WP3 | WP4 | Total\nPartner 1 | 24 | 45 | 40 | 28 | 137\nPartner 2 | 8 | 75 | 35 | 12 | 130\nPartner 3 | 7 | 30 | 145 | 15 | 197\nPartner 4 | 6 | 60 | 40 | 10 | 116\nTotal | 45 | 210 | 260 | 65 | 580\n\n## 3.1g Subcontracting\n\nNo subcontracting is planned. The core research, coordination, AI development, pilot deployment, validation and dissemination tasks are assigned to consortium partners. If a specialised service unavailable within the consortium is later required, it should be limited, justified, competitively procured and treated in accordance with Horizon Europe rules.\n\n## 3.1h Purchase costs\n\nIndicative estimates only. Costs must be refined against partner accounting rules, procurement needs and the final budget.\n\nPartner | Travel | Equipment | Goods and services | Total\nPartner 1 | €60,000 | €150,000 | €80,000 | €290,000\nPartner 2 | €50,000 | €250,000 | €120,000 | €420,000\nPartner 3 | €80,000 | €600,000 | €250,000 | €930,000\nPartner 4 | €50,000 | €250,000 | €160,000 | €460,000\nTotal | €240,000 | €1,250,000 | €610,000 | €2,100,000\n\nJustification:\nTravel: Consortium meetings, pilot-site work, operator and stakeholder engagement, and BRIDGE, standards and open-source community participation.\nEquipment: Edge compute nodes, secure communications and integration/test equipment needed for the AI environment and operational pilots. Purchases should be limited to justified project use.\nGoods and services: Pilot installation materials, connectivity and testing supplies, data handling and validation services, and dissemination or open-source documentation costs. Avoid duplicating partner staff tasks or core project work.\n\n## 3.2 Consortium capacity\n\nPartner 1, Grid Lab (Germany): Coordinator and WP1 lead. Provides the project’s coordination and grid-operation integration role, linking the technical work to operational requirements and the project’s governance and validation needs.\n\nPartner 2, Affiliated entity of Grid Lab (Germany): WP2 lead. Provides the research and system-design role for the AI environment, data and digital-spine architecture, requirements, and technical analysis. Its relationship to Partner 1 should be managed transparently, including clear task ownership and any applicable cost and governance controls.\n\nPartner 3, Partner 2 (Spain): SME and WP3 lead. Leads the pilots work package and undertakes most of its implementation and execution effort, including site coordination, deployment, operational trials and evidence gathering. This gives the project a clear lead for practical demonstration and scale-up.\n\nPartner 4, Partner 3 (Norway): Research organisation. Adds complementary technical capacity for edge and federated learning, agent-based methods and evaluation, supporting the project’s scale-up and validation objectives.\n\nTogether, the planned roles span project management, grid operations, research and architecture, SME-led pilot delivery, and edge/federated AI. The consortium should confirm that the available pilot sites, operational-grid access, equipment and staff are sufficient for the proposed TRL 8 validation.\n\n## Governance\n\nCoordinator: Partner 1, Grid Lab (Germany).\n\nSteering committee: One representative from each of the four partners, chaired by the coordinator. It meets at least quarterly and at key project decision points. It reviews progress, risks, budget and dependencies; approves major changes to the work plan and corrective actions; and resolves issues escalated by WP leaders.\n\nExecutive board: Not proposed. The consortium has four partners, below the stated threshold of nine partners.\n\nWork package leaders:\nWP1: Partner 1\nWP2: Partner 2\nWP3: Partner 3\nWP4: Partner 1\n\nDecision-making: WP leaders manage day-to-day task delivery and report progress to the coordinator. Routine technical decisions are made by consensus among the affected partners. The steering committee seeks consensus for major scope, schedule, resource and risk decisions. If consensus cannot be reached, the committee records the options and makes a decision by majority vote, with the coordinator holding the casting vote only if required by the consortium agreement. Changes to partner budgets, tasks or obligations follow the grant agreement and consortium agreement.",
+    "tool_calls": []
+   }
+  ],
+  "chat_structured": [
+   {
+    "schema": "WorkPlan",
+    "output": {
+     "work_packages": [
+      {
+       "title": "Project management and governance",
+       "lead_partner": 1,
+       "start": 1,
+       "end": 36,
+       "objectives": "Provide effective technical, administrative and financial coordination; maintain quality, risk, data, ethics and security oversight; and support delivery of O1–O4.",
+       "tasks": "T1.1 Consortium coordination, reporting and financial administration (M1-M36)\nT1.2 Project governance, quality assurance and decision tracking (M1-M36)\nT1.3 Risk, ethics, data protection and security oversight (M1-M36)\nT1.4 Data management plan and periodic updates (M1-M36)\nT1.5 Technical integration reviews and corrective actions (M3-M36)",
+       "partner_roles": "Partner 1 coordinates the project, reporting, governance and integration reviews. Partner 2 supports technical quality reviews, data management and research integrity. Partner 3 reports pilot progress, risks, resource use and operational issues. Partner 4 supports technical reviews, AI security considerations and edge-learning risk assessment."
+      },
+      {
+       "title": "System architecture, requirements and frugal AI design",
+       "lead_partner": 2,
+       "start": 1,
+       "end": 18,
+       "objectives": "Define use cases, architecture and baseline; design frugal AI tools and the AI development environment, including digital-twin integration and edge/federated learning; and contribute to O1–O4.",
+       "tasks": "T2.1 Operational use cases, requirements and baseline KPIs (M1-M6)\nT2.2 Digital-spine, data and interoperability architecture (M2-M9)\nT2.3 Frugal AI models for grid monitoring, balancing and forecasting (M3-M15)\nT2.4 Edge and federated agent architecture, model scaling and learning methods (M3-M15)\nT2.5 AI development environment and digital-twin design, including consumer-application functionality (M4-M18)\nT2.6 Security, energy-efficiency and standards-by-design assessment (M6-M18)",
+       "partner_roles": "Partner 1 leads grid use-case definition, operational requirements and grid-system integration input. Partner 2 leads architecture, data/interoperability design, research coordination and AI-environment specifications. Partner 3 defines pilot-site requirements, operational constraints and deployment needs. Partner 4 leads technical input on edge learning, federated learning and agent-based AI methods."
+      },
+      {
+       "title": "Pilot integration, operational validation and scale-up",
+       "lead_partner": 3,
+       "start": 12,
+       "end": 36,
+       "objectives": "Integrate and validate the system at a demo site and in an operational grid; test frugal AI, digital-twin and consumer-facing functions; demonstrate edge and federated learning at scale; and contribute to O1–O3.",
+       "tasks": "T3.1 Pilot implementation plan, site interfaces and validation protocol (M12-M16)\nT3.2 Deployment of AI environment, digital-twin interfaces and edge nodes (M14-M22)\nT3.3 Operational integration and pilot commissioning (M18-M24)\nT3.4 Grid monitoring, balancing, forecasting and relevant market-operation trials (M20-M32)\nT3.5 Federated swarm learning, incremental learning and reinforcement-learning trials (M20-M33)\nT3.6 Consumer-empowerment and energy-saving application validation (M22-M33)\nT3.7 Performance, security, frugality and TRL 8 validation and final evidence (M30-M36)",
+       "partner_roles": "Partner 1 provides grid-operation expertise, supports operational integration and co-validates grid KPIs. Partner 2 supports AI-environment integration, data flows, digital-twin interfaces and performance analysis. Partner 3 leads the pilots work package, site coordination, deployment and most pilot execution and reporting. Partner 4 implements and evaluates edge/federated learning components and supports technical validation."
+      },
+      {
+       "title": "Dissemination, exploitation, communication and ecosystem engagement",
+       "lead_partner": 1,
+       "start": 1,
+       "end": 36,
+       "objectives": "Maximise uptake and sustainability of results; communicate evidence and reusable outputs; contribute to BRIDGE, standards and open-source communities; and support O1–O4.",
+       "tasks": "T4.1 Communication, dissemination and stakeholder engagement plan (M1-M6)\nT4.2 Open-source release, documentation and community engagement (M6-M36)\nT4.3 BRIDGE participation and engagement with relevant standards activities (M6-M36)\nT4.4 Exploitation, business-model and sustainability planning (M6-M36)\nT4.5 Policy alignment and compatibility review for EU energy-data and AI initiatives (M12-M36)\nT4.6 Final exploitation, communication and replication package (M30-M36)",
+       "partner_roles": "Partner 1 coordinates communication, exploitation and overall ecosystem engagement. Partner 2 prepares research and technical outputs for publication and reuse. Partner 3 provides pilot evidence, user and operator engagement, and replication input. Partner 4 contributes open-source technical documentation and standards/community input."
+      }
+     ],
+     "deliverables": [
+      {
+       "number": "D1.1",
+       "name": "Project governance, quality and risk-management handbook",
+       "wp": "WP1",
+       "lead": 1,
+       "type": "R",
+       "dissemination": "SEN",
+       "due_month": 3
+      },
+      {
+       "number": "D1.2",
+       "name": "Data management plan",
+       "wp": "WP1",
+       "lead": 1,
+       "type": "DMP",
+       "dissemination": "PU",
+       "due_month": 6
+      },
+      {
+       "number": "D1.3",
+       "name": "Security, ethics and data-protection management plan",
+       "wp": "WP1",
+       "lead": 1,
+       "type": "SECURITY",
+       "dissemination": "SEN",
+       "due_month": 6
+      },
+      {
+       "number": "D2.1",
+       "name": "Use cases, requirements, baseline and validation KPIs",
+       "wp": "WP2",
+       "lead": 2,
+       "type": "R",
+       "dissemination": "PU",
+       "due_month": 6
+      },
+      {
+       "number": "D2.2",
+       "name": "Digital-spine, data and AI development environment architecture",
+       "wp": "WP2",
+       "lead": 2,
+       "type": "R",
+       "dissemination": "PU",
+       "due_month": 12
+      },
+      {
+       "number": "D2.3",
+       "name": "Frugal AI, edge/federated learning and digital-twin design package",
+       "wp": "WP2",
+       "lead": 2,
+       "type": "OTHER",
+       "dissemination": "SEN",
+       "due_month": 18
+      },
+      {
+       "number": "D3.1",
+       "name": "Pilot integration and operational validation protocol",
+       "wp": "WP3",
+       "lead": 3,
+       "type": "R",
+       "dissemination": "SEN",
+       "due_month": 16
+      },
+      {
+       "number": "D3.2",
+       "name": "Interim pilot deployment and validation report",
+       "wp": "WP3",
+       "lead": 3,
+       "type": "R",
+       "dissemination": "PU",
+       "due_month": 27
+      },
+      {
+       "number": "D3.3",
+       "name": "Final operational validation and TRL 8 evidence report",
+       "wp": "WP3",
+       "lead": 3,
+       "type": "DEM",
+       "dissemination": "PU",
+       "due_month": 36
+      },
+      {
+       "number": "D4.1",
+       "name": "Communication, dissemination and exploitation plan",
+       "wp": "WP4",
+       "lead": 1,
+       "type": "DEC",
+       "dissemination": "PU",
+       "due_month": 6
+      },
+      {
+       "number": "D4.2",
+       "name": "BRIDGE, standards and open-source contribution report",
+       "wp": "WP4",
+       "lead": 1,
+       "type": "R",
+       "dissemination": "PU",
+       "due_month": 24
+      },
+      {
+       "number": "D4.3",
+       "name": "Final exploitation, replication and sustainability package",
+       "wp": "WP4",
+       "lead": 1,
+       "type": "DEC",
+       "dissemination": "PU",
+       "due_month": 36
+      }
+     ],
+     "milestones": [
+      {
+       "number": "MS1",
+       "name": "Governance and project baseline approved",
+       "wps": [
+        "WP1",
+        "WP2"
+       ],
+       "due_month": 3,
+       "verification": "Consortium approval of governance handbook, work plan and baseline schedule."
+      },
+      {
+       "number": "MS2",
+       "name": "Use cases, requirements and validation KPIs agreed",
+       "wps": [
+        "WP2"
+       ],
+       "due_month": 6,
+       "verification": "Approved requirements and KPI baseline, with pilot-partner sign-off."
+      },
+      {
+       "number": "MS3",
+       "name": "Architecture and pilot design ready for implementation",
+       "wps": [
+        "WP2",
+        "WP3"
+       ],
+       "due_month": 18,
+       "verification": "Architecture and pilot-readiness review; interfaces and test protocol documented."
+      },
+      {
+       "number": "MS4",
+       "name": "Pilot system commissioned at demo site and operational grid",
+       "wps": [
+        "WP3"
+       ],
+       "due_month": 24,
+       "verification": "Commissioning records, integration tests and pilot-site acceptance evidence."
+      },
+      {
+       "number": "MS5",
+       "name": "Federated edge-learning trials completed",
+       "wps": [
+        "WP2",
+        "WP3"
+       ],
+       "due_month": 33,
+       "verification": "Trial logs and KPI results covering edge nodes, swarm learning and learning updates."
+      },
+      {
+       "number": "MS6",
+       "name": "Final operational validation and TRL 8 evidence accepted",
+       "wps": [
+        "WP3"
+       ],
+       "due_month": 36,
+       "verification": "Final validation report with test evidence, KPI results and documented limitations."
+      },
+      {
+       "number": "MS7",
+       "name": "Exploitation and replication package completed",
+       "wps": [
+        "WP4"
+       ],
+       "due_month": 36,
+       "verification": "Final package, including exploitation actions and replication guidance."
+      }
+     ],
+     "risks": [
+      {
+       "description": "Pilot-site access, data availability or operational approvals are delayed.",
+       "likelihood": "medium",
+       "severity": "high",
+       "wps": [
+        "WP2",
+        "WP3"
+       ],
+       "mitigation": "Agree site access, data interfaces, approvals and fallback datasets early; track readiness at monthly reviews and use staged commissioning."
+      },
+      {
+       "description": "AI performance or frugality does not meet operational KPIs.",
+       "likelihood": "medium",
+       "severity": "high",
+       "wps": [
+        "WP2",
+        "WP3"
+       ],
+       "mitigation": "Define measurable baselines and acceptance thresholds; profile energy and compute use early; use model compression and fallback models; run iterative tests before operational trials."
+      },
+      {
+       "description": "Interoperability with the digital spine, digital twin or data-space principles proves difficult.",
+       "likelihood": "medium",
+       "severity": "high",
+       "wps": [
+        "WP2",
+        "WP3"
+       ],
+       "mitigation": "Specify interfaces and data governance early; use modular interfaces and available standards; conduct integration reviews before pilot deployment."
+      },
+      {
+       "description": "Federated learning is limited by network, data-quality, privacy or security constraints.",
+       "likelihood": "medium",
+       "severity": "high",
+       "wps": [
+        "WP2",
+        "WP3"
+       ],
+       "mitigation": "Test realistic edge conditions; minimise and govern data exchange; implement monitoring and rollback; assess security and privacy before trials."
+      },
+      {
+       "description": "Pilot activities are delayed or cannot demonstrate sufficient operational scale.",
+       "likelihood": "medium",
+       "severity": "high",
+       "wps": [
+        "WP3"
+       ],
+       "mitigation": "Maintain a detailed pilot-readiness plan, staged deployment and contingency test scenarios; review progress against the M24 commissioning milestone."
+      },
+      {
+       "description": "Project outputs are not adopted or do not remain sustainable after funding.",
+       "likelihood": "medium",
+       "severity": "medium",
+       "wps": [
+        "WP4"
+       ],
+       "mitigation": "Engage operators and relevant communities throughout; define exploitation owners and open-source maintenance plans; prepare replication guidance and a sustainability plan."
+      },
+      {
+       "description": "Partner coordination or resource availability affects delivery.",
+       "likelihood": "low",
+       "severity": "medium",
+       "wps": [
+        "WP1",
+        "WP2",
+        "WP3",
+        "WP4"
+       ],
+       "mitigation": "Track effort and dependencies quarterly; escalate deviations through the steering committee; agree corrective actions and reallocation where permissible."
+      }
+     ],
+     "effort": [
+      {
+       "wp": "WP1",
+       "partner": 1,
+       "person_months": 24.0
+      },
+      {
+       "wp": "WP1",
+       "partner": 2,
+       "person_months": 8.0
+      },
+      {
+       "wp": "WP1",
+       "partner": 3,
+       "person_months": 7.0
+      },
+      {
+       "wp": "WP1",
+       "partner": 4,
+       "person_months": 6.0
+      },
+      {
+       "wp": "WP2",
+       "partner": 1,
+       "person_months": 45.0
+      },
+      {
+       "wp": "WP2",
+       "partner": 2,
+       "person_months": 75.0
+      },
+      {
+       "wp": "WP2",
+       "partner": 3,
+       "person_months": 30.0
+      },
+      {
+       "wp": "WP2",
+       "partner": 4,
+       "person_months": 60.0
+      },
+      {
+       "wp": "WP3",
+       "partner": 1,
+       "person_months": 40.0
+      },
+      {
+       "wp": "WP3",
+       "partner": 2,
+       "person_months": 35.0
+      },
+      {
+       "wp": "WP3",
+       "partner": 3,
+       "person_months": 145.0
+      },
+      {
+       "wp": "WP3",
+       "partner": 4,
+       "person_months": 40.0
+      },
+      {
+       "wp": "WP4",
+       "partner": 1,
+       "person_months": 28.0
+      },
+      {
+       "wp": "WP4",
+       "partner": 2,
+       "person_months": 12.0
+      },
+      {
+       "wp": "WP4",
+       "partner": 3,
+       "person_months": 15.0
+      },
+      {
+       "wp": "WP4",
+       "partner": 4,
+       "person_months": 10.0
+      }
+     ],
+     "subcontracting": [],
+     "purchases": [
+      {
+       "partner": 1,
+       "category": "travel",
+       "cost": 60000.0,
+       "justification": "Consortium meetings, pilot-site work, operator and stakeholder engagement, and participation in BRIDGE, standards and open-source community activities."
+      },
+      {
+       "partner": 1,
+       "category": "equipment",
+       "cost": 150000.0,
+       "justification": "Justified project-use equipment for grid integration, testing and operational validation."
+      },
+      {
+       "partner": 1,
+       "category": "goods",
+       "cost": 80000.0,
+       "justification": "Pilot and integration materials, testing supplies and project-related services not duplicating partner staff tasks."
+      },
+      {
+       "partner": 2,
+       "category": "travel",
+       "cost": 50000.0,
+       "justification": "Consortium and technical meetings, architecture integration and relevant standards or community engagement."
+      },
+      {
+       "partner": 2,
+       "category": "equipment",
+       "cost": 250000.0,
+       "justification": "Compute and test equipment for the AI development environment, digital-twin interfaces and model evaluation."
+      },
+      {
+       "partner": 2,
+       "category": "goods",
+       "cost": 120000.0,
+       "justification": "Data handling, testing and validation services and materials needed for research and integration."
+      },
+      {
+       "partner": 3,
+       "category": "travel",
+       "cost": 80000.0,
+       "justification": "Pilot-site deployment, operational trials, operator engagement and consortium coordination."
+      },
+      {
+       "partner": 3,
+       "category": "equipment",
+       "cost": 600000.0,
+       "justification": "Edge compute nodes, secure communications and integration/test equipment required for pilot deployment and validation."
+      },
+      {
+       "partner": 3,
+       "category": "goods",
+       "cost": 250000.0,
+       "justification": "Pilot installation materials, connectivity, testing supplies and validation services required for site implementation."
+      },
+      {
+       "partner": 4,
+       "category": "travel",
+       "cost": 50000.0,
+       "justification": "Technical integration, pilot validation, consortium meetings and relevant standards or open-source community activities."
+      },
+      {
+       "partner": 4,
+       "category": "equipment",
+       "cost": 250000.0,
+       "justification": "Edge-learning and federated-learning test equipment needed for technical development and validation."
+      },
+      {
+       "partner": 4,
+       "category": "goods",
+       "cost": 160000.0,
+       "justification": "Testing, validation and technical services or supplies not duplicating core partner tasks."
+      }
+     ],
+     "capacity": "Partner 1, Grid Lab (Germany), coordinates the project and leads project management and dissemination. It brings the grid-operation integration and coordination role. Partner 2, Affiliated entity of Grid Lab (Germany), leads research and design, including AI-environment, data and digital-spine architecture. Its relationship to Partner 1 should be managed transparently, with clear task ownership and appropriate cost and governance controls. Partner 3, Partner 2 (Spain), is the SME and leads the pilots work package, undertaking most of its implementation, site coordination, deployment and operational trials. Partner 4, Partner 3 (Norway), contributes research capacity in edge and federated learning, agent-based methods and evaluation. Together, the partners cover coordination, grid operations, research and architecture, pilot delivery, and edge/federated AI. The consortium should confirm pilot-site access, operational-grid access, equipment and staffing are sufficient for TRL 8 validation.",
+     "governance": "Coordinator: Partner 1, Grid Lab (Germany). One steering committee comprises a representative from each of the four partners, chaired by the coordinator. It meets at least quarterly and at key project decision points to review progress, risks, budget and dependencies, and agree corrective actions and major work-plan changes. No executive board is proposed because the consortium has fewer than nine partners. WP leaders are Partner 1 for WP1 and WP4, Partner 2 for WP2, and Partner 3 for WP3. WP leaders manage day-to-day delivery and report to the coordinator. Routine technical decisions are made by consensus among affected partners. The steering committee seeks consensus for major decisions; if consensus cannot be reached, it records the options and decides by majority vote, with the coordinator holding a casting vote only if required by the consortium agreement. Changes to partner budgets, tasks or obligations must follow the grant and consortium agreements."
+    },
+    "error": ""
+   }
+  ]
+ }
+}

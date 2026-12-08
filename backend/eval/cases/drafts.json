@@ -1,0 +1,22 @@
+[
+ {"id": "pager-energy", "kind": "pager", "call": "HORIZON-CL5-2027-02-D3-24",
+  "workspace": {"search": {"query": "Frugal federated AI for real-time operation of distribution grids, validated with two DSOs in an operational grid", "extra": "Power systems, edge machine learning, grid operation"},
+                "partners": [{"id": 1, "name": "", "country": "Germany", "type": "HE", "gep": true},
+                             {"id": 2, "name": "", "country": "Spain", "type": "SME"},
+                             {"id": 3, "name": "", "country": "Norway", "status": "AC", "type": "RES", "gep": true},
+                             {"id": 4, "name": "", "country": "Denmark", "type": "PUB", "gep": true}]},
+  "criteria": {"primary_total": 0.6, "judges_agree": 1}},
+ {"id": "pager-cyber", "kind": "pager", "call": "HORIZON-CL3-2027-02-CS-ECCC-01",
+  "workspace": {"search": {"query": "Adaptive AI for real-time threat detection and faster recovery of industrial control systems", "extra": "Intrusion detection, adversarial machine learning, OT security"},
+                "partners": [{"id": 1, "name": "", "country": "Netherlands", "type": "RES", "gep": true},
+                             {"id": 2, "name": "", "country": "Italy", "type": "SME"},
+                             {"id": 3, "name": "", "country": "Poland", "type": "HE", "gep": true}]},
+  "criteria": {"primary_total": 0.6, "judges_agree": 1}},
+ {"id": "four-energy-b3", "kind": "four", "call": "HORIZON-CL5-2027-02-D3-24", "work_plan": true,
+  "workspace": {"search": {"query": "Frugal federated AI for real-time operation of distribution grids, validated with two DSOs in an operational grid", "extra": "Power systems, edge machine learning, grid operation"},
+                "partners": [{"id": 11, "name": "Grid Lab", "country": "Germany", "type": "HE", "gep": true},
+                             {"id": 12, "name": "", "country": "Spain", "type": "SME"},
+                             {"id": 13, "name": "", "country": "Norway", "status": "AC", "type": "RES", "gep": true}],
+                "budget": {"11": {"rate": 6000}, "12": {"rate": 5500}, "13": {"rate": 7000}}},
+  "criteria": {"primary_total": 0.6, "judges_agree": 1, "b3_names_tables": 0.75}}
+]

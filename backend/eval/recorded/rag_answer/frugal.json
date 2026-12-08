@@ -1,0 +1,46 @@
+{
+ "recorded_on": "2026-12-08",
+ "seconds": 6,
+ "cost_usd": 0.00064,
+ "metrics": {
+  "right_call": 1.0,
+  "context_recall": 1.0,
+  "answer_facts": 1.0,
+  "answer_quality": 1.0,
+  "judges_agree": 1.0
+ },
+ "details": {
+  "answer": "In this call, “frugal AI” means AI tools and models that are energy-, resource-, data- and cost-efficient, sustainable, and locally deployed. They are intended to support real-time grid operations and other relevant energy-system functions.",
+  "grades": [
+   5,
+   5
+  ]
+ },
+ "recording": {
+  "structured_call": [
+   {
+    "schema": "Answer",
+    "model": null,
+    "output": {
+     "answer": "In this call, “frugal AI” means AI tools and models that are energy-, resource-, data- and cost-efficient, sustainable, and locally deployed. They are intended to support real-time grid operations and other relevant energy-system functions."
+    }
+   },
+   {
+    "schema": "Grade",
+    "model": "gpt-6-luna",
+    "output": {
+     "score": 5,
+     "reason": "The answer accurately captures all the call’s stated aspects of frugal AI and its intended energy-system applications."
+    }
+   },
+   {
+    "schema": "Grade",
+    "model": "claude-haiku-5.5",
+    "output": {
+     "score": 5,
+     "reason": "The agent's answer captures every element of the reference definition (energy-, resource-, data- and cost-efficient, sustainable, locally deployed) and is supported by the evidence, with only a brief extra note about grid operations that the scope text also supports."
+    }
+   }
+  ]
+ }
+}

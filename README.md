@@ -459,11 +459,21 @@ npx playwright test           # end-to-end click tests against the running app (
 
 cd ../backend
 uv run --group eval python -m eval.run   # AI evaluation report → docs/evaluation-report.md
+uv run --group eval python -m eval.live  # before a release: re-record the regression evals with real models
 ```
 
 ---
 
 ## Evaluation results
+
+**Regression evals (ticket 23):** 27 recorded cases over search ranking, RAG answers, tool choice
+with answer quality, Pager and Four Page scoring, "Draft work plan", budget justification and
+startup matching run in every `uv run pytest` (`tests/test_evals.py` replays the recorded model,
+embedding and tool answers through the app's own code and fails when a score drops below its
+baseline). `python -m eval.live` re-records them with real models before a release; a second judge
+from another provider (`claude-haiku-5.5`) scores next to the Evaluator (`gpt-6-luna`) and their
+agreement is reported. Results, before/after numbers and what we changed:
+[Regression suite](docs/evaluation-report.md#regression-suite-ticket-23).
 
 Run with `uv run --group eval python -m eval.run` (2026-11-18, after v1.5; agent and judge `gpt-6-luna` via
 OpenRouter, embeddings `text-embedding-3-small`). Full report: [`docs/evaluation-report.md`](docs/evaluation-report.md),

@@ -1,0 +1,8 @@
+[
+ {"id": "energy-ai", "query": "Frugal AI tools for distribution grid operators: real-time grid operation, flexibility and edge AI in the energy system", "extra": "Power systems and machine learning",
+  "relevant": ["HORIZON-CL5-2027-02-D3-24"], "criteria": {"hit_at_3": 1, "mrr": 0.5}},
+ {"id": "cyber-ai", "query": "AI-driven real-time cyber threat detection and adaptive cyber defence", "extra": "Security operations centre, anomaly detection",
+  "relevant": ["HORIZON-CL3-2027-02-CS-ECCC-01", "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME"], "criteria": {"hit_at_3": 1, "mrr": 0.5}},
+ {"id": "quantum-chips", "query": "Enabling technologies for quantum chips: cryogenic control electronics and qubit fabrication", "extra": "Semiconductor process engineering",
+  "relevant": ["HORIZON-JU-CHIPS-2026-QUANTUM-2-RIA"], "criteria": {"hit_at_3": 1, "mrr": 0.5}}
+]

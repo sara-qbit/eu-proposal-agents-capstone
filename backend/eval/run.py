@@ -24,7 +24,7 @@ from app.db import repositories as repo
 from app.db.database import init_db, resolve_database_url
 from app.graphs import runtime
 from app.llm import get_chat_model, get_embeddings, structured_call
-from app.prompts import UNTRUSTED, data_block, render
+from app.prompts import data_block, render
 from app.rag import search_knowledge
 from app.tools import agent_tools as T
 
@@ -165,10 +165,7 @@ async def rag_answer(question: str) -> tuple[str, list[str]]:
     hits, _ = await search_knowledge(question, EVAL_WS, sources=["call"], k=4)
     # titles included, as the search_knowledge tool shows them to the agents
     contexts = [f"{h.title}\n{h.chunk}" for h in hits]
-    system = (
-        "You are the Scientific Excellence Agent. Answer the question in 2-4 sentences using only "
-        "the retrieved call text. If the text does not say, say so.\n" + UNTRUSTED
-    )
+    system = render("eval_rag_answer")
     out, _ = await structured_call(
         Answer, system, data_block("retrieved", "\n\n".join(contexts)) + f"\n\nQuestion: {question}"
     )
@@ -408,17 +405,22 @@ async def main() -> None:
     print("tools:", [(t["chosen"], t["params_ok"]) for t in tools], flush=True)
     rounds = await evaluator_rounds()
     docs = ROOT / "docs"
-    (docs / "eval-results.json").write_text(
+    results = docs / "eval-results.json"
+    kept = json.loads(results.read_text(encoding="utf-8")) if results.exists() else {}
+    results.write_text(
         json.dumps(
-            {"qa": qa_rows, "ragas": ragas, "tools": tools, "evaluator": rounds},
+            {**kept, "qa": qa_rows, "ragas": ragas, "tools": tools, "evaluator": rounds},
             indent=2,
             default=str,
         ),  # noqa: E501
         encoding="utf-8",
     )
-    (docs / "evaluation-report.md").write_text(
-        report(qa_rows, ragas, tools, rounds, time.time() - t0), encoding="utf-8"
-    )
+    path = docs / "evaluation-report.md"
+    old = path.read_text(encoding="utf-8") if path.exists() else ""
+    start, end = "<!-- regression:start -->", "<!-- regression:end -->"
+    kept = start + old.split(start, 1)[1].split(end, 1)[0] + end + "\n" if start in old else ""
+    text = report(qa_rows, ragas, tools, rounds, time.time() - t0)  # eval.live's section stays
+    path.write_text(text + ("\n" + kept if kept else ""), encoding="utf-8")
     print("wrote docs/evaluation-report.md")
 
 

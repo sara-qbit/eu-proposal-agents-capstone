@@ -1,0 +1,70 @@
+{
+ "recorded_on": "2026-12-08",
+ "seconds": 10,
+ "cost_usd": 0.00146,
+ "metrics": {
+  "hit_at_3": 1.0,
+  "mrr": 1.0
+ },
+ "details": {
+  "ranked": [
+   "HORIZON-CL3-2027-02-CS-ECCC-01",
+   "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME",
+   "HORIZON-CL3-2027-02-CS-ECCC-03",
+   "HORIZON-CL5-2027-02-D3-24",
+   "HORIZON-JU-CHIPS-2026-QUANTUM-2-RIA"
+  ]
+ },
+ "recording": {
+  "structured_call": [
+   {
+    "schema": "WhyList",
+    "model": null,
+    "output": {
+     "items": [
+      {
+       "call_id": "HORIZON-CL3-2027-02-CS-ECCC-01",
+       "why": "This is a strong fit: the call explicitly seeks AI-driven real-time threat detection, anomaly detection and adaptive cyber defence. Your SOC and anomaly-detection expertise also aligns with improving situational awareness and response times; proposals must address trustworthy AI and adversarial risks."
+      },
+      {
+       "call_id": "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME",
+       "why": "The call includes deploying AI-powered threat-detection and incident-response tools, including detection of attack patterns. The fit depends on targeting SMEs and deploying or adapting and validating market-ready solutions; that deployment focus is not stated in your idea."
+      },
+      {
+       "call_id": "HORIZON-CL3-2027-02-CS-ECCC-03",
+       "why": "This call focuses on post-quantum cryptography implementations, attacks on those implementations and post-quantum digital trust, rather than real-time cyber threat detection or SOC defence. Your idea does not indicate a PQC or digital-trust component."
+      },
+      {
+       "call_id": "HORIZON-CL5-2027-02-D3-24",
+       "why": "The call seeks AI tools for real-time monitoring and operations in distributed energy systems, not cybersecurity threat detection or adaptive cyber defence. Your idea does not mention energy grids, energy data or the digital spine."
+      },
+      {
+       "call_id": "HORIZON-JU-CHIPS-2026-QUANTUM-2-RIA",
+       "why": "This call is for quantum-system enabling technologies such as control and readout electronics, photonics and cryogenics, with pilot-line validation. The idea’s focus on AI cybersecurity and SOC anomaly detection does not match that scope."
+      },
+      {
+       "call_id": "HORIZON-NATURE-2027-02-05",
+       "why": "This call seeks technologies and tools for biodiversity monitoring and implementation of EU environmental legislation. AI cyber threat detection and SOC expertise do not address those outcomes."
+      },
+      {
+       "call_id": "HORIZON-CL5-2027-05-D2-08",
+       "why": "The call is for system-level demonstrations of long-duration battery storage and their contribution to grid resilience and sustainability. Your idea concerns cyber defence, not battery technologies or energy-storage demonstrations."
+      },
+      {
+       "call_id": "HORIZON-CL4-2027-SPACE-03-71",
+       "why": "This call supports development and maturation of quantum gravimetry technology for space, including payload components and prototypes. AI-driven cyber threat detection and SOC anomaly detection do not match its scope."
+      },
+      {
+       "call_id": "HORIZON-MISS-2027-02-CANCER-05",
+       "why": "This call funds pre-commercial procurement of affordable cancer technologies, medical devices or medicines, with healthcare procurers and patient-focused validation. Your cyber defence idea does not address cancer care or those procurement needs."
+      },
+      {
+       "call_id": "HORIZON-MISS-2027-04-CIT-01",
+       "why": "This call focuses on low-voltage DC microgrids in urban settings, including energy efficiency, renewables and resilience. Your idea does not describe microgrid technologies or urban energy-system integration."
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

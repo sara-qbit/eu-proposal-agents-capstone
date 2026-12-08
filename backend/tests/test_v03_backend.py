@@ -52,6 +52,16 @@ def test_auto_parts_use_call_and_planner_numbers_without_llm():
     assert "€6–8M" in parts["costs"][0]
 
 
+def test_a_pager_without_a_budget_says_it_is_not_planned_yet_instead_of_zero_costs():
+    """Ticket 23: both eval judges marked "Total costs: €0" down on every Pager eval."""
+    c1 = next(c for c in EXAMPLE_CALLS if c.id == "c1")
+    target = Target(id="c1", title=c1.title, meta="", rules=c1.example_rules, call=c1)
+    parts = auto_parts("pager", Workspace(target="c1"), c1, target)
+    assert parts["costs"] == [
+        "Duration: 36 months. The budget is not planned yet; the call budget per project is €6–8M."
+    ]
+
+
 def test_four_page_abstract_is_the_accepted_pager():
     ws = Workspace(target="gen-RIA")
     ws.agent_data["pager"] = {

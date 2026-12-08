@@ -1,0 +1,339 @@
+{
+ "recorded_on": "2026-12-08",
+ "seconds": 51,
+ "cost_usd": 0.00597,
+ "metrics": {
+  "primary_total": 0.6,
+  "second_total": 0.533,
+  "judges_agree": 1.0
+ },
+ "details": {
+  "primary": {
+   "excellence": 3.5,
+   "impact": 3.0,
+   "implementation": 2.5,
+   "total": 9.0,
+   "recommendation": "revise"
+  },
+  "second": {
+   "excellence": 3.0,
+   "impact": 2.5,
+   "implementation": 2.5,
+   "total": 8.0,
+   "recommendation": "revise"
+  }
+ },
+ "recording": {
+  "structured_call": [
+   {
+    "schema": "ExtractedConditions",
+    "model": null,
+    "output": {
+     "conditions": [
+      {
+       "kind": "no_other_countries",
+       "value": "",
+       "label": "Partners must be established in an EU Member State or Associated Country",
+       "quote": "In order to achieve the expected outcomes, and safeguard the Union’s strategic assets, interests, autonomy, and security, participation in this topic is limited to legal entities established in Member States and Associated Countries.",
+       "confident": true
+      },
+      {
+       "kind": "other",
+       "value": "",
+       "label": "Entities controlled by a non-eligible country or entity may not participate",
+       "quote": "In order to guarantee the protection of the strategic interests of the Union and its Member States, entities established in an eligible country listed above, but which are directly or indirectly controlled by a non-eligible country or by a non-eligible country entity, shall not participate in the action.",
+       "confident": true
+      }
+     ]
+    }
+   },
+   {
+    "schema": "CallBrief",
+    "model": null,
+    "output": {
+     "expected_outcomes": [
+      "AI-driven solutions for real-time cyber threat detection;",
+      "Advanced adaptive AI systems that evolve with dynamic cybersecurity challenges;",
+      "Contribute to drastically reduce reaction time for the recovery of systems."
+     ],
+     "scope_items": [
+      "Advance AI-based cybersecurity applications while ensuring solutions remain resilient, transparent and compliant with regulatory frameworks such as the AI Act.",
+      "Explore all types of AI, including generative AI, for automated threat detection, adaptive cyber defence and AI-driven cyber threat intelligence.",
+      "Develop trustworthy AI solutions for cybersecurity contexts, including measures to address adversarial AI risks.",
+      "Improve situational awareness and response times through real-time detection of anomalies, malicious activity and AI-powered cyber threats.",
+      "Enable AI systems to adapt to dynamic cybersecurity challenges while maintaining robustness and explainability.",
+      "Support future enhancements of Security Operation Centres and Cyber Hubs through AI-enhanced frameworks."
+     ],
+     "required_activities": [
+      "Develop AI-driven solutions and tools for real-time cyber threat detection.",
+      "Investigate machine-learning techniques to detect anomalies, malicious activity and AI-powered cyber threats in real time.",
+      "Develop adaptive AI systems that continuously learn from new threats and emerging attack patterns while maintaining robustness and explainability.",
+      "Develop AI-enhanced SOC frameworks that integrate predictive analytics, automation and threat intelligence.",
+      "Address adversarial AI risks and ensure solutions are resilient, transparent and compliant with the AI Act.",
+      "Explore all types of AI, including generative AI, in cybersecurity applications."
+     ],
+     "linked_items": [],
+     "regulations": [
+      {
+       "name": "AI Act",
+       "why": "Projects should ensure their trustworthy AI cybersecurity solutions comply with its provisions."
+      }
+     ],
+     "cross_cutting": [
+      "Address bias and ensure AI-driven cybersecurity solutions are trustworthy, resilient and transparent.",
+      "Comply with the AI Act."
+     ]
+    }
+   },
+   {
+    "schema": "WrittenParts",
+    "model": null,
+    "output": {
+     "parts": [
+      {
+       "key": "results",
+       "paras": [
+        "The project tackles a practical European challenge: detecting cyber threats in industrial control systems (ICS) and restoring services quickly, while ensuring that the AI used for defence is itself trustworthy. Its route from research to use is: research and design (WP2), development and pilots (WP3), then uptake by industrial operators, SOC teams and cybersecurity service providers. The first users below are external lead-user groups to be recruited and involved in validation; no pilot users are identified in the current consortium data.",
+        "- Real-time ICS threat-detection toolkit. Deliver models and tools for detecting anomalies, malicious activity and AI-powered cyber threats from ICS operational data, with detection latency and precision measured against each pilot’s baseline. First users: industrial control-system operators and their SOC teams. They will evaluate the tools in pilots and, after the project, use or integrate validated components into monitoring workflows. Serves EO1 and S4; supports S2 and S6.",
+        "- Adaptive and tested defence models. Deliver a controlled model-update approach that incorporates emerging threat patterns, with documented explainability, bias checks and adversarial testing. First users: SOC teams and OT cybersecurity service providers, who can use the testing results and update procedures to maintain models as threats change. Serves EO2 and S5; addresses S1 and S3.",
+        "- SOC response and recovery framework. Deliver an AI-enhanced framework combining predictive analytics, threat intelligence and operator-supervised response and recovery playbooks. Measure detection-to-response and recovery times against pilot baselines, and test the framework in representative ICS scenarios. First users: industrial operators’ incident-response and business-continuity teams, who can adapt the validated playbooks to their sites; SOC providers can integrate the framework into services. Serves EO3 and S6; contributes to EO1 and EO2, and addresses S2 and S4.",
+        "- Trustworthiness and deployment package. Deliver technical documentation, AI Act compliance-support materials and procedures for assessing robustness, transparency and bias in the project’s cybersecurity AI. First users: operators, SOC providers and system integrators, who can use the materials when assessing and deploying the project outputs. This supports S1 and S3 and enables uptake of results contributing to EO1–EO3.",
+        "During M1–M18, WP2 will define use cases, pilot baselines and validation criteria with external users. WP3 will develop and evaluate the outputs in pilots during M12–M30; WP4 will support uptake through M36. Regionally, pilot operators can apply validated workflows at their sites; nationally, SOCs and service providers can extend them to further operators; at European level, shared evaluation and compliance materials can support consistent adoption across borders; internationally, documented methods can inform wider industrial practice. Partner 2 (Italy), as the consortium SME, is positioned to lead a proposed route to product or service exploitation, subject to agreement on the exploitation plan. Pilot operators and integration partners are not yet identified and must be recruited; therefore, their participation and post-project uptake are key implementation risks."
+       ]
+      },
+      {
+       "key": "background",
+       "paras": [
+        "- What is the problem? Industrial control systems need timely detection and recovery from cyber incidents, but AI used for defence can itself be vulnerable to adversarial manipulation and bias. The call specifically seeks real-time detection, adaptive defence and faster recovery while requiring resilience, transparency and AI Act compliance. The project focuses on bringing these needs together in ICS operations.",
+        "- Why at EU level? Industrial services and their supply chains operate across national borders, while the call requires solutions to address European regulatory provisions, including the AI Act. Shared, testable approaches to detection, adaptation and trustworthy deployment can help operators and cybersecurity providers apply them across European settings rather than solve the challenge only site by site. This rationale follows the call; no evidence of specific EU-wide deployment is supplied.",
+        "- What exists, and what is missing? The call states that AI is already used for threat detection, incident response and adaptive defence, but that AI-driven systems remain susceptible to manipulation and bias. The material provided identifies no related funded projects, consortium publications or specific competing solutions, so the proposal should not claim a detailed comparative state of the art. The project addresses the gap expressed in the call: validated ICS-focused tools that combine real-time detection, safe adaptation, explainability, adversarial-risk testing and faster recovery within an AI-enhanced SOC framework.",
+        "- Why now? The call explicitly seeks solutions that respond to evolving threats and comply with the AI Act. Developing and testing trustworthy AI for cybersecurity now can make resilience, transparency and bias checks part of system design and evaluation, rather than leaving them until deployment. The 36-month project can progress from research and design to development and pilots, with WP2 in M1–M18 and WP3 in M12–M30.",
+        "- Why this consortium? Partner 1 (Netherlands) brings research-organisation capacity; Partner 2 (Italy) is an SME; and Partner 3 (Poland) is a university. The team’s stated expertise in intrusion detection, adversarial machine learning and OT security matches the technical challenge, while its three EU Member State partners satisfy the stated minimum country composition. The consortium does not yet include identified ICS operators, SOCs or external pilot users. It should recruit them as lead users, agree pilot access and baselines early, and establish Partner 2 (Italy)’s proposed product or service exploitation role. This is essential to cover the pathway from research through operational validation to uptake; it is not yet demonstrated by the consortium information provided."
+       ]
+      },
+      {
+       "key": "title",
+       "paras": [
+        "RECOVER-ICS: Faster Threat Detection and Recovery for Industrial Control Systems"
+       ]
+      },
+      {
+       "key": "objective",
+       "paras": [
+        "By M30, develop and validate an adaptive, trustworthy AI-enabled ICS defence and SOC framework in at least three external pilot settings, measuring real-time detection and adaptation to emerging attack patterns against agreed site baselines; target at least a 30% reduction in median time to detect and a 25% reduction in median time to recovery, with success criteria and measurement methods agreed with lead users by M6. This delivers against EO1, EO2 and EO3 and S2, S4, S5 and S6.",
+        "Across the pilots, evaluate robustness to adversarial manipulation, transparency, bias and AI Act compliance-support measures, and document the results for operator and SOC-provider uptake. This addresses S1 and S3 while ensuring the detection, adaptation and recovery results are assessed as trustworthy cybersecurity applications. The work will progress from research and design to pilot-validated solutions; no TRL is specified or assumed."
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "schema": "WrittenParts",
+    "model": null,
+    "output": {
+     "parts": [
+      {
+       "key": "phases",
+       "paras": [
+        "- WP1, coordination and delivery control (M1–M36): maintain one project plan, monitor risks, dependencies and milestones, and coordinate partner contributions so the planned results are delivered on schedule.",
+        "- WP2, research and design (M1–M18): agree ICS use cases, pilot baselines and validation criteria with external lead users; design the real-time ICS threat-detection toolkit, adaptive and tested defence models, SOC response and recovery framework, and trustworthiness and deployment package.",
+        "- WP3, development and pilots (M12–M30): develop and evaluate those four results in representative ICS pilot settings. Compare detection and recovery measures with agreed baselines, and assess adaptation, adversarial robustness, explainability, bias and AI Act compliance-support measures.",
+        "- WP4, dissemination, exploitation and communication (M1–M36): prepare the results for uptake by industrial operators, SOC teams and cybersecurity service providers. Develop the trustworthiness and deployment materials and support Partner 2 (Italy)’s proposed product or service exploitation route, subject to agreement."
+       ]
+      },
+      {
+       "key": "organisations",
+       "paras": [
+        "- Partner 1 (Netherlands) (research organisation): proposed role in research and design, helping translate the consortium’s intrusion-detection, adversarial-ML and OT-security expertise into system requirements and technical designs. Covers the early research/design stage and contributes to preparation for development and pilot validation.",
+        "- Partner 2 (Italy) (SME): proposed role in turning validated outputs into usable tools and services and developing the exploitation route. Covers development and integration through pilot evaluation and supports post-project uptake; the exploitation role remains subject to agreement.",
+        "- Partner 3 (Poland) (university): proposed role in research and design and in structuring evaluation of the adaptive models and trustworthiness measures, contributing to pilot assessment alongside the other partners. Covers research/design through evaluation of the developed outputs.",
+        "- Across all partners, apply the consortium’s stated expertise in intrusion detection, adversarial machine learning and OT security to the shared work. These are proposed roles based on the partner types and information supplied, not confirmed work-package leadership or individual expertise allocations. No TRL has been set by the consortium or specified by the call: roles therefore describe maturity stages in words, from research and design through development to pilot validation and preparation for uptake."
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "schema": "Evaluation",
+    "model": null,
+    "output": {
+     "excellence": 3.5,
+     "impact": 3.0,
+     "implementation": 2.5,
+     "outcomes": [
+      {
+       "outcome": "AI-driven solutions for real-time cyber threat detection",
+       "status": "covered",
+       "where": "Objective and results propose an ICS threat-detection toolkit, with detection latency and precision assessed against pilot baselines and a target of at least 30% reduction in median time to detect."
+      },
+      {
+       "outcome": "Advanced adaptive AI systems that evolve with dynamic cybersecurity challenges",
+       "status": "covered",
+       "where": "Objective and results propose adaptive defence models that incorporate emerging threat patterns, with adaptation, explainability, bias and adversarial robustness assessed in pilots."
+      },
+      {
+       "outcome": "Contribute to drastically reduce reaction time for the recovery of systems",
+       "status": "covered",
+       "where": "Objective and results propose a SOC response and recovery framework, with a target of at least 25% reduction in median time to recovery measured against pilot baselines."
+      }
+     ],
+     "strengths": [
+      "The objective is pertinent to the call and sets measurable detection and recovery targets, an M30 validation point and a plan to agree success criteria with lead users.",
+      "The proposal addresses the call’s combination of detection, adaptive defence and trustworthy AI, including adversarial manipulation, transparency, bias and AI Act compliance support.",
+      "The results outline plausible users and a route from research and design through pilot evaluation to operational uptake; the SOC response and recovery framework also reflects the call’s SOC/Cyber Hub focus.",
+      "The draft is appropriately candid about missing pilot users, incomplete state-of-the-art evidence and unconfirmed partner roles rather than presenting these as established."
+     ],
+     "weaknesses": [
+      {
+       "criterion": "Excellence",
+       "part": "background",
+       "owner": "sea",
+       "issue": "The beyond-state-of-the-art contribution is asserted as a call-level gap; the draft provides no concrete comparator or evidence that its proposed combination is novel or technically feasible.",
+       "fix": "Add a focused comparison with relevant research and operational solutions, identify the specific performance or capability gap, and define measurable criteria for demonstrating improvement over that baseline."
+      },
+      {
+       "criterion": "Excellence",
+       "part": "results",
+       "owner": "sea",
+       "issue": "The methodology describes intended evaluations and properties but not the technical approach or key design and validation choices needed to judge soundness.",
+       "fix": "Specify the detection and adaptation methods, data sources, validation scenarios, update safeguards and technical assumptions; explain how open-science practices and any relevant gender dimension will be handled or why they are not relevant."
+      },
+      {
+       "criterion": "Impact",
+       "part": "results",
+       "owner": "sea",
+       "issue": "Lead users are described only as groups to be recruited. Pilot access and post-project uptake are therefore not yet evidenced, limiting the credibility of the pathway to outcomes.",
+       "fix": "Secure and name pilot operators and SOC or integration users, document their commitments and roles in validation, and specify how each will adopt, integrate or extend the results."
+      },
+      {
+       "criterion": "Impact",
+       "part": "phases",
+       "owner": "pm",
+       "issue": "Uptake and exploitation are described in general terms, while dissemination and communication actions and partner commitments are not specified.",
+       "fix": "Set quantified dissemination, communication and exploitation actions with audiences, channels, timing and KPIs; obtain partner statements of exploitation intent and define the SME’s product or service route."
+      },
+      {
+       "criterion": "Impact",
+       "part": "objective",
+       "owner": "sea",
+       "issue": "The targets are measurable but their ambition and expected wider significance are not substantiated; the regional-to-international pathway is largely qualitative.",
+       "fix": "Justify the 30% detection and 25% recovery targets with a baseline rationale, define measurement conditions and add scale and significance indicators for adoption beyond the pilots."
+      },
+      {
+       "criterion": "Implementation",
+       "part": "phases",
+       "owner": "pm",
+       "issue": "The WP sequence is understandable, but the plan lacks milestones, deliverables and concrete risk controls; WP1 mentions risk monitoring without specifying mitigation actions.",
+       "fix": "Define deliverables, dated milestones and dependencies for each WP, link each to objectives and outcomes, and add specific technical, data-access and pilot-recruitment risks with owners and mitigations."
+      },
+      {
+       "criterion": "Implementation",
+       "part": "organisations",
+       "owner": "pm",
+       "issue": "The consortium consists only of a research organisation, SME and university; external pilots and lead users are unconfirmed, and partner roles are explicitly proposed rather than agreed.",
+       "fix": "Identify committed ICS pilot sites and SOC or operator partners, assign confirmed WP leadership and task-level responsibilities, and show how the consortium covers operational validation and the relevant value chain."
+      },
+      {
+       "criterion": "Implementation",
+       "part": "phases",
+       "owner": "pm",
+       "issue": "The €4–5M project budget is not planned, so the adequacy of resources for three external pilots and the proposed development and validation work cannot be assessed.",
+       "fix": "Provide a work-package-level budget and resource rationale, including personnel, pilot access, data and infrastructure costs, and confirm that these fit the planned activities and call budget."
+      }
+     ],
+     "summary": "The proposal is well aligned with the call and presents measurable objectives and a coherent set of technical results, but the methodological advance beyond the state of the art and the evidence underpinning its targets remain limited. Potential impact is credible in outline, while implementation is weakened by unsecured pilots, an unplanned budget and the absence of defined deliverables, milestones and concrete risk mitigations."
+    }
+   },
+   {
+    "schema": "Evaluation",
+    "model": "claude-haiku-5.5",
+    "output": {
+     "excellence": 3.0,
+     "impact": 2.5,
+     "implementation": 2.5,
+     "outcomes": [
+      {
+       "outcome": "AI-driven solutions for real-time cyber threat detection",
+       "status": "covered",
+       "where": "Objective (EO1 named, 30% reduction in median time to detect); Results: Real-time ICS threat-detection toolkit with latency and precision measured against baselines. Real-time detection is ICS-specific but the EO is addressed; detection method novelty is not explained."
+      },
+      {
+       "outcome": "Advanced adaptive AI systems that evolve with dynamic cybersecurity challenges",
+       "status": "partly",
+       "where": "Objective (EO2, adaptation to emerging attack patterns); Results: Adaptive and tested defence models with a controlled model-update approach. The draft does not specify how models learn continuously from new threats or how adaptation is safely bounded beyond a single sentence."
+      },
+      {
+       "outcome": "Contribute to drastically reduce reaction time for the recovery of systems",
+       "status": "covered",
+       "where": "Objective (25% reduction in median time to recovery, EO3); Results: SOC response and recovery framework with recovery-time measurement. Target is quantified but the baseline and the route to a 'drastic' reduction are not justified."
+      }
+     ],
+     "strengths": [
+      "Objective states quantified targets (30% reduction in median time to detect, 25% in median time to recovery) with a defined validation setting of at least three external pilots.",
+      "Explicit coverage of trustworthy-AI requirements (adversarial robustness, bias, transparency, AI Act support) linked to the call's scope.",
+      "Work plan has clear phase logic (WP2 design M1–M18, WP3 pilots M12–M30, WP4 uptake to M36) and the draft openly acknowledges gaps in lead users and exploitation."
+     ],
+     "weaknesses": [
+      {
+       "criterion": "Excellence",
+       "part": "background",
+       "owner": "sea",
+       "issue": "The state of the art is not described; the draft explicitly declines to make a comparative claim, so the step beyond the state of the art is not explicit or credible.",
+       "fix": "Name at least two existing ICS intrusion-detection or AI-SOC approaches, state their limitation, and state the specific technical advance this project makes."
+      },
+      {
+       "criterion": "Excellence",
+       "part": "objective",
+       "owner": "sea",
+       "issue": "Methodology is not described: no assumptions, datasets, ML techniques or open-science approach are named, and the gender dimension is absent.",
+       "fix": "Add one sentence naming the ML techniques, the data sources for ICS testing, the main assumption, and an open-science commitment."
+      },
+      {
+       "criterion": "Impact",
+       "part": "results",
+       "owner": "sea",
+       "issue": "Impact pathway from results to outcomes and impacts is asserted rather than quantified; no KPIs for uptake, no target years or numbers of users beyond pilot count.",
+       "fix": "Add KPIs such as number of operators adopting the toolkit by a stated year, and a regional, national, European and international pathway with numeric targets."
+      },
+      {
+       "criterion": "Impact",
+       "part": "results",
+       "owner": "sea",
+       "issue": "Lead Users are not named and the draft states none are recruited; the route from pilots to uptake depends on them.",
+       "fix": "Name at least two candidate lead users (operators or SOC providers) with letters of intent and state how each will take results to the next level."
+      },
+      {
+       "criterion": "Impact",
+       "part": "background",
+       "owner": "sea",
+       "issue": "No stakeholder map or value-chain logic is provided beyond a list of user types.",
+       "fix": "Add a short value-chain map showing ICS operators, SOC providers, integrators and regulators, and their roles in uptake."
+      },
+      {
+       "criterion": "Implementation",
+       "part": "phases",
+       "owner": "pm",
+       "issue": "No milestones, deliverables or risk-mitigation measures are listed for WP1–WP4; the risk of pilot recruitment is noted but not mitigated in the work plan.",
+       "fix": "Add a milestone table (e.g. M6 success criteria agreed, M18 design freeze, M30 pilot report) and a risk register with mitigations for pilot recruitment and AI Act compliance."
+      },
+      {
+       "criterion": "Implementation",
+       "part": "organisations",
+       "owner": "pm",
+       "issue": "No ICS operator, SOC or pilot partner is in the consortium and no TRL or budget is planned, so resources cannot be judged against the work.",
+       "fix": "Add at least one ICS operator or SOC partner with a named pilot role, and provide an indicative budget split by partner and work package."
+      },
+      {
+       "criterion": "Implementation",
+       "part": "phases",
+       "owner": "pm",
+       "issue": "Work packages are not explicitly linked to objectives and outcomes in a matrix; WP1 has no deliverables.",
+       "fix": "Add a short table linking each WP to objective number and EO, and list deliverables and dates for WP1."
+      }
+     ],
+     "summary": "The proposal addresses all three Expected Outcomes with quantified targets and a clear phase logic, but it lacks an explicit state-of-the-art gap, a described methodology, and named lead users or pilot partners. Impact and implementation are weakened by unquantified pathways, missing milestones and risks, and a consortium without ICS operators or a budget."
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,653 @@
+{
+ "recorded_on": "2026-12-08",
+ "seconds": 14,
+ "cost_usd": 0.00187,
+ "metrics": {
+  "hit_at_3": 1.0,
+  "mrr": 1.0,
+  "explained": 1.0,
+  "organisations": 1.0
+ },
+ "details": {
+  "ranked": [
+   "HORIZON-CL3-2027-02-CS-ECCC-01",
+   "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME",
+   "HORIZON-CL5-2027-02-D3-24",
+   "HORIZON-CL3-2027-02-CS-ECCC-03",
+   "HORIZON-MISS-2027-04-CIT-01"
+  ],
+  "scope_items_proposed": 6,
+  "scope_items_kept": 6,
+  "organisations": [
+   "Centre for Research and Technology Hellas",
+   "Angler s. r. o.",
+   "ENMOS ENDUSTRIYEL OTOMASYON ELEKTRONIK IMALAT SANAYI TICARET ANONIM SIRKET"
+  ]
+ },
+ "recording": {
+  "structured_call": [
+   {
+    "schema": "GuardVerdict",
+    "model": null,
+    "output": {
+     "allowed": true,
+     "reason": "This describes a research and innovation topic suitable for an EU funding proposal."
+    }
+   },
+   {
+    "schema": "CallFits",
+    "model": null,
+    "output": {
+     "items": [
+      {
+       "call_id": "HORIZON-CL3-2027-02-CS-ECCC-01",
+       "why": "Your OT anomaly detection and explainable alerts match the expected outcome on AI-driven real-time cyber threat detection. Your incident-response playbooks also fit the scope’s focus on response times and explainability.",
+       "role": "Technology provider: you could contribute real-time anomaly detection, explainable alerts and automated incident-response capabilities to an AI cybersecurity solution.",
+       "scope_items": [
+        "Develop AI-driven solutions and tools for real-time cyber threat detection.",
+        "Investigating novel machine learning techniques to detect anomalies, malicious activity, and AI-powered cyber threats in real time, improving situational awareness and response times.",
+        "Exploring AI techniques that continuously learn from new cyber threats, adapting to emerging attack patterns, while maintaining robustness and explainability."
+       ]
+      },
+      {
+       "call_id": "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME",
+       "why": "Your AI-driven threat detection and automated response match the call’s focus on deploying AI cybersecurity tools for SMEs. The profile does not establish that your solution is market-ready or already adapted as a user-friendly SME toolkit, so those may need development or validation.",
+       "role": "Technology provider: you could offer your AI threat-detection and incident-response tools for adaptation and deployment to SMEs.",
+       "scope_items": [
+        "Provide and deploy up to date AI-powered tools and services to organisations (in particular SMEs) to prepare, protect and respond to cybersecurity threats.",
+        "Development of user-friendly sets of tools (e.g. toolkit) based on AI to automate main cybersecurity processes in SMEs.",
+        "A function that supports the assessment and management of an SME’s cybersecurity risks."
+       ]
+      },
+      {
+       "call_id": "HORIZON-CL5-2027-02-D3-24",
+       "why": "The outcomes and scope focus on AI tools for grid and market operations, energy-system data infrastructure and consumer applications. Your profile describes cybersecurity for industrial networks, not energy-system AI or grid operations.",
+       "role": "Your current expertise does not establish a suitable consortium role for this call, which focuses on AI for energy-system operations.",
+       "scope_items": []
+      },
+      {
+       "call_id": "HORIZON-CL3-2027-02-CS-ECCC-03",
+       "why": "The call concerns post-quantum schemes, cryptanalysis, implementation security and privacy-enhancing protocols. Your profile does not describe expertise in cryptography or post-quantum security.",
+       "role": "Your current expertise does not establish a suitable role for this call, which focuses on post-quantum cryptography and digital trust.",
+       "scope_items": []
+      },
+      {
+       "call_id": "HORIZON-MISS-2027-04-CIT-01",
+       "why": "The expected outcomes and scope concern LVDC microgrid safety, efficiency, renewables, storage and deployment in cities. Your profile does not describe expertise in microgrids or energy systems.",
+       "role": "Your current expertise does not establish a suitable role for this call, which focuses on LVDC microgrids and urban energy integration.",
+       "scope_items": []
+      },
+      {
+       "call_id": "HORIZON-JU-CHIPS-2026-QUANTUM-2-RIA",
+       "why": "The scope focuses on quantum-system components and subsystems, such as control electronics, photonics, cryogenics and integration. Your profile does not describe quantum technologies or microelectronics.",
+       "role": "Your current expertise does not establish a suitable role for this call, which focuses on enabling technologies for quantum systems.",
+       "scope_items": []
+      },
+      {
+       "call_id": "HORIZON-NATURE-2027-02-05",
+       "why": "The expected outcomes concern biodiversity monitoring schemes and tools for implementing environmental legislation. Your profile does not describe biodiversity, ecological monitoring or environmental data.",
+       "role": "Your current expertise does not establish a suitable role for this call, which focuses on biodiversity monitoring and environmental-policy tools.",
+       "scope_items": []
+      },
+      {
+       "call_id": "HORIZON-CL5-2027-05-D2-08",
+       "why": "The scope requires demonstrations of long-duration battery technologies and assessment of their materials, use cases and performance. Your profile does not describe battery storage or energy-system demonstrations.",
+       "role": "Your current expertise does not establish a suitable role for this call, which focuses on long-duration battery storage demonstrations.",
+       "scope_items": []
+      },
+      {
+       "call_id": "HORIZON-MISS-2027-04-CIT-02",
+       "why": "The expected outcomes and scope concern hydrogen applications, infrastructure, and twinning cities with Hydrogen Valleys. Your profile does not describe hydrogen technologies or city decarbonisation.",
+       "role": "Your current expertise does not establish a suitable role for this call, which focuses on hydrogen strategies and city-to-city collaboration.",
+       "scope_items": []
+      },
+      {
+       "call_id": "HORIZON-MISS-2027-05-SOIL-03-two-stage",
+       "why": "The expected outcomes and scope concern landscape-scale agroforestry, soil-health practices and related business models. Your profile does not describe agriculture, forestry or soil-health expertise.",
+       "role": "Your current expertise does not establish a suitable role for this call, which focuses on agroforestry and soil health.",
+       "scope_items": []
+      }
+     ]
+    }
+   }
+  ],
+  "openalex.coordinated_projects": [
+   {
+    "args": [
+     "cyber threat detection"
+    ],
+    "output": [
+     {
+      "id": "786698",
+      "title": "Advanced Cyber-Threat Intelligence, Detection, and Mitigation Platform for a Trusted Internet of Things",
+      "year": 2018,
+      "scheme": "H2020 - RIA",
+      "url": "https://cordis.europa.eu/project/id/786698",
+      "coordinator": "KENTRO MELETON ASFALEIAS",
+      "coordinator_id": "",
+      "country": "EL"
+     },
+     {
+      "id": "833742",
+      "title": "A Novel Adaptive Cybersecurity Framework for the Internet-of-Vehicles",
+      "year": 2019,
+      "scheme": "H2020 - IA",
+      "url": "https://cordis.europa.eu/project/id/833742",
+      "coordinator": "Centre for Research and Technology Hellas",
+      "coordinator_id": "I4210134249",
+      "country": "GR"
+     },
+     {
+      "id": "101331901",
+      "title": "Foundational security layer for deepfake detection",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-EIC-ACC",
+      "url": "https://cordis.europa.eu/project/id/101331901",
+      "coordinator": "SENSITY B.V.",
+      "coordinator_id": "",
+      "country": "NL"
+     },
+     {
+      "id": "833042",
+      "title": "Secure Intelligent Methods for Advanced RecoGnition of malware and stegomalware",
+      "year": 2019,
+      "scheme": "H2020 - IA",
+      "url": "https://cordis.europa.eu/project/id/833042",
+      "coordinator": "FernUniversität in Hagen",
+      "coordinator_id": "I120691247",
+      "country": "DE"
+     },
+     {
+      "id": "101120221",
+      "title": "COoperative Cyber prOtectiON for modern power grids",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101120221",
+      "coordinator": "University of Cyprus",
+      "coordinator_id": "I34771391",
+      "country": "CY"
+     },
+     {
+      "id": "883188",
+      "title": "Democratizing a Cyber Security Toolkit for SMEs and MEs",
+      "year": 2020,
+      "scheme": "H2020 - IA",
+      "url": "https://cordis.europa.eu/project/id/883188",
+      "coordinator": "INETUM",
+      "coordinator_id": "",
+      "country": "FR"
+     },
+     {
+      "id": "101139198",
+      "title": "Intelligent Trust and Security Orchestration for 6G Distributed Cloud Environments",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-JU-RIA",
+      "url": "https://cordis.europa.eu/project/id/101139198",
+      "coordinator": "GIGASYS SOLUTIONS SL",
+      "coordinator_id": "",
+      "country": "ES"
+     },
+     {
+      "id": "833418",
+      "title": "Sharing and Automation for Privacy Preserving Attack Neutralization",
+      "year": 2019,
+      "scheme": "H2020 - IA",
+      "url": "https://cordis.europa.eu/project/id/833418",
+      "coordinator": "Fraunhofer-Gesellschaft",
+      "coordinator_id": "I4923324",
+      "country": "DE"
+     },
+     {
+      "id": "833481",
+      "title": "SOC & Csirt Response to Attacks & Threats based on attack defence graphs Evaluation Systems",
+      "year": 2019,
+      "scheme": "H2020 - IA",
+      "url": "https://cordis.europa.eu/project/id/833481",
+      "coordinator": "Netherlands Organisation for Applied Scientific Research",
+      "coordinator_id": "I148297040",
+      "country": "NL"
+     },
+     {
+      "id": "101119681",
+      "title": "ResilMesh:  Situation Aware enabled Cyber Resilience for Dispersed, Heterogenous Cyber Systems",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101119681",
+      "coordinator": "Technological University of the Shannon: Midlands Midwest",
+      "coordinator_id": "I4387152804",
+      "country": "IE"
+     },
+     {
+      "id": "101192749",
+      "title": "Extended zero-trust and intelligent security for resilient and quantum-safe 6G networks and services",
+      "year": 2025,
+      "scheme": "HORIZON - HORIZON-JU-RIA",
+      "url": "https://cordis.europa.eu/project/id/101192749",
+      "coordinator": "Centre for Research and Technology Hellas",
+      "coordinator_id": "I4210134249",
+      "country": "GR"
+     },
+     {
+      "id": "787011",
+      "title": "SPEAR: Secure and PrivatE smArt gRid",
+      "year": 2018,
+      "scheme": "H2020 - RIA",
+      "url": "https://cordis.europa.eu/project/id/787011",
+      "coordinator": "University of Macedonia",
+      "coordinator_id": "I192756129",
+      "country": "GR"
+     },
+     {
+      "id": "865357",
+      "title": "AeronautiCal Cyber INtrusion dEtection mechanism",
+      "year": 2019,
+      "scheme": "H2020 - IA",
+      "url": "https://cordis.europa.eu/project/id/865357",
+      "coordinator": "GMVIS SKYSOFT SA",
+      "coordinator_id": "",
+      "country": "PT"
+     },
+     {
+      "id": "883273",
+      "title": "A Dynamic and Self-Organized Artificial Swarm Intelligence Solution for Security and Privacy Threats in Healthcare ICT Infrastructures",
+      "year": 2020,
+      "scheme": "H2020 - RIA",
+      "url": "https://cordis.europa.eu/project/id/883273",
+      "coordinator": "National Research Council",
+      "coordinator_id": "I4210155236",
+      "country": "IT"
+     },
+     {
+      "id": "101312998",
+      "title": "Osavul's On-Premise AI System for Predictive Hybrid Threat Detection in Europe",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-EIC",
+      "url": "https://cordis.europa.eu/project/id/101312998",
+      "coordinator": "MIA TECHNOLOGIES LLC",
+      "coordinator_id": "",
+      "country": "UA"
+     },
+     {
+      "id": "101020259",
+      "title": "Autonomous Trust, Security and Privacy Management Framework for IoT",
+      "year": 2021,
+      "scheme": "H2020 - RIA",
+      "url": "https://cordis.europa.eu/project/id/101020259",
+      "coordinator": "Instituto Pedro Nunes",
+      "coordinator_id": "I4402554021",
+      "country": "PT"
+     },
+     {
+      "id": "787002",
+      "title": "SAFEguard of Critical heAlth infrastructure",
+      "year": 2018,
+      "scheme": "H2020 - IA",
+      "url": "https://cordis.europa.eu/project/id/787002",
+      "coordinator": "Assistance Publique Hôpitaux de Marseille",
+      "coordinator_id": "I4210087487",
+      "country": "FR"
+     },
+     {
+      "id": "836253",
+      "title": "ELEVATE - Automated Detection & Response Control Access Network Security Platform to face the most sophisticated security threats",
+      "year": 2019,
+      "scheme": "H2020 - SME-1",
+      "url": "https://cordis.europa.eu/project/id/836253",
+      "coordinator": "OPEN CLOUD FACTORY SL",
+      "coordinator_id": "",
+      "country": "ES"
+     },
+     {
+      "id": "101063107",
+      "title": "Organization sPecific Threat Intelligence Mining and sharing",
+      "year": 2022,
+      "scheme": "HORIZON - HORIZON-TMA-MSCA-PF-EF",
+      "url": "https://cordis.europa.eu/project/id/101063107",
+      "coordinator": "University of Padua",
+      "coordinator_id": "I138689650",
+      "country": "IT"
+     },
+     {
+      "id": "786409",
+      "title": "RESIlience enhancement and risk control platform for communication infraSTructure Operators",
+      "year": 2018,
+      "scheme": "H2020 - IA",
+      "url": "https://cordis.europa.eu/project/id/786409",
+      "coordinator": "LEONARDO - SOCIETA PER  AZIONI",
+      "coordinator_id": "",
+      "country": "IT"
+     },
+     {
+      "id": "883335",
+      "title": "Practical Autonomous Cyberhealth for resilient SMEs & Microenterprises",
+      "year": 2020,
+      "scheme": "H2020 - IA",
+      "url": "https://cordis.europa.eu/project/id/883335",
+      "coordinator": "DIADIKASIA BUSINESS CONSULTING SYMVOULOI EPICHEIRISEON AE",
+      "coordinator_id": "",
+      "country": "EL"
+     },
+     {
+      "id": "833088",
+      "title": "Improving resilience of sensitive industrial plants & infrastructures exposed to cyber-physical threats, by means of an open testbed stress-testing system",
+      "year": 2019,
+      "scheme": "H2020 - IA",
+      "url": "https://cordis.europa.eu/project/id/833088",
+      "coordinator": "ENGINEERING - INGEGNERIA INFORMATICA SPA",
+      "coordinator_id": "",
+      "country": "IT"
+     },
+     {
+      "id": "101168016",
+      "title": "Vigilant Maritime Surveillance of Critical Submarine Infrastructure",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101168016",
+      "coordinator": "Laurea University of Applied Sciences",
+      "coordinator_id": "I5188418",
+      "country": "FI"
+     },
+     {
+      "id": "871518",
+      "title": "A COmprehensive cyber-intelligence framework for resilient coLLABorative manufacturing Systems",
+      "year": 2020,
+      "scheme": "H2020 - RIA",
+      "url": "https://cordis.europa.eu/project/id/871518",
+      "coordinator": "Commissariat à l'Énergie Atomique et aux Énergies Alternatives",
+      "coordinator_id": "I2738703131",
+      "country": "FR"
+     },
+     {
+      "id": "101269392",
+      "title": "PROTECTING ROAD ELECTRIC VEHICLES ECOSYSTEM THROUGH ENHANCED CYBER RESILIENCE AND NETWORKED THREAT MITIGATION",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101269392",
+      "coordinator": "Etra (Spain)",
+      "coordinator_id": "I4210146178",
+      "country": "ES"
+     }
+    ]
+   },
+   {
+    "args": [
+     "anomaly detection"
+    ],
+    "output": [
+     {
+      "id": "808126",
+      "title": "Cybersecurity anomaly detection solution for critical infrastructures",
+      "year": 2018,
+      "scheme": "H2020 - SME-1",
+      "url": "https://cordis.europa.eu/project/id/808126",
+      "coordinator": "SI-GA DATA SECURITY (2014) LTD",
+      "coordinator_id": "",
+      "country": "IL"
+     },
+     {
+      "id": "101066739",
+      "title": "Digital Twin Anomaly Detection Decision-Making for Bridge Management",
+      "year": 2022,
+      "scheme": "HORIZON - HORIZON-TMA-MSCA-PF-EF",
+      "url": "https://cordis.europa.eu/project/id/101066739",
+      "coordinator": "OsloMet – Oslo Metropolitan University",
+      "coordinator_id": "I184531372",
+      "country": "NO"
+     },
+     {
+      "id": "101226039",
+      "title": "Build and Extend CBRN-E related Hazard-Assessment and Anomaly Detection Capabilities on Urban Environment.",
+      "year": 2025,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101226039",
+      "coordinator": "STICHTING DUTCH INSTITUTE FOR SAFE & SECURE SPACES",
+      "coordinator_id": "",
+      "country": "NL"
+     },
+     {
+      "id": "956085",
+      "title": "Anomaly Detection combining time series and unstructured data using AI/ML algorithms in a distributed cloud/edge device scenario",
+      "year": 2020,
+      "scheme": "H2020 - CSA-LSP",
+      "url": "https://cordis.europa.eu/project/id/956085",
+      "coordinator": "QBEE AS",
+      "coordinator_id": "",
+      "country": "NO"
+     },
+     {
+      "id": "953760",
+      "title": "Aerial robotic platform for indoor safety and security",
+      "year": 2020,
+      "scheme": "H2020 - SME",
+      "url": "https://cordis.europa.eu/project/id/953760",
+      "coordinator": "INDOOR ROBOTICS LTD",
+      "coordinator_id": "",
+      "country": "IL"
+     },
+     {
+      "id": "101267258",
+      "title": "A Vision-driven Robotic Dynamic Grasping System for Anomaly Objects in Dynamic Production Scenarios",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-TMA-MSCA-PF-EF",
+      "url": "https://cordis.europa.eu/project/id/101267258",
+      "coordinator": "University of Cambridge",
+      "coordinator_id": "I241749",
+      "country": "GB"
+     },
+     {
+      "id": "101094901",
+      "title": "SECURITY PROTECTION TOOLS FOR NETWORKED MEDICAL DEVICES",
+      "year": 2022,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101094901",
+      "coordinator": "SPACE HELLAS ANONYMI ETAIREIA SYSTIMATA KAI YPIRESIES TILEPIKOINONIONPLIROFORIKIS ASFALEIAS - IDIOTIKI EPICHEIRISI PAROCHIS YPERISION ASFA",
+      "coordinator_id": "",
+      "country": "EL"
+     },
+     {
+      "id": "101227080",
+      "title": "Doctoral Network for reSilience exPeRts IN future larGe-scale critical infrastructures",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-TMA-MSCA-DN",
+      "url": "https://cordis.europa.eu/project/id/101227080",
+      "coordinator": "Université d'Orléans",
+      "coordinator_id": "I12449238",
+      "country": "FR"
+     },
+     {
+      "id": "101310088",
+      "title": "OptiDye Control – Smart Optical Sensor For Water and Energy Efficiency",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-CSA",
+      "url": "https://cordis.europa.eu/project/id/101310088",
+      "coordinator": "ENMOS ENDUSTRIYEL OTOMASYON ELEKTRONIK IMALAT SANAYI TICARET ANONIM SIRKET",
+      "coordinator_id": "",
+      "country": "TR"
+     },
+     {
+      "id": "101119747",
+      "title": "Trustworthy mEthodologies, open knowLedgE & autoMated tools for sEcurity Testing of IoT software,  haRdware & ecosYstems",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101119747",
+      "coordinator": "Nokia (Germany)",
+      "coordinator_id": "I4210159457",
+      "country": "DE"
+     },
+     {
+      "id": "101309199",
+      "title": "Monitoring and Reporting of Illegal Trafficking and Maritime Enforcement",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101309199",
+      "coordinator": "SOFTWARE IMAGINATION AND VISION SRL",
+      "coordinator_id": "",
+      "country": "RO"
+     },
+     {
+      "id": "101297823",
+      "title": "Transforming Predictive Maintenance (PdM) with Bio-Inspired Magnetic Neurons and GenAI",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-EIC-ACC",
+      "url": "https://cordis.europa.eu/project/id/101297823",
+      "coordinator": "GOLANA COMPUTING",
+      "coordinator_id": "",
+      "country": "FR"
+     },
+     {
+      "id": "101225910",
+      "title": "Resilient Edge Systems for Critical infrastructure and Urban Environments",
+      "year": 2025,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101225910",
+      "coordinator": "RISE Research Institutes of Sweden",
+      "coordinator_id": "I2800664555",
+      "country": "SE"
+     },
+     {
+      "id": "101021936",
+      "title": "rEsilient and seLf-healed EleCTRical pOwer Nanogrid",
+      "year": 2021,
+      "scheme": "H2020 - IA",
+      "url": "https://cordis.europa.eu/project/id/101021936",
+      "coordinator": "NETCOMPANY SA",
+      "coordinator_id": "",
+      "country": "BE"
+     },
+     {
+      "id": "893146",
+      "title": "Multivariate Analysis of Big Data in Software Defined Networks",
+      "year": 2021,
+      "scheme": "H2020 - MSCA-IF",
+      "url": "https://cordis.europa.eu/project/id/893146",
+      "coordinator": "Universidad de Granada",
+      "coordinator_id": "I173304897",
+      "country": "ES"
+     },
+     {
+      "id": "101284681",
+      "title": "Machine Learning for Detection and Forecasting of Aerosol Events Using Long-Term Aerosol Measurements from Coastal, Rural and Urban Environments",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-TMA-MSCA-PF-EF",
+      "url": "https://cordis.europa.eu/project/id/101284681",
+      "coordinator": "Center for Physical Sciences and Technology",
+      "coordinator_id": "I4210087412",
+      "country": "LT"
+     },
+     {
+      "id": "101328431",
+      "title": "ANGLER: PHYSICAL AI-POWERED HYBRID MARITIME AGENT FOR COASTAL MONITORING AND INFRASTRUCTURE INSPECTION",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-EIC",
+      "url": "https://cordis.europa.eu/project/id/101328431",
+      "coordinator": "Angler s. r. o.",
+      "coordinator_id": "",
+      "country": "CZ"
+     },
+     {
+      "id": "871518",
+      "title": "A COmprehensive cyber-intelligence framework for resilient coLLABorative manufacturing Systems",
+      "year": 2020,
+      "scheme": "H2020 - RIA",
+      "url": "https://cordis.europa.eu/project/id/871518",
+      "coordinator": "Commissariat à l'Énergie Atomique et aux Énergies Alternatives",
+      "coordinator_id": "I2738703131",
+      "country": "FR"
+     },
+     {
+      "id": "101270853",
+      "title": "Population-based Structural health monitoring: Advancing Foundations, mEthods, and real-world validations",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-TMA-MSCA-PF-EF",
+      "url": "https://cordis.europa.eu/project/id/101270853",
+      "coordinator": "ETH Zurich",
+      "coordinator_id": "I35440088",
+      "country": "CH"
+     },
+     {
+      "id": "101233379",
+      "title": "Advancing the Digitization and Analysis of Dynamic Cultural Heritage Objects",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101233379",
+      "coordinator": "Universidad de Salamanca",
+      "coordinator_id": "I184999862",
+      "country": "ES"
+     },
+     {
+      "id": "101309470",
+      "title": "Financial Intelligence & Tracking for European Counter Terrorism",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101309470",
+      "coordinator": "IDRYMA TECHNOLOGIAS KAI EREVNAS",
+      "coordinator_id": "",
+      "country": "EL"
+     },
+     {
+      "id": "101236645",
+      "title": "Advancing European Dry Cured Ham Value Chains with Data-Driven Authentication and Global Traceability Standards",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-TMA-MSCA-SE",
+      "url": "https://cordis.europa.eu/project/id/101236645",
+      "coordinator": "Universitat Autònoma de Barcelona",
+      "coordinator_id": "I123044942",
+      "country": "ES"
+     },
+     {
+      "id": "101284617",
+      "title": "A Multi-agent Explainable Detection and Inference for Collaborative Wind Turbine Systems",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-TMA-MSCA-PF-EF",
+      "url": "https://cordis.europa.eu/project/id/101284617",
+      "coordinator": "University of Portsmouth",
+      "coordinator_id": "I63072094",
+      "country": "GB"
+     },
+     {
+      "id": "101311204",
+      "title": "ADAM is AI-Driven Air Monitoring system for high resolution city mapping on air pollution monitoring. We aim to help people to be able to see how air polluted in their neighborhood.",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-EIC",
+      "url": "https://cordis.europa.eu/project/id/101311204",
+      "coordinator": "SINTROL LLC",
+      "coordinator_id": "",
+      "country": "UA"
+     },
+     {
+      "id": "101310796",
+      "title": "High Precision Leak Detection and Localisation for Smarter Water Systems",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-CSA",
+      "url": "https://cordis.europa.eu/project/id/101310796",
+      "coordinator": "LOOP FUTURE- DESENVOLVIMENTO DE SOLUCOES TECNOLOGICAS SA",
+      "coordinator_id": "",
+      "country": "PT"
+     }
+    ]
+   },
+   {
+    "args": [
+     "AI-driven intrusion detection industrial"
+    ],
+    "output": []
+   }
+  ],
+  "openalex.homepages": [
+   {
+    "args": [
+     [
+      "I4210134249",
+      "I4210146178",
+      "I184999862"
+     ]
+    ],
+    "output": {
+     "I184999862": "https://www.usal.es",
+     "I4210134249": "https://www.certh.gr",
+     "I4210146178": "http://www.grupoetra.com/en/"
+    }
+   }
+  ]
+ }
+}

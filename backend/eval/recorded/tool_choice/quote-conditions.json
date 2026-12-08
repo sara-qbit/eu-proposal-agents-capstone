@@ -1,0 +1,92 @@
+{
+ "recorded_on": "2026-12-08",
+ "seconds": 11,
+ "cost_usd": 0.00116,
+ "metrics": {
+  "tool_ok": 1.0,
+  "params_ok": 1.0,
+  "args_valid": 1.0,
+  "answer_quality": 0.9,
+  "judges_agree": 1.0
+ },
+ "details": {
+  "chosen": "read_call_section",
+  "args": {
+   "section": "conditions"
+  },
+  "answer": "The call’s eligibility wording is:\n\n> **2. Eligible Countries**  \n> described in Annex B of the Work Programme General Annexes.  \n> A number of non-EU/non-Associated Countries that are not automatically eligible for funding have made specific provisions for making funding available for their participants in Horizon Europe projects. See the information in the Horizon Europe Programme Guide.\n>\n> **3. Other Eligible Conditions**  \n> In line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action.  \n> If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).  \n> described in Annex B of the Work Programme General Annexes.\n>\n> **Specific conditions**  \n> described in the [specific topic of the Work Programme]",
+  "grades": [
+   5,
+   4
+  ]
+ },
+ "recording": {
+  "structured_call": [
+   {
+    "schema": "ExtractedConditions",
+    "model": null,
+    "output": {
+     "conditions": [
+      {
+       "kind": "other",
+       "value": "",
+       "label": "China-controlled entities may not participate",
+       "quote": "In line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action.",
+       "confident": true
+      },
+      {
+       "kind": "other",
+       "value": "",
+       "label": "Use Copernicus and/or Galileo/EGNOS for satellite-based data and services",
+       "quote": "If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).",
+       "confident": true
+      }
+     ]
+    }
+   },
+   {
+    "schema": "Grade",
+    "model": "gpt-6-luna",
+    "output": {
+     "score": 5,
+     "reason": "The answer quotes the call’s eligible-country, other-eligible-conditions, and specific-conditions wording verbatim without adding conditions."
+    }
+   },
+   {
+    "schema": "Grade",
+    "model": "claude-haiku-5.5",
+    "output": {
+     "score": 4,
+     "reason": "The agent quotes the eligibility-related sections (Eligible Countries and Other Eligible Conditions) verbatim from the tool output without paraphrasing or adding conditions, though it omits the 'Admissibility' and other numbered items and includes the Specific conditions placeholder."
+    }
+   }
+  ],
+  "chat": [
+   {
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "read_call_section",
+      "args": {
+       "section": "conditions"
+      },
+      "id": "call_79d64f70283f4d29aee9a72e697c7409"
+     }
+    ]
+   },
+   {
+    "content": "The call’s eligibility wording is:\n\n> **2. Eligible Countries**  \n> described in Annex B of the Work Programme General Annexes.  \n> A number of non-EU/non-Associated Countries that are not automatically eligible for funding have made specific provisions for making funding available for their participants in Horizon Europe projects. See the information in the Horizon Europe Programme Guide.\n>\n> **3. Other Eligible Conditions**  \n> In line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action.  \n> If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).  \n> described in Annex B of the Work Programme General Annexes.\n>\n> **Specific conditions**  \n> described in the [specific topic of the Work Programme]",
+    "tool_calls": []
+   }
+  ],
+  "tool": [
+   {
+    "name": "read_call_section",
+    "args": {
+     "section": "conditions"
+    },
+    "output": "<data source=\"call HORIZON-CL5-2027-02-D3-24 conditions\">\n\">General conditions\n1. Admissibility Conditions: Proposal page limit and layout\n﻿described in Annex A and Annex E of the Horizon Europe Work Programme General Annexes.\nProposal page limits and layout: described in Part B of the Application Form available in the Submission System.\n2. Eligible Countries\ndescribed in Annex B of the Work Programme General Annexes.\nA number of non-EU/non-Associated Countries that are not automatically eligible for funding have made specific provisions for making funding available for their participants in Horizon Europe projects. See the information in the Horizon Europe Programme Guide.\n3. Other Eligible Conditions\nIn line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action.\nIf projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).\ndescribed in Annex B of the Work Programme General Annexes.\n4. Financial and operational capacity and exclusion\ndescribed in Annex C of the Work Programme General Annexes.\n5a. Evaluation and award: Award criteria, scoring and thresholds\nare described in Annex D of the Work Programme General Annexes.\n5b. Evaluation and award: Submission and evaluation processes\nare described in Annex F of the Work Programme General Annexes and the Online Manual.\n5c. Evaluation and award: Indicative timeline for evaluation and grant agreement\ndescribed in Annex F of the Work Programme General Annexes.\n6. Legal and financial set-up of the grants\nThe granting authority may, up to 4 years after the end of the action, object to a transfer of ownership or to the exclusive licensing of results, as set out in the specific provision of Annex 5.\ndescribed in Annex G of the Work Programme General Annexes.\nSpecific conditions\n described in the [specific topic of the Work Programme]\nApplication and evaluation forms and model grant agreement (MGA):\n Application form templates — the application form specific to this call is available in the Submission System\nStandard application form (HE RIA, IA)\nEvaluation form templates — will be used with the necessary adaptations \nStandard evaluation form (HE RIA, IA) \nGuidance\nHE Programme Guide \nModel Grant Agreements (MGA)\nHE MGA\nAdditional documents:\n HE Main Work Programme 2026-2027 – 1. General Introduction\nHE Main Work Programme 2026-2027 – 8. Climate, Energy and Mobility\nHE Main Work Programme 2026-2027 – 15. General Annexes\nHE Programme Guide\nHE Framework Programme 2021/695\nHE Specific Programme Decision 2021/764\nEU Financial Regulation 2024/2509\nDecision authorising the use of lump sum contributions under the Horizon Europe Programme\nRules for Legal Entity Validation, LEAR Appointment and Financial Capacity Assessment\nEU Grants AGA — Annotated Model Grant Agreement \nFunding & Tenders Portal Online Manual \nFunding & Tenders Portal Terms and Conditions \nFunding & Tenders Portal Privacy Statement\n</data>"
+   }
+  ]
+ }
+}

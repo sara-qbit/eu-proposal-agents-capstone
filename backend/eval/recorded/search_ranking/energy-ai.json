@@ -1,0 +1,70 @@
+{
+ "recorded_on": "2026-12-08",
+ "seconds": 12,
+ "cost_usd": 0.00149,
+ "metrics": {
+  "hit_at_3": 1.0,
+  "mrr": 1.0
+ },
+ "details": {
+  "ranked": [
+   "HORIZON-CL5-2027-02-D3-24",
+   "HORIZON-CL3-2027-02-CS-ECCC-01",
+   "HORIZON-MISS-2027-04-CIT-01",
+   "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME",
+   "HORIZON-CL5-2027-05-D2-08"
+  ]
+ },
+ "recording": {
+  "structured_call": [
+   {
+    "schema": "WhyList",
+    "model": null,
+    "output": {
+     "items": [
+      {
+       "call_id": "HORIZON-CL5-2027-02-D3-24",
+       "why": "This is a strong match: it calls for frugal AI tools for real-time grid operations and explicitly includes edge learning and federated systems in agent-based architectures. Your power-systems and machine-learning expertise aligns directly with that scope."
+      },
+      {
+       "call_id": "HORIZON-CL3-2027-02-CS-ECCC-01",
+       "why": "Your machine-learning expertise could support AI methods, but this call focuses on cybersecurity applications such as real-time cyber threat detection and adaptive cyber defence, not grid operation or flexibility."
+      },
+      {
+       "call_id": "HORIZON-MISS-2027-04-CIT-01",
+       "why": "The call addresses distribution-grid stability, demand response and local energy integration through urban LVDC microgrids. However, its focus is on microgrid deployment, safety and technical guidance rather than frugal AI or edge learning."
+      },
+      {
+       "call_id": "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME",
+       "why": "This call seeks deployment of AI-powered cybersecurity tools and services for SMEs, including threat detection and incident response. The idea’s grid-operation and flexibility focus does not match that cybersecurity scope."
+      },
+      {
+       "call_id": "HORIZON-CL5-2027-05-D2-08",
+       "why": "The call concerns demonstration of long-duration battery storage to improve grid stability, resilience and flexibility. It does not focus on AI tools for grid operations, edge learning or distribution-system management."
+      },
+      {
+       "call_id": "HORIZON-CL3-2027-02-CS-ECCC-03",
+       "why": "This call focuses on post-quantum cryptography, implementation security and digital trust. The idea’s expertise in power systems and machine learning does not match those technology areas."
+      },
+      {
+       "call_id": "HORIZON-JU-CHIPS-2026-QUANTUM-2-RIA",
+       "why": "The call seeks enabling subsystems for quantum systems, such as control electronics, photonics and cryogenics. Frugal AI for distribution-grid operations is outside this quantum-technology scope."
+      },
+      {
+       "call_id": "HORIZON-MISS-2027-05-SOIL-03-two-stage",
+       "why": "This call is about landscape-level agroforestry, soil health and adoption of agroecological solutions. It does not address energy systems, grid operations or AI."
+      },
+      {
+       "call_id": "HORIZON-NATURE-2027-02-05",
+       "why": "The call seeks cost-effective biodiversity monitoring and tools for implementing environmental legislation. Although it mentions advanced technologies, its monitoring goals do not match grid-operation AI or flexibility."
+      },
+      {
+       "call_id": "HORIZON-MISS-2027-04-CIT-02",
+       "why": "This call supports cities in deploying renewable hydrogen for hard-to-abate sectors and building communities of practice. It does not target distribution-grid operations, flexibility or edge AI."
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

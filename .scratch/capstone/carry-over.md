@@ -54,7 +54,7 @@ ticket leaves, always with an owner ticket.
 | C41 | The 3.1h flag reads personnel costs from the old `Costs` model | 14 | | solved (ticket 14 commit) |
 | C42 | Staff effort is keyed by partner position: removing a partner shifts it | 14 | 21 | solved (ticket 14 commit) |
 | C43 | A run dropped for a changed call keeps its LangGraph checkpoint | 22 | 17 | solved (ticket 22 commit) |
-| C44 | B3 naming the section 3 tables is checked only in the prompt, not in a draft | 23 | | open |
+| C44 | B3 naming the section 3 tables is checked only in the prompt, not in a draft | 23 | | solved (ticket 23 commit) |
 | C45 | The C21 journey checks a Workspace field, not another agent result's unsaved edit | 25 | | open (moved to 25 in ticket 22: the user kept 22 to the backend) |
 | C46 | Table 3.1f numbers partners by list position, the budget table only beneficiaries | 21 | 14 | partly solved (ticket 21); rest in C67 |
 | C47 | Eligibility still counts affiliated entities and associated partners | 21 | 14 | solved (ticket 21 commit) |
@@ -66,7 +66,7 @@ ticket leaves, always with an owner ticket.
 | C53 | The Startup Profile's text limits are written in the backend and the frontend | 21 | 16 | solved (ticket 21 commit) |
 | C54 | "Team size" stands for the SME headcount, which the EU counts in annual work units | 19 | 16 | open |
 | C55 | Find matches answers in one request, with no progress events | 21 | 17 | decided (ticket 21) |
-| C56 | Scope items the model paraphrased are dropped, so a call can show none | 23 | 17 | open |
+| C56 | Scope items the model paraphrased are dropped, so a call can show none | 23 | 17 | solved (ticket 23 commit: measured, none dropped) |
 | C57 | The Find matches limit counts finished runs only | 26 | 17, 18 | open |
 | C58 | A rank-only run (guard down, model failed) replaces fuller saved matches | 21 | 17 | solved (ticket 21 commit) |
 | C59 | Startup labels, the outreach limit and the disclaimer are written in the backend and the frontend | 21 | 16, 18 | solved (ticket 21 commit) |
@@ -80,7 +80,9 @@ ticket leaves, always with an owner ticket.
 | C67 | An unnamed partner is "Partner N" by list position in 3.1f and the budget names, while the budget numbers only beneficiaries | 22 | 14, 21 | solved (ticket 22 commit) |
 | C68 | Small timing edges: the closed-call clock (browser vs UTC) and a late overtaken search clearing the newer one's toast | 22 | 21 | solved (ticket 22 commit); the flaky backend test moved to 25 with C22 |
 | C69 | The C15 test closes `_sse` directly, not through a real HTTP disconnect | 25 | 22 | open |
-| C70 | With an affiliated entity before an unnamed beneficiary, the agent sees two numbers for one partner | 23 | 22 | open |
+| C70 | With an affiliated entity before an unnamed beneficiary, the agent sees two numbers for one partner | 23 | 22 | solved (ticket 23 commit) |
+| C71 | A long OpenAlex query from the agent can return unrelated papers | 24 | 23 | open |
+| C72 | The Startup matching eval does not label which PM Organisations are relevant | 24 | 23 | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -448,6 +450,8 @@ before calling it failed.
 
 **Moved to 25 (ticket 22):** the user kept ticket 22 to the backend (deadline); the frontend tests run with the Docker Compose stack in ticket 25.
 
+**Seen in 23:** the full backend run failed once on `test_failure_paths.py::test_a_draft_paused_after_the_call_changed_leaves_no_checkpoint`; it passed alone, with `test_evals.py`, and in the next full run. Likely the unidentified flaky backend test of C68.
+
 ## C23: In private browser mode a reload loses unsaved edits without a warning
 
 **Found in:** 05: Visible errors and retry
@@ -760,7 +764,7 @@ the work packages and deliverables.
 
 **Solve in 23:** add an eval case: a Four Page draft's B3 names the section 3 WP and deliverable codes.
 
-**Status:** open
+**Status:** solved in ticket 23. Eval case `drafts/four-energy-b3` (eval/cases/drafts.json) runs the real Four Page Action with the section 3 tables and scores `b3_names_tables`: the recorded B3 names all 4 WP codes and every deliverable number (1.00); `tests/test_evals.py` replays it on every test run.
 
 ## C45: The C21 journey checks a Workspace field, not another agent result's unsaved edit
 
@@ -884,7 +888,7 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Solve in 23:** the startup matching eval measures how often items are dropped with the default model; if often, ask the user whether to accept close matches (for example 90% of the words) instead.
 
-**Status:** open
+**Status:** solved in ticket 23 (measured). Eval suite `startup_matching` (3 Startup Profiles, gpt-6-luna) compares the Scope items the model proposed with those kept by `quoted_items`: 12 proposed, 12 kept, none dropped. Exact quoting stays; no change, so no question for the user. The recordings keep the count, so a new model that paraphrases shows up in the next live run.
 
 ## C57: The Find matches limit counts finished runs only
 
@@ -1031,5 +1035,25 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 **Problem:** the agent keys table 3.1f effort, leads and costs by list position ("Partner number 3"). Since C67, an unnamed beneficiary at position 3 behind an affiliated entity is labelled "Partner 2 (Spain)". The prompts quote the label (`Partner number 3 = "Partner 2 (Spain)"`) but a model could still key the effort to 2.
 
 **Solve in 23:** add an eval case with an affiliated entity before an unnamed beneficiary and check the work plan keys its effort and lead to the right partner number.
+
+**Status:** solved in ticket 23. Eval case `work_plan/affiliated-before-unnamed` (Grid Lab, its unnamed affiliated entity as number 2, the unnamed Spanish SME as number 3 = "Partner 2 (Spain)") runs the real "Draft work plan" Action: the pilots WP lead and its largest effort are keyed to number 3 (`pilot_keyed_right` 1.00). `budget_justification/affiliated-entity` checks the same for the personnel justifications (`personnel_wps_match` 1.00). A mutation of the partner keying in `tables_from_draft` makes both work plan cases fail.
+
+## C71: A long OpenAlex query from the agent can return unrelated papers
+
+**Found in:** 23: Evals (live run of `tool_choice/papers`)
+
+**Problem:** asked for "recent highly cited papers on federated learning for smart grids", the Scientific Excellence Agent once wrote a long `search_papers` query that OpenAlex answered with unrelated papers; the agent said so honestly, but listed none (answer quality 0.7 in the first run, 0.5 in the second). The tool passes the model's query unchanged.
+
+**Solve in 24:** in the grounding audit, check `search_papers` with long queries (for example, keep the 6 strongest keywords, or retry with a shorter query when no title shares a keyword) and re-run `python -m eval.live tool_choice` to compare. Owner set provisionally to 24, the ticket that audits grounding; the user may move it.
+
+**Status:** open
+
+## C72: The Startup matching eval does not label which PM Organisations are relevant
+
+**Found in:** 23: Evals (code review, spec axis)
+
+**Problem:** `startup_matching` scores the calls against labels (hit@3, MRR), but for PM Organisations it only checks that some are shown and explained. No case says which organisations are relevant, so a worse organisation ranking would not fail the eval.
+
+**Solve in 24:** add `org_keywords` to each case in `backend/eval/cases/startup_matching.json` and an `org_relevance` metric (the share of the top 3 organisations whose CORDIS project titles contain a keyword), then re-record with `python -m eval.live startup_matching` (about $0.02). Owner set provisionally to 24; the user may move it.
 
 **Status:** open

@@ -1,0 +1,16 @@
+[
+ {"id": "three-partners", "call": "HORIZON-CL5-2027-02-D3-24",
+  "workspace": {"partners": [{"id": 11, "name": "Grid Lab", "country": "Germany", "type": "HE", "gep": true},
+                             {"id": 12, "name": "", "country": "Spain", "type": "SME"},
+                             {"id": 13, "name": "", "country": "Norway", "status": "AC", "type": "RES", "gep": true}],
+                "budget": {"11": {"rate": 6000}, "12": {"rate": 5500}, "13": {"rate": 7000, "other": {"d4": 12000}}}},
+  "criteria": {"coverage": 1, "wps_valid": 1, "personnel_wps_match": 1, "grounded": 1}},
+ {"id": "affiliated-entity", "call": "HORIZON-CL5-2027-02-D3-24",
+  "note": "C70 in the budget: an unnamed affiliated entity at number 2 moves the Spanish SME to number 3",
+  "workspace": {"partners": [{"id": 11, "name": "Grid Lab", "country": "Germany", "type": "HE", "gep": true},
+                             {"id": 14, "name": "", "country": "Germany", "type": "RES", "role": "affiliated", "affiliated_to": 11},
+                             {"id": 12, "name": "", "country": "Spain", "type": "SME"},
+                             {"id": 13, "name": "", "country": "Norway", "status": "AC", "type": "RES", "gep": true}],
+                "budget": {"11": {"rate": 6000}, "14": {"rate": 4800}, "12": {"rate": 5500}, "13": {"rate": 7000}}},
+  "criteria": {"coverage": 1, "wps_valid": 1, "personnel_wps_match": 1, "grounded": 1}}
+]

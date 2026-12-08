@@ -1,0 +1,672 @@
+{
+ "recorded_on": "2026-12-08",
+ "seconds": 13,
+ "cost_usd": 0.00179,
+ "metrics": {
+  "hit_at_3": 1.0,
+  "mrr": 1.0,
+  "explained": 1.0,
+  "organisations": 1.0
+ },
+ "details": {
+  "ranked": [
+   "HORIZON-MISS-2027-05-SOIL-03-two-stage",
+   "HORIZON-MISS-2027-05-SOIL-01-two-stage",
+   "HORIZON-NATURE-2027-02-05",
+   "HORIZON-CL5-2027-05-D2-08",
+   "HORIZON-CL4-2027-SPACE-03-71"
+  ],
+  "scope_items_proposed": 2,
+  "scope_items_kept": 2,
+  "organisations": [
+   "Ghent University",
+   "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+   "ERATOSTHENES Centre of Excellence"
+  ]
+ },
+ "recording": {
+  "structured_call": [
+   {
+    "schema": "GuardVerdict",
+    "model": null,
+    "output": {
+     "allowed": true,
+     "reason": "This relates to soil health, agroforestry, and a potential research project."
+    }
+   },
+   {
+    "schema": "CallFits",
+    "model": null,
+    "output": {
+     "items": [
+      {
+       "call_id": "HORIZON-MISS-2027-05-SOIL-03-two-stage",
+       "why": "Your sensors and satellite data provide practical tools to monitor soil health, matching the call’s expected outcome of boosting soil health in agroforestry. You could contribute monitoring technology for landscape-scale agroforestry.",
+       "role": "Technology provider: you could deploy your soil-carbon and moisture sensors and satellite data to support soil-health monitoring in agroforestry landscapes.",
+       "scope_items": [
+        "enhanced access and uptake of agroecological solutions and practical tools that boost soil health in agroforestry by farmers, foresters, advisors and food chain operators;"
+       ]
+      },
+      {
+       "call_id": "HORIZON-MISS-2027-05-SOIL-01-two-stage",
+       "why": "Your soil-carbon and moisture measurements directly support improved soil-health monitoring and local or regional soil data. Your technology could be tested with farmers in the call’s living labs.",
+       "role": "Technology provider: you could contribute soil sensors and satellite data to monitoring activities at agricultural or agroforestry living-lab sites.",
+       "scope_items": [
+        "improved soil health monitoring and increased availability of high quality, standardised soil data at local and regional levels;"
+       ]
+      },
+      {
+       "call_id": "HORIZON-NATURE-2027-02-05",
+       "why": "The call focuses on biodiversity monitoring, including soil organisms and biodiversity indicators. Your profile describes soil carbon and moisture measurements, not biodiversity monitoring methods or data.",
+       "role": "No clear role: your soil-carbon and moisture measurements do not monitor biodiversity or identify soil organisms.",
+       "scope_items": []
+      },
+      {
+       "call_id": "HORIZON-CL5-2027-05-D2-08",
+       "why": "The call seeks demonstrations of long-duration battery storage systems and related operational data. Your soil sensors and satellite data do not address battery technologies or energy storage.",
+       "role": "No clear role: your expertise is in soil monitoring, not long-duration battery storage.",
+       "scope_items": []
+      },
+      {
+       "call_id": "HORIZON-CL4-2027-SPACE-03-71",
+       "why": "The call focuses on developing quantum gravimetry technology for space. Your soil-carbon and moisture monitoring expertise does not match that technology scope.",
+       "role": "No clear role: your expertise is in soil monitoring, not quantum space gravimetry.",
+       "scope_items": []
+      },
+      {
+       "call_id": "HORIZON-NEB-2027-01-REGEN-01",
+       "why": "The call seeks hybrid solutions combining conventional and innovative construction materials, products or techniques. Your profile does not cover buildings or construction.",
+       "role": "No clear role: your expertise is in soil monitoring and agroforestry, not construction materials or building techniques.",
+       "scope_items": []
+      },
+      {
+       "call_id": "HORIZON-CL5-2027-02-D3-24",
+       "why": "The call focuses on AI for grid and market operations and consumer empowerment in distributed energy systems. Your soil sensors and satellite data do not address these energy-system needs.",
+       "role": "No clear role: your expertise is in soil monitoring, not AI tools for energy-system operations.",
+       "scope_items": []
+      },
+      {
+       "call_id": "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME",
+       "why": "The call seeks AI-powered cybersecurity products, tools and services for SMEs. Your profile does not describe cybersecurity capabilities or solutions.",
+       "role": "No clear role: your expertise is in soil monitoring, not cybersecurity or AI-powered cyber tools.",
+       "scope_items": []
+      },
+      {
+       "call_id": "HORIZON-MISS-2027-02-CANCER-05",
+       "why": "The call concerns affordable cancer technologies, medical devices or medicines for healthcare systems. Your expertise does not address cancer care.",
+       "role": "No clear role: your expertise is in soil monitoring and agroforestry, not cancer healthcare solutions.",
+       "scope_items": []
+      },
+      {
+       "call_id": "HORIZON-MISS-2027-04-CIT-01",
+       "why": "The call focuses on LVDC microgrids, energy efficiency and integration of renewables and storage in urban contexts. Your soil sensors and satellite data do not match this scope.",
+       "role": "No clear role: your expertise is in soil monitoring, not LVDC microgrids or urban energy systems.",
+       "scope_items": []
+      }
+     ]
+    }
+   }
+  ],
+  "openalex.coordinated_projects": [
+   {
+    "args": [
+     "soil health"
+    ],
+    "output": [
+     {
+      "id": "101091268",
+      "title": "INNOVATIVE BUSINESS MODELS FOR SOIL HEALTH",
+      "year": 2022,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101091268",
+      "coordinator": "Evenor-Tech (Spain)",
+      "coordinator_id": "I4401726798",
+      "country": "ES"
+     },
+     {
+      "id": "101157394",
+      "title": "INNOVATIVE CO-CREATION SOIL HEALTH LIVING LABs",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101157394",
+      "coordinator": "RISE Research Institutes of Sweden",
+      "coordinator_id": "I2800664555",
+      "country": "SE"
+     },
+     {
+      "id": "101157438",
+      "title": "PHysically-Based Integrated Soil HEalth Simulation Platform",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101157438",
+      "coordinator": "DHI",
+      "coordinator_id": "I4210159723",
+      "country": "DK"
+     },
+     {
+      "id": "101216898",
+      "title": "INnovation for TERitorial CohEsion around Soil Health",
+      "year": 2025,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101216898",
+      "coordinator": "University of Foggia",
+      "coordinator_id": "I106296451",
+      "country": "IT"
+     },
+     {
+      "id": "101091308",
+      "title": "Enhancing Soil health through Values-based business models",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101091308",
+      "coordinator": "KU Leuven",
+      "coordinator_id": "I99464096",
+      "country": "BE"
+     },
+     {
+      "id": "101219108",
+      "title": "Understanding and managing soil health impacts to protect soil-dependent pollinators",
+      "year": 2025,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101219108",
+      "coordinator": "Technical University of Munich",
+      "coordinator_id": "I62916508",
+      "country": "DE"
+     },
+     {
+      "id": "817696",
+      "title": "Boosting 4 BEST practices for SOIL health in Europe",
+      "year": 2018,
+      "scheme": "H2020 - CSA",
+      "url": "https://cordis.europa.eu/project/id/817696",
+      "coordinator": "DELPHY BV",
+      "coordinator_id": "",
+      "country": "NL"
+     },
+     {
+      "id": "101219087",
+      "title": "Soil Health Living Lab Network for Combating Desertification in the Mediterranean",
+      "year": 2025,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101219087",
+      "coordinator": "ERATOSTHENES Centre of Excellence",
+      "coordinator_id": "I4405260248",
+      "country": "CY"
+     },
+     {
+      "id": "101091099",
+      "title": "Monetary valuation of soil ecosystem services and creation of initiatives to invest in soil health: setting a framework for the inclusion of soil health in business and in the policy making process",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101091099",
+      "coordinator": "Universidade de Vigo",
+      "coordinator_id": "I6289922",
+      "country": "ES"
+     },
+     {
+      "id": "101112708",
+      "title": "Turning food waste into sustainable soil improvers for better soil health and improved food systems",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101112708",
+      "coordinator": "Centre for Research and Technology Hellas",
+      "coordinator_id": "I4210134249",
+      "country": "GR"
+     },
+     {
+      "id": "101296615",
+      "title": "Towards a harmonised pan-European monitoring of soil health descriptors",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101296615",
+      "coordinator": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+      "coordinator_id": "I4210088668",
+      "country": "FR"
+     },
+     {
+      "id": "101218949",
+      "title": "Transformative Living Labs for Soil Health: Advancing Regenerative and Conservation Agriculture Across Europe",
+      "year": 2025,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101218949",
+      "coordinator": "University of Córdoba",
+      "coordinator_id": "I53110688",
+      "country": "ES"
+     },
+     {
+      "id": "101297309",
+      "title": "MAPPING THE HUMAN IMPRINT: DRIVERS, COSTS, AND SOLUTIONS FOR SOIL HEALTH ACROSS EUROPE",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101297309",
+      "coordinator": "ARISTOTELIO PANEPISTIMIO THESSALONIKIS",
+      "coordinator_id": "",
+      "country": "EL"
+     },
+     {
+      "id": "101297008",
+      "title": "Co-creating Sustainable Biomass Production and Soil Health Restoration for Diverse European Lansdcapes",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101297008",
+      "coordinator": "University of Reading",
+      "coordinator_id": "I71052956",
+      "country": "GB"
+     },
+     {
+      "id": "101156701",
+      "title": "DEploying Ecosystemic solutions to imProve soil Health and uncOveRing subsoil functIons in the critical ZONe",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101156701",
+      "coordinator": "UCLouvain",
+      "coordinator_id": "I95674353",
+      "country": "BE"
+     },
+     {
+      "id": "101112707",
+      "title": "Literacy boost through an Operational Educational Ecosystem of Societal actors on Soil health",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101112707",
+      "coordinator": "Wissenschaftsladen",
+      "coordinator_id": "I4210153827",
+      "country": "DE"
+     },
+     {
+      "id": "101086179",
+      "title": "AI4SoilHealth: Accelerating collection and use of soil health information using AI technology to support the Soil Deal for Europe and EU Soil Observatory",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101086179",
+      "coordinator": "Aarhus University",
+      "coordinator_id": "I204337017",
+      "country": "DK"
+     },
+     {
+      "id": "101157865",
+      "title": "Governance and business models for living labs: rural regeneration hubs for tackling soil health challenges in the Mediterranean region",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101157865",
+      "coordinator": "SOLUCIONES AGRICOLAS ECOINNOVADORAS",
+      "coordinator_id": "",
+      "country": "ES"
+     },
+     {
+      "id": "101181402",
+      "title": "OLINWASTE – SMART SUSTAINABLE BIOREFINING OF OLIVE MILL WASTE INTO BIOCOMPOUNDS FOR PLANT AND SOIL HEALTH, BIOPLASTICS, AND BIOENERGY",
+      "year": 2025,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101181402",
+      "coordinator": "Sapienza University of Rome",
+      "coordinator_id": "I861853513",
+      "country": "IT"
+     },
+     {
+      "id": "101296634",
+      "title": "SOIL Practices Assessment and Transition for Health",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101296634",
+      "coordinator": "Ghent University",
+      "coordinator_id": "I32597200",
+      "country": "BE"
+     },
+     {
+      "id": "101156480",
+      "title": "Safe Wheat Agriculture Towards Sustainable Health: Innovative Sensing Techniques, and Holistic Spectroscopy Traceability for Improved Soil, plant Health and safe wheat grain",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101156480",
+      "coordinator": "Ghent University",
+      "coordinator_id": "I32597200",
+      "country": "BE"
+     },
+     {
+      "id": "101157560",
+      "title": "Sustainable Soil and Subsoil health promotion by implementing agroecological land use and management to enhance ecosystem services delivery for society",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101157560",
+      "coordinator": "Universidade de Santiago de Compostela",
+      "coordinator_id": "I200284239",
+      "country": "ES"
+     },
+     {
+      "id": "101037509",
+      "title": "Strategies for health protection, pollution Control and Elimination of Next generAtion RefractIve Organic chemicals from the Soil, vadose zone and water",
+      "year": 2021,
+      "scheme": "H2020 - RIA",
+      "url": "https://cordis.europa.eu/project/id/101037509",
+      "coordinator": "Università degli Studi del Piemonte Orientale “Amedeo Avogadro”",
+      "coordinator_id": "I123338534",
+      "country": "IT"
+     },
+     {
+      "id": "101091010",
+      "title": "Building a European Network for the Characterisation and Harmonisation of Monitoring Approaches for Research and Knowledge on Soils",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101091010",
+      "coordinator": "Wageningen University & Research",
+      "coordinator_id": "I913481162",
+      "country": "NL"
+     },
+     {
+      "id": "101296958",
+      "title": "Global SOIL impacts of the bio-based value CHAINS from EU demand",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101296958",
+      "coordinator": "European Forest Institute",
+      "coordinator_id": "I182247830",
+      "country": "FI"
+     }
+    ]
+   },
+   {
+    "args": [
+     "agroforestry"
+    ],
+    "output": [
+     {
+      "id": "101086563",
+      "title": "Agroforestry Business Model Innovation Network",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-CSA",
+      "url": "https://cordis.europa.eu/project/id/101086563",
+      "coordinator": "Universidade de Santiago de Compostela",
+      "coordinator_id": "I200284239",
+      "country": "ES"
+     },
+     {
+      "id": "896512",
+      "title": "Enabling carbon accounting of trees on farms for agroforestry-based climate action",
+      "year": 2021,
+      "scheme": "H2020 - MSCA-IF",
+      "url": "https://cordis.europa.eu/project/id/896512",
+      "coordinator": "University of Copenhagen",
+      "coordinator_id": "I124055696",
+      "country": "DK"
+     },
+     {
+      "id": "101060635",
+      "title": "Agroforestry at the forefront of farming sustainability in multifunctional landscapes in Europe",
+      "year": 2022,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101060635",
+      "coordinator": "Czech University of Life Sciences Prague",
+      "coordinator_id": "I205984670",
+      "country": "CZ"
+     },
+     {
+      "id": "101270221",
+      "title": "What makes change last? Evaluating the multidimensional drivers of persistent agroforestry adoption.",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-TMA-MSCA-PF-EF",
+      "url": "https://cordis.europa.eu/project/id/101270221",
+      "coordinator": "University of Bonn",
+      "coordinator_id": "I135140700",
+      "country": "DE"
+     },
+     {
+      "id": "101086216",
+      "title": "European innovation partnership network promoting operational groups dedicated to forestry and agroforestry",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-CSA",
+      "url": "https://cordis.europa.eu/project/id/101086216",
+      "coordinator": "University of Florence",
+      "coordinator_id": "I45084792",
+      "country": "IT"
+     },
+     {
+      "id": "101182027",
+      "title": "Informed Decision-Making for Agroforestry Systems in Africa through a Network of Living Labs",
+      "year": 2025,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101182027",
+      "coordinator": "ERATOSTHENES Centre of Excellence",
+      "coordinator_id": "I4405260248",
+      "country": "CY"
+     },
+     {
+      "id": "872384",
+      "title": "Creating knowledge for UNDERsTanding ecosystem seRvicEs of agroforEStry systems through a holistic methodological framework",
+      "year": 2020,
+      "scheme": "H2020 - MSCA-RISE",
+      "url": "https://cordis.europa.eu/project/id/872384",
+      "coordinator": "Scuola Superiore Sant'Anna",
+      "coordinator_id": "I162290304",
+      "country": "IT"
+     },
+     {
+      "id": "101182176",
+      "title": "Novel WEFE Nexus-based approaches towards agroforestry management in the Greater North African Region",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101182176",
+      "coordinator": "Technical University of Munich",
+      "coordinator_id": "I62916508",
+      "country": "DE"
+     },
+     {
+      "id": "862357",
+      "title": "Multi-actor and transdisciplinary development of efficient and resilient MIXED farming and agroforestry-systems",
+      "year": 2020,
+      "scheme": "H2020 - RIA",
+      "url": "https://cordis.europa.eu/project/id/862357",
+      "coordinator": "Aarhus University",
+      "coordinator_id": "I204337017",
+      "country": "DK"
+     },
+     {
+      "id": "795557",
+      "title": "Examining the Agroforestry Landscape Resilience in India to inform Social-Ecological Sustainability in the Tropics",
+      "year": 2018,
+      "scheme": "H2020 - MSCA-IF-EF-ST",
+      "url": "https://cordis.europa.eu/project/id/795557",
+      "coordinator": "The Open University",
+      "coordinator_id": "I204136569",
+      "country": "GB"
+     },
+     {
+      "id": "101181623",
+      "title": "Strengthening rural livelihoods and resilience to climate change in Africa: innovative agroforestry integrating people, trees, crops and livestock",
+      "year": 2025,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101181623",
+      "coordinator": "Centre de Coopération Internationale en Recherche Agronomique pour le Développement",
+      "coordinator_id": "I131077856",
+      "country": "FR"
+     },
+     {
+      "id": "101059794",
+      "title": "DIGItal Tools to help AgroForestry meet climate, biodiversity and farming sustainability goals: linking field and cloud",
+      "year": 2022,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101059794",
+      "coordinator": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+      "coordinator_id": "I4210088668",
+      "country": "FR"
+     },
+     {
+      "id": "862993",
+      "title": "AGROforestry and MIXed farming systems - Participatory research to drive the transition to a resilient and efficient land use in Europe",
+      "year": 2020,
+      "scheme": "H2020 - RIA",
+      "url": "https://cordis.europa.eu/project/id/862993",
+      "coordinator": "Coventry University",
+      "coordinator_id": "I73417466",
+      "country": "GB"
+     },
+     {
+      "id": "101181393",
+      "title": "VALORISATION OF HARVESTED AGROFORESTRY BIOMASS WASTE AS FEEDSTOCK FOR VALUE-ADDED BIO-BASED SOLUTIONS AS A GREEN DEVELOPMENT PATHWAY",
+      "year": 2025,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101181393",
+      "coordinator": "Instituto Tecnológico Metalmecánico, Mueble, Madera, Embalaje y Afines",
+      "coordinator_id": "I4210146132",
+      "country": "ES"
+     },
+     {
+      "id": "101206173",
+      "title": "Disentangling and enhancing the central role of predatory arthropods in trophic webs within African cacao agroforestry through ecological intensification",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-TMA-MSCA-PF-EF",
+      "url": "https://cordis.europa.eu/project/id/101206173",
+      "coordinator": "ASSOCIACAO BIOPOLIS",
+      "coordinator_id": "",
+      "country": "PT"
+     },
+     {
+      "id": "840163",
+      "title": "Examining pan-neotropical diasporas",
+      "year": 2019,
+      "scheme": "H2020 - MSCA-IF-EF-ST",
+      "url": "https://cordis.europa.eu/project/id/840163",
+      "coordinator": "Universitat Pompeu Fabra",
+      "coordinator_id": "I170486558",
+      "country": "ES"
+     },
+     {
+      "id": "101156281",
+      "title": "Building climate resilience via large scale uptake of systemic solutions in agricultural ecosystems in the Pannonian region",
+      "year": 2025,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101156281",
+      "coordinator": "University of Novi Sad",
+      "coordinator_id": "I170726198",
+      "country": "RS"
+     },
+     {
+      "id": "869520",
+      "title": "Next Generation Land Management services for Agriculture and Forestry",
+      "year": 2020,
+      "scheme": "H2020 - IA",
+      "url": "https://cordis.europa.eu/project/id/869520",
+      "coordinator": "Deimos Engenharia (Portugal)",
+      "coordinator_id": "I4210165582",
+      "country": "PT"
+     },
+     {
+      "id": "101273624",
+      "title": "Coffee Futures at Risk from Climate Change: game-based group modelling and Hybrid Intelligence analysis for Knowledge Coproduction on Intangible Cultural Heritage of food systems",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-TMA-MSCA-PF-EF",
+      "url": "https://cordis.europa.eu/project/id/101273624",
+      "coordinator": "Free University of Bozen-Bolzano",
+      "coordinator_id": "I171543936",
+      "country": "IT"
+     },
+     {
+      "id": "861924",
+      "title": "Sustainable intensification of food production through resilient farming systems in West & North Africa",
+      "year": 2020,
+      "scheme": "H2020 - RIA",
+      "url": "https://cordis.europa.eu/project/id/861924",
+      "coordinator": "Natural Resources Institute Finland",
+      "coordinator_id": "I3017910207",
+      "country": "FI"
+     },
+     {
+      "id": "101105219",
+      "title": "Rural landscape hEritage and CArbon sequeSTration",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-TMA-MSCA-PF-GF",
+      "url": "https://cordis.europa.eu/project/id/101105219",
+      "coordinator": "University of Milan",
+      "coordinator_id": "I189158943",
+      "country": "IT"
+     },
+     {
+      "id": "101297008",
+      "title": "Co-creating Sustainable Biomass Production and Soil Health Restoration for Diverse European Lansdcapes",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101297008",
+      "coordinator": "University of Reading",
+      "coordinator_id": "I71052956",
+      "country": "GB"
+     },
+     {
+      "id": "101082070",
+      "title": "Utilization of Marginal lands for growing sustainable industrial crops and developing innovative bio-based products",
+      "year": 2022,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101082070",
+      "coordinator": "Center for Renewable Energy Sources and Saving",
+      "coordinator_id": "I4210130196",
+      "country": "GR"
+     },
+     {
+      "id": "101291526",
+      "title": "ECOMPASS: Systemic Decision-support for Ecosystem Restoration Pathways – Integrated Framework for Socio-economic Valuation, Policy Guidance and Biophysical Trade-offs",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101291526",
+      "coordinator": "EURECAT Centre Tecnològic de Catalunya",
+      "coordinator_id": "I4405254681",
+      "country": "ES"
+     },
+     {
+      "id": "101036926",
+      "title": "A Holistic Fire Management Ecosystem for Prevention, Detection and Restoration of Environmental Disasters",
+      "year": 2021,
+      "scheme": "H2020 - IA",
+      "url": "https://cordis.europa.eu/project/id/101036926",
+      "coordinator": "RISE FIRE RESEARCH AS",
+      "coordinator_id": "",
+      "country": "NO"
+     }
+    ]
+   },
+   {
+    "args": [
+     "Low-cost soil sensors satellite"
+    ],
+    "output": [
+     {
+      "id": "776691",
+      "title": "Transforming Weather  Water data into value-added Information services for sustainable Growth in Africa",
+      "year": 2018,
+      "scheme": "H2020 - RIA",
+      "url": "https://cordis.europa.eu/project/id/776691",
+      "coordinator": "Delft University of Technology",
+      "coordinator_id": "I98358874",
+      "country": "NL"
+     }
+    ]
+   }
+  ],
+  "openalex.homepages": [
+   {
+    "args": [
+     [
+      "I32597200",
+      "I4210088668",
+      "I4405260248",
+      "I62916508",
+      "I200284239",
+      "I204337017",
+      "I4405254681",
+      "I182247830",
+      "I71052956"
+     ]
+    ],
+    "output": {
+     "I62916508": "https://www.tum.de",
+     "I204337017": "https://www.au.dk",
+     "I4210088668": "https://www.inrae.fr/",
+     "I32597200": "https://www.ugent.be",
+     "I71052956": "https://www.reading.ac.uk",
+     "I200284239": "https://www.usc.gal/",
+     "I4405254681": "https://eurecat.org",
+     "I182247830": "http://www.efi.int/portal/",
+     "I4405260248": "https://eratosthenes.org.cy"
+    }
+   }
+  ]
+ }
+}

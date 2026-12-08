@@ -22,6 +22,7 @@ from app.agents.context import current_ctx
 from app.agents.planner import plan
 from app.config import BACKEND_DIR
 from app.domain.budget import main_costs_text
+from app.domain.calls import Call
 from app.domain.money import euro
 from app.domain.work_plan import section3_text
 from app.graphs import runtime
@@ -208,6 +209,46 @@ def recommendation(ev: dict) -> str:
     return "proceed" if ok else "revise"
 
 
+async def judge_draft(
+    kind: str, title: str, call: Call | None, tables: str, parts: dict, model_key: str | None
+) -> tuple[dict, Usage]:
+    """The Evaluator's rubric: scores a Pager ("pager") or Four Page ("four") draft, `parts`
+    being part key -> paragraphs, against the call. `model_key` picks the judge: the evals ask a
+    second model from another provider with the same rubric (ticket 23)."""
+    spec = parts_spec(kind)
+    draft = "\n\n".join(f"[{k}] {h}\n" + "\n".join(parts.get(k, [])) for k, h, _, _ in spec)
+    call_text = (
+        f"{title}\nExpected Outcome: {call.expected_outcome[:3000]}\nScope: {call.scope[:2000]}"
+        if call
+        else f"{title} (general rules, no specific call)"
+    )
+    owners = ", ".join(f"{k}={o}" for k, _, o, _ in spec if o != "auto")
+    rule = "\n\n" + render("evaluator_section3") if tables else ""
+    ev, usage = await structured_call(
+        Evaluation,
+        render(
+            "evaluator",
+            kind="Pager-Proposal (a short one-page draft: judge it as such)"
+            if kind == "pager"
+            else "Four Page Proposal",
+            owners=owners,
+        )
+        + (f"\n\nAlso check:\n{checks}" if (checks := evaluator_checks()) else "")
+        + rule,
+        data_block("call", call_text)
+        + "\n\n"
+        + (data_block("Part B section 3 tables", tables) + "\n\n" if tables else "")
+        + data_block("draft", draft),
+        model_key=model_key,
+    )
+    d = ev.model_dump()
+    for k in ("excellence", "impact", "implementation"):
+        d[k] = round_score(d[k])
+    d["total"] = d["excellence"] + d["impact"] + d["implementation"]
+    d["recommendation"] = recommendation(d)
+    return d, usage
+
+
 async def _workspace_and_call():
     from app.db import repositories as repo  # local import: avoids a cycle at import time
 
@@ -229,6 +270,13 @@ def auto_parts(kind: str, ws, call, target) -> dict:
         else:
             topic = f"{target.title} ({target.meta}). Select a specific call for its topic."
         p = plan(ws, call)
+        if not p.total_costs:  # no budget yet: "€0" reads as a project without resources
+            costs = f"Duration: {ws.duration} months. The budget is not planned yet" + (
+                f"; the call budget per project is {call.budget_text}."
+                if call and call.budget_text
+                else "."
+            )
+            return {"topic": [topic], "costs": [costs]}
         costs = (
             f"Duration: {ws.duration} months. Total costs: {euro(p.total_costs)}. "
             f"Requested EU contribution: {euro(p.total_eu)}"
@@ -324,41 +372,10 @@ def build_draft_graph():
 
     async def evaluate(state: DraftState, config: RunnableConfig) -> dict:
         ctx, ws, call = await _workspace_and_call()
-        spec = parts_spec(state["kind"])
-        draft = "\n\n".join(
-            f"[{k}] {h}\n" + "\n".join(state["parts"].get(k, [])) for k, h, _, _ in spec
-        )
-        call_text = (
-            f"{ctx.target.title}\nExpected Outcome: {call.expected_outcome[:3000]}\n"
-            f"Scope: {call.scope[:2000]}"
-            if call
-            else f"{ctx.target.title} (general rules, no specific call)"
-        )
-        owners = ", ".join(f"{k}={o}" for k, _, o, _ in spec if o != "auto")
         tables = section3_text(ws) if state["kind"] == "four" and ws else ""
-        rule = "\n\n" + render("evaluator_section3") if tables else ""
-        ev, usage = await structured_call(
-            Evaluation,
-            render(
-                "evaluator",
-                kind="Pager-Proposal (a short one-page draft: judge it as such)"
-                if state["kind"] == "pager"
-                else "Four Page Proposal",
-                owners=owners,
-            )
-            + (f"\n\nAlso check:\n{checks}" if (checks := evaluator_checks()) else "")
-            + rule,
-            data_block("call", call_text)
-            + "\n\n"
-            + (data_block("Part B section 3 tables", tables) + "\n\n" if tables else "")
-            + data_block("draft", draft),
-            model_key=ctx.model,
+        d, usage = await judge_draft(
+            state["kind"], ctx.target.title, call, tables, state["parts"], ctx.model
         )
-        d = ev.model_dump()
-        for k in ("excellence", "impact", "implementation"):
-            d[k] = round_score(d[k])
-        d["total"] = d["excellence"] + d["impact"] + d["implementation"]
-        d["recommendation"] = recommendation(d)
         d["round"] = len(state.get("evaluations") or []) + 1
         return {"evaluations": [*(state.get("evaluations") or []), d], "usage": usage.model_dump()}
 

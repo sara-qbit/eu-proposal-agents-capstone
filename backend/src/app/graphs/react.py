@@ -97,6 +97,11 @@ def _usage_dict(u: Usage) -> dict:
     return u.model_dump()
 
 
+def agent_system_text(system_prompt: str, context_text: str) -> str:
+    """An agent's system message: its persona, the data rule and what it is always fed."""
+    return f"{system_prompt}\n\n{UNTRUSTED}\n\n## What you are always fed\n{context_text}"
+
+
 def build_agent_graph(
     name: str,
     system_prompt: str,
@@ -117,7 +122,7 @@ def build_agent_graph(
 
     def system_for(state: AgentState) -> SystemMessage:
         ctx = current_ctx()
-        text = f"{system_prompt}\n\n{UNTRUSTED}\n\n## What you are always fed\n{ctx.context_text}"
+        text = agent_system_text(system_prompt, ctx.context_text)
         if ctx.restricted:
             text += "\n\n" + render("restricted_run")
         if state.get("summary"):

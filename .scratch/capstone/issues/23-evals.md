@@ -6,12 +6,12 @@
 
 **Blocked by:** 13: "Draft work plan" Action, 15: Budget justification Action, 17: EU Funding for Startups: "Find matches"
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The regression suite runs in the normal test run and fails when a recorded case regresses
-- [ ] Live mode documented and run once; results committed
-- [ ] Evaluation report updated
+- [x] The regression suite runs in the normal test run and fails when a recorded case regresses
+- [x] Live mode documented and run once; results committed
+- [x] Evaluation report updated
 
 ## Carried over (see `.scratch/capstone/carry-over.md`)
 
-- [ ] C70: an eval case with an affiliated entity before an unnamed beneficiary: the work plan keys effort and lead to the right partner number
+- [x] C70: an eval case with an affiliated entity before an unnamed beneficiary: the work plan keys effort and lead to the right partner number

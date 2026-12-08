@@ -1,0 +1,70 @@
+{
+ "recorded_on": "2026-12-08",
+ "seconds": 10,
+ "cost_usd": 0.00155,
+ "metrics": {
+  "hit_at_3": 1.0,
+  "mrr": 1.0
+ },
+ "details": {
+  "ranked": [
+   "HORIZON-JU-CHIPS-2026-QUANTUM-2-RIA",
+   "HORIZON-CL3-2027-02-CS-ECCC-03",
+   "HORIZON-CL4-2027-SPACE-03-71",
+   "HORIZON-MISS-2027-04-CIT-01",
+   "HORIZON-CL5-2027-05-D2-08"
+  ]
+ },
+ "recording": {
+  "structured_call": [
+   {
+    "schema": "WhyList",
+    "model": null,
+    "output": {
+     "items": [
+      {
+       "call_id": "HORIZON-JU-CHIPS-2026-QUANTUM-2-RIA",
+       "why": "Strong fit for cryogenic control electronics: the scope specifically includes control and readout electronics across temperature stages, including cryogenic, plus integration and pilot-line validation. Semiconductor process engineering is relevant, but manufacturing core quantum chips or QPUs is explicitly out of scope."
+      },
+      {
+       "call_id": "HORIZON-CL3-2027-02-CS-ECCC-03",
+       "why": "This call focuses on post-quantum cryptography, including secure implementations, cryptanalysis and digital trust. The idea concerns quantum-chip technologies and fabrication, not PQC schemes or protection against implementation attacks."
+      },
+      {
+       "call_id": "HORIZON-CL4-2027-SPACE-03-71",
+       "why": "The call targets quantum gravimetry technology for space, including cold-atom interferometry and emerging gravimeter technologies. The idea mentions quantum chips and cryogenic control, but not gravimetry payloads or demonstrating gravimetry technology in orbit."
+      },
+      {
+       "call_id": "HORIZON-MISS-2027-04-CIT-01",
+       "why": "This call is about LVDC microgrids in urban settings, including energy efficiency, renewables, storage and safety. Quantum-chip enabling technologies and semiconductor process engineering do not address those outcomes."
+      },
+      {
+       "call_id": "HORIZON-CL5-2027-05-D2-08",
+       "why": "The call seeks system-level demonstrations of long-duration battery storage using sustainable materials and providing operational data. The idea focuses on quantum-chip electronics, qubit fabrication and semiconductor process engineering, not battery technologies or storage demonstrations."
+      },
+      {
+       "call_id": "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME",
+       "why": "This call supports deployment of AI-powered cybersecurity tools and services for SMEs. The idea’s quantum-chip technologies and semiconductor process engineering do not cover AI cybersecurity products, SME deployment or cyber-risk management."
+      },
+      {
+       "call_id": "HORIZON-CL5-2027-02-D3-24",
+       "why": "This call is about scaling AI tools for real-time energy-system operations, including grid monitoring and edge or federated learning. Quantum-chip enabling technologies and semiconductor process engineering do not match those energy-system objectives."
+      },
+      {
+       "call_id": "HORIZON-CL3-2027-02-CS-ECCC-01",
+       "why": "The call seeks trustworthy AI solutions for cybersecurity, such as real-time threat detection and adaptive defence. The idea concerns quantum-chip hardware and fabrication rather than AI-based cyber threat detection or response."
+      },
+      {
+       "call_id": "HORIZON-MISS-2027-04-CIT-02",
+       "why": "This call focuses on city and Hydrogen Valley collaboration to deploy renewable hydrogen in hard-to-abate sectors and improve air quality. Quantum-chip technologies and semiconductor process engineering do not address hydrogen applications or city decarbonisation."
+      },
+      {
+       "call_id": "HORIZON-NEB-2027-01-REGEN-01",
+       "why": "The call seeks hybrid building solutions combining conventional and innovative construction materials, products or techniques. Quantum-chip enabling technologies and semiconductor process engineering do not relate to building materials, construction or renovation."
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

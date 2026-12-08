@@ -1,0 +1,46 @@
+{
+ "recorded_on": "2026-12-08",
+ "seconds": 5,
+ "cost_usd": 0.00088,
+ "metrics": {
+  "right_call": 1.0,
+  "context_recall": 1.0,
+  "answer_facts": 0.667,
+  "answer_quality": 0.9,
+  "judges_agree": 1.0
+ },
+ "details": {
+  "answer": "Yes. The scope explicitly says projects are expected to validate the AI tools and models at a demo site and in an operational grid.",
+  "grades": [
+   4,
+   5
+  ]
+ },
+ "recording": {
+  "structured_call": [
+   {
+    "schema": "Answer",
+    "model": null,
+    "output": {
+     "answer": "Yes. The scope explicitly says projects are expected to validate the AI tools and models at a demo site and in an operational grid."
+    }
+   },
+   {
+    "schema": "Grade",
+    "model": "gpt-6-luna",
+    "output": {
+     "score": 4,
+     "reason": "It correctly says validation is expected at a demo site and in an operational grid, but omits the reference’s point that projects are also expected to scale the tools and models."
+    }
+   },
+   {
+    "schema": "Grade",
+    "model": "claude-haiku-5.5",
+    "output": {
+     "score": 5,
+     "reason": "The agent answers 'Yes' and cites the scope's requirement to validate tools and models at a demo site and in an operational grid, matching the reference and staying fully supported by the evidence."
+    }
+   }
+  ]
+ }
+}

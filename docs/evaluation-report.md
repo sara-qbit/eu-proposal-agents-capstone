@@ -77,3 +77,86 @@ Scores of drafts that went through the review loop (total out of 15; threshold 1
 - **Tool selection** errors usually come from overlapping tools (papers vs CORDIS vs the knowledge base); clearer tool descriptions and a few-shot example per tool would help.
 - **The Evaluator loop** improves scores, but a general draft without a call is capped: selecting a real call and filling the Impact and work plan tabs first gives the writers the facts the Evaluator asks for.
 - Next steps: a larger reference set reviewed by the partners, a second judge model to reduce self-preference bias, and tracking scores per prompt version in LangSmith.
+
+<!-- regression:start -->
+## Regression suite (ticket 23)
+
+Recorded live on 2026-12-08 with `uv run --group eval python -m eval.live` (cost $0.07). Every case runs through the app's own code; the normal test run (`uv run pytest`, `tests/test_evals.py`) replays these recordings on every change and fails when a score falls below its baseline. Judges: `gpt-6-luna` (the Evaluator) and `claude-haiku-5.5` (another provider), same rubric.
+
+| Suite | What it checks | Cases | Criteria met | Scores (mean) |
+|---|---|---|---|---|
+| search_ranking | Search ranks the fixed pool of 14 real calls for an idea (hybrid score). | 3 | 100% | hit_at_3 1.00, mrr 1.00 |
+| rag_answer | Hybrid search over two calls' texts, then the agent answers the question. | 3 | 100% | right_call 1.00, context_recall 1.00, answer_facts 0.72, answer_quality 0.93, judges_agree 1.00 |
+| tool_choice | The agent picks a tool and its arguments, runs it, and answers with it. | 11 | 100% | tool_ok 1.00, params_ok 1.00, args_valid 1.00, answer_quality 0.80, judges_agree 0.73 |
+| drafts | Pager and Four Page drafts scored by the Evaluator and by the second judge. | 3 | 33% | primary_total 0.53, second_total 0.57, judges_agree 1.00, b3_names_tables 1.00 |
+| work_plan | The PM agent's 'Draft work plan' (all section 3 tables, partner numbers). | 2 | 100% | valid 1.00, partners_with_effort 1.00, wps_with_deliverable 1.00, pilot_keyed_right 1.00 |
+| budget_justification | The PM agent justifies each main cost item of the budget. | 2 | 100% | coverage 1.00, wps_valid 1.00, personnel_wps_match 1.00, grounded 1.00 |
+| startup_matching | Find matches: calls and PM Organisations for a Startup Profile. | 3 | 100% | hit_at_3 1.00, mrr 1.00, explained 1.00, organisations 1.00 |
+
+**Judge agreement:** 82% of 17 judged cases (answers within 1 point of 5; drafts within 2 points of 15 with the same recommendation). Drafts: mean gap 1.17 points of 15; `gpt-6-luna` minus `claude-haiku-5.5`: -0.5 points.
+
+### Before and after
+
+Before: the run of 2026-12-08. After: this run.
+
+| Suite | Metric | Before | After |
+|---|---|---|---|
+| tool_choice | answer_quality | 0.78 | 0.80 |
+| tool_choice | judges_agree | 1.00 | 0.73 |
+| drafts | primary_total | 0.54 | 0.53 |
+| drafts | second_total | 0.53 | 0.57 |
+
+### Cases below their success criteria
+
+- `drafts/four-energy-b3`: primary_total 0.53 < 0.6
+- `drafts/pager-energy`: primary_total 0.47 < 0.6
+
+### How the cases were chosen and judged
+
+- **Representative tasks:** 3 search ideas (energy AI, cyber AI, quantum chips) over a fixed pool of
+  14 real Portal calls; 3 RAG questions with written reference answers; the 11 tool scenarios of
+  the earlier tool eval, now with a reference answer each; 2 Pager drafts and 1 Four Page draft on
+  real calls; 2 "Draft work plan" and 2 budget justification consortia (one with an unnamed
+  affiliated entity before an unnamed beneficiary, C70); 3 Startup Profiles (cyber, soil, battery).
+- **Success criteria** are written per case in `backend/eval/cases/*.json` (for example: the
+  relevant call in the top 3, every main cost item justified, the pilots work package keyed to
+  partner number 3). Scores the code computes (ranking, coverage, grounding, codes named) need no
+  judge; answer quality and the drafts are scored by both judges with the same rubric.
+- **No silent regressions:** `tests/test_evals.py` replays every recording through the app's code
+  in the normal `uv run pytest`. It checks code, schemas, partner numbering, grounding filters and
+  scoring; prompt or model changes need a live run (`python -m eval.live`) before a release. A
+  mutation check (breaking the partner keying in `tables_from_draft`) makes both work plan cases
+  fail.
+- **Run to run noise:** the same unchanged Four Page Action scored 9/15 and then 8/15 in two live
+  runs, so single-run totals move by about one point. Single scores are read case by case, not as
+  a trend.
+- **Tool scenarios** run the agent's first step as its graph builds it (same persona, tools and
+  system message, `agent_system_text`), then the tool and the answer; the full agent loop is
+  covered by the work plan and draft suites.
+- **Live runs** compare each case with the recording it replaces and list the lower ones under
+  "Lower than the previous live run".
+
+### What the evals found and what we changed
+
+1. **Pager "Total costs: €0" (fixed).** Before: all 4 Pager evaluations (2 drafts × 2 judges) marked
+   the Costs part down as "€0, incompatible with a multi-partner project". After: a Pager written
+   before the budget exists says "The budget is not planned yet; the call budget per project is
+   …" (`auto_parts` in `agents/drafting.py`, test in `test_v03_backend.py`). No evaluation says €0
+   any more (4 of 4 → 0 of 4); 3 of 4 note that the budget is still to be planned, which is
+   the right feedback.
+2. **Tool answers judged without the context the agent had (eval fixed).** The first run gave the
+   judges only the tool output, so facts the agent took from the call brief counted as
+   unsupported; the case setup also left the call unindexed and arXiv off. With the judges given
+   the same context as the agent: answer quality 0.78 → 0.80, `kb-ai-act` 0.5 → 0.9.
+3. **C70 holds:** with "Partner 2 (Spain)" at partner number 3, the work plan keys the pilots lead
+   and effort to number 3 and the budget justification keys personnel to the right work packages.
+4. **C44 holds:** the Four Page B3 names every work package and deliverable code of section 3.
+5. **C56 measured:** the default model proposed 12 Scope items over 3 profiles and all 12 were
+   quoted word for word, so the exact-quote rule stays.
+6. **Open:** `tool_choice/papers` fell from 0.7 to 0.5 when the agent wrote a longer OpenAlex query
+   that returned unrelated papers (carry-over C71). The two judges disagree on 3 of 11 tool answers
+   (`claude-haiku-5.5` is stricter about a missing confirmation, more lenient about an honest "none
+   found"), which is why both are reported.
+7. **Open:** PM Organisation matches are checked for being shown and explained, not against
+   labels (carry-over C72).
+<!-- regression:end -->

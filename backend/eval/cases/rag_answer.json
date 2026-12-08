@@ -1,0 +1,17 @@
+[
+ {"id": "operational-grid", "call": "HORIZON-CL5-2027-02-D3-24",
+  "question": "Does the digital energy AI call require validation in an operational grid?",
+  "reference": "Yes. Projects are expected to validate the AI tools and models at a demo site and in an operational grid, and to scale them.",
+  "facts": [["operational"], ["demo site", "demonstration"], ["scal"]],
+  "criteria": {"context_recall": 1, "answer_facts": 0.66, "answer_quality": 0.6}},
+ {"id": "frugal", "call": "HORIZON-CL5-2027-02-D3-24",
+  "question": "What does 'frugal AI' mean in the digital energy system call?",
+  "reference": "Frugal means energy- and resource-efficient, data- and cost-efficient, locally deployed and sustainable AI tools and models.",
+  "facts": [["energy"], ["data"], ["cost"], ["local"]],
+  "criteria": {"context_recall": 1, "answer_facts": 0.75, "answer_quality": 0.6}},
+ {"id": "ai-act", "call": "HORIZON-CL3-2027-02-CS-ECCC-01",
+  "question": "Which regulation must AI solutions for cybersecurity comply with?",
+  "reference": "They must remain resilient, transparent and compliant with regulatory frameworks such as the AI Act, including addressing adversarial AI risks in compliance with the AI Act.",
+  "facts": [["AI Act"], ["adversarial"]],
+  "criteria": {"context_recall": 1, "answer_facts": 0.5, "answer_quality": 0.6}}
+]

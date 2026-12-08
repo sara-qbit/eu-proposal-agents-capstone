@@ -1,0 +1,46 @@
+{
+ "recorded_on": "2026-12-08",
+ "seconds": 5,
+ "cost_usd": 0.00081,
+ "metrics": {
+  "right_call": 1.0,
+  "context_recall": 1.0,
+  "answer_facts": 0.5,
+  "answer_quality": 0.9,
+  "judges_agree": 1.0
+ },
+ "details": {
+  "answer": "AI solutions for cybersecurity must comply with the provisions of the AI Act.",
+  "grades": [
+   4,
+   5
+  ]
+ },
+ "recording": {
+  "structured_call": [
+   {
+    "schema": "Answer",
+    "model": null,
+    "output": {
+     "answer": "AI solutions for cybersecurity must comply with the provisions of the AI Act."
+    }
+   },
+   {
+    "schema": "Grade",
+    "model": "gpt-6-luna",
+    "output": {
+     "score": 4,
+     "reason": "The answer correctly identifies the AI Act, but omits the reference’s context about resilience, transparency, and addressing adversarial AI risks."
+    }
+   },
+   {
+    "schema": "Grade",
+    "model": "claude-haiku-5.5",
+    "output": {
+     "score": 5,
+     "reason": "The agent correctly names the AI Act, which is the regulation the reference answer and the supporting evidence both identify, and it adds no unsupported facts."
+    }
+   }
+  ]
+ }
+}

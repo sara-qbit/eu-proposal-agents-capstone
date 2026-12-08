@@ -1,0 +1,811 @@
+{
+ "recorded_on": "2026-12-08",
+ "seconds": 14,
+ "cost_usd": 0.00198,
+ "metrics": {
+  "hit_at_3": 1.0,
+  "mrr": 1.0,
+  "explained": 1.0,
+  "organisations": 1.0
+ },
+ "details": {
+  "ranked": [
+   "HORIZON-CL5-2027-05-D2-08",
+   "HORIZON-MISS-2027-04-CIT-01",
+   "HORIZON-CL5-2027-02-D3-24",
+   "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME",
+   "HORIZON-NEB-2027-01-REGEN-01"
+  ],
+  "scope_items_proposed": 4,
+  "scope_items_kept": 4,
+  "organisations": [
+   "Vrije Universiteit Brussel",
+   "Aarhus University",
+   "Commissariat à l'Énergie Atomique et aux Énergies Alternatives"
+  ]
+ },
+ "recording": {
+  "structured_call": [
+   {
+    "schema": "GuardVerdict",
+    "model": null,
+    "output": {
+     "allowed": true,
+     "reason": "This describes a battery energy storage project idea relevant to an EU funding proposal."
+    }
+   },
+   {
+    "schema": "CallFits",
+    "model": null,
+    "output": {
+     "items": [
+      {
+       "call_id": "HORIZON-CL5-2027-05-D2-08",
+       "why": "Your battery management and scheduling expertise fits grid-scale storage use cases and can support operational analysis. The call’s core requirement is demonstrating a non-commercialised long-duration battery technology, which your profile does not identify.",
+       "role": "Technology provider: you could contribute degradation prediction and dispatch scheduling to a long-duration battery demonstration, alongside a partner providing the required non-commercialised storage technology.",
+       "scope_items": [
+        "Assessment and definition of use case(s) intended for the proposed technology (front-of-the-meter grid-scale storage, behind-the-meter large industrial energy consumer, firming of renewable generation) along with quantified impact on improved grid resilience, reduced emissions, safety, and lowered energy storage cost.",
+        "Sufficient and reproducible operational data and insights to serve as reliable input towards detailed technoeconomic analyses."
+       ]
+      },
+      {
+       "call_id": "HORIZON-MISS-2027-04-CIT-01",
+       "why": "Your software manages battery storage and schedules it for grid services, matching the scope’s focus on optimising local storage and contributing to grid stability. The call specifically targets LVDC microgrids, which is not part of your stated expertise.",
+       "role": "Technology provider: you could provide battery degradation prediction and scheduling software to help coordinate storage and local energy use in an LVDC microgrid.",
+       "scope_items": [
+        "Their connection to a LVDC microgrid inside the building would significantly improve energy and materials efficiency (replacing AC/DC converters by simpler DC/DC converters) and optimise local electrical and/or thermal energy storage and self-consumption of local renewables, contribute to (AC) grids stability through demand response and ancillary services (incl. reactive power support), and increase resilience by enabling islanded operation."
+       ]
+      },
+      {
+       "call_id": "HORIZON-CL5-2027-02-D3-24",
+       "why": "Your storage scheduling for grid services is relevant to balancing in a distributed energy system. The call centres on scaling AI tools and models, and your profile does not specify AI capabilities.",
+       "role": "Technology provider: you could contribute battery degradation and dispatch-scheduling software to distributed energy system operations, though AI capability is not stated in your profile.",
+       "scope_items": [
+        "Validate (demo site and operational grid) and scale secure state-of-the-art specialised frugal (energy- and resource-efficient, data- and cost-efficient, locally deployed and sustainable) open-source (Generative-)AI tools and models for real-time grid (and market, if relevant) monitoring, balancing, forecasting and consumer empowerment in a distributed energy system."
+       ]
+      },
+      {
+       "call_id": "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME",
+       "why": "The call focuses on cybersecurity risk management, threat detection and incident response for SMEs. Your profile describes battery management and energy storage scheduling, not cybersecurity.",
+       "role": "Your stated expertise does not align with this call’s focus on deploying AI-powered cybersecurity solutions for SMEs.",
+       "scope_items": []
+      },
+      {
+       "call_id": "HORIZON-NEB-2027-01-REGEN-01",
+       "why": "The call seeks sustainable building solutions combining conventional and innovative construction approaches. Your profile focuses on battery management and grid storage.",
+       "role": "Your stated expertise does not align with this call’s focus on hybrid construction materials, products and techniques.",
+       "scope_items": []
+      },
+      {
+       "call_id": "HORIZON-MISS-2027-04-CIT-02",
+       "why": "The call focuses on hydrogen deployment and cooperation between cities and Hydrogen Valleys. Your profile describes battery storage software, not hydrogen applications.",
+       "role": "Your stated expertise does not align with this call’s focus on hydrogen strategies and applications for cities and hard-to-abate sectors.",
+       "scope_items": []
+      },
+      {
+       "call_id": "HORIZON-NATURE-2027-02-05",
+       "why": "The call seeks technologies, data and tools for monitoring biodiversity and supporting implementation of EU environmental legislation. Your profile focuses on battery management and grid services.",
+       "role": "Your stated expertise does not align with this call’s focus on biodiversity monitoring and environmental policy tools.",
+       "scope_items": []
+      },
+      {
+       "call_id": "HORIZON-MISS-2027-05-SOIL-03-two-stage",
+       "why": "The call seeks agroforestry practices, soil-health solutions and related business models. Your profile focuses on battery storage software.",
+       "role": "Your stated expertise does not align with this call’s focus on agroforestry, soil health and landscape-scale implementation.",
+       "scope_items": []
+      },
+      {
+       "call_id": "HORIZON-MISS-2027-05-SOIL-01-two-stage",
+       "why": "The call is about deploying living labs to co-create and test soil-health solutions. Your profile describes battery management and storage scheduling.",
+       "role": "Your stated expertise does not align with this call’s focus on soil-health living labs, monitoring and land-management solutions.",
+       "scope_items": []
+      },
+      {
+       "call_id": "HORIZON-CL3-2027-02-CS-ECCC-01",
+       "why": "The call seeks trustworthy AI solutions for cyber threat detection, adaptive defence and system recovery. Your profile describes battery management software, not cybersecurity.",
+       "role": "Your stated expertise does not align with this call’s focus on AI-driven cybersecurity applications.",
+       "scope_items": []
+      }
+     ]
+    }
+   }
+  ],
+  "openalex.coordinated_projects": [
+   {
+    "args": [
+     "battery energy storage"
+    ],
+    "output": [
+     {
+      "id": "101009493",
+      "title": "Nanotechnology for Advanced Battery Energy Storage Systems",
+      "year": 2020,
+      "scheme": "H2020 - SME-2",
+      "url": "https://cordis.europa.eu/project/id/101009493",
+      "coordinator": "NANOM EHF",
+      "coordinator_id": "",
+      "country": "IS"
+     },
+     {
+      "id": "190142579",
+      "title": "Integrated Battery and Energy Management System for Second-Life Battery energy storage",
+      "year": 2022,
+      "scheme": "HORIZON - HORIZON-EIC-ACC-BF",
+      "url": "https://cordis.europa.eu/project/id/190142579",
+      "coordinator": "OCTAVE",
+      "coordinator_id": "",
+      "country": "BE"
+     },
+     {
+      "id": "963652",
+      "title": "Hybrid Battery energy stoRage system for advanced grid and beHInd-de-meter Segments",
+      "year": 2021,
+      "scheme": "H2020 - RIA",
+      "url": "https://cordis.europa.eu/project/id/963652",
+      "coordinator": "IDP Ingeniería y Arquitectura Iberia (Spain)",
+      "coordinator_id": "I4210128732",
+      "country": "ES"
+     },
+     {
+      "id": "101108639",
+      "title": "All-in-one solar rechargeable Zinc-air battery enabling direct storage of solar energy",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-TMA-MSCA-PF-EF",
+      "url": "https://cordis.europa.eu/project/id/101108639",
+      "coordinator": "Karlsruhe Institute of Technology",
+      "coordinator_id": "I102335020",
+      "country": "DE"
+     },
+     {
+      "id": "101137626",
+      "title": "demonstrating a High-energy and High-power hybrid battery storagE soLutIonS platform for multiple grid services",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101137626",
+      "coordinator": "Commissariat à l'Énergie Atomique et aux Énergies Alternatives",
+      "coordinator_id": "I2738703131",
+      "country": "FR"
+     },
+     {
+      "id": "190116067",
+      "title": "Automated Lithium-Ion battery upcycling process using robotics and computer vision to deliver sustainable energy storage at scale",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-EIC-ACC-BF",
+      "url": "https://cordis.europa.eu/project/id/190116067",
+      "coordinator": "R3 ROBOTICS SA",
+      "coordinator_id": "",
+      "country": "LU"
+     },
+     {
+      "id": "101137615",
+      "title": "BATTERY Management system and System design for stationary energy storage with 2nd LIFE batteries",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101137615",
+      "coordinator": "Institute of Communication and Computer Systems",
+      "coordinator_id": "I4210144519",
+      "country": "GR"
+     },
+     {
+      "id": "101270307",
+      "title": "Sustainable maritime transport: Technologies for eco-friendly shipping to support coastal communities",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101270307",
+      "coordinator": "VTT Technical Research Centre of Finland",
+      "coordinator_id": "I87653560",
+      "country": "FI"
+     },
+     {
+      "id": "190173163",
+      "title": "Increasing the efficiency, sustainability and lifecycles of battery systems through advanced module-level power electronics",
+      "year": 2022,
+      "scheme": "HORIZON - HORIZON-EIC-ACC-BF",
+      "url": "https://cordis.europa.eu/project/id/190173163",
+      "coordinator": "STABL ENERGY GMBH",
+      "coordinator_id": "",
+      "country": "DE"
+     },
+     {
+      "id": "101188740",
+      "title": "X-Verter®: Cell-level Controlled Battery System enabling software defined power",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-EIC-ACC",
+      "url": "https://cordis.europa.eu/project/id/101188740",
+      "coordinator": "BLIXT TECH AB",
+      "coordinator_id": "",
+      "country": "SE"
+     },
+     {
+      "id": "101103972",
+      "title": "Reuse of batteries through characterisation, smart logistics, automated pack and module dismantling and repackaging and a blockchain enabled marketplace.",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101103972",
+      "coordinator": "Centria University of Applied Sciences",
+      "coordinator_id": "I103547593",
+      "country": "FI"
+     },
+     {
+      "id": "876806",
+      "title": "The most viable stationary energy storage solution for grid applications",
+      "year": 2019,
+      "scheme": "H2020 - SME-1",
+      "url": "https://cordis.europa.eu/project/id/876806",
+      "coordinator": "NANOM EHF",
+      "coordinator_id": "",
+      "country": "IS"
+     },
+     {
+      "id": "963576",
+      "title": "Long LAsting BATtery",
+      "year": 2021,
+      "scheme": "H2020 - RIA",
+      "url": "https://cordis.europa.eu/project/id/963576",
+      "coordinator": "CY Cergy Paris Université",
+      "coordinator_id": "I4210142324",
+      "country": "FR"
+     },
+     {
+      "id": "101293805",
+      "title": "SUSTAINABLE PROCESSES FOR THE MANAGEMENT OF END-OF-LIFE BATTERIES & CRITICAL RAW MATERIALS RECOVERY",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101293805",
+      "coordinator": "Commissariat à l'Énergie Atomique et aux Énergies Alternatives",
+      "coordinator_id": "I2738703131",
+      "country": "FR"
+     },
+     {
+      "id": "101192699",
+      "title": "High voltAge, modulaR and low weight electric POwertrains fOr NExt generation waterborne tRanSport",
+      "year": 2025,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101192699",
+      "coordinator": "Tecnalia",
+      "coordinator_id": "I4210113430",
+      "country": "ES"
+     },
+     {
+      "id": "816560",
+      "title": "VoltCloud: Bringing the power of the Cloud to a revolutionary renewable home battery",
+      "year": 2018,
+      "scheme": "H2020 - SME-1",
+      "url": "https://cordis.europa.eu/project/id/816560",
+      "coordinator": "VOLTSTORAGE GMBH",
+      "coordinator_id": "",
+      "country": "DE"
+     },
+     {
+      "id": "101096324",
+      "title": "New modular Electrical architecture and digital platforM to Optimise large battery systems on SHIPs",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101096324",
+      "coordinator": "Commissariat à l'Énergie Atomique et aux Énergies Alternatives",
+      "coordinator_id": "I2738703131",
+      "country": "FR"
+     },
+     {
+      "id": "101096250",
+      "title": "Improving Renewables Penetration Through Plug and Play Microgrids",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101096250",
+      "coordinator": "Aarhus University",
+      "coordinator_id": "I204337017",
+      "country": "DK"
+     },
+     {
+      "id": "101147383",
+      "title": "Improving energy access and climate resilience in Africa’s fringe communities",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101147383",
+      "coordinator": "Aarhus University",
+      "coordinator_id": "I204337017",
+      "country": "DK"
+     },
+     {
+      "id": "101070788",
+      "title": "Dual circuit flow battery for hydrogen and value added chemical production",
+      "year": 2022,
+      "scheme": "HORIZON - HORIZON-EIC",
+      "url": "https://cordis.europa.eu/project/id/101070788",
+      "coordinator": "University of Turku",
+      "coordinator_id": "I155660961",
+      "country": "FI"
+     },
+     {
+      "id": "101236637",
+      "title": "SPAR: Smart Photonic fibre sensing and digital twin for Advanced energy stoRage systems",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-TMA-MSCA-SE",
+      "url": "https://cordis.europa.eu/project/id/101236637",
+      "coordinator": "University of Warwick",
+      "coordinator_id": "I39555362",
+      "country": "GB"
+     },
+     {
+      "id": "101046742",
+      "title": "MEDIATED BIPHASIC BATTERY",
+      "year": 2022,
+      "scheme": "HORIZON - HORIZON-EIC",
+      "url": "https://cordis.europa.eu/project/id/101046742",
+      "coordinator": "Universidad de Burgos",
+      "coordinator_id": "I46176106",
+      "country": "ES"
+     },
+     {
+      "id": "101009255",
+      "title": "REVOLUTIONIZING STATIONARY ENERGY STORAGE COST: Pilot Plant and Go To Market Plan For Zn-ion Rechargeable Batteries",
+      "year": 2020,
+      "scheme": "H2020 - SME-2",
+      "url": "https://cordis.europa.eu/project/id/101009255",
+      "coordinator": "ENERPOLY AB",
+      "coordinator_id": "",
+      "country": "SE"
+     },
+     {
+      "id": "190140124",
+      "title": "Unlocking the full potential of renewable energy with the Ocean Battery",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-EIC-ACC-BF",
+      "url": "https://cordis.europa.eu/project/id/190140124",
+      "coordinator": "OCEAN GRAZER BV",
+      "coordinator_id": "",
+      "country": "NL"
+     },
+     {
+      "id": "957202",
+      "title": "HINDERING DENDRITE GROWTH IN LITHIUM METAL BATTERIES",
+      "year": 2020,
+      "scheme": "H2020 - RIA",
+      "url": "https://cordis.europa.eu/project/id/957202",
+      "coordinator": "VTT Technical Research Centre of Finland",
+      "coordinator_id": "I87653560",
+      "country": "FI"
+     }
+    ]
+   },
+   {
+    "args": [
+     "battery management"
+    ],
+    "output": [
+     {
+      "id": "101104013",
+      "title": "Battery management by multi-domain digital twins",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101104013",
+      "coordinator": "VTT Technical Research Centre of Finland",
+      "coordinator_id": "I87653560",
+      "country": "FI"
+     },
+     {
+      "id": "809095",
+      "title": "SmartCharge: Smart integrated circuits for advanced battery management",
+      "year": 2018,
+      "scheme": "H2020 - SME-1",
+      "url": "https://cordis.europa.eu/project/id/809095",
+      "coordinator": "LITHIUM BALANCE AS",
+      "coordinator_id": "",
+      "country": "DK"
+     },
+     {
+      "id": "101064083",
+      "title": "Deep Reinforcement Learning-Based Battery Management System for Electric Vehicles",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-TMA-MSCA-PF-EF",
+      "url": "https://cordis.europa.eu/project/id/101064083",
+      "coordinator": "Aalborg University",
+      "coordinator_id": "I891191580",
+      "country": "DK"
+     },
+     {
+      "id": "101103667",
+      "title": "NEXT GENERATION BATTERY MANAGEMENT SYSTEM BASED ON DATA RICH DIGITAL TWIN",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101103667",
+      "coordinator": "Institut National des Sciences Appliquées de Strasbourg",
+      "coordinator_id": "I2801509770",
+      "country": "FR"
+     },
+     {
+      "id": "101103898",
+      "title": "NEXT-generation physics and data-based Battery Management Systems for optimised battery utilization",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101103898",
+      "coordinator": "AIT Austrian Institute of Technology GmbH",
+      "coordinator_id": "I132118926",
+      "country": "AT"
+     },
+     {
+      "id": "101137975",
+      "title": "Situationally aware innovative battery management system for next generation vehicles",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101137975",
+      "coordinator": "Vrije Universiteit Brussel",
+      "coordinator_id": "I13469542",
+      "country": "BE"
+     },
+     {
+      "id": "101137615",
+      "title": "BATTERY Management system and System design for stationary energy storage with 2nd LIFE batteries",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101137615",
+      "coordinator": "Institute of Communication and Computer Systems",
+      "coordinator_id": "I4210144519",
+      "country": "GR"
+     },
+     {
+      "id": "101138856",
+      "title": "Smart, Connected and Secure Battery Management System Enhanced by Next Generation Edge and Cloud Computing, Sensors and Interoperable Architecture",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101138856",
+      "coordinator": "Aarhus University",
+      "coordinator_id": "I204337017",
+      "country": "DK"
+     },
+     {
+      "id": "101137815",
+      "title": "NextGeneration of Battery Management Systems to increase Interoperability, bridge the Gap between 1st and SL-BESS, Extend Adaptability and emPower battery value chains.",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101137815",
+      "coordinator": "BRUSSELS RESEARCH AND INNOVATION CENTER FOR GREEN TECHNOLOGIES",
+      "coordinator_id": "",
+      "country": "BE"
+     },
+     {
+      "id": "101103702",
+      "title": "Building more reliable and performant batteries by embedding sensors and self-healing functionalities to detect degradation and repair damage via advanced Battery Management System",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101103702",
+      "coordinator": "Vrije Universiteit Brussel",
+      "coordinator_id": "I13469542",
+      "country": "BE"
+     },
+     {
+      "id": "190142579",
+      "title": "Integrated Battery and Energy Management System for Second-Life Battery energy storage",
+      "year": 2022,
+      "scheme": "HORIZON - HORIZON-EIC-ACC-BF",
+      "url": "https://cordis.europa.eu/project/id/190142579",
+      "coordinator": "OCTAVE",
+      "coordinator_id": "",
+      "country": "BE"
+     },
+     {
+      "id": "824290",
+      "title": "SELF-sustained and Smart Battery Thermal Management SolutIon for Battery Electric Vehicles",
+      "year": 2018,
+      "scheme": "H2020 - IA",
+      "url": "https://cordis.europa.eu/project/id/824290",
+      "coordinator": "Vrije Universiteit Brussel",
+      "coordinator_id": "I13469542",
+      "country": "BE"
+     },
+     {
+      "id": "101138031",
+      "title": "Reusable battery module and management system development for reliable 2nd life",
+      "year": 2025,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101138031",
+      "coordinator": "Vrije Universiteit Brussel",
+      "coordinator_id": "I13469542",
+      "country": "BE"
+     },
+     {
+      "id": "101137774",
+      "title": "Efficient direct REcycling for low-valUe LFP battery for circular and SustainablE waste management",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101137774",
+      "coordinator": "Fraunhofer-Gesellschaft",
+      "coordinator_id": "I4923324",
+      "country": "DE"
+     },
+     {
+      "id": "101068764",
+      "title": "Modelling plating morphology in lithium-ion batteries for enhanced safety",
+      "year": 2022,
+      "scheme": "HORIZON - HORIZON-TMA-MSCA-PF-EF",
+      "url": "https://cordis.europa.eu/project/id/101068764",
+      "coordinator": "Chalmers University of Technology",
+      "coordinator_id": "I66862912",
+      "country": "SE"
+     },
+     {
+      "id": "101159989",
+      "title": "Fostering Research ExcellencE of STU in Digital Twinning for Sustainable and Safe Electric Vehicles",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-CSA",
+      "url": "https://cordis.europa.eu/project/id/101159989",
+      "coordinator": "Slovak University of Technology in Bratislava",
+      "coordinator_id": "I110757952",
+      "country": "SK"
+     },
+     {
+      "id": "101193026",
+      "title": "Solid State Battery Smart & Structural Modular Integration into Vehicle through Flexible Module to Chassis Design",
+      "year": 2025,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101193026",
+      "coordinator": "Aarhus University",
+      "coordinator_id": "I204337017",
+      "country": "DK"
+     },
+     {
+      "id": "101192291",
+      "title": "Advanced BatteRy System and Integration for Generation-4 Solid State CElls",
+      "year": 2025,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101192291",
+      "coordinator": "Sabancı Üniversitesi",
+      "coordinator_id": "I134235054",
+      "country": "TR"
+     },
+     {
+      "id": "895337",
+      "title": "Lithium-ion battery control for faster charging and longer life",
+      "year": 2020,
+      "scheme": "H2020 - MSCA-IF",
+      "url": "https://cordis.europa.eu/project/id/895337",
+      "coordinator": "Chalmers University of Technology",
+      "coordinator_id": "I66862912",
+      "country": "SE"
+     },
+     {
+      "id": "101236637",
+      "title": "SPAR: Smart Photonic fibre sensing and digital twin for Advanced energy stoRage systems",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-TMA-MSCA-SE",
+      "url": "https://cordis.europa.eu/project/id/101236637",
+      "coordinator": "University of Warwick",
+      "coordinator_id": "I39555362",
+      "country": "GB"
+     },
+     {
+      "id": "963522",
+      "title": "LIghtweight Battery System for Extended Range at Improved SafeTY",
+      "year": 2021,
+      "scheme": "H2020 - IA",
+      "url": "https://cordis.europa.eu/project/id/963522",
+      "coordinator": "Ikerlan",
+      "coordinator_id": "I4210140267",
+      "country": "ES"
+     },
+     {
+      "id": "101103821",
+      "title": "SAFE EFFICIENT BATTERY SYSTEM BASED ON ADVANCED CELL TECHNOLOGY",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101103821",
+      "coordinator": "Centre for Electrochemical Technologies",
+      "coordinator_id": "I4210138347",
+      "country": "ES"
+     },
+     {
+      "id": "101203123",
+      "title": "Multiphysics-informed machine learning for assessing battery safety risk evolution with degradation",
+      "year": 2025,
+      "scheme": "HORIZON - HORIZON-TMA-MSCA-PF-EF",
+      "url": "https://cordis.europa.eu/project/id/101203123",
+      "coordinator": "Imperial College London",
+      "coordinator_id": "I47508984",
+      "country": "GB"
+     },
+     {
+      "id": "957221",
+      "title": "Spatially resolved acoustic, mechanical and ultrasonic sensing for smart batteries",
+      "year": 2020,
+      "scheme": "H2020 - RIA",
+      "url": "https://cordis.europa.eu/project/id/957221",
+      "coordinator": "Fraunhofer-Gesellschaft",
+      "coordinator_id": "I4923324",
+      "country": "DE"
+     },
+     {
+      "id": "101102278",
+      "title": "nEXT gEneration of multifuNctional, moDular and scalablE soliD state batteries system",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101102278",
+      "coordinator": "Avesta Holding (Belgium)",
+      "coordinator_id": "I4403386727",
+      "country": "BE"
+     }
+    ]
+   },
+   {
+    "args": [
+     "Battery management software that"
+    ],
+    "output": [
+     {
+      "id": "101104013",
+      "title": "Battery management by multi-domain digital twins",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101104013",
+      "coordinator": "VTT Technical Research Centre of Finland",
+      "coordinator_id": "I87653560",
+      "country": "FI"
+     },
+     {
+      "id": "101103667",
+      "title": "NEXT GENERATION BATTERY MANAGEMENT SYSTEM BASED ON DATA RICH DIGITAL TWIN",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101103667",
+      "coordinator": "Institut National des Sciences Appliquées de Strasbourg",
+      "coordinator_id": "I2801509770",
+      "country": "FR"
+     },
+     {
+      "id": "963646",
+      "title": "High-pErformance moduLar battery packs for sustaInable urban electrOmobility Services",
+      "year": 2021,
+      "scheme": "H2020 - IA",
+      "url": "https://cordis.europa.eu/project/id/963646",
+      "coordinator": "Aarhus University",
+      "coordinator_id": "I204337017",
+      "country": "DK"
+     },
+     {
+      "id": "101102944",
+      "title": "NExt-generation MOdels for advanced battery electronics",
+      "year": 2023,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101102944",
+      "coordinator": "Vrije Universiteit Brussel",
+      "coordinator_id": "I13469542",
+      "country": "BE"
+     },
+     {
+      "id": "101189908",
+      "title": "AI Engineering Suite to support Agile Efficient Software Engineering",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101189908",
+      "coordinator": "AI4SEC OU",
+      "coordinator_id": "",
+      "country": "EE"
+     },
+     {
+      "id": "101270175",
+      "title": "Innovative models and integrated digital tools for Battery Electric long-haul LOGistICs",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101270175",
+      "coordinator": "Vrije Universiteit Brussel",
+      "coordinator_id": "I13469542",
+      "country": "BE"
+     },
+     {
+      "id": "101080085",
+      "title": "Quantum Computational Fluid Dynamics",
+      "year": 2022,
+      "scheme": "HORIZON - HORIZON-RIA",
+      "url": "https://cordis.europa.eu/project/id/101080085",
+      "coordinator": "Universität Hamburg",
+      "coordinator_id": "I159176309",
+      "country": "DE"
+     },
+     {
+      "id": "816560",
+      "title": "VoltCloud: Bringing the power of the Cloud to a revolutionary renewable home battery",
+      "year": 2018,
+      "scheme": "H2020 - SME-1",
+      "url": "https://cordis.europa.eu/project/id/816560",
+      "coordinator": "VOLTSTORAGE GMBH",
+      "coordinator_id": "",
+      "country": "DE"
+     },
+     {
+      "id": "101070321",
+      "title": "ImprovinG waste management through an AI-powered detection system of batteries utilising data from X-Ray detectors and pick-and-place robots.",
+      "year": 2022,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101070321",
+      "coordinator": "LYNQ POLAND SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA",
+      "coordinator_id": "",
+      "country": "PL"
+     },
+     {
+      "id": "887525",
+      "title": "NB-IoT Robust Tracking  and Monitoring Solution",
+      "year": 2019,
+      "scheme": "H2020 - SME-1",
+      "url": "https://cordis.europa.eu/project/id/887525",
+      "coordinator": "STALKIT AS",
+      "coordinator_id": "",
+      "country": "NO"
+     },
+     {
+      "id": "101274389",
+      "title": "Hybrid Winding Traction Drive Unit for Sustainable Electric Mobility",
+      "year": 2026,
+      "scheme": "HORIZON - HORIZON-TMA-MSCA-PF-EF",
+      "url": "https://cordis.europa.eu/project/id/101274389",
+      "coordinator": "KTH Royal Institute of Technology",
+      "coordinator_id": "I86987016",
+      "country": "SE"
+     },
+     {
+      "id": "101007247",
+      "title": "Smart and secure energy solutions for future mobility",
+      "year": 2021,
+      "scheme": "H2020 - IA",
+      "url": "https://cordis.europa.eu/project/id/101007247",
+      "coordinator": "Tieto (Finland)",
+      "coordinator_id": "I4210163439",
+      "country": "FI"
+     },
+     {
+      "id": "101157663",
+      "title": "Retrofitting of fishing fleets with low payback time and easy to deploy solutions for footprint and GHG emissions reduction",
+      "year": 2024,
+      "scheme": "HORIZON - HORIZON-IA",
+      "url": "https://cordis.europa.eu/project/id/101157663",
+      "coordinator": "Klaipėda University",
+      "coordinator_id": "I337868014",
+      "country": "LT"
+     },
+     {
+      "id": "868586",
+      "title": "Innovative and ultra-low power neuromorphic unit for advanced signal processing in wearable medical devices",
+      "year": 2019,
+      "scheme": "H2020 - SME-1",
+      "url": "https://cordis.europa.eu/project/id/868586",
+      "coordinator": "SYNSENSE AG",
+      "coordinator_id": "",
+      "country": "CH"
+     },
+     {
+      "id": "101018557",
+      "title": "TRANsport with QUantum nuclei in Ionic Liquids",
+      "year": 2021,
+      "scheme": "H2020 - MSCA-IF",
+      "url": "https://cordis.europa.eu/project/id/101018557",
+      "coordinator": "École Polytechnique Fédérale de Lausanne",
+      "coordinator_id": "I5124864",
+      "country": "CH"
+     }
+    ]
+   }
+  ],
+  "openalex.homepages": [
+   {
+    "args": [
+     [
+      "I13469542",
+      "I204337017",
+      "I2738703131",
+      "I87653560",
+      "I4923324",
+      "I134235054",
+      "I4210113430"
+     ]
+    ],
+    "output": {
+     "I204337017": "https://www.au.dk",
+     "I2738703131": "https://www.cea.fr",
+     "I13469542": "https://www.vub.be/",
+     "I87653560": "http://www.vttresearch.com/",
+     "I134235054": "https://sabanciuniv.edu",
+     "I4923324": "https://www.fraunhofer.de",
+     "I4210113430": "https://www.tecnalia.com/"
+    }
+   }
+  ]
+ }
+}

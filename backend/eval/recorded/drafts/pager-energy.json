@@ -1,0 +1,412 @@
+{
+ "recorded_on": "2026-12-08",
+ "seconds": 59,
+ "cost_usd": 0.00707,
+ "metrics": {
+  "primary_total": 0.467,
+  "second_total": 0.533,
+  "judges_agree": 1.0
+ },
+ "details": {
+  "primary": {
+   "excellence": 2.5,
+   "impact": 2.5,
+   "implementation": 2.0,
+   "total": 7.0,
+   "recommendation": "revise"
+  },
+  "second": {
+   "excellence": 3.0,
+   "impact": 2.5,
+   "implementation": 2.5,
+   "total": 8.0,
+   "recommendation": "revise"
+  }
+ },
+ "recording": {
+  "structured_call": [
+   {
+    "schema": "ExtractedConditions",
+    "model": null,
+    "output": {
+     "conditions": [
+      {
+       "kind": "other",
+       "value": "",
+       "label": "Entities controlled by China are ineligible",
+       "quote": "In line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action.",
+       "confident": true
+      },
+      {
+       "kind": "other",
+       "value": "",
+       "label": "Use Copernicus and/or Galileo/EGNOS for satellite-based data and services",
+       "quote": "If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).",
+       "confident": true
+      }
+     ]
+    }
+   },
+   {
+    "schema": "CallBrief",
+    "model": null,
+    "output": {
+     "expected_outcomes": [
+      "Advanced, secure frugal (energy-, resource-, data- and cost-efficient, sustainable) AI tools for real-time grid operations (including protection), market operations (if relevant) and consumer empowerment in distributed energy systems.",
+      "A demonstrated AI development environment integrated with the upgraded digital spine of the energy system and energy-saving consumer applications.",
+      "Scaled-up capabilities for learning at edge nodes and federated systems using agent-based architectures.",
+      "A governance framework and operating model for the Gen(AI)-powered digital spine."
+     ],
+     "scope_items": [
+      "Build on previous Horizon Europe actions on the energy-system digital spine, the cloud and edge continuum and AI data processing, and Digital Europe actions on the Common Reference Framework and Common Energy Data Space.",
+      "Validate at a demo site and in an operational grid, and scale secure, state-of-the-art specialised frugal open-source (Generative-)AI tools and models for real-time grid operations and, if relevant, market operations in a distributed energy system.",
+      "Address grid and, where relevant, market monitoring, balancing and forecasting, and consumer empowerment.",
+      "Demonstrate an AI development environment within the enhanced energy-system digital spine, including its digital twin and the functionality of the Common Reference Framework for energy-saving applications.",
+      "Prototype and validate at scale edge-node and swarm-level federated machine learning in an agent-based architecture, using model-scaling, incremental-learning and reinforcement-learning mechanisms.",
+      "Ensure deliverables are compatible with the Common European Energy Data Space principles and consistent with the EU's Apply AI, Competitiveness Compass and Digitalisation of the energy sector initiatives.",
+      "Use European AI factories and AI gigafactories where relevant and possible.",
+      "Use and further develop commonly agreed European standards where available, and collaborate with standards organisations and open-source communities and platforms.",
+      "Contribute to BRIDGE and actively participate in its activities."
+     ],
+     "required_activities": [
+      "Validate at a demo site and in an operational grid, and scale secure, state-of-the-art specialised frugal open-source (Generative-)AI tools and models for real-time distributed-energy-system grid operations and, if relevant, market operations.",
+      "Cover grid and, where relevant, market monitoring, balancing and forecasting, as well as consumer empowerment.",
+      "Demonstrate an AI development environment within the enhanced digital spine, including its digital twin and the functionality of the Common Reference Framework for energy-saving applications.",
+      "Prototype and validate at scale machine learning at edge-node level and federated at swarm level in an agent-based architecture.",
+      "Leverage mechanisms for scaling down AI models, incremental learning and reinforcement learning.",
+      "Make deliverables compatible with the principles of the Common European Energy Data Space and consistent with the EU's Apply AI, Competitiveness Compass and Digitalisation of the energy sector initiatives.",
+      "Use European AI factories and AI gigafactories where relevant and possible.",
+      "Use and further develop commonly agreed European standards where available; collaborate with and contribute to standards organisations and open-source communities and platforms.",
+      "Contribute to BRIDGE and actively participate in its activities."
+     ],
+     "linked_items": [
+      {
+       "name": "Horizon Europe Cluster 5 digital spine of the energy system",
+       "kind": "initiative",
+       "how_to_relate": "Build on previous Horizon Europe actions concerning the digital spine of the energy system."
+      },
+      {
+       "name": "Horizon Europe Cluster 4 cloud and edge continuum and AI data processing activities",
+       "kind": "initiative",
+       "how_to_relate": "Build on previous activities concerning the cloud and edge continuum and AI data processing."
+      },
+      {
+       "name": "Common Reference Framework for energy consumer applications across the EU",
+       "kind": "platform",
+       "how_to_relate": "Build on this framework; demonstrate its functionality within the AI development environment."
+      },
+      {
+       "name": "Common Energy Data Space",
+       "kind": "platform",
+       "how_to_relate": "Ensure project deliverables are compatible with its principles."
+      },
+      {
+       "name": "European AI factories and AI gigafactories",
+       "kind": "platform",
+       "how_to_relate": "Use them where relevant and possible."
+      },
+      {
+       "name": "BRIDGE",
+       "kind": "initiative",
+       "how_to_relate": "Contribute to the initiative and actively participate in its activities."
+      },
+      {
+       "name": "European standards developing organisations, including de facto organisations",
+       "kind": "other",
+       "how_to_relate": "Use and further develop commonly agreed standards where available, and collaborate with the organisations and contribute to their work."
+      },
+      {
+       "name": "Open-source communities and platforms",
+       "kind": "platform",
+       "how_to_relate": "Actively collaborate with and contribute to their work."
+      }
+     ],
+     "regulations": [
+      {
+       "name": "EU Apply AI",
+       "why": "Project deliverables should be consistent with it and promote AI adoption in line with EU policies."
+      },
+      {
+       "name": "Competitiveness Compass",
+       "why": "Project deliverables should be consistent with it and promote competitiveness in line with EU policies."
+      },
+      {
+       "name": "EU Digitalisation of the energy sector initiatives",
+       "why": "Project deliverables should be consistent with these initiatives."
+      }
+     ],
+     "cross_cutting": [
+      "Use and further develop commonly agreed European standards where available; collaborate with European standards organisations, open-source communities and platforms.",
+      "Contribute to BRIDGE and actively participate in its activities."
+     ]
+    }
+   },
+   {
+    "schema": "WrittenParts",
+    "model": null,
+    "output": {
+     "parts": [
+      {
+       "key": "results",
+       "paras": [
+        "- R1 — Operational frugal AI toolkit (EO1; S2–S3). Deliver an open-source, secure suite of specialised models and tools for distribution-grid monitoring, balancing and forecasting, with protection-related use cases and consumer empowerment. Validate it at a demo site and in the operational grids of two DSO lead users. Measure operational performance and energy, resource, data and cost use against agreed baselines; set acceptance thresholds with the DSOs by M6. Lead users: the two participating DSOs, to be recruited as pilot and exploitation partners. They will use the validated toolkit to inform operational deployment and investment decisions; Partner 2 (Spain) can package deployable components as a follow-on product or service, subject to partner agreement.",
+        "- R2 — Integrated AI development environment (EO2; S1, S4, S6). Demonstrate an environment connected to the enhanced digital spine and its digital twin, incorporating the functionality of the Common Reference Framework for energy-saving consumer applications. Deliver documented interfaces and a demonstrator tested against agreed DSO use cases. Lead users: the two DSOs and energy-application providers, who can use the environment to develop, test and integrate grid and consumer applications. Partner 2 (Spain) is positioned to support subsequent productisation; public-sector users can inform wider uptake.",
+        "- R3 — Edge-to-swarm learning capability (EO3; S5). Prototype and validate an agent-based architecture that supports learning at edge nodes and federated learning across a swarm, using model-scaling, incremental-learning and reinforcement-learning mechanisms. Demonstrate these mechanisms across the two operational DSO contexts and report accuracy, latency, resilience and resource-use results against project baselines. Lead users: DSO digital and operations teams and providers of grid-edge equipment and software. They can use the tested architecture to extend learning to additional sites without relying on centralised data collection in every use case.",
+        "- R4 — Governance and operating model (EO4; S6, S8–S9). Deliver a practical governance framework covering operational responsibilities, model updates, monitoring, data handling, security and lifecycle management, plus implementation guidance compatible with Common European Energy Data Space principles. Use available European standards and contribute relevant interfaces, code and lessons to open-source communities and BRIDGE. Lead users: DSOs, public authorities and energy-data-space and standards communities; they can apply the model in procurement, operational governance and subsequent standards work.",
+        "- Pathway and value chain: during M1–M12, partners and the two DSO lead users agree baselines, interfaces and operational requirements; M12–M30 covers integration and staged pilots; M30–M36 validates the TRL 8 system and transfers deployment and governance material to users. Research and technology partners develop and integrate the tools; DSOs operate and assess them; application and equipment providers can build on the interfaces; public bodies and European initiatives can inform governance and interoperability. After the project, DSO pilots can support regional replication, national adoption through utility and public-sector deployment, and European scaling through BRIDGE, standards and energy-data-space-compatible interfaces. Open interfaces and reusable results can also support international uptake, while remaining aligned with European requirements. The project should agree exploitation responsibilities with partners and secure the two DSO lead users before finalising the pilot plan."
+       ]
+      },
+      {
+       "key": "background",
+       "paras": [
+        "- What is the problem? Distribution grids must manage increasingly distributed energy resources while maintaining reliable real-time operation and enabling consumers to participate. AI could help with monitoring, balancing, forecasting and energy-saving applications, but operational use must also be secure, frugal and compatible with grid constraints. The call specifically requires validation in a demo site and operational grid, not only laboratory performance.",
+        "- Why at EU level? The call connects the energy-system digital spine, the cloud-and-edge continuum, the Common Reference Framework and the Common Energy Data Space. Shared, interoperable approaches can help avoid isolated deployments and support wider adoption across European energy systems. The project will align deliverables with the Common European Energy Data Space principles and the EU’s Apply AI, Competitiveness Compass and Digitalisation of the energy sector initiatives (S1, S6).",
+        "- What exists, and what is missing? The call identifies previous Horizon Europe work on the digital spine, cloud and edge continuum and AI data processing, and Digital Europe work on the Common Reference Framework and Common Energy Data Space. No specific funded projects or publications have been supplied for this consortium, so the proposal must identify relevant assets and interfaces at project start rather than claim reuse of particular results. The gap this project addresses is the integrated, large-scale operational validation and upscaling of frugal AI, edge and federated learning, a digital-twin-enabled development environment and an operating model (EO1–EO4; S2–S5).",
+        "- Why now? The call explicitly seeks TRL 7–8 outcomes and calls for operational validation, AI adoption and European competitiveness. A 36-month project can move from verified partner assets to an integrated TRL 8 demonstration, while testing data-efficient and locally deployed approaches in real operating contexts. The project will use European AI factories or gigafactories where relevant and possible, and contribute to BRIDGE, standards work and open-source communities as required (S7–S9).",
+        "- Why this consortium? Partner 1 (Germany) brings university expertise, Partner 2 (Spain) SME capacity, Partner 3 (Norway) research-organisation expertise and Partner 4 (Denmark) public-body experience; the stated team strengths include power systems, edge machine learning and grid operation. Together they cover research, technology development and public-sector perspectives. The critical gap is that no DSO is listed among the consortium members, although the idea depends on validation with two DSOs. Secure two DSO lead users as pilot partners, with access to demo and operational-grid environments, before fixing the validation plan. The consortium should assign Partner 2 a proposed route to productise deployable components, and agree with Partner 4 and the DSO users how governance and public-sector uptake will be pursued."
+       ]
+      },
+      {
+       "key": "title",
+       "paras": [
+        "GridWISE — Operationally Ready Frugal AI for Europe’s Distribution Grids"
+       ]
+      },
+      {
+       "key": "objective",
+       "paras": [
+        "By month 36, develop and demonstrate an integrated, secure and frugal AI capability for distributed-grid operations, progressing partner assets from a baseline TRL to be verified by M1 to TRL 8. Validate it at a demo site and in the operational grids of two DSO lead users, covering grid monitoring, balancing and forecasting, consumer empowerment, and edge-node and swarm-level federated learning (EO1, EO3; S2–S3, S5).",
+        "Demonstrate an AI development environment integrated with the enhanced digital spine and digital twin, including Common Reference Framework functionality, and deliver a governance and operating model compatible with Common European Energy Data Space principles (EO2, EO4; S4, S6). By project end, document operational performance and resource use against baselines agreed with the DSOs, and provide reusable interfaces and implementation guidance for standards, open-source and BRIDGE contributions (S8–S9)."
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "schema": "WrittenParts",
+    "model": null,
+    "output": {
+     "parts": [
+      {
+       "key": "phases",
+       "paras": [
+        "- Phase 1 — Mobilise and specify (M1–M6; WP1, WP2): confirm the starting TRL, secure two DSO lead users and access to a demo site and operational grids, and agree use cases, interfaces, resource-efficiency baselines and acceptance thresholds. Result: requirements and baselines for R1–R3, with DSO access as a pilot-entry condition.",
+        "- Phase 2 — Design the integrated approach (M1–M18; WP2): design the frugal AI toolkit, digital-spine and digital-twin integration, Common Reference Framework functionality, and agent-based edge-to-swarm learning approach. Define data-space compatibility and governance requirements. Results: design specifications and prototypes supporting R1–R4.",
+        "- Phase 3 — Build and integrate (M12–M30; WP3): develop and integrate open-source AI tools for grid monitoring, balancing and forecasting, consumer applications, the AI development environment, and model-scaling, incremental- and reinforcement-learning mechanisms. Results: integrated demonstrators for R1–R3 and a draft operating model for R4.",
+        "- Phase 4 — Pilot, validate and transfer (WP3 pilots M12–M30; WP4 and WP1 continue to M36): stage validation at the demo site and in the two DSO operational-grid contexts; assess performance, latency, resilience and energy, resource, data and cost use against agreed baselines. Consolidate TRL 8 evidence, deployment guidance and governance, and contribute results to BRIDGE, relevant standards work and open-source communities. Results: validated R1–R3 and final R4. Confirm that the WP3 schedule and resources cover the project-end TRL 8 evidence and acceptance process."
+       ]
+      },
+      {
+       "key": "organisations",
+       "paras": [
+        "- Partner 1 (Germany) — University; proposed role: coordinate system architecture and the technical validation framework, connecting grid-operation requirements with the AI development environment and digital twin. Contribute from the verified starting TRL through design and integration (WP2–WP3), with evidence supporting the TRL 8 demonstration. Confirm role allocation against the university’s specific expertise.",
+        "- Partner 2 (Spain) — SME; proposed role: develop and integrate deployable frugal AI components and support packaging, interfaces and exploitation planning. Contribute from the verified starting TRL through pilot-ready integration and validation (WP2–WP3), aiming for TRL 8 evidence. Productisation is a potential route, subject to partner agreement.",
+        "- Partner 3 (Norway) — Research organisation; proposed role: lead or contribute to edge-node and federated swarm learning methods, including model scaling, incremental learning and reinforcement learning, and their evaluation in the pilots. Contribute from research and prototyping through operational validation (WP2–WP3), supporting the TRL 8 target. Confirm role allocation against the organisation’s specific expertise.",
+        "- Partner 4 (Denmark) — Public body; proposed role: contribute public-sector and governance perspectives, including the operating model, interoperability and alignment with Common European Energy Data Space principles; support uptake and dissemination (WP2, WP4). Contribute to requirements through the final governance and transfer results; technical TRL contributions depend on its confirmed role.",
+        "- Two DSO lead users are essential to the planned operational-grid validation but are not among the four listed consortium members. Recruit them and agree access, use cases, baselines and acceptance criteria before finalising the pilot plan; do not treat them as committed partners until confirmed."
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "schema": "Evaluation",
+    "model": null,
+    "output": {
+     "excellence": 2.5,
+     "impact": 2.5,
+     "implementation": 2.0,
+     "outcomes": [
+      {
+       "outcome": "Advanced, secure, frugal AI tools for real-time grid operations and consumer empowerment in distributed energy systems.",
+       "status": "covered",
+       "where": "Objective and R1 propose secure, frugal open-source tools for monitoring, balancing, forecasting and consumer empowerment, with protection-related use cases and validation at a demo site and operational DSO grids. The claimed coverage depends on recruiting the DSOs and agreeing measurable acceptance thresholds."
+      },
+      {
+       "outcome": "A demonstrated AI development environment integrated with the upgraded digital spine and energy-saving consumer applications.",
+       "status": "covered",
+       "where": "Objective and R2 propose demonstrating an environment integrated with the enhanced digital spine and digital twin, incorporating Common Reference Framework functionality. Interfaces and DSO use cases are mentioned, but the specific integration assets and demonstration criteria are not yet defined."
+      },
+      {
+       "outcome": "Scaled-up capabilities for learning at edge nodes and federated systems using agent-based architectures.",
+       "status": "covered",
+       "where": "Objective and R3 specify agent-based edge-to-swarm learning, including model scaling, incremental learning and reinforcement learning, to be demonstrated across two DSO contexts. Validation is contingent on obtaining operational-grid access."
+      },
+      {
+       "outcome": "A governance framework and operating model for the Gen(AI)-powered digital spine.",
+       "status": "covered",
+       "where": "Objective and R4 propose a governance framework and operating model addressing responsibilities, updates, monitoring, data handling, security and lifecycle management, aligned with Common European Energy Data Space principles."
+      }
+     ],
+     "strengths": [
+      "The objectives are pertinent to the topic and address all four Expected Outcomes, including operational grid validation, the digital spine and digital twin, edge-to-swarm learning, and governance.",
+      "The draft recognises that operational validation requires DSO access and distinguishes intended users from confirmed consortium members rather than presenting unconfirmed participation as secured.",
+      "R1–R4 identify plausible users and describe how DSOs and other actors could apply or extend the results.",
+      "The work phases provide a broadly coherent progression from requirements and baselines through integration, pilots and transfer, with a 36-month duration and a TRL 8 ambition."
+     ],
+     "weaknesses": [
+      {
+       "criterion": "Excellence",
+       "part": "background",
+       "owner": "sea",
+       "issue": "The proposal does not substantiate its beyond-state-of-the-art claim. The background acknowledges that no specific projects or publications have been identified, while the proposed novelty is described mainly as integration and operational validation.",
+       "fix": "Identify relevant existing projects, tools and baselines, compare the proposed approach with them, and specify the technical advances and hypotheses that make the proposed integration and frugal AI approach beyond the state of the art."
+      },
+      {
+       "criterion": "Excellence",
+       "part": "objective",
+       "owner": "sea",
+       "issue": "Objectives and methods are relevant but not yet sufficiently precise or reproducible. Targets and acceptance thresholds are deferred to agreement with future DSO users, and the draft gives limited detail on the technical methodology and its assumptions.",
+       "fix": "Define measurable targets for each objective, including operational performance and resource-efficiency thresholds, and state the validation methods and success criteria. Clarify how security, open science and any relevant gender dimension are addressed."
+      },
+      {
+       "criterion": "Excellence",
+       "part": "results",
+       "owner": "sea",
+       "issue": "The proposed digital-spine, digital-twin and Common Reference Framework integration is asserted but not technically specified. Alignment with data-space principles and standards is expressed as intent rather than a demonstrated method.",
+       "fix": "Specify the concrete interfaces, data and models to be reused; define interoperability and conformance tests; and name the planned standards and open-source contributions."
+      },
+      {
+       "criterion": "Impact",
+       "part": "results",
+       "owner": "sea",
+       "issue": "The central lead users are not named or committed, and they are not consortium members. Consequently, the proposed route from validation to operational deployment and wider uptake is not yet credible.",
+       "fix": "Secure named DSO lead users and document their commitments, operational access and intended post-project deployment or replication actions. Identify the application providers and other value-chain actors needed to take up the environment."
+      },
+      {
+       "criterion": "Impact",
+       "part": "results",
+       "owner": "sea",
+       "issue": "The draft proposes baselines and acceptance thresholds but does not give quantitative targets or scale and significance estimates. Dissemination is largely limited to open-source, standards and BRIDGE references; exploitation remains conditional, and communication activities are not described.",
+       "fix": "Set quantified targets with dates for performance, resource savings, deployments, users reached and replication. Add concrete dissemination, exploitation and communication activities, responsibilities, and partner exploitation intentions."
+      },
+      {
+       "criterion": "Impact",
+       "part": "background",
+       "owner": "sea",
+       "issue": "The draft repeats the call’s expectations to use AI factories where relevant and contribute to standards, open-source communities and BRIDGE, but does not identify facilities, organisations, or concrete contribution routes.",
+       "fix": "Name relevant European AI factories or explain why their use is not applicable, and identify the standards organisations, open-source communities and BRIDGE activities to be engaged, with planned contributions and timing."
+      },
+      {
+       "criterion": "Implementation",
+       "part": "phases",
+       "owner": "pm",
+       "issue": "The phase structure is plausible but lacks defined deliverables, milestones, resource allocation and explicit risk mitigation. The text flags DSO recruitment and schedule coverage as issues without establishing plans to manage them.",
+       "fix": "Convert the phases into a work plan with named work-package leaders, deliverables, milestones, dependencies and partner effort. Add a risk register with likelihood, impact and mitigation, particularly for DSO recruitment, grid access, data availability and TRL 8 acceptance."
+      },
+      {
+       "criterion": "Implementation",
+       "part": "organisations",
+       "owner": "pm",
+       "issue": "The budget is not planned, and partner roles are provisional. The proposed consortium does not yet include the DSOs required for its core validation activities, so coverage of the operational value chain and delivery capacity is uncertain.",
+       "fix": "Provide a credible budget and effort allocation by partner and work package, explain the resources needed for operational pilots and integration, and confirm the partners’ expertise and roles."
+      },
+      {
+       "criterion": "Implementation",
+       "part": "phases",
+       "owner": "pm",
+       "issue": "The schedule places pilots from M12 while integration continues to M30, without explaining staged system readiness or how pilots can validate an integrated solution. The basis for progressing from the unverified starting TRL to TRL 8 is also not established.",
+       "fix": "Reconcile the pilot and integration schedule, specifying when each site becomes available, when the integrated system is ready for operational testing, and how the final TRL 8 evidence and acceptance process will be completed."
+      }
+     ],
+     "summary": "The proposal is well aligned with the call and sets out a relevant, integrated ambition across all four Expected Outcomes, but its objectives and validation approach remain insufficiently evidenced against the state of the art. Impact and implementation are weakened by unconfirmed DSO participation, unquantified performance and uptake targets, and the absence of a sufficiently specified work plan, resources and risk controls; the draft does not meet the criterion thresholds."
+    }
+   },
+   {
+    "schema": "Evaluation",
+    "model": "claude-haiku-5.5",
+    "output": {
+     "excellence": 3.0,
+     "impact": 2.5,
+     "implementation": 2.5,
+     "outcomes": [
+      {
+       "outcome": "EO1: Advanced, secure frugal AI tools for real-time grid operations (incl. protection), market operations and consumer empowerment",
+       "status": "partly",
+       "where": "R1 covers monitoring, balancing, forecasting, protection-related use cases and consumer empowerment with frugality metrics; market operations are not addressed, though the call makes them only 'if relevant'. Protection use cases are named but not specified."
+      },
+      {
+       "outcome": "EO2: Demonstrated AI development environment integrated with upgraded digital spine and energy-saving consumer applications",
+       "status": "covered",
+       "where": "R2 and Objective: environment linked to digital spine and digital twin with Common Reference Framework functionality, tested against DSO use cases."
+      },
+      {
+       "outcome": "EO3: Scaled-up learning at edge nodes and federated systems using agent-based architectures",
+       "status": "partly",
+       "where": "R3 and Phase 3/4 cover edge and swarm learning with model scaling, incremental and reinforcement learning. However, scale-up is only described as 'two DSO contexts' with no quantified scale target, and the agent-based architecture is not specified."
+      },
+      {
+       "outcome": "EO4: Governance framework and operating model for the Gen(AI)-powered digital spine",
+       "status": "partly",
+       "where": "R4 and Partner 4 role describe governance covering responsibilities, data handling and lifecycle. The Gen(AI) dimension is absent and the operating model is only a draft by M30 with no named owner."
+      }
+     ],
+     "strengths": [
+      "Clear, pertinent objective mapped explicitly to call Expected Outcomes and scope items (EO1–EO4, S2–S9).",
+      "Honest self-assessment of gaps: DSO lead users are flagged as essential, and the draft does not claim reuse of unspecified prior results.",
+      "Results R1–R4 are each linked to an Expected Outcome, a lead-user group and a concrete use."
+     ],
+     "weaknesses": [
+      {
+       "criterion": "Impact",
+       "part": "results",
+       "owner": "sea",
+       "issue": "No quantified KPIs, targets or years for scale or significance; the lead users are described without stated uptake numbers.",
+       "fix": "Add targets such as number of grid assets or customers covered, percentage energy or cost reduction against baseline, and dated milestones for DSO adoption."
+      },
+      {
+       "criterion": "Impact",
+       "part": "objective",
+       "owner": "sea",
+       "issue": "The step beyond the state of the art is not stated; the objective reads as a list of activities.",
+       "fix": "State the specific advance over current DSO AI practice in one or two sentences, with a measurable benchmark."
+      },
+      {
+       "criterion": "Implementation",
+       "part": "organisations",
+       "owner": "pm",
+       "issue": "The two DSO lead users are not consortium members and are not confirmed; the operational validation depends on them.",
+       "fix": "Secure signed letters of commitment from two DSOs with access terms before submission, and add them as associated partners or beneficiaries with defined roles."
+      },
+      {
+       "criterion": "Implementation",
+       "part": "phases",
+       "owner": "pm",
+       "issue": "Phases overlap and the WP structure is unclear (WP1–WP4 are referenced but not defined); no milestones, deliverables or risk register are given.",
+       "fix": "Define WP1–WP4 with leads, add milestones (e.g. M6 acceptance thresholds, M30 pilot gate) and a risk table with mitigation for DSO access, data availability and TRL 8 evidence."
+      },
+      {
+       "criterion": "Excellence",
+       "part": "background",
+       "owner": "sea",
+       "issue": "Methodology is not explained: no concept, assumptions or evaluation approach for the frugality metrics; open-science and gender dimensions are not addressed.",
+       "fix": "Describe the evaluation method for energy, data and cost efficiency, state key assumptions, and add a sentence on open-science practice and gender where relevant."
+      },
+      {
+       "criterion": "Excellence",
+       "part": "results",
+       "owner": "sea",
+       "issue": "The Gen(AI) dimension and the market-operations scope are not addressed, and the protection use cases are unspecified.",
+       "fix": "State whether generative AI is used and for what, and either address market operations or explicitly justify its exclusion as not relevant."
+      },
+      {
+       "criterion": "Implementation",
+       "part": "organisations",
+       "owner": "pm",
+       "issue": "Partner roles are conditional ('confirm role allocation', 'depends on its confirmed role'), and Partner 2 productisation is subject to agreement, so the consortium is not yet committed.",
+       "fix": "Confirm each partner's concrete tasks, person-months and WP leadership, and secure a signed exploitation agreement for Partner 2 before submission."
+      },
+      {
+       "criterion": "Impact",
+       "part": "results",
+       "owner": "sea",
+       "issue": "Pathways beyond the project (regional, national, European, international) are listed but not tied to specific actors, timing or mechanisms.",
+       "fix": "Map each level to named stakeholders, a timeline and a route (e.g. BRIDGE working group, national regulator), and say which partner leads each."
+      }
+     ],
+     "summary": "The proposal addresses the call's main themes and maps well to Expected Outcomes EO2, but EO1, EO3 and EO4 are only partly covered, with market operations and the Gen(AI) dimension missing. Its credibility rests on two DSO lead users who are not yet committed, and the work plan, KPIs and risk handling are too vague to earn more than a middle score."
+    }
+   }
+  ]
+ }
+}

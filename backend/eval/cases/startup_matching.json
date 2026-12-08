@@ -1,0 +1,11 @@
+[
+ {"id": "cyber-sme", "profile": {"name": "Sentinel Labs", "expertise": "AI-driven intrusion detection for industrial networks: real-time anomaly detection on OT traffic, explainable alerts, automated incident response playbooks.", "keywords": ["cyber threat detection", "anomaly detection"], "country": "Estonia", "team_size": 12, "trl": 6, "roles": ["technology", "pilot"]},
+  "relevant": ["HORIZON-CL3-2027-02-CS-ECCC-01", "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME"],
+  "criteria": {"hit_at_3": 1, "explained": 1, "organisations": 1}},
+ {"id": "soil-sensing", "profile": {"name": "TerraSense", "expertise": "Low-cost soil sensors and satellite data that measure soil organic carbon and moisture for farmers and agroforestry living labs.", "keywords": ["soil health", "agroforestry"], "country": "Portugal", "team_size": 7, "trl": 5, "roles": ["technology", "data"]},
+  "relevant": ["HORIZON-MISS-2027-05-SOIL-03-two-stage", "HORIZON-MISS-2027-05-SOIL-01-two-stage"],
+  "criteria": {"hit_at_3": 1, "explained": 1, "organisations": 1}},
+ {"id": "battery-storage", "profile": {"name": "VoltGrid", "expertise": "Battery management software that predicts degradation and schedules long-duration battery energy storage for grid services.", "keywords": ["battery energy storage", "battery management"], "country": "Lithuania", "team_size": 15, "trl": 6, "roles": ["technology"]},
+  "relevant": ["HORIZON-CL5-2027-05-D2-08"],
+  "criteria": {"hit_at_3": 1, "explained": 1, "organisations": 1}}
+]

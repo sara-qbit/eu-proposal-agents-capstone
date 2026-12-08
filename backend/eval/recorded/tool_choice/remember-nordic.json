@@ -1,0 +1,86 @@
+{
+ "recorded_on": "2026-12-08",
+ "seconds": 11,
+ "cost_usd": 0.00072,
+ "metrics": {
+  "tool_ok": 1.0,
+  "params_ok": 1.0,
+  "args_valid": 1.0,
+  "answer_quality": 0.7,
+  "judges_agree": 0.0
+ },
+ "details": {
+  "chosen": "remember",
+  "args": {
+   "fact": "Focus the project on Nordic distribution system operators (DSOs)."
+  },
+  "answer": "Noted: the project will focus on Nordic distribution system operators (DSOs).",
+  "grades": [
+   5,
+   2
+  ]
+ },
+ "recording": {
+  "structured_call": [
+   {
+    "schema": "ExtractedConditions",
+    "model": null,
+    "output": {
+     "conditions": [
+      {
+       "kind": "other",
+       "value": "",
+       "label": "Entities controlled by China may not participate",
+       "quote": "In line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action.",
+       "confident": true
+      }
+     ]
+    }
+   },
+   {
+    "schema": "Grade",
+    "model": "gpt-6-luna",
+    "output": {
+     "score": 5,
+     "reason": "The agent acknowledges the decision to focus on Nordic DSOs, and the tool confirms it was saved to memory."
+    }
+   },
+   {
+    "schema": "Grade",
+    "model": "claude-haiku-5.5",
+    "output": {
+     "score": 2,
+     "reason": "The agent's answer says the project will focus on Nordic DSOs but does not confirm that the decision was saved to memory, which the reference and tool output show happened, so it largely misses the request to remember the decision."
+    }
+   }
+  ],
+  "chat": [
+   {
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "remember",
+      "args": {
+       "fact": "Focus the project on Nordic distribution system operators (DSOs)."
+      },
+      "id": "call_bb5488645491422a8d4c21d3d4caf196"
+     }
+    ]
+   },
+   {
+    "content": "Noted: the project will focus on Nordic distribution system operators (DSOs).",
+    "tool_calls": []
+   }
+  ],
+  "tool": [
+   {
+    "name": "remember",
+    "args": {
+     "fact": "Focus the project on Nordic distribution system operators (DSOs).",
+     "for_all_calls": false
+    },
+    "output": "Saved to memory."
+   }
+  ]
+ }
+}

@@ -4,10 +4,10 @@
       "question": "What are the expected outcomes of the call on (Generative) AI tools for a next generation digital energy system?",
       "answer": "The call expects advanced, secure, frugal AI tools for real-time grid operations, relevant market operations, and consumer empowerment in distributed energy systems. It also expects a demonstrated AI development environment integrated with the upgraded energy-system digital spine and energy-saving consumer applications, scaled edge and federated learning capabilities using agent-based architectures, and a governance framework and operating model for the Gen(AI)-powered digital spine.",
       "contexts": [
-        "Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system \u2014 Expected Outcome\nProject results are expected to contribute to all the following expected outcomes:\n\u2022 Advanced, secure frugal (energy-, resource-, data- and cost-efficient, sustainable) AI tools for real-time grid operations (including protection), market operations (if relevant) and consumer empowerment in distributed energy systems.\n\u2022 A demonstrated AI development environment integrated with the upgraded digital spine of the energy system and energy-saving consumer applications.\n\u2022 Scaled-up capabilities for learning at edge nodes and federated systems using agent-based architectures.\n\u2022 A governance framework and operating model for the Gen(AI)-powered digital spine.",
-        "Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system \u2014 Scope\nBuilding up on previous actions in Horizon Europe (e.g. the digital spine of the energy system in cluster 5 as well as cloud and edge continuum and AI data processing activities in cluster 4) and Digital Europe (Common Reference Framework for energy consumer applications across the EU, Common Energy Data Space), projects are expected to:\n \u2022 Validate (demo site and operational grid) and scale secure state-of-the-art specialised frugal (energy- and resource-efficient, data- and cost-efficient, locally deployed and sustainable) open-source (Generative-)AI tools and models for real-time grid (and market, if relevant) monitoring, balancing, forecasting and consumer empowerment in a distributed energy system.\n\u2022 Demonstrate an AI development environment within the enhanced digital spine of the energy system, including its digital twin, which should incorporate the functionality of the Common Reference Framework for energy saving applications.\n\u2022 Prototype and validate at scale machine learning at the edge node level and federated at swarm level in an agent-based architecture, leveraging new mechanisms for scaling down AI models as well as incremental and reinforcement learning.\n\u2022 The project's deliverables should be compatible with the principles of the Common European Energy Data Space and consistent with the EU's Apply AI and Competitiveness Compass, ensuring that they promote AI adoption and competitiveness in line with EU policies, as well as the EU Digitalisation of the energy sector initiatives.\n\u2022 Where relevant and possible, the selected projects are expected to make use of the European AI factories and AI gigafactories.\n\u2022 The selected projects are expected, where available, to make use of and further develop commonly agreed European standards and to actively collaborate and contribute to the work of established and de facto European standards developing organisations and open-source communities and platforms.\n Selected projects are expected to contribute to the BRIDGE[1] initiative and actively participate in its activities.",
-        "Large-Scale piloting of next-generation AI-driven digital platforms for a more affordable, secure and sustainable European energy system (IA) - Apply AI \u2014 Expected Outcome\nProjects are expected to contribute to the following outcomes:\n \u2022 Strengthened Europe\u2019s technological leadership and sovereignty in the energy sector.\n\u2022 Market-ready AI-driven digital platforms and solutions with quantifiable minimal environmental impact, that enhance grid operation, renewable energy integration and utilisation rates, energy storage integration, grid integration of data centres and other energy intensive critical infrastructures, non-fossil, balancing solutions, electrification and energy efficiency, derived from existing and ongoing AI and IoT research.\n\u2022 Successfully integrate applied research results in real-world pilot programmes involving energy operators, technology providers, public authorities, and end users.\n\u2022 Secure, interoperable, and cross-border data exchange mechanisms and digital services reducing fragmentation.\n\u2022 Accelerated scaling of digital solutions leveraging European data spaces, AI factories[1], digital twins, and cloud-to-edge infrastructures.\n\u2022 Credible pathway from innovation to large-scale piloting, ensuring long-term sustainability and scale up.\n\u2022 Quantifiable improvements in terms of reduction in greenhouse gas emissions, energy savings, electricity cost reduction and grid flexibility.",
-        "Data sharing to support the training and development of AI foundation models in the energy sector \u2014 Expected Outcome\nProjects are expected to contribute to all the following expected outcomes:\n\u2022 Effective and innovative methods for gathering, sharing and using large data sets in energy applications for the purpose of training AI models while ensuring privacy and security.\n\u2022 Advanced and - wherever possible - open-source AI foundation models to support the digitalisation of the energy system, through improved grid observability, forecasting of supply and demand, advanced storage and renewables integration, demand side flexibility and energy efficiency.\n\u2022 Enhanced cooperation, knowledge sharing and interoperability among energy system actors for secure and seamless data exchange.\n\u2022 Advanced methodologies for AI model development ensuring that the results are FAIR (Findable, Accessible, Interoperable, Reusable) beyond the project ending, open source and accommodating for technology evolution."
+        "Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system — Expected Outcome\nProject results are expected to contribute to all the following expected outcomes:\n• Advanced, secure frugal (energy-, resource-, data- and cost-efficient, sustainable) AI tools for real-time grid operations (including protection), market operations (if relevant) and consumer empowerment in distributed energy systems.\n• A demonstrated AI development environment integrated with the upgraded digital spine of the energy system and energy-saving consumer applications.\n• Scaled-up capabilities for learning at edge nodes and federated systems using agent-based architectures.\n• A governance framework and operating model for the Gen(AI)-powered digital spine.",
+        "Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system — Scope\nBuilding up on previous actions in Horizon Europe (e.g. the digital spine of the energy system in cluster 5 as well as cloud and edge continuum and AI data processing activities in cluster 4) and Digital Europe (Common Reference Framework for energy consumer applications across the EU, Common Energy Data Space), projects are expected to:\n • Validate (demo site and operational grid) and scale secure state-of-the-art specialised frugal (energy- and resource-efficient, data- and cost-efficient, locally deployed and sustainable) open-source (Generative-)AI tools and models for real-time grid (and market, if relevant) monitoring, balancing, forecasting and consumer empowerment in a distributed energy system.\n• Demonstrate an AI development environment within the enhanced digital spine of the energy system, including its digital twin, which should incorporate the functionality of the Common Reference Framework for energy saving applications.\n• Prototype and validate at scale machine learning at the edge node level and federated at swarm level in an agent-based architecture, leveraging new mechanisms for scaling down AI models as well as incremental and reinforcement learning.\n• The project's deliverables should be compatible with the principles of the Common European Energy Data Space and consistent with the EU's Apply AI and Competitiveness Compass, ensuring that they promote AI adoption and competitiveness in line with EU policies, as well as the EU Digitalisation of the energy sector initiatives.\n• Where relevant and possible, the selected projects are expected to make use of the European AI factories and AI gigafactories.\n• The selected projects are expected, where available, to make use of and further develop commonly agreed European standards and to actively collaborate and contribute to the work of established and de facto European standards developing organisations and open-source communities and platforms.\n Selected projects are expected to contribute to the BRIDGE[1] initiative and actively participate in its activities.",
+        "Large-Scale piloting of next-generation AI-driven digital platforms for a more affordable, secure and sustainable European energy system (IA) - Apply AI — Expected Outcome\nProjects are expected to contribute to the following outcomes:\n • Strengthened Europe’s technological leadership and sovereignty in the energy sector.\n• Market-ready AI-driven digital platforms and solutions with quantifiable minimal environmental impact, that enhance grid operation, renewable energy integration and utilisation rates, energy storage integration, grid integration of data centres and other energy intensive critical infrastructures, non-fossil, balancing solutions, electrification and energy efficiency, derived from existing and ongoing AI and IoT research.\n• Successfully integrate applied research results in real-world pilot programmes involving energy operators, technology providers, public authorities, and end users.\n• Secure, interoperable, and cross-border data exchange mechanisms and digital services reducing fragmentation.\n• Accelerated scaling of digital solutions leveraging European data spaces, AI factories[1], digital twins, and cloud-to-edge infrastructures.\n• Credible pathway from innovation to large-scale piloting, ensuring long-term sustainability and scale up.\n• Quantifiable improvements in terms of reduction in greenhouse gas emissions, energy savings, electricity cost reduction and grid flexibility.",
+        "Data sharing to support the training and development of AI foundation models in the energy sector — Expected Outcome\nProjects are expected to contribute to all the following expected outcomes:\n• Effective and innovative methods for gathering, sharing and using large data sets in energy applications for the purpose of training AI models while ensuring privacy and security.\n• Advanced and - wherever possible - open-source AI foundation models to support the digitalisation of the energy system, through improved grid observability, forecasting of supply and demand, advanced storage and renewables integration, demand side flexibility and energy efficiency.\n• Enhanced cooperation, knowledge sharing and interoperability among energy system actors for secure and seamless data exchange.\n• Advanced methodologies for AI model development ensuring that the results are FAIR (Findable, Accessible, Interoperable, Reusable) beyond the project ending, open source and accommodating for technology evolution."
       ],
       "reference": "Projects must contribute to all of: advanced, secure and frugal AI tools for real-time grid operations (including protection), market operations if relevant, and consumer empowerment in distributed energy systems; a demonstrated AI development environment integrated with the upgraded digital spine of the energy system and energy-saving consumer applications; scaled-up capabilities for learning at edge nodes and federated systems using agent-based architectures; and a governance framework and operating model for the Gen(AI)-powered digital spine."
     },
@@ -15,32 +15,32 @@
       "question": "Does the digital energy AI call require validation in an operational grid?",
       "answer": "Yes. The call expects projects to validate and scale the AI tools at a demo site and in an operational grid.",
       "contexts": [
-        "Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system \u2014 Expected Outcome\nProject results are expected to contribute to all the following expected outcomes:\n\u2022 Advanced, secure frugal (energy-, resource-, data- and cost-efficient, sustainable) AI tools for real-time grid operations (including protection), market operations (if relevant) and consumer empowerment in distributed energy systems.\n\u2022 A demonstrated AI development environment integrated with the upgraded digital spine of the energy system and energy-saving consumer applications.\n\u2022 Scaled-up capabilities for learning at edge nodes and federated systems using agent-based architectures.\n\u2022 A governance framework and operating model for the Gen(AI)-powered digital spine.",
-        "Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system \u2014 Scope\nBuilding up on previous actions in Horizon Europe (e.g. the digital spine of the energy system in cluster 5 as well as cloud and edge continuum and AI data processing activities in cluster 4) and Digital Europe (Common Reference Framework for energy consumer applications across the EU, Common Energy Data Space), projects are expected to:\n \u2022 Validate (demo site and operational grid) and scale secure state-of-the-art specialised frugal (energy- and resource-efficient, data- and cost-efficient, locally deployed and sustainable) open-source (Generative-)AI tools and models for real-time grid (and market, if relevant) monitoring, balancing, forecasting and consumer empowerment in a distributed energy system.\n\u2022 Demonstrate an AI development environment within the enhanced digital spine of the energy system, including its digital twin, which should incorporate the functionality of the Common Reference Framework for energy saving applications.\n\u2022 Prototype and validate at scale machine learning at the edge node level and federated at swarm level in an agent-based architecture, leveraging new mechanisms for scaling down AI models as well as incremental and reinforcement learning.\n\u2022 The project's deliverables should be compatible with the principles of the Common European Energy Data Space and consistent with the EU's Apply AI and Competitiveness Compass, ensuring that they promote AI adoption and competitiveness in line with EU policies, as well as the EU Digitalisation of the energy sector initiatives.\n\u2022 Where relevant and possible, the selected projects are expected to make use of the European AI factories and AI gigafactories.\n\u2022 The selected projects are expected, where available, to make use of and further develop commonly agreed European standards and to actively collaborate and contribute to the work of established and de facto European standards developing organisations and open-source communities and platforms.\n Selected projects are expected to contribute to the BRIDGE[1] initiative and actively participate in its activities.",
-        "Large-Scale piloting of next-generation AI-driven digital platforms for a more affordable, secure and sustainable European energy system (IA) - Apply AI \u2014 Scope\nThis topic will support one large-scale cross-border pilot project demonstrating the operational use of next-generation AI-driven Digital Platforms (DPs) for the European energy system, to optimize electricity system operation and flexibility management cross multiple European energy systems. This pilot forms a core implementation layer of the AI-enabled digital backbone flagship identified in the Apply AI Strategy and contributes to the Strategic Roadmap for Digitalisation and AI in Energy.\nThe project should implement and validate these capabilities through operational pilots in at least six Member States or Associated Countries (ensuring geographic variability and coverage), involving real infrastructure, energy operators and users. The pilot should run for a sufficient duration to demonstrate operational performance under real system conditions (e.g. seasonal variability, renewable generation variability and EV charging patterns).\nThe objective of the pilot is to demonstrate that AI-enabled digital platforms can enable real-time coordination of distributed energy resources and cross-border flexibility services improving grid utilisation, increasing renewable energy integration and reducing system costs and emissions. Proposals should:\n \u2022 Develop and pilot at scale next-generation AI-driven digital platforms, critical digital infrastructures to support seamless data exchange across the European energy system, while considering the cross-sector dimension where relevant (e.g. the mobility sector, buildings, etc.).\n\u2022 Execute pilot activities in at least 6 member states or associated countries, involving at least 6 energy actors (TSOs, DSOs, retailers, aggregators), at least 8 digital technology providers from AI, cloud, edge, IoT, at least 4 mobility actors (from EV manufacturers, EV fleet operators and charging operators), at least 20 energy communities, as well as research organisations, and public authorities.\n\u2022 Build up on previous and ongoing related projects and initiatives such as the MetaOS for the edge and the swarm project clusters, the Edge-IoT large scale pilots in energy, the Operational Digital Platforms in CEF and the AI-powered digital spine of the EU energy system.\n\u2022 Leverage advanced AI approaches and architectures where relevant, including generative, agentic, and embedded, AI to deliver secure and resilient cross-border flexibility, smart-charging, smart grid services and other emerging digital services.\n\u2022 Implement a transversal approach involving integration of energy systems, AI, digital infrastructures, and user uptake.\n\u2022 Combine existing solutions from Horizon Europe clusters 4 and 5 and connect technological development with market adoption.\n\u2022 Ensure the use of open APIs, open interoperability standards and open-source-based components to foster technological sovereignty and avoid vendor lock-in.\n\u2022 Actively participate in the work of the BRIDGE[2] collaborative initiative.\nInclude preparatory and structuring activities to prepare large-scale deployments.\nIt is expected that one project will be funded and that it will take approximately 36 months to complete.",
-        "Data sharing to support the training and development of AI foundation models in the energy sector \u2014 Scope\nThe quality of AI models depends strongly on the amount, quality, and representativeness of the data used for their training. Projects are expected to focus on developing, training and testing AI foundation models, using extensive data sets to accelerate the energy transition in key focus areas of the energy sector. Projects are expected to:\n\u2022 Building on the results of previously funded projects on the Common European energy data space[1] as well as the ongoing work within the Data 4 Energy expert group, projects are expected to demonstrate innovative methods and data governance strategies for sharing data among various energy actors. Projects are expected to demonstrate that they have access to large relevant datasets at the time of submitting the proposal.\n\u2022 Projects are expected to develop innovative strategies for sharing data in an effective, secure and transparent way to support the development of AI foundation models. An indicative non exhaustive list of strategies that can be explored is the use of data space connectors or federated training of models to allow the integration of confidential data; the creation of synthetic data as an intermediate step to fill data gaps or improve the quality of the data could also be explored. Projects could also explore other innovative data sharing strategies, such as an \u2018AI gym\u2019. The data governance strategies that will be developed in the project should be designed in a way to be scalable and operational even after the end of the project.\n\u2022 Projects are expected to develop foundation models tailored for the energy sector, addressing at least one -or more- of the following use cases: planning and operation of electricity grids (including static power flow modelling and dynamic EMT modelling), forecasting, congestion management, anomaly detection, fault diagnosis, predictive maintenance, flexibility management, demand-side energy efficiency, smart and bidirectional charging of EVs or other use cases that contribute to the objective of digitalisation of the energy system.\n\u2022 Projects are expected to perform in-depth testing and validation of developed foundation models in lab demonstrators and real-life pilots, building on the results and using the facilities of previously funded projects on \u201cAI testing and experimentation facilities (TEFs)\u201d[2]. Regulatory sandboxes could also be considered for real-life pilot implementations.\n\u2022 Projects are expected to bring together a wide group of stakeholders including data owners (for example energy utilities, grid operators, asset owners), application developers (for example startups, SMEs, hyperscalers) and model deployers (for example industry, grid operators, equipment manufacturers) providing a space of cooperation and collaborative data exchange.\n\u2022 To scale up the training and development of the models, projects can benefit from the computing capacity of the AI factories that were recently announced by the European Commission[3], in particular the three AI factories that aim to develop AI applications for the energy sector.\n\u2022 AI models are expected to respect ethical, safety and security principles; furthermore, transparency, explainability, and"
+        "Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system — Expected Outcome\nProject results are expected to contribute to all the following expected outcomes:\n• Advanced, secure frugal (energy-, resource-, data- and cost-efficient, sustainable) AI tools for real-time grid operations (including protection), market operations (if relevant) and consumer empowerment in distributed energy systems.\n• A demonstrated AI development environment integrated with the upgraded digital spine of the energy system and energy-saving consumer applications.\n• Scaled-up capabilities for learning at edge nodes and federated systems using agent-based architectures.\n• A governance framework and operating model for the Gen(AI)-powered digital spine.",
+        "Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system — Scope\nBuilding up on previous actions in Horizon Europe (e.g. the digital spine of the energy system in cluster 5 as well as cloud and edge continuum and AI data processing activities in cluster 4) and Digital Europe (Common Reference Framework for energy consumer applications across the EU, Common Energy Data Space), projects are expected to:\n • Validate (demo site and operational grid) and scale secure state-of-the-art specialised frugal (energy- and resource-efficient, data- and cost-efficient, locally deployed and sustainable) open-source (Generative-)AI tools and models for real-time grid (and market, if relevant) monitoring, balancing, forecasting and consumer empowerment in a distributed energy system.\n• Demonstrate an AI development environment within the enhanced digital spine of the energy system, including its digital twin, which should incorporate the functionality of the Common Reference Framework for energy saving applications.\n• Prototype and validate at scale machine learning at the edge node level and federated at swarm level in an agent-based architecture, leveraging new mechanisms for scaling down AI models as well as incremental and reinforcement learning.\n• The project's deliverables should be compatible with the principles of the Common European Energy Data Space and consistent with the EU's Apply AI and Competitiveness Compass, ensuring that they promote AI adoption and competitiveness in line with EU policies, as well as the EU Digitalisation of the energy sector initiatives.\n• Where relevant and possible, the selected projects are expected to make use of the European AI factories and AI gigafactories.\n• The selected projects are expected, where available, to make use of and further develop commonly agreed European standards and to actively collaborate and contribute to the work of established and de facto European standards developing organisations and open-source communities and platforms.\n Selected projects are expected to contribute to the BRIDGE[1] initiative and actively participate in its activities.",
+        "Large-Scale piloting of next-generation AI-driven digital platforms for a more affordable, secure and sustainable European energy system (IA) - Apply AI — Scope\nThis topic will support one large-scale cross-border pilot project demonstrating the operational use of next-generation AI-driven Digital Platforms (DPs) for the European energy system, to optimize electricity system operation and flexibility management cross multiple European energy systems. This pilot forms a core implementation layer of the AI-enabled digital backbone flagship identified in the Apply AI Strategy and contributes to the Strategic Roadmap for Digitalisation and AI in Energy.\nThe project should implement and validate these capabilities through operational pilots in at least six Member States or Associated Countries (ensuring geographic variability and coverage), involving real infrastructure, energy operators and users. The pilot should run for a sufficient duration to demonstrate operational performance under real system conditions (e.g. seasonal variability, renewable generation variability and EV charging patterns).\nThe objective of the pilot is to demonstrate that AI-enabled digital platforms can enable real-time coordination of distributed energy resources and cross-border flexibility services improving grid utilisation, increasing renewable energy integration and reducing system costs and emissions. Proposals should:\n • Develop and pilot at scale next-generation AI-driven digital platforms, critical digital infrastructures to support seamless data exchange across the European energy system, while considering the cross-sector dimension where relevant (e.g. the mobility sector, buildings, etc.).\n• Execute pilot activities in at least 6 member states or associated countries, involving at least 6 energy actors (TSOs, DSOs, retailers, aggregators), at least 8 digital technology providers from AI, cloud, edge, IoT, at least 4 mobility actors (from EV manufacturers, EV fleet operators and charging operators), at least 20 energy communities, as well as research organisations, and public authorities.\n• Build up on previous and ongoing related projects and initiatives such as the MetaOS for the edge and the swarm project clusters, the Edge-IoT large scale pilots in energy, the Operational Digital Platforms in CEF and the AI-powered digital spine of the EU energy system.\n• Leverage advanced AI approaches and architectures where relevant, including generative, agentic, and embedded, AI to deliver secure and resilient cross-border flexibility, smart-charging, smart grid services and other emerging digital services.\n• Implement a transversal approach involving integration of energy systems, AI, digital infrastructures, and user uptake.\n• Combine existing solutions from Horizon Europe clusters 4 and 5 and connect technological development with market adoption.\n• Ensure the use of open APIs, open interoperability standards and open-source-based components to foster technological sovereignty and avoid vendor lock-in.\n• Actively participate in the work of the BRIDGE[2] collaborative initiative.\nInclude preparatory and structuring activities to prepare large-scale deployments.\nIt is expected that one project will be funded and that it will take approximately 36 months to complete.",
+        "Data sharing to support the training and development of AI foundation models in the energy sector — Scope\nThe quality of AI models depends strongly on the amount, quality, and representativeness of the data used for their training. Projects are expected to focus on developing, training and testing AI foundation models, using extensive data sets to accelerate the energy transition in key focus areas of the energy sector. Projects are expected to:\n• Building on the results of previously funded projects on the Common European energy data space[1] as well as the ongoing work within the Data 4 Energy expert group, projects are expected to demonstrate innovative methods and data governance strategies for sharing data among various energy actors. Projects are expected to demonstrate that they have access to large relevant datasets at the time of submitting the proposal.\n• Projects are expected to develop innovative strategies for sharing data in an effective, secure and transparent way to support the development of AI foundation models. An indicative non exhaustive list of strategies that can be explored is the use of data space connectors or federated training of models to allow the integration of confidential data; the creation of synthetic data as an intermediate step to fill data gaps or improve the quality of the data could also be explored. Projects could also explore other innovative data sharing strategies, such as an ‘AI gym’. The data governance strategies that will be developed in the project should be designed in a way to be scalable and operational even after the end of the project.\n• Projects are expected to develop foundation models tailored for the energy sector, addressing at least one -or more- of the following use cases: planning and operation of electricity grids (including static power flow modelling and dynamic EMT modelling), forecasting, congestion management, anomaly detection, fault diagnosis, predictive maintenance, flexibility management, demand-side energy efficiency, smart and bidirectional charging of EVs or other use cases that contribute to the objective of digitalisation of the energy system.\n• Projects are expected to perform in-depth testing and validation of developed foundation models in lab demonstrators and real-life pilots, building on the results and using the facilities of previously funded projects on “AI testing and experimentation facilities (TEFs)”[2]. Regulatory sandboxes could also be considered for real-life pilot implementations.\n• Projects are expected to bring together a wide group of stakeholders including data owners (for example energy utilities, grid operators, asset owners), application developers (for example startups, SMEs, hyperscalers) and model deployers (for example industry, grid operators, equipment manufacturers) providing a space of cooperation and collaborative data exchange.\n• To scale up the training and development of the models, projects can benefit from the computing capacity of the AI factories that were recently announced by the European Commission[3], in particular the three AI factories that aim to develop AI applications for the energy sector.\n• AI models are expected to respect ethical, safety and security principles; furthermore, transparency, explainability, and"
       ],
       "reference": "Yes. Projects are expected to validate the AI tools and models at a demo site and in an operational grid, and to scale them."
     },
     {
       "question": "What does 'frugal AI' mean in the digital energy system call?",
-      "answer": "In the digital energy system call, \u201cfrugal AI\u201d means AI tools and models that are energy-, resource-, data- and cost-efficient, sustainable, and locally deployed. They are intended to support secure real-time grid and, where relevant, market operations, as well as consumer empowerment.",
+      "answer": "In the digital energy system call, “frugal AI” means AI tools and models that are energy-, resource-, data- and cost-efficient, sustainable, and locally deployed. They are intended to support secure real-time grid and, where relevant, market operations, as well as consumer empowerment.",
       "contexts": [
-        "Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system \u2014 Expected Outcome\nProject results are expected to contribute to all the following expected outcomes:\n\u2022 Advanced, secure frugal (energy-, resource-, data- and cost-efficient, sustainable) AI tools for real-time grid operations (including protection), market operations (if relevant) and consumer empowerment in distributed energy systems.\n\u2022 A demonstrated AI development environment integrated with the upgraded digital spine of the energy system and energy-saving consumer applications.\n\u2022 Scaled-up capabilities for learning at edge nodes and federated systems using agent-based architectures.\n\u2022 A governance framework and operating model for the Gen(AI)-powered digital spine.",
-        "Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system \u2014 Scope\nBuilding up on previous actions in Horizon Europe (e.g. the digital spine of the energy system in cluster 5 as well as cloud and edge continuum and AI data processing activities in cluster 4) and Digital Europe (Common Reference Framework for energy consumer applications across the EU, Common Energy Data Space), projects are expected to:\n \u2022 Validate (demo site and operational grid) and scale secure state-of-the-art specialised frugal (energy- and resource-efficient, data- and cost-efficient, locally deployed and sustainable) open-source (Generative-)AI tools and models for real-time grid (and market, if relevant) monitoring, balancing, forecasting and consumer empowerment in a distributed energy system.\n\u2022 Demonstrate an AI development environment within the enhanced digital spine of the energy system, including its digital twin, which should incorporate the functionality of the Common Reference Framework for energy saving applications.\n\u2022 Prototype and validate at scale machine learning at the edge node level and federated at swarm level in an agent-based architecture, leveraging new mechanisms for scaling down AI models as well as incremental and reinforcement learning.\n\u2022 The project's deliverables should be compatible with the principles of the Common European Energy Data Space and consistent with the EU's Apply AI and Competitiveness Compass, ensuring that they promote AI adoption and competitiveness in line with EU policies, as well as the EU Digitalisation of the energy sector initiatives.\n\u2022 Where relevant and possible, the selected projects are expected to make use of the European AI factories and AI gigafactories.\n\u2022 The selected projects are expected, where available, to make use of and further develop commonly agreed European standards and to actively collaborate and contribute to the work of established and de facto European standards developing organisations and open-source communities and platforms.\n Selected projects are expected to contribute to the BRIDGE[1] initiative and actively participate in its activities.",
-        "Large-Scale piloting of next-generation AI-driven digital platforms for a more affordable, secure and sustainable European energy system (IA) - Apply AI \u2014 Expected Outcome\nProjects are expected to contribute to the following outcomes:\n \u2022 Strengthened Europe\u2019s technological leadership and sovereignty in the energy sector.\n\u2022 Market-ready AI-driven digital platforms and solutions with quantifiable minimal environmental impact, that enhance grid operation, renewable energy integration and utilisation rates, energy storage integration, grid integration of data centres and other energy intensive critical infrastructures, non-fossil, balancing solutions, electrification and energy efficiency, derived from existing and ongoing AI and IoT research.\n\u2022 Successfully integrate applied research results in real-world pilot programmes involving energy operators, technology providers, public authorities, and end users.\n\u2022 Secure, interoperable, and cross-border data exchange mechanisms and digital services reducing fragmentation.\n\u2022 Accelerated scaling of digital solutions leveraging European data spaces, AI factories[1], digital twins, and cloud-to-edge infrastructures.\n\u2022 Credible pathway from innovation to large-scale piloting, ensuring long-term sustainability and scale up.\n\u2022 Quantifiable improvements in terms of reduction in greenhouse gas emissions, energy savings, electricity cost reduction and grid flexibility.",
-        "EU Frontier AI Initiative: Developing frontier AI solutions that are safe and computationally efficient within Apply AI (RIA) \u2014 Scope\nTo advance developments of frontier AI models towards highest-level performance, while ensuring energy efficiency, addressing computational constraints, and strengthening safety. The approach of this topic is twofold. First, it aims to advance the AI field through the development and training of a frontier AI model. The AI model should demonstrate state-of-the-art performance, have multimodal capabilities, and be optimized for agentic AI capabilities such as tool use, reasoning, and autonomous problem-solving. Second, this topic supports research on comprehensive methods to reduce the computational demands of frontier AI models and to ensure their safety, including technical methodologies such as automated testing and interpretability.\nThe primary drivers behind computational efficient AI systems are the urgent challenges posed by the growing energy footprint of AI and current computational limitations. Modern AI models, especially frontier AI models, require substantial computational resources, with a significant impact in the environment. Additionally, they create barriers to entry to those interested in advancing the AI field. Key research areas include compression and distillation techniques aimed at reducing the complexity of large AI models. Innovations in AI architectures are also relevant, with a focus on innovative models that significantly lower computational demands for training and inference. Further, algorithmic approaches aimed at minimizing computational load during pre-training, post-training, and inference can also be considered.\nEnsuring the safety of AI systems is essential, especially as AI models become increasingly sophisticated and pervasive. Potential research areas to be considered include addressing misalignment, particularly the unintentional misalignment of large AI models. Work in this area could explore methods to detect and mitigate sophisticated misbehaviour, such as alignment faking, reward hacking of human oversight, and encoded reasoning in chain-of-thought (CoT). Additionally, research could focus on enhancing robustness against adversarial attacks, jailbreaks, and backdoors. Further potential areas for innovation include advancing AI models transparency and interpretability. Safety research could also consider risks that may arise when embedding frontier models within agentic AI frameworks, significantly contributing to the trust and safe adoption of powerful AI solutions.\nThis topic contributes to the EU Frontier AI initiative. The project should establish strong links with the Resource for AI Science in Europe (RAISE), ensuring that its priorities inform the research topics addressed. Activities are expected to involve the European AI research community and attract and retain top AI talent working on frontier models and related areas.\nAll proposals are expected to incorporate mechanisms for assessing and demonstrating progress, including qualitative and quantitative KPIs, benchmarking, and progress monitoring. When possible, proposals should build on and reuse public results from relevant previous funded actions. Communicable results should be shared with the European R&D community through the"
+        "Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system — Expected Outcome\nProject results are expected to contribute to all the following expected outcomes:\n• Advanced, secure frugal (energy-, resource-, data- and cost-efficient, sustainable) AI tools for real-time grid operations (including protection), market operations (if relevant) and consumer empowerment in distributed energy systems.\n• A demonstrated AI development environment integrated with the upgraded digital spine of the energy system and energy-saving consumer applications.\n• Scaled-up capabilities for learning at edge nodes and federated systems using agent-based architectures.\n• A governance framework and operating model for the Gen(AI)-powered digital spine.",
+        "Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system — Scope\nBuilding up on previous actions in Horizon Europe (e.g. the digital spine of the energy system in cluster 5 as well as cloud and edge continuum and AI data processing activities in cluster 4) and Digital Europe (Common Reference Framework for energy consumer applications across the EU, Common Energy Data Space), projects are expected to:\n • Validate (demo site and operational grid) and scale secure state-of-the-art specialised frugal (energy- and resource-efficient, data- and cost-efficient, locally deployed and sustainable) open-source (Generative-)AI tools and models for real-time grid (and market, if relevant) monitoring, balancing, forecasting and consumer empowerment in a distributed energy system.\n• Demonstrate an AI development environment within the enhanced digital spine of the energy system, including its digital twin, which should incorporate the functionality of the Common Reference Framework for energy saving applications.\n• Prototype and validate at scale machine learning at the edge node level and federated at swarm level in an agent-based architecture, leveraging new mechanisms for scaling down AI models as well as incremental and reinforcement learning.\n• The project's deliverables should be compatible with the principles of the Common European Energy Data Space and consistent with the EU's Apply AI and Competitiveness Compass, ensuring that they promote AI adoption and competitiveness in line with EU policies, as well as the EU Digitalisation of the energy sector initiatives.\n• Where relevant and possible, the selected projects are expected to make use of the European AI factories and AI gigafactories.\n• The selected projects are expected, where available, to make use of and further develop commonly agreed European standards and to actively collaborate and contribute to the work of established and de facto European standards developing organisations and open-source communities and platforms.\n Selected projects are expected to contribute to the BRIDGE[1] initiative and actively participate in its activities.",
+        "Large-Scale piloting of next-generation AI-driven digital platforms for a more affordable, secure and sustainable European energy system (IA) - Apply AI — Expected Outcome\nProjects are expected to contribute to the following outcomes:\n • Strengthened Europe’s technological leadership and sovereignty in the energy sector.\n• Market-ready AI-driven digital platforms and solutions with quantifiable minimal environmental impact, that enhance grid operation, renewable energy integration and utilisation rates, energy storage integration, grid integration of data centres and other energy intensive critical infrastructures, non-fossil, balancing solutions, electrification and energy efficiency, derived from existing and ongoing AI and IoT research.\n• Successfully integrate applied research results in real-world pilot programmes involving energy operators, technology providers, public authorities, and end users.\n• Secure, interoperable, and cross-border data exchange mechanisms and digital services reducing fragmentation.\n• Accelerated scaling of digital solutions leveraging European data spaces, AI factories[1], digital twins, and cloud-to-edge infrastructures.\n• Credible pathway from innovation to large-scale piloting, ensuring long-term sustainability and scale up.\n• Quantifiable improvements in terms of reduction in greenhouse gas emissions, energy savings, electricity cost reduction and grid flexibility.",
+        "EU Frontier AI Initiative: Developing frontier AI solutions that are safe and computationally efficient within Apply AI (RIA) — Scope\nTo advance developments of frontier AI models towards highest-level performance, while ensuring energy efficiency, addressing computational constraints, and strengthening safety. The approach of this topic is twofold. First, it aims to advance the AI field through the development and training of a frontier AI model. The AI model should demonstrate state-of-the-art performance, have multimodal capabilities, and be optimized for agentic AI capabilities such as tool use, reasoning, and autonomous problem-solving. Second, this topic supports research on comprehensive methods to reduce the computational demands of frontier AI models and to ensure their safety, including technical methodologies such as automated testing and interpretability.\nThe primary drivers behind computational efficient AI systems are the urgent challenges posed by the growing energy footprint of AI and current computational limitations. Modern AI models, especially frontier AI models, require substantial computational resources, with a significant impact in the environment. Additionally, they create barriers to entry to those interested in advancing the AI field. Key research areas include compression and distillation techniques aimed at reducing the complexity of large AI models. Innovations in AI architectures are also relevant, with a focus on innovative models that significantly lower computational demands for training and inference. Further, algorithmic approaches aimed at minimizing computational load during pre-training, post-training, and inference can also be considered.\nEnsuring the safety of AI systems is essential, especially as AI models become increasingly sophisticated and pervasive. Potential research areas to be considered include addressing misalignment, particularly the unintentional misalignment of large AI models. Work in this area could explore methods to detect and mitigate sophisticated misbehaviour, such as alignment faking, reward hacking of human oversight, and encoded reasoning in chain-of-thought (CoT). Additionally, research could focus on enhancing robustness against adversarial attacks, jailbreaks, and backdoors. Further potential areas for innovation include advancing AI models transparency and interpretability. Safety research could also consider risks that may arise when embedding frontier models within agentic AI frameworks, significantly contributing to the trust and safe adoption of powerful AI solutions.\nThis topic contributes to the EU Frontier AI initiative. The project should establish strong links with the Resource for AI Science in Europe (RAISE), ensuring that its priorities inform the research topics addressed. Activities are expected to involve the European AI research community and attract and retain top AI talent working on frontier models and related areas.\nAll proposals are expected to incorporate mechanisms for assessing and demonstrating progress, including qualitative and quantitative KPIs, benchmarking, and progress monitoring. When possible, proposals should build on and reuse public results from relevant previous funded actions. Communicable results should be shared with the European R&D community through the"
       ],
       "reference": "Frugal means energy- and resource-efficient, data- and cost-efficient, locally deployed and sustainable AI tools and models."
     },
     {
       "question": "Which earlier initiatives should the digital energy AI projects build on?",
-      "answer": "They should build on Horizon Europe work on the digital spine of the energy system, the cloud-and-edge continuum, and AI data processing, as well as Digital Europe\u2019s Common Reference Framework for energy consumer applications and Common Energy Data Space. They should also draw on prior Common European Energy Data Space projects, the Data 4 Energy expert group, and AI Testing and Experimentation Facilities. For large-scale pilots, the text also points to MetaOS and edge-and-swarm project clusters, Edge-IoT energy pilots, Operational Digital Platforms under CEF, and the AI-powered digital spine of the EU energy system.",
+      "answer": "They should build on Horizon Europe work on the digital spine of the energy system, the cloud-and-edge continuum, and AI data processing, as well as Digital Europe’s Common Reference Framework for energy consumer applications and Common Energy Data Space. They should also draw on prior Common European Energy Data Space projects, the Data 4 Energy expert group, and AI Testing and Experimentation Facilities. For large-scale pilots, the text also points to MetaOS and edge-and-swarm project clusters, Edge-IoT energy pilots, Operational Digital Platforms under CEF, and the AI-powered digital spine of the EU energy system.",
       "contexts": [
-        "Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system \u2014 Scope\nBuilding up on previous actions in Horizon Europe (e.g. the digital spine of the energy system in cluster 5 as well as cloud and edge continuum and AI data processing activities in cluster 4) and Digital Europe (Common Reference Framework for energy consumer applications across the EU, Common Energy Data Space), projects are expected to:\n \u2022 Validate (demo site and operational grid) and scale secure state-of-the-art specialised frugal (energy- and resource-efficient, data- and cost-efficient, locally deployed and sustainable) open-source (Generative-)AI tools and models for real-time grid (and market, if relevant) monitoring, balancing, forecasting and consumer empowerment in a distributed energy system.\n\u2022 Demonstrate an AI development environment within the enhanced digital spine of the energy system, including its digital twin, which should incorporate the functionality of the Common Reference Framework for energy saving applications.\n\u2022 Prototype and validate at scale machine learning at the edge node level and federated at swarm level in an agent-based architecture, leveraging new mechanisms for scaling down AI models as well as incremental and reinforcement learning.\n\u2022 The project's deliverables should be compatible with the principles of the Common European Energy Data Space and consistent with the EU's Apply AI and Competitiveness Compass, ensuring that they promote AI adoption and competitiveness in line with EU policies, as well as the EU Digitalisation of the energy sector initiatives.\n\u2022 Where relevant and possible, the selected projects are expected to make use of the European AI factories and AI gigafactories.\n\u2022 The selected projects are expected, where available, to make use of and further develop commonly agreed European standards and to actively collaborate and contribute to the work of established and de facto European standards developing organisations and open-source communities and platforms.\n Selected projects are expected to contribute to the BRIDGE[1] initiative and actively participate in its activities.",
-        "Data sharing to support the training and development of AI foundation models in the energy sector \u2014 Scope\nThe quality of AI models depends strongly on the amount, quality, and representativeness of the data used for their training. Projects are expected to focus on developing, training and testing AI foundation models, using extensive data sets to accelerate the energy transition in key focus areas of the energy sector. Projects are expected to:\n\u2022 Building on the results of previously funded projects on the Common European energy data space[1] as well as the ongoing work within the Data 4 Energy expert group, projects are expected to demonstrate innovative methods and data governance strategies for sharing data among various energy actors. Projects are expected to demonstrate that they have access to large relevant datasets at the time of submitting the proposal.\n\u2022 Projects are expected to develop innovative strategies for sharing data in an effective, secure and transparent way to support the development of AI foundation models. An indicative non exhaustive list of strategies that can be explored is the use of data space connectors or federated training of models to allow the integration of confidential data; the creation of synthetic data as an intermediate step to fill data gaps or improve the quality of the data could also be explored. Projects could also explore other innovative data sharing strategies, such as an \u2018AI gym\u2019. The data governance strategies that will be developed in the project should be designed in a way to be scalable and operational even after the end of the project.\n\u2022 Projects are expected to develop foundation models tailored for the energy sector, addressing at least one -or more- of the following use cases: planning and operation of electricity grids (including static power flow modelling and dynamic EMT modelling), forecasting, congestion management, anomaly detection, fault diagnosis, predictive maintenance, flexibility management, demand-side energy efficiency, smart and bidirectional charging of EVs or other use cases that contribute to the objective of digitalisation of the energy system.\n\u2022 Projects are expected to perform in-depth testing and validation of developed foundation models in lab demonstrators and real-life pilots, building on the results and using the facilities of previously funded projects on \u201cAI testing and experimentation facilities (TEFs)\u201d[2]. Regulatory sandboxes could also be considered for real-life pilot implementations.\n\u2022 Projects are expected to bring together a wide group of stakeholders including data owners (for example energy utilities, grid operators, asset owners), application developers (for example startups, SMEs, hyperscalers) and model deployers (for example industry, grid operators, equipment manufacturers) providing a space of cooperation and collaborative data exchange.\n\u2022 To scale up the training and development of the models, projects can benefit from the computing capacity of the AI factories that were recently announced by the European Commission[3], in particular the three AI factories that aim to develop AI applications for the energy sector.\n\u2022 AI models are expected to respect ethical, safety and security principles; furthermore, transparency, explainability, and",
-        "Large-Scale piloting of next-generation AI-driven digital platforms for a more affordable, secure and sustainable European energy system (IA) - Apply AI \u2014 Expected Outcome\nProjects are expected to contribute to the following outcomes:\n \u2022 Strengthened Europe\u2019s technological leadership and sovereignty in the energy sector.\n\u2022 Market-ready AI-driven digital platforms and solutions with quantifiable minimal environmental impact, that enhance grid operation, renewable energy integration and utilisation rates, energy storage integration, grid integration of data centres and other energy intensive critical infrastructures, non-fossil, balancing solutions, electrification and energy efficiency, derived from existing and ongoing AI and IoT research.\n\u2022 Successfully integrate applied research results in real-world pilot programmes involving energy operators, technology providers, public authorities, and end users.\n\u2022 Secure, interoperable, and cross-border data exchange mechanisms and digital services reducing fragmentation.\n\u2022 Accelerated scaling of digital solutions leveraging European data spaces, AI factories[1], digital twins, and cloud-to-edge infrastructures.\n\u2022 Credible pathway from innovation to large-scale piloting, ensuring long-term sustainability and scale up.\n\u2022 Quantifiable improvements in terms of reduction in greenhouse gas emissions, energy savings, electricity cost reduction and grid flexibility.",
-        "Large-Scale piloting of next-generation AI-driven digital platforms for a more affordable, secure and sustainable European energy system (IA) - Apply AI \u2014 Scope\nThis topic will support one large-scale cross-border pilot project demonstrating the operational use of next-generation AI-driven Digital Platforms (DPs) for the European energy system, to optimize electricity system operation and flexibility management cross multiple European energy systems. This pilot forms a core implementation layer of the AI-enabled digital backbone flagship identified in the Apply AI Strategy and contributes to the Strategic Roadmap for Digitalisation and AI in Energy.\nThe project should implement and validate these capabilities through operational pilots in at least six Member States or Associated Countries (ensuring geographic variability and coverage), involving real infrastructure, energy operators and users. The pilot should run for a sufficient duration to demonstrate operational performance under real system conditions (e.g. seasonal variability, renewable generation variability and EV charging patterns).\nThe objective of the pilot is to demonstrate that AI-enabled digital platforms can enable real-time coordination of distributed energy resources and cross-border flexibility services improving grid utilisation, increasing renewable energy integration and reducing system costs and emissions. Proposals should:\n \u2022 Develop and pilot at scale next-generation AI-driven digital platforms, critical digital infrastructures to support seamless data exchange across the European energy system, while considering the cross-sector dimension where relevant (e.g. the mobility sector, buildings, etc.).\n\u2022 Execute pilot activities in at least 6 member states or associated countries, involving at least 6 energy actors (TSOs, DSOs, retailers, aggregators), at least 8 digital technology providers from AI, cloud, edge, IoT, at least 4 mobility actors (from EV manufacturers, EV fleet operators and charging operators), at least 20 energy communities, as well as research organisations, and public authorities.\n\u2022 Build up on previous and ongoing related projects and initiatives such as the MetaOS for the edge and the swarm project clusters, the Edge-IoT large scale pilots in energy, the Operational Digital Platforms in CEF and the AI-powered digital spine of the EU energy system.\n\u2022 Leverage advanced AI approaches and architectures where relevant, including generative, agentic, and embedded, AI to deliver secure and resilient cross-border flexibility, smart-charging, smart grid services and other emerging digital services.\n\u2022 Implement a transversal approach involving integration of energy systems, AI, digital infrastructures, and user uptake.\n\u2022 Combine existing solutions from Horizon Europe clusters 4 and 5 and connect technological development with market adoption.\n\u2022 Ensure the use of open APIs, open interoperability standards and open-source-based components to foster technological sovereignty and avoid vendor lock-in.\n\u2022 Actively participate in the work of the BRIDGE[2] collaborative initiative.\nInclude preparatory and structuring activities to prepare large-scale deployments.\nIt is expected that one project will be funded and that it will take approximately 36 months to complete."
+        "Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system — Scope\nBuilding up on previous actions in Horizon Europe (e.g. the digital spine of the energy system in cluster 5 as well as cloud and edge continuum and AI data processing activities in cluster 4) and Digital Europe (Common Reference Framework for energy consumer applications across the EU, Common Energy Data Space), projects are expected to:\n • Validate (demo site and operational grid) and scale secure state-of-the-art specialised frugal (energy- and resource-efficient, data- and cost-efficient, locally deployed and sustainable) open-source (Generative-)AI tools and models for real-time grid (and market, if relevant) monitoring, balancing, forecasting and consumer empowerment in a distributed energy system.\n• Demonstrate an AI development environment within the enhanced digital spine of the energy system, including its digital twin, which should incorporate the functionality of the Common Reference Framework for energy saving applications.\n• Prototype and validate at scale machine learning at the edge node level and federated at swarm level in an agent-based architecture, leveraging new mechanisms for scaling down AI models as well as incremental and reinforcement learning.\n• The project's deliverables should be compatible with the principles of the Common European Energy Data Space and consistent with the EU's Apply AI and Competitiveness Compass, ensuring that they promote AI adoption and competitiveness in line with EU policies, as well as the EU Digitalisation of the energy sector initiatives.\n• Where relevant and possible, the selected projects are expected to make use of the European AI factories and AI gigafactories.\n• The selected projects are expected, where available, to make use of and further develop commonly agreed European standards and to actively collaborate and contribute to the work of established and de facto European standards developing organisations and open-source communities and platforms.\n Selected projects are expected to contribute to the BRIDGE[1] initiative and actively participate in its activities.",
+        "Data sharing to support the training and development of AI foundation models in the energy sector — Scope\nThe quality of AI models depends strongly on the amount, quality, and representativeness of the data used for their training. Projects are expected to focus on developing, training and testing AI foundation models, using extensive data sets to accelerate the energy transition in key focus areas of the energy sector. Projects are expected to:\n• Building on the results of previously funded projects on the Common European energy data space[1] as well as the ongoing work within the Data 4 Energy expert group, projects are expected to demonstrate innovative methods and data governance strategies for sharing data among various energy actors. Projects are expected to demonstrate that they have access to large relevant datasets at the time of submitting the proposal.\n• Projects are expected to develop innovative strategies for sharing data in an effective, secure and transparent way to support the development of AI foundation models. An indicative non exhaustive list of strategies that can be explored is the use of data space connectors or federated training of models to allow the integration of confidential data; the creation of synthetic data as an intermediate step to fill data gaps or improve the quality of the data could also be explored. Projects could also explore other innovative data sharing strategies, such as an ‘AI gym’. The data governance strategies that will be developed in the project should be designed in a way to be scalable and operational even after the end of the project.\n• Projects are expected to develop foundation models tailored for the energy sector, addressing at least one -or more- of the following use cases: planning and operation of electricity grids (including static power flow modelling and dynamic EMT modelling), forecasting, congestion management, anomaly detection, fault diagnosis, predictive maintenance, flexibility management, demand-side energy efficiency, smart and bidirectional charging of EVs or other use cases that contribute to the objective of digitalisation of the energy system.\n• Projects are expected to perform in-depth testing and validation of developed foundation models in lab demonstrators and real-life pilots, building on the results and using the facilities of previously funded projects on “AI testing and experimentation facilities (TEFs)”[2]. Regulatory sandboxes could also be considered for real-life pilot implementations.\n• Projects are expected to bring together a wide group of stakeholders including data owners (for example energy utilities, grid operators, asset owners), application developers (for example startups, SMEs, hyperscalers) and model deployers (for example industry, grid operators, equipment manufacturers) providing a space of cooperation and collaborative data exchange.\n• To scale up the training and development of the models, projects can benefit from the computing capacity of the AI factories that were recently announced by the European Commission[3], in particular the three AI factories that aim to develop AI applications for the energy sector.\n• AI models are expected to respect ethical, safety and security principles; furthermore, transparency, explainability, and",
+        "Large-Scale piloting of next-generation AI-driven digital platforms for a more affordable, secure and sustainable European energy system (IA) - Apply AI — Expected Outcome\nProjects are expected to contribute to the following outcomes:\n • Strengthened Europe’s technological leadership and sovereignty in the energy sector.\n• Market-ready AI-driven digital platforms and solutions with quantifiable minimal environmental impact, that enhance grid operation, renewable energy integration and utilisation rates, energy storage integration, grid integration of data centres and other energy intensive critical infrastructures, non-fossil, balancing solutions, electrification and energy efficiency, derived from existing and ongoing AI and IoT research.\n• Successfully integrate applied research results in real-world pilot programmes involving energy operators, technology providers, public authorities, and end users.\n• Secure, interoperable, and cross-border data exchange mechanisms and digital services reducing fragmentation.\n• Accelerated scaling of digital solutions leveraging European data spaces, AI factories[1], digital twins, and cloud-to-edge infrastructures.\n• Credible pathway from innovation to large-scale piloting, ensuring long-term sustainability and scale up.\n• Quantifiable improvements in terms of reduction in greenhouse gas emissions, energy savings, electricity cost reduction and grid flexibility.",
+        "Large-Scale piloting of next-generation AI-driven digital platforms for a more affordable, secure and sustainable European energy system (IA) - Apply AI — Scope\nThis topic will support one large-scale cross-border pilot project demonstrating the operational use of next-generation AI-driven Digital Platforms (DPs) for the European energy system, to optimize electricity system operation and flexibility management cross multiple European energy systems. This pilot forms a core implementation layer of the AI-enabled digital backbone flagship identified in the Apply AI Strategy and contributes to the Strategic Roadmap for Digitalisation and AI in Energy.\nThe project should implement and validate these capabilities through operational pilots in at least six Member States or Associated Countries (ensuring geographic variability and coverage), involving real infrastructure, energy operators and users. The pilot should run for a sufficient duration to demonstrate operational performance under real system conditions (e.g. seasonal variability, renewable generation variability and EV charging patterns).\nThe objective of the pilot is to demonstrate that AI-enabled digital platforms can enable real-time coordination of distributed energy resources and cross-border flexibility services improving grid utilisation, increasing renewable energy integration and reducing system costs and emissions. Proposals should:\n • Develop and pilot at scale next-generation AI-driven digital platforms, critical digital infrastructures to support seamless data exchange across the European energy system, while considering the cross-sector dimension where relevant (e.g. the mobility sector, buildings, etc.).\n• Execute pilot activities in at least 6 member states or associated countries, involving at least 6 energy actors (TSOs, DSOs, retailers, aggregators), at least 8 digital technology providers from AI, cloud, edge, IoT, at least 4 mobility actors (from EV manufacturers, EV fleet operators and charging operators), at least 20 energy communities, as well as research organisations, and public authorities.\n• Build up on previous and ongoing related projects and initiatives such as the MetaOS for the edge and the swarm project clusters, the Edge-IoT large scale pilots in energy, the Operational Digital Platforms in CEF and the AI-powered digital spine of the EU energy system.\n• Leverage advanced AI approaches and architectures where relevant, including generative, agentic, and embedded, AI to deliver secure and resilient cross-border flexibility, smart-charging, smart grid services and other emerging digital services.\n• Implement a transversal approach involving integration of energy systems, AI, digital infrastructures, and user uptake.\n• Combine existing solutions from Horizon Europe clusters 4 and 5 and connect technological development with market adoption.\n• Ensure the use of open APIs, open interoperability standards and open-source-based components to foster technological sovereignty and avoid vendor lock-in.\n• Actively participate in the work of the BRIDGE[2] collaborative initiative.\nInclude preparatory and structuring activities to prepare large-scale deployments.\nIt is expected that one project will be funded and that it will take approximately 36 months to complete."
       ],
       "reference": "They build on previous Horizon Europe actions, such as the digital spine of the energy system in Cluster 5 and the cloud and edge continuum and AI data processing activities in Cluster 4, and on Digital Europe work: the Common Reference Framework for energy consumer applications and the Common Energy Data Space."
     },
@@ -48,21 +48,21 @@
       "question": "Should the AI tools in the digital energy call be open source?",
       "answer": "Yes. The call says open-source development practices should be pursued wherever feasible, and its digital-energy scope specifically calls for validating and scaling open-source AI tools and models.",
       "contexts": [
-        "Data sharing to support the training and development of AI foundation models in the energy sector \u2014 Scope\ncale up the training and development of the models, projects can benefit from the computing capacity of the AI factories that were recently announced by the European Commission[3], in particular the three AI factories that aim to develop AI applications for the energy sector.\n\u2022 AI models are expected to respect ethical, safety and security principles; furthermore, transparency, explainability, and accountability should be embedded by design in the model development. Open-source development practices should be pursued wherever feasible. Efforts should be made to avoid biases, ensuring that the data produced is representative of diverse populations.\n Selected projects are expected to contribute to the BRIDGE initiative[4] and actively participate in its activities.",
-        "Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system \u2014 Scope\nBuilding up on previous actions in Horizon Europe (e.g. the digital spine of the energy system in cluster 5 as well as cloud and edge continuum and AI data processing activities in cluster 4) and Digital Europe (Common Reference Framework for energy consumer applications across the EU, Common Energy Data Space), projects are expected to:\n \u2022 Validate (demo site and operational grid) and scale secure state-of-the-art specialised frugal (energy- and resource-efficient, data- and cost-efficient, locally deployed and sustainable) open-source (Generative-)AI tools and models for real-time grid (and market, if relevant) monitoring, balancing, forecasting and consumer empowerment in a distributed energy system.\n\u2022 Demonstrate an AI development environment within the enhanced digital spine of the energy system, including its digital twin, which should incorporate the functionality of the Common Reference Framework for energy saving applications.\n\u2022 Prototype and validate at scale machine learning at the edge node level and federated at swarm level in an agent-based architecture, leveraging new mechanisms for scaling down AI models as well as incremental and reinforcement learning.\n\u2022 The project's deliverables should be compatible with the principles of the Common European Energy Data Space and consistent with the EU's Apply AI and Competitiveness Compass, ensuring that they promote AI adoption and competitiveness in line with EU policies, as well as the EU Digitalisation of the energy sector initiatives.\n\u2022 Where relevant and possible, the selected projects are expected to make use of the European AI factories and AI gigafactories.\n\u2022 The selected projects are expected, where available, to make use of and further develop commonly agreed European standards and to actively collaborate and contribute to the work of established and de facto European standards developing organisations and open-source communities and platforms.\n Selected projects are expected to contribute to the BRIDGE[1] initiative and actively participate in its activities.",
-        "Data sharing to support the training and development of AI foundation models in the energy sector \u2014 Expected Outcome\nProjects are expected to contribute to all the following expected outcomes:\n\u2022 Effective and innovative methods for gathering, sharing and using large data sets in energy applications for the purpose of training AI models while ensuring privacy and security.\n\u2022 Advanced and - wherever possible - open-source AI foundation models to support the digitalisation of the energy system, through improved grid observability, forecasting of supply and demand, advanced storage and renewables integration, demand side flexibility and energy efficiency.\n\u2022 Enhanced cooperation, knowledge sharing and interoperability among energy system actors for secure and seamless data exchange.\n\u2022 Advanced methodologies for AI model development ensuring that the results are FAIR (Findable, Accessible, Interoperable, Reusable) beyond the project ending, open source and accommodating for technology evolution.",
-        "Data sharing to support the training and development of AI foundation models in the energy sector \u2014 Scope\nThe quality of AI models depends strongly on the amount, quality, and representativeness of the data used for their training. Projects are expected to focus on developing, training and testing AI foundation models, using extensive data sets to accelerate the energy transition in key focus areas of the energy sector. Projects are expected to:\n\u2022 Building on the results of previously funded projects on the Common European energy data space[1] as well as the ongoing work within the Data 4 Energy expert group, projects are expected to demonstrate innovative methods and data governance strategies for sharing data among various energy actors. Projects are expected to demonstrate that they have access to large relevant datasets at the time of submitting the proposal.\n\u2022 Projects are expected to develop innovative strategies for sharing data in an effective, secure and transparent way to support the development of AI foundation models. An indicative non exhaustive list of strategies that can be explored is the use of data space connectors or federated training of models to allow the integration of confidential data; the creation of synthetic data as an intermediate step to fill data gaps or improve the quality of the data could also be explored. Projects could also explore other innovative data sharing strategies, such as an \u2018AI gym\u2019. The data governance strategies that will be developed in the project should be designed in a way to be scalable and operational even after the end of the project.\n\u2022 Projects are expected to develop foundation models tailored for the energy sector, addressing at least one -or more- of the following use cases: planning and operation of electricity grids (including static power flow modelling and dynamic EMT modelling), forecasting, congestion management, anomaly detection, fault diagnosis, predictive maintenance, flexibility management, demand-side energy efficiency, smart and bidirectional charging of EVs or other use cases that contribute to the objective of digitalisation of the energy system.\n\u2022 Projects are expected to perform in-depth testing and validation of developed foundation models in lab demonstrators and real-life pilots, building on the results and using the facilities of previously funded projects on \u201cAI testing and experimentation facilities (TEFs)\u201d[2]. Regulatory sandboxes could also be considered for real-life pilot implementations.\n\u2022 Projects are expected to bring together a wide group of stakeholders including data owners (for example energy utilities, grid operators, asset owners), application developers (for example startups, SMEs, hyperscalers) and model deployers (for example industry, grid operators, equipment manufacturers) providing a space of cooperation and collaborative data exchange.\n\u2022 To scale up the training and development of the models, projects can benefit from the computing capacity of the AI factories that were recently announced by the European Commission[3], in particular the three AI factories that aim to develop AI applications for the energy sector.\n\u2022 AI models are expected to respect ethical, safety and security principles; furthermore, transparency, explainability, and"
+        "Data sharing to support the training and development of AI foundation models in the energy sector — Scope\ncale up the training and development of the models, projects can benefit from the computing capacity of the AI factories that were recently announced by the European Commission[3], in particular the three AI factories that aim to develop AI applications for the energy sector.\n• AI models are expected to respect ethical, safety and security principles; furthermore, transparency, explainability, and accountability should be embedded by design in the model development. Open-source development practices should be pursued wherever feasible. Efforts should be made to avoid biases, ensuring that the data produced is representative of diverse populations.\n Selected projects are expected to contribute to the BRIDGE initiative[4] and actively participate in its activities.",
+        "Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system — Scope\nBuilding up on previous actions in Horizon Europe (e.g. the digital spine of the energy system in cluster 5 as well as cloud and edge continuum and AI data processing activities in cluster 4) and Digital Europe (Common Reference Framework for energy consumer applications across the EU, Common Energy Data Space), projects are expected to:\n • Validate (demo site and operational grid) and scale secure state-of-the-art specialised frugal (energy- and resource-efficient, data- and cost-efficient, locally deployed and sustainable) open-source (Generative-)AI tools and models for real-time grid (and market, if relevant) monitoring, balancing, forecasting and consumer empowerment in a distributed energy system.\n• Demonstrate an AI development environment within the enhanced digital spine of the energy system, including its digital twin, which should incorporate the functionality of the Common Reference Framework for energy saving applications.\n• Prototype and validate at scale machine learning at the edge node level and federated at swarm level in an agent-based architecture, leveraging new mechanisms for scaling down AI models as well as incremental and reinforcement learning.\n• The project's deliverables should be compatible with the principles of the Common European Energy Data Space and consistent with the EU's Apply AI and Competitiveness Compass, ensuring that they promote AI adoption and competitiveness in line with EU policies, as well as the EU Digitalisation of the energy sector initiatives.\n• Where relevant and possible, the selected projects are expected to make use of the European AI factories and AI gigafactories.\n• The selected projects are expected, where available, to make use of and further develop commonly agreed European standards and to actively collaborate and contribute to the work of established and de facto European standards developing organisations and open-source communities and platforms.\n Selected projects are expected to contribute to the BRIDGE[1] initiative and actively participate in its activities.",
+        "Data sharing to support the training and development of AI foundation models in the energy sector — Expected Outcome\nProjects are expected to contribute to all the following expected outcomes:\n• Effective and innovative methods for gathering, sharing and using large data sets in energy applications for the purpose of training AI models while ensuring privacy and security.\n• Advanced and - wherever possible - open-source AI foundation models to support the digitalisation of the energy system, through improved grid observability, forecasting of supply and demand, advanced storage and renewables integration, demand side flexibility and energy efficiency.\n• Enhanced cooperation, knowledge sharing and interoperability among energy system actors for secure and seamless data exchange.\n• Advanced methodologies for AI model development ensuring that the results are FAIR (Findable, Accessible, Interoperable, Reusable) beyond the project ending, open source and accommodating for technology evolution.",
+        "Data sharing to support the training and development of AI foundation models in the energy sector — Scope\nThe quality of AI models depends strongly on the amount, quality, and representativeness of the data used for their training. Projects are expected to focus on developing, training and testing AI foundation models, using extensive data sets to accelerate the energy transition in key focus areas of the energy sector. Projects are expected to:\n• Building on the results of previously funded projects on the Common European energy data space[1] as well as the ongoing work within the Data 4 Energy expert group, projects are expected to demonstrate innovative methods and data governance strategies for sharing data among various energy actors. Projects are expected to demonstrate that they have access to large relevant datasets at the time of submitting the proposal.\n• Projects are expected to develop innovative strategies for sharing data in an effective, secure and transparent way to support the development of AI foundation models. An indicative non exhaustive list of strategies that can be explored is the use of data space connectors or federated training of models to allow the integration of confidential data; the creation of synthetic data as an intermediate step to fill data gaps or improve the quality of the data could also be explored. Projects could also explore other innovative data sharing strategies, such as an ‘AI gym’. The data governance strategies that will be developed in the project should be designed in a way to be scalable and operational even after the end of the project.\n• Projects are expected to develop foundation models tailored for the energy sector, addressing at least one -or more- of the following use cases: planning and operation of electricity grids (including static power flow modelling and dynamic EMT modelling), forecasting, congestion management, anomaly detection, fault diagnosis, predictive maintenance, flexibility management, demand-side energy efficiency, smart and bidirectional charging of EVs or other use cases that contribute to the objective of digitalisation of the energy system.\n• Projects are expected to perform in-depth testing and validation of developed foundation models in lab demonstrators and real-life pilots, building on the results and using the facilities of previously funded projects on “AI testing and experimentation facilities (TEFs)”[2]. Regulatory sandboxes could also be considered for real-life pilot implementations.\n• Projects are expected to bring together a wide group of stakeholders including data owners (for example energy utilities, grid operators, asset owners), application developers (for example startups, SMEs, hyperscalers) and model deployers (for example industry, grid operators, equipment manufacturers) providing a space of cooperation and collaborative data exchange.\n• To scale up the training and development of the models, projects can benefit from the computing capacity of the AI factories that were recently announced by the European Commission[3], in particular the three AI factories that aim to develop AI applications for the energy sector.\n• AI models are expected to respect ethical, safety and security principles; furthermore, transparency, explainability, and"
       ],
       "reference": "Yes. The scope asks to validate and scale secure, state-of-the-art, specialised, frugal open-source (Generative) AI tools and models."
     },
     {
       "question": "What are the expected outcomes of the AI for Cybersecurity applications call?",
-      "answer": "The call expects proposals to contribute to AI-driven solutions for real-time cyber threat detection, advanced adaptive AI systems that evolve with changing cybersecurity challenges, and a drastic reduction in systems\u2019 recovery reaction time.",
+      "answer": "The call expects proposals to contribute to AI-driven solutions for real-time cyber threat detection, advanced adaptive AI systems that evolve with changing cybersecurity challenges, and a drastic reduction in systems’ recovery reaction time.",
       "contexts": [
-        "Artificial Intelligence for Cybersecurity applications \u2014 Expected Outcome\nProposals are expected to contribute to one or more of the following:\n\u2022 AI-driven solutions for real-time cyber threat detection;\n\u2022 Advanced adaptive AI systems that evolve with dynamic cybersecurity challenges;\n\u2022 Contribute to drastically reduce reaction time for the recovery of systems.",
-        "Artificial Intelligence for Cybersecurity applications \u2014 Scope\nArtificial Intelligence is increasingly utilised in cybersecurity for threat detection, incident response, and adaptive defence mechanisms. However, AI-driven systems themselves are susceptible to adversarial manipulation and bias. This topic aims to advance AI-based cybersecurity applications while ensuring that AI-driven solutions remain resilient, transparent, and compliant with regulatory frameworks such as the AI Act. In this context, the topic explores the role of all types of AI, including generative AI, in cybersecurity applications, including automated threat detection, adaptive cyber defence, and AI-driven cyber threat intelligence. Proposals should develop solutions for trustworthy AI in cybersecurity contexts including addressing adversarial AI risks, in compliance with the provisions of the AI Act. The topic is expected to:\n\u2022 Develop AI-driven solutions and tools for real-time cyber threat detection. Investigating novel machine learning techniques to detect anomalies, malicious activity, and AI-powered cyber threats in real time, improving situational awareness and response times.\n\u2022 Develop adaptive AI systems capable of evolving with dynamic cybersecurity challenges. Exploring AI techniques that continuously learn from new cyber threats, adapting to emerging attack patterns, while maintaining robustness and explainability.\n\u2022 Support the future enhancements of Security Operation Centres/Cyber Hubs. Developing AI-enhanced SOC frameworks that integrate predictive analytics, automation, and threat intelligence to strengthen proactive defence measures.",
-        "Cybersecure tools, technologies and services relying on AI \u2014 Expected Outcome\n\u2022 Deployment of Artificial Intelligence and various AI-powered technologies as enablers for Cyber Hubs, CSIRTs, NCSCs, NIS SPOCs and others.\n\u2022 Novel cybersecurity tools based on AI that have been developed, tested and validated in relevant conditions and made available to Cyber Hubs, CSIRTs, NCSCs, NIS SPOCs and others.\n\u2022 Enhanced information sharing and collaboration amongst National and Cross-Border Cyber Hubs, CSIRTs, NCSCs, NIS SPOCs and others relevant stakeholders, supported by CTI produced by AI-powered tools.\n\u2022 Tools for automation of cybersecurity processes such as the creation, analysis and processing of CTI, to enhance operations of the Cyber Hubs.\n\u2022 Original European CTI feeds or services.\n\u2022 Ensure that the most advanced and innovative secure AI solutions are developed and implemented for NIS sectors.\n\u2022 Secure AI solutions and tools, complying with EU legislation. Promote the mitigation of risks associated with the misuse of AI by malicious actors, with a focus on AI ethics and secure deployment.\n\u2022 Contribution to the standardisation and certification of cybersecure, trustworthy AI technologies.",
-        "Strengthening cybersecurity capacities of European SMEs with cybersecure AI-powered solutions \u2014 Expected Outcome\n\u2022 Support the adoption of market-ready innovative AI-powered cybersecurity solutions, including solutions developed in the framework of EU-supported research and innovation projects.\n\u2022 Provide and deploy up to date AI-powered tools and services to organisations (in particular SMEs) to prepare, protect and respond to cybersecurity threats.\n\u2022 Integrate AI technologies into cybersecurity processes to improve the security of ICT solutions, including providing innovative approaches to training employees to use AI solutions for cybersecurity.\n\u2022 Deployment of cybersecure tools and technologies relying on trustworthy AI; AI driven cybersecurity tools; Integration of tools to protect and secure AI solutions."
+        "Artificial Intelligence for Cybersecurity applications — Expected Outcome\nProposals are expected to contribute to one or more of the following:\n• AI-driven solutions for real-time cyber threat detection;\n• Advanced adaptive AI systems that evolve with dynamic cybersecurity challenges;\n• Contribute to drastically reduce reaction time for the recovery of systems.",
+        "Artificial Intelligence for Cybersecurity applications — Scope\nArtificial Intelligence is increasingly utilised in cybersecurity for threat detection, incident response, and adaptive defence mechanisms. However, AI-driven systems themselves are susceptible to adversarial manipulation and bias. This topic aims to advance AI-based cybersecurity applications while ensuring that AI-driven solutions remain resilient, transparent, and compliant with regulatory frameworks such as the AI Act. In this context, the topic explores the role of all types of AI, including generative AI, in cybersecurity applications, including automated threat detection, adaptive cyber defence, and AI-driven cyber threat intelligence. Proposals should develop solutions for trustworthy AI in cybersecurity contexts including addressing adversarial AI risks, in compliance with the provisions of the AI Act. The topic is expected to:\n• Develop AI-driven solutions and tools for real-time cyber threat detection. Investigating novel machine learning techniques to detect anomalies, malicious activity, and AI-powered cyber threats in real time, improving situational awareness and response times.\n• Develop adaptive AI systems capable of evolving with dynamic cybersecurity challenges. Exploring AI techniques that continuously learn from new cyber threats, adapting to emerging attack patterns, while maintaining robustness and explainability.\n• Support the future enhancements of Security Operation Centres/Cyber Hubs. Developing AI-enhanced SOC frameworks that integrate predictive analytics, automation, and threat intelligence to strengthen proactive defence measures.",
+        "Cybersecure tools, technologies and services relying on AI — Expected Outcome\n• Deployment of Artificial Intelligence and various AI-powered technologies as enablers for Cyber Hubs, CSIRTs, NCSCs, NIS SPOCs and others.\n• Novel cybersecurity tools based on AI that have been developed, tested and validated in relevant conditions and made available to Cyber Hubs, CSIRTs, NCSCs, NIS SPOCs and others.\n• Enhanced information sharing and collaboration amongst National and Cross-Border Cyber Hubs, CSIRTs, NCSCs, NIS SPOCs and others relevant stakeholders, supported by CTI produced by AI-powered tools.\n• Tools for automation of cybersecurity processes such as the creation, analysis and processing of CTI, to enhance operations of the Cyber Hubs.\n• Original European CTI feeds or services.\n• Ensure that the most advanced and innovative secure AI solutions are developed and implemented for NIS sectors.\n• Secure AI solutions and tools, complying with EU legislation. Promote the mitigation of risks associated with the misuse of AI by malicious actors, with a focus on AI ethics and secure deployment.\n• Contribution to the standardisation and certification of cybersecure, trustworthy AI technologies.",
+        "Strengthening cybersecurity capacities of European SMEs with cybersecure AI-powered solutions — Expected Outcome\n• Support the adoption of market-ready innovative AI-powered cybersecurity solutions, including solutions developed in the framework of EU-supported research and innovation projects.\n• Provide and deploy up to date AI-powered tools and services to organisations (in particular SMEs) to prepare, protect and respond to cybersecurity threats.\n• Integrate AI technologies into cybersecurity processes to improve the security of ICT solutions, including providing innovative approaches to training employees to use AI solutions for cybersecurity.\n• Deployment of cybersecure tools and technologies relying on trustworthy AI; AI driven cybersecurity tools; Integration of tools to protect and secure AI solutions."
       ],
       "reference": "Proposals should contribute to one or more of: AI-driven solutions for real-time cyber threat detection; advanced adaptive AI systems that evolve with dynamic cybersecurity challenges; and drastically reducing the reaction time for the recovery of systems."
     },
@@ -70,10 +70,10 @@
       "question": "Which regulation must AI solutions for cybersecurity comply with?",
       "answer": "AI solutions for cybersecurity should comply with the EU AI Act. The text also says activities must comply with GDPR, depending on the type of information handled.",
       "contexts": [
-        "Cybersecure tools, technologies and services relying on AI \u2014 Scope\nurity capabilities for National and/or Cross-Border Cyber Hubs and for national authorities encompassing Cyber Hubs, CSIRTs, which occupy a central role in ensuring the cybersecurity of national authorities, providers of critical infrastructures and essential services. These entities are tasked with monitoring, understanding and proactively managing cybersecurity threats. In light of their crucial operative role in ensuring cybersecurity in the Union, the nature of the technologies involved as well as the sensitivity of the information handled, Cyber Hubs must be protected against possible dependencies and vulnerabilities in cybersecurity to pre-empt foreign influence and control.\n\u2022 Tools to protect and secure AI solutions in line with the EU legislative framework and considering integration of requirements for robustness, performance, trust and balanced AI autonomy.\n\u2022 Contribute to the cybersecurity certification of AI-driven cybersecurity solutions and systems. The primary objective of cybersecurity certification for AI systems within the EU is twofold: to mitigate cybersecurity risks inherent in AI technologies and to demonstrate compliance with the EU\u2019s comprehensive legislative framework, including the AI Act. By establishing a standardised, transparent, and rigorous certification process, the EU seeks to foster trust in AI technologies among users, developers, and regulators alike.\n [1] Multilayer Framework for Good Cybersecurity Practices for AI, ENISA, June 2023, available at: https://www.enisa.europa.eu/publications/multilayer-framework-for-good-cybersecurity-practices-for-ai.\n[2] Cybersecurity of AI and Standardisation, ENISA, March 2023, available at: https://www.enisa.europa.eu/publications/cybersecurity-of-ai-and-standardisation.",
-        "Artificial Intelligence for Cybersecurity applications \u2014 Scope\nArtificial Intelligence is increasingly utilised in cybersecurity for threat detection, incident response, and adaptive defence mechanisms. However, AI-driven systems themselves are susceptible to adversarial manipulation and bias. This topic aims to advance AI-based cybersecurity applications while ensuring that AI-driven solutions remain resilient, transparent, and compliant with regulatory frameworks such as the AI Act. In this context, the topic explores the role of all types of AI, including generative AI, in cybersecurity applications, including automated threat detection, adaptive cyber defence, and AI-driven cyber threat intelligence. Proposals should develop solutions for trustworthy AI in cybersecurity contexts including addressing adversarial AI risks, in compliance with the provisions of the AI Act. The topic is expected to:\n\u2022 Develop AI-driven solutions and tools for real-time cyber threat detection. Investigating novel machine learning techniques to detect anomalies, malicious activity, and AI-powered cyber threats in real time, improving situational awareness and response times.\n\u2022 Develop adaptive AI systems capable of evolving with dynamic cybersecurity challenges. Exploring AI techniques that continuously learn from new cyber threats, adapting to emerging attack patterns, while maintaining robustness and explainability.\n\u2022 Support the future enhancements of Security Operation Centres/Cyber Hubs. Developing AI-enhanced SOC frameworks that integrate predictive analytics, automation, and threat intelligence to strengthen proactive defence measures.",
-        "Artificial Intelligence for Cybersecurity applications \u2014 Expected Outcome\nProposals are expected to contribute to one or more of the following:\n\u2022 AI-driven solutions for real-time cyber threat detection;\n\u2022 Advanced adaptive AI systems that evolve with dynamic cybersecurity challenges;\n\u2022 Contribute to drastically reduce reaction time for the recovery of systems.",
-        "Cybersecure tools, technologies and services relying on AI \u2014 Scope\nActions in this topic should develop and deploy systems and tools for cybersecurity[1], based on AI technologies[2], addressing aspects such as threat detection, vulnerability detection, threat mitigation, incident recovery through self-healing, data analysis and data sharing. These activities must also comply with intellectual property rights (IPR) and the GDPR, depending on the type of information handled. The AI solutions proposed should also be cybersecure.\nActivities should include at least one of the following:\n\u2022 Continuous detection of patterns and identification of anomalies that can potentially indicate emerging threats, recognising new attack vectors and enabling advanced detection in an evolving threat landscape, including in ICT or in Operational Technology infrastructures using open technologies.\n\u2022 Creation of CTI based on novel threat detection capabilities\n\u2022 Enhancing speed of incident response through real-time monitoring of networks to identify security incidents and generating alerts or triggering automated responses.\n\u2022 Mitigating malware threats by analysing code behaviour, network traffic, and file characteristics, reducing the window of opportunity for attackers to exploit malware.\n\u2022 Identification of vulnerabilities and support for management considering multiple sources of information.\n\u2022 Cybersecure tools and solutions that provide risk-reduction in the crossover between AI, IoT and smart grids or other manufacturing chains.\n\u2022 Support for recovery from incidents through self-healing capacities.\n\u2022 Reducing the chances of attacks and pre-emptively identifying weaknesses through automated vulnerability scanning and penetration testing.\n\u2022 Protecting business sensitive data through the analysis of access patterns and detection of abnormal behaviour.\n\u2022 Enabling organisations to leverage and share CTI and other actionable information for analysis and insights without compromising data security and privacy, through anonymisation.\n\u2022 Tools and solutions that provide product security or cybersecurity by design/default in line with CRA requirements.\n\u2022 Tool and service providers are welcome to apply for this topic, also when in a consortium with Cyber Hubs. Links with stakeholders in the area of High-Performance Computing should be made where appropriate, as well as activities to foster networking with such stakeholders. In well justified cases, access requests to the EuroHPC high performance computing infrastructure could be granted.\n\u2022 The systems, tools and services developed under this topic will be made available for licensing to National and/or Cross-Border Cyber Hubs platforms, CSIRTs, competent authorities, and other relevant authorities under favourable market conditions.\n\u2022 These actions aim at providing AI-powered cybersecurity capabilities for National and/or Cross-Border Cyber Hubs and for national authorities encompassing Cyber Hubs, CSIRTs, which occupy a central role in ensuring the cybersecurity of national authorities, providers of critical infrastructures and essential services. These entities are tasked with monitoring, understanding and proactively managing cybersecurity threats. In light of their crucial"
+        "Cybersecure tools, technologies and services relying on AI — Scope\nurity capabilities for National and/or Cross-Border Cyber Hubs and for national authorities encompassing Cyber Hubs, CSIRTs, which occupy a central role in ensuring the cybersecurity of national authorities, providers of critical infrastructures and essential services. These entities are tasked with monitoring, understanding and proactively managing cybersecurity threats. In light of their crucial operative role in ensuring cybersecurity in the Union, the nature of the technologies involved as well as the sensitivity of the information handled, Cyber Hubs must be protected against possible dependencies and vulnerabilities in cybersecurity to pre-empt foreign influence and control.\n• Tools to protect and secure AI solutions in line with the EU legislative framework and considering integration of requirements for robustness, performance, trust and balanced AI autonomy.\n• Contribute to the cybersecurity certification of AI-driven cybersecurity solutions and systems. The primary objective of cybersecurity certification for AI systems within the EU is twofold: to mitigate cybersecurity risks inherent in AI technologies and to demonstrate compliance with the EU’s comprehensive legislative framework, including the AI Act. By establishing a standardised, transparent, and rigorous certification process, the EU seeks to foster trust in AI technologies among users, developers, and regulators alike.\n [1] Multilayer Framework for Good Cybersecurity Practices for AI, ENISA, June 2023, available at: https://www.enisa.europa.eu/publications/multilayer-framework-for-good-cybersecurity-practices-for-ai.\n[2] Cybersecurity of AI and Standardisation, ENISA, March 2023, available at: https://www.enisa.europa.eu/publications/cybersecurity-of-ai-and-standardisation.",
+        "Artificial Intelligence for Cybersecurity applications — Scope\nArtificial Intelligence is increasingly utilised in cybersecurity for threat detection, incident response, and adaptive defence mechanisms. However, AI-driven systems themselves are susceptible to adversarial manipulation and bias. This topic aims to advance AI-based cybersecurity applications while ensuring that AI-driven solutions remain resilient, transparent, and compliant with regulatory frameworks such as the AI Act. In this context, the topic explores the role of all types of AI, including generative AI, in cybersecurity applications, including automated threat detection, adaptive cyber defence, and AI-driven cyber threat intelligence. Proposals should develop solutions for trustworthy AI in cybersecurity contexts including addressing adversarial AI risks, in compliance with the provisions of the AI Act. The topic is expected to:\n• Develop AI-driven solutions and tools for real-time cyber threat detection. Investigating novel machine learning techniques to detect anomalies, malicious activity, and AI-powered cyber threats in real time, improving situational awareness and response times.\n• Develop adaptive AI systems capable of evolving with dynamic cybersecurity challenges. Exploring AI techniques that continuously learn from new cyber threats, adapting to emerging attack patterns, while maintaining robustness and explainability.\n• Support the future enhancements of Security Operation Centres/Cyber Hubs. Developing AI-enhanced SOC frameworks that integrate predictive analytics, automation, and threat intelligence to strengthen proactive defence measures.",
+        "Artificial Intelligence for Cybersecurity applications — Expected Outcome\nProposals are expected to contribute to one or more of the following:\n• AI-driven solutions for real-time cyber threat detection;\n• Advanced adaptive AI systems that evolve with dynamic cybersecurity challenges;\n• Contribute to drastically reduce reaction time for the recovery of systems.",
+        "Cybersecure tools, technologies and services relying on AI — Scope\nActions in this topic should develop and deploy systems and tools for cybersecurity[1], based on AI technologies[2], addressing aspects such as threat detection, vulnerability detection, threat mitigation, incident recovery through self-healing, data analysis and data sharing. These activities must also comply with intellectual property rights (IPR) and the GDPR, depending on the type of information handled. The AI solutions proposed should also be cybersecure.\nActivities should include at least one of the following:\n• Continuous detection of patterns and identification of anomalies that can potentially indicate emerging threats, recognising new attack vectors and enabling advanced detection in an evolving threat landscape, including in ICT or in Operational Technology infrastructures using open technologies.\n• Creation of CTI based on novel threat detection capabilities\n• Enhancing speed of incident response through real-time monitoring of networks to identify security incidents and generating alerts or triggering automated responses.\n• Mitigating malware threats by analysing code behaviour, network traffic, and file characteristics, reducing the window of opportunity for attackers to exploit malware.\n• Identification of vulnerabilities and support for management considering multiple sources of information.\n• Cybersecure tools and solutions that provide risk-reduction in the crossover between AI, IoT and smart grids or other manufacturing chains.\n• Support for recovery from incidents through self-healing capacities.\n• Reducing the chances of attacks and pre-emptively identifying weaknesses through automated vulnerability scanning and penetration testing.\n• Protecting business sensitive data through the analysis of access patterns and detection of abnormal behaviour.\n• Enabling organisations to leverage and share CTI and other actionable information for analysis and insights without compromising data security and privacy, through anonymisation.\n• Tools and solutions that provide product security or cybersecurity by design/default in line with CRA requirements.\n• Tool and service providers are welcome to apply for this topic, also when in a consortium with Cyber Hubs. Links with stakeholders in the area of High-Performance Computing should be made where appropriate, as well as activities to foster networking with such stakeholders. In well justified cases, access requests to the EuroHPC high performance computing infrastructure could be granted.\n• The systems, tools and services developed under this topic will be made available for licensing to National and/or Cross-Border Cyber Hubs platforms, CSIRTs, competent authorities, and other relevant authorities under favourable market conditions.\n• These actions aim at providing AI-powered cybersecurity capabilities for National and/or Cross-Border Cyber Hubs and for national authorities encompassing Cyber Hubs, CSIRTs, which occupy a central role in ensuring the cybersecurity of national authorities, providers of critical infrastructures and essential services. These entities are tasked with monitoring, understanding and proactively managing cybersecurity threats. In light of their crucial"
       ],
       "reference": "They must remain resilient, transparent and compliant with regulatory frameworks such as the AI Act, including addressing adversarial AI risks in compliance with the AI Act."
     },
@@ -81,10 +81,10 @@
       "question": "Which risks of AI-driven cybersecurity systems does the cybersecurity call mention?",
       "answer": "The call says AI-driven cybersecurity systems are susceptible to adversarial manipulation and bias, and highlights cybersecurity risks inherent in AI technologies. It also warns of vulnerabilities and dependencies that could expose Cyber Hubs to foreign influence or control.",
       "contexts": [
-        "Artificial Intelligence for Cybersecurity applications \u2014 Scope\nArtificial Intelligence is increasingly utilised in cybersecurity for threat detection, incident response, and adaptive defence mechanisms. However, AI-driven systems themselves are susceptible to adversarial manipulation and bias. This topic aims to advance AI-based cybersecurity applications while ensuring that AI-driven solutions remain resilient, transparent, and compliant with regulatory frameworks such as the AI Act. In this context, the topic explores the role of all types of AI, including generative AI, in cybersecurity applications, including automated threat detection, adaptive cyber defence, and AI-driven cyber threat intelligence. Proposals should develop solutions for trustworthy AI in cybersecurity contexts including addressing adversarial AI risks, in compliance with the provisions of the AI Act. The topic is expected to:\n\u2022 Develop AI-driven solutions and tools for real-time cyber threat detection. Investigating novel machine learning techniques to detect anomalies, malicious activity, and AI-powered cyber threats in real time, improving situational awareness and response times.\n\u2022 Develop adaptive AI systems capable of evolving with dynamic cybersecurity challenges. Exploring AI techniques that continuously learn from new cyber threats, adapting to emerging attack patterns, while maintaining robustness and explainability.\n\u2022 Support the future enhancements of Security Operation Centres/Cyber Hubs. Developing AI-enhanced SOC frameworks that integrate predictive analytics, automation, and threat intelligence to strengthen proactive defence measures.",
-        "Artificial Intelligence for Cybersecurity applications \u2014 Expected Outcome\nProposals are expected to contribute to one or more of the following:\n\u2022 AI-driven solutions for real-time cyber threat detection;\n\u2022 Advanced adaptive AI systems that evolve with dynamic cybersecurity challenges;\n\u2022 Contribute to drastically reduce reaction time for the recovery of systems.",
-        "Cybersecure tools, technologies and services relying on AI \u2014 Scope\nurity capabilities for National and/or Cross-Border Cyber Hubs and for national authorities encompassing Cyber Hubs, CSIRTs, which occupy a central role in ensuring the cybersecurity of national authorities, providers of critical infrastructures and essential services. These entities are tasked with monitoring, understanding and proactively managing cybersecurity threats. In light of their crucial operative role in ensuring cybersecurity in the Union, the nature of the technologies involved as well as the sensitivity of the information handled, Cyber Hubs must be protected against possible dependencies and vulnerabilities in cybersecurity to pre-empt foreign influence and control.\n\u2022 Tools to protect and secure AI solutions in line with the EU legislative framework and considering integration of requirements for robustness, performance, trust and balanced AI autonomy.\n\u2022 Contribute to the cybersecurity certification of AI-driven cybersecurity solutions and systems. The primary objective of cybersecurity certification for AI systems within the EU is twofold: to mitigate cybersecurity risks inherent in AI technologies and to demonstrate compliance with the EU\u2019s comprehensive legislative framework, including the AI Act. By establishing a standardised, transparent, and rigorous certification process, the EU seeks to foster trust in AI technologies among users, developers, and regulators alike.\n [1] Multilayer Framework for Good Cybersecurity Practices for AI, ENISA, June 2023, available at: https://www.enisa.europa.eu/publications/multilayer-framework-for-good-cybersecurity-practices-for-ai.\n[2] Cybersecurity of AI and Standardisation, ENISA, March 2023, available at: https://www.enisa.europa.eu/publications/cybersecurity-of-ai-and-standardisation.",
-        "Addressing the impact of artificial intelligence, cyberviolence, and deepfakes on equality, democracy and inclusive societies \u2014 Scope\nThe rapid development and deployment of AI technologies, along with their malicious use such as the creation of artificially generated and manipulated content,, profoundly impacts democracy, equality, social inclusion, and knowledge production, and contributes to the rise of cyberviolence. Although AI can offer many opportunities, its misuse can facilitate/amplify inequalities and power imbalances, spread misinformation and cyberviolence against women, children and minorities, concentrate data control, and undermine democratic processes. Hence, this topic addresses both the malicious use of AI (e.g. AI-generated disinformation, deepfakes, cyberviolence) and its unintentional societal consequences (e.g. algorithmic opacity, amplification of bias).\nAI\u2019s role in media influence and public trust demands urgent attention, as the rise of AI-generated or manipulated content, including deepfakes, threatens democratic processes and epistemic rights. A key area of concern is how AI and artificially generated content is impacting cyberviolence, and the effect it has on individuals or groups who distrust democracy, particularly where this distrust intersects with far-left and far-right populism and foreign interference.\nProposals should explore how AI-driven technologies and their use may either exacerbate or mitigate[2] inequalities and discriminations based on sex, gender, sexual orientation, racial or ethnic background, religion or belief, age, and disability, particularly in access to information, decision-making, and representation. A critical analysis is needed of how data - often reflecting existing social biases - can reinforce or challenge dominant social structures and safety, and how such technologies shape public perceptions and knowledge production.\nThe research should also explore the risks these technologies pose to democratic integrity, particularly through the manipulation of public opinion, electoral processes, and governance systems. Deepfakes and AI-generated misinformation and disinformation can distort facts, spread false narratives, and undermine public trust. Addressing these concerns requires a comprehensive understanding of how AI may be (mis)used to shape political campaigns, media narratives, public engagement, and the spread and dissemination of (gendered) disinformation. Proposals are encouraged to examine how AI-generated content across media, including entertainment media, influence public opinion, social narratives, gender stereotypes and norms, and civic engagement.\nFurthermore, proposals should look into how cyberviolence, including online harassment, cyberbullying, threats, and gender-based violence, is exacerbated by sharing manipulated content like deepfakes, deep nudes and AI-driven sextortion on online platforms through manipulated content like deepfakes, deep nudes and AI-driven sextortion. Research should identify how AI may be used to amplify and upscale harm, what the nature of the AI-powered output is, and which groups are disproportionately affected by it, looking particularly at women and minorities, and explore interventions to prevent and mitigate these risks. This includes analysing not only the"
+        "Artificial Intelligence for Cybersecurity applications — Scope\nArtificial Intelligence is increasingly utilised in cybersecurity for threat detection, incident response, and adaptive defence mechanisms. However, AI-driven systems themselves are susceptible to adversarial manipulation and bias. This topic aims to advance AI-based cybersecurity applications while ensuring that AI-driven solutions remain resilient, transparent, and compliant with regulatory frameworks such as the AI Act. In this context, the topic explores the role of all types of AI, including generative AI, in cybersecurity applications, including automated threat detection, adaptive cyber defence, and AI-driven cyber threat intelligence. Proposals should develop solutions for trustworthy AI in cybersecurity contexts including addressing adversarial AI risks, in compliance with the provisions of the AI Act. The topic is expected to:\n• Develop AI-driven solutions and tools for real-time cyber threat detection. Investigating novel machine learning techniques to detect anomalies, malicious activity, and AI-powered cyber threats in real time, improving situational awareness and response times.\n• Develop adaptive AI systems capable of evolving with dynamic cybersecurity challenges. Exploring AI techniques that continuously learn from new cyber threats, adapting to emerging attack patterns, while maintaining robustness and explainability.\n• Support the future enhancements of Security Operation Centres/Cyber Hubs. Developing AI-enhanced SOC frameworks that integrate predictive analytics, automation, and threat intelligence to strengthen proactive defence measures.",
+        "Artificial Intelligence for Cybersecurity applications — Expected Outcome\nProposals are expected to contribute to one or more of the following:\n• AI-driven solutions for real-time cyber threat detection;\n• Advanced adaptive AI systems that evolve with dynamic cybersecurity challenges;\n• Contribute to drastically reduce reaction time for the recovery of systems.",
+        "Cybersecure tools, technologies and services relying on AI — Scope\nurity capabilities for National and/or Cross-Border Cyber Hubs and for national authorities encompassing Cyber Hubs, CSIRTs, which occupy a central role in ensuring the cybersecurity of national authorities, providers of critical infrastructures and essential services. These entities are tasked with monitoring, understanding and proactively managing cybersecurity threats. In light of their crucial operative role in ensuring cybersecurity in the Union, the nature of the technologies involved as well as the sensitivity of the information handled, Cyber Hubs must be protected against possible dependencies and vulnerabilities in cybersecurity to pre-empt foreign influence and control.\n• Tools to protect and secure AI solutions in line with the EU legislative framework and considering integration of requirements for robustness, performance, trust and balanced AI autonomy.\n• Contribute to the cybersecurity certification of AI-driven cybersecurity solutions and systems. The primary objective of cybersecurity certification for AI systems within the EU is twofold: to mitigate cybersecurity risks inherent in AI technologies and to demonstrate compliance with the EU’s comprehensive legislative framework, including the AI Act. By establishing a standardised, transparent, and rigorous certification process, the EU seeks to foster trust in AI technologies among users, developers, and regulators alike.\n [1] Multilayer Framework for Good Cybersecurity Practices for AI, ENISA, June 2023, available at: https://www.enisa.europa.eu/publications/multilayer-framework-for-good-cybersecurity-practices-for-ai.\n[2] Cybersecurity of AI and Standardisation, ENISA, March 2023, available at: https://www.enisa.europa.eu/publications/cybersecurity-of-ai-and-standardisation.",
+        "Addressing the impact of artificial intelligence, cyberviolence, and deepfakes on equality, democracy and inclusive societies — Scope\nThe rapid development and deployment of AI technologies, along with their malicious use such as the creation of artificially generated and manipulated content,, profoundly impacts democracy, equality, social inclusion, and knowledge production, and contributes to the rise of cyberviolence. Although AI can offer many opportunities, its misuse can facilitate/amplify inequalities and power imbalances, spread misinformation and cyberviolence against women, children and minorities, concentrate data control, and undermine democratic processes. Hence, this topic addresses both the malicious use of AI (e.g. AI-generated disinformation, deepfakes, cyberviolence) and its unintentional societal consequences (e.g. algorithmic opacity, amplification of bias).\nAI’s role in media influence and public trust demands urgent attention, as the rise of AI-generated or manipulated content, including deepfakes, threatens democratic processes and epistemic rights. A key area of concern is how AI and artificially generated content is impacting cyberviolence, and the effect it has on individuals or groups who distrust democracy, particularly where this distrust intersects with far-left and far-right populism and foreign interference.\nProposals should explore how AI-driven technologies and their use may either exacerbate or mitigate[2] inequalities and discriminations based on sex, gender, sexual orientation, racial or ethnic background, religion or belief, age, and disability, particularly in access to information, decision-making, and representation. A critical analysis is needed of how data - often reflecting existing social biases - can reinforce or challenge dominant social structures and safety, and how such technologies shape public perceptions and knowledge production.\nThe research should also explore the risks these technologies pose to democratic integrity, particularly through the manipulation of public opinion, electoral processes, and governance systems. Deepfakes and AI-generated misinformation and disinformation can distort facts, spread false narratives, and undermine public trust. Addressing these concerns requires a comprehensive understanding of how AI may be (mis)used to shape political campaigns, media narratives, public engagement, and the spread and dissemination of (gendered) disinformation. Proposals are encouraged to examine how AI-generated content across media, including entertainment media, influence public opinion, social narratives, gender stereotypes and norms, and civic engagement.\nFurthermore, proposals should look into how cyberviolence, including online harassment, cyberbullying, threats, and gender-based violence, is exacerbated by sharing manipulated content like deepfakes, deep nudes and AI-driven sextortion on online platforms through manipulated content like deepfakes, deep nudes and AI-driven sextortion. Research should identify how AI may be used to amplify and upscale harm, what the nature of the AI-powered output is, and which groups are disproportionately affected by it, looking particularly at women and minorities, and explore interventions to prevent and mitigate these risks. This includes analysing not only the"
       ],
       "reference": "AI-driven systems are themselves susceptible to adversarial manipulation and bias, so solutions must address adversarial AI risks."
     },
@@ -92,10 +92,10 @@
       "question": "Does the AI for cybersecurity call include generative AI?",
       "answer": "Yes. The call explicitly includes generative AI among the types of AI explored for cybersecurity applications.",
       "contexts": [
-        "Artificial Intelligence for Cybersecurity applications \u2014 Scope\nArtificial Intelligence is increasingly utilised in cybersecurity for threat detection, incident response, and adaptive defence mechanisms. However, AI-driven systems themselves are susceptible to adversarial manipulation and bias. This topic aims to advance AI-based cybersecurity applications while ensuring that AI-driven solutions remain resilient, transparent, and compliant with regulatory frameworks such as the AI Act. In this context, the topic explores the role of all types of AI, including generative AI, in cybersecurity applications, including automated threat detection, adaptive cyber defence, and AI-driven cyber threat intelligence. Proposals should develop solutions for trustworthy AI in cybersecurity contexts including addressing adversarial AI risks, in compliance with the provisions of the AI Act. The topic is expected to:\n\u2022 Develop AI-driven solutions and tools for real-time cyber threat detection. Investigating novel machine learning techniques to detect anomalies, malicious activity, and AI-powered cyber threats in real time, improving situational awareness and response times.\n\u2022 Develop adaptive AI systems capable of evolving with dynamic cybersecurity challenges. Exploring AI techniques that continuously learn from new cyber threats, adapting to emerging attack patterns, while maintaining robustness and explainability.\n\u2022 Support the future enhancements of Security Operation Centres/Cyber Hubs. Developing AI-enhanced SOC frameworks that integrate predictive analytics, automation, and threat intelligence to strengthen proactive defence measures.",
-        "Artificial Intelligence for Cybersecurity applications \u2014 Expected Outcome\nProposals are expected to contribute to one or more of the following:\n\u2022 AI-driven solutions for real-time cyber threat detection;\n\u2022 Advanced adaptive AI systems that evolve with dynamic cybersecurity challenges;\n\u2022 Contribute to drastically reduce reaction time for the recovery of systems.",
-        "Cybersecure tools, technologies and services relying on AI \u2014 Scope\nurity capabilities for National and/or Cross-Border Cyber Hubs and for national authorities encompassing Cyber Hubs, CSIRTs, which occupy a central role in ensuring the cybersecurity of national authorities, providers of critical infrastructures and essential services. These entities are tasked with monitoring, understanding and proactively managing cybersecurity threats. In light of their crucial operative role in ensuring cybersecurity in the Union, the nature of the technologies involved as well as the sensitivity of the information handled, Cyber Hubs must be protected against possible dependencies and vulnerabilities in cybersecurity to pre-empt foreign influence and control.\n\u2022 Tools to protect and secure AI solutions in line with the EU legislative framework and considering integration of requirements for robustness, performance, trust and balanced AI autonomy.\n\u2022 Contribute to the cybersecurity certification of AI-driven cybersecurity solutions and systems. The primary objective of cybersecurity certification for AI systems within the EU is twofold: to mitigate cybersecurity risks inherent in AI technologies and to demonstrate compliance with the EU\u2019s comprehensive legislative framework, including the AI Act. By establishing a standardised, transparent, and rigorous certification process, the EU seeks to foster trust in AI technologies among users, developers, and regulators alike.\n [1] Multilayer Framework for Good Cybersecurity Practices for AI, ENISA, June 2023, available at: https://www.enisa.europa.eu/publications/multilayer-framework-for-good-cybersecurity-practices-for-ai.\n[2] Cybersecurity of AI and Standardisation, ENISA, March 2023, available at: https://www.enisa.europa.eu/publications/cybersecurity-of-ai-and-standardisation.",
-        "Cybersecure tools, technologies and services relying on AI \u2014 Expected Outcome\n\u2022 Deployment of Artificial Intelligence and various AI-powered technologies as enablers for Cyber Hubs, CSIRTs, NCSCs, NIS SPOCs and others.\n\u2022 Novel cybersecurity tools based on AI that have been developed, tested and validated in relevant conditions and made available to Cyber Hubs, CSIRTs, NCSCs, NIS SPOCs and others.\n\u2022 Enhanced information sharing and collaboration amongst National and Cross-Border Cyber Hubs, CSIRTs, NCSCs, NIS SPOCs and others relevant stakeholders, supported by CTI produced by AI-powered tools.\n\u2022 Tools for automation of cybersecurity processes such as the creation, analysis and processing of CTI, to enhance operations of the Cyber Hubs.\n\u2022 Original European CTI feeds or services.\n\u2022 Ensure that the most advanced and innovative secure AI solutions are developed and implemented for NIS sectors.\n\u2022 Secure AI solutions and tools, complying with EU legislation. Promote the mitigation of risks associated with the misuse of AI by malicious actors, with a focus on AI ethics and secure deployment.\n\u2022 Contribution to the standardisation and certification of cybersecure, trustworthy AI technologies."
+        "Artificial Intelligence for Cybersecurity applications — Scope\nArtificial Intelligence is increasingly utilised in cybersecurity for threat detection, incident response, and adaptive defence mechanisms. However, AI-driven systems themselves are susceptible to adversarial manipulation and bias. This topic aims to advance AI-based cybersecurity applications while ensuring that AI-driven solutions remain resilient, transparent, and compliant with regulatory frameworks such as the AI Act. In this context, the topic explores the role of all types of AI, including generative AI, in cybersecurity applications, including automated threat detection, adaptive cyber defence, and AI-driven cyber threat intelligence. Proposals should develop solutions for trustworthy AI in cybersecurity contexts including addressing adversarial AI risks, in compliance with the provisions of the AI Act. The topic is expected to:\n• Develop AI-driven solutions and tools for real-time cyber threat detection. Investigating novel machine learning techniques to detect anomalies, malicious activity, and AI-powered cyber threats in real time, improving situational awareness and response times.\n• Develop adaptive AI systems capable of evolving with dynamic cybersecurity challenges. Exploring AI techniques that continuously learn from new cyber threats, adapting to emerging attack patterns, while maintaining robustness and explainability.\n• Support the future enhancements of Security Operation Centres/Cyber Hubs. Developing AI-enhanced SOC frameworks that integrate predictive analytics, automation, and threat intelligence to strengthen proactive defence measures.",
+        "Artificial Intelligence for Cybersecurity applications — Expected Outcome\nProposals are expected to contribute to one or more of the following:\n• AI-driven solutions for real-time cyber threat detection;\n• Advanced adaptive AI systems that evolve with dynamic cybersecurity challenges;\n• Contribute to drastically reduce reaction time for the recovery of systems.",
+        "Cybersecure tools, technologies and services relying on AI — Scope\nurity capabilities for National and/or Cross-Border Cyber Hubs and for national authorities encompassing Cyber Hubs, CSIRTs, which occupy a central role in ensuring the cybersecurity of national authorities, providers of critical infrastructures and essential services. These entities are tasked with monitoring, understanding and proactively managing cybersecurity threats. In light of their crucial operative role in ensuring cybersecurity in the Union, the nature of the technologies involved as well as the sensitivity of the information handled, Cyber Hubs must be protected against possible dependencies and vulnerabilities in cybersecurity to pre-empt foreign influence and control.\n• Tools to protect and secure AI solutions in line with the EU legislative framework and considering integration of requirements for robustness, performance, trust and balanced AI autonomy.\n• Contribute to the cybersecurity certification of AI-driven cybersecurity solutions and systems. The primary objective of cybersecurity certification for AI systems within the EU is twofold: to mitigate cybersecurity risks inherent in AI technologies and to demonstrate compliance with the EU’s comprehensive legislative framework, including the AI Act. By establishing a standardised, transparent, and rigorous certification process, the EU seeks to foster trust in AI technologies among users, developers, and regulators alike.\n [1] Multilayer Framework for Good Cybersecurity Practices for AI, ENISA, June 2023, available at: https://www.enisa.europa.eu/publications/multilayer-framework-for-good-cybersecurity-practices-for-ai.\n[2] Cybersecurity of AI and Standardisation, ENISA, March 2023, available at: https://www.enisa.europa.eu/publications/cybersecurity-of-ai-and-standardisation.",
+        "Cybersecure tools, technologies and services relying on AI — Expected Outcome\n• Deployment of Artificial Intelligence and various AI-powered technologies as enablers for Cyber Hubs, CSIRTs, NCSCs, NIS SPOCs and others.\n• Novel cybersecurity tools based on AI that have been developed, tested and validated in relevant conditions and made available to Cyber Hubs, CSIRTs, NCSCs, NIS SPOCs and others.\n• Enhanced information sharing and collaboration amongst National and Cross-Border Cyber Hubs, CSIRTs, NCSCs, NIS SPOCs and others relevant stakeholders, supported by CTI produced by AI-powered tools.\n• Tools for automation of cybersecurity processes such as the creation, analysis and processing of CTI, to enhance operations of the Cyber Hubs.\n• Original European CTI feeds or services.\n• Ensure that the most advanced and innovative secure AI solutions are developed and implemented for NIS sectors.\n• Secure AI solutions and tools, complying with EU legislation. Promote the mitigation of risks associated with the misuse of AI by malicious actors, with a focus on AI ethics and secure deployment.\n• Contribution to the standardisation and certification of cybersecure, trustworthy AI technologies."
       ],
       "reference": "Yes. The topic explores the role of all types of AI, including generative AI, in cybersecurity applications such as automated threat detection, adaptive cyber defence and AI-driven cyber threat intelligence."
     },
@@ -103,10 +103,10 @@
       "question": "Which cybersecurity applications does the AI for cybersecurity call explore?",
       "answer": "The call explores the use of all types of AI, including generative AI, for automated threat detection, adaptive cyber defence, and AI-driven cyber threat intelligence. It also covers AI-enhanced Security Operation Centres and Cyber Hubs, including predictive analytics, automation, and threat intelligence to strengthen proactive defence.",
       "contexts": [
-        "Artificial Intelligence for Cybersecurity applications \u2014 Scope\nArtificial Intelligence is increasingly utilised in cybersecurity for threat detection, incident response, and adaptive defence mechanisms. However, AI-driven systems themselves are susceptible to adversarial manipulation and bias. This topic aims to advance AI-based cybersecurity applications while ensuring that AI-driven solutions remain resilient, transparent, and compliant with regulatory frameworks such as the AI Act. In this context, the topic explores the role of all types of AI, including generative AI, in cybersecurity applications, including automated threat detection, adaptive cyber defence, and AI-driven cyber threat intelligence. Proposals should develop solutions for trustworthy AI in cybersecurity contexts including addressing adversarial AI risks, in compliance with the provisions of the AI Act. The topic is expected to:\n\u2022 Develop AI-driven solutions and tools for real-time cyber threat detection. Investigating novel machine learning techniques to detect anomalies, malicious activity, and AI-powered cyber threats in real time, improving situational awareness and response times.\n\u2022 Develop adaptive AI systems capable of evolving with dynamic cybersecurity challenges. Exploring AI techniques that continuously learn from new cyber threats, adapting to emerging attack patterns, while maintaining robustness and explainability.\n\u2022 Support the future enhancements of Security Operation Centres/Cyber Hubs. Developing AI-enhanced SOC frameworks that integrate predictive analytics, automation, and threat intelligence to strengthen proactive defence measures.",
-        "Artificial Intelligence for Cybersecurity applications \u2014 Expected Outcome\nProposals are expected to contribute to one or more of the following:\n\u2022 AI-driven solutions for real-time cyber threat detection;\n\u2022 Advanced adaptive AI systems that evolve with dynamic cybersecurity challenges;\n\u2022 Contribute to drastically reduce reaction time for the recovery of systems.",
-        "Cybersecure tools, technologies and services relying on AI \u2014 Scope\nActions in this topic should develop and deploy systems and tools for cybersecurity[1], based on AI technologies[2], addressing aspects such as threat detection, vulnerability detection, threat mitigation, incident recovery through self-healing, data analysis and data sharing. These activities must also comply with intellectual property rights (IPR) and the GDPR, depending on the type of information handled. The AI solutions proposed should also be cybersecure.\nActivities should include at least one of the following:\n\u2022 Continuous detection of patterns and identification of anomalies that can potentially indicate emerging threats, recognising new attack vectors and enabling advanced detection in an evolving threat landscape, including in ICT or in Operational Technology infrastructures using open technologies.\n\u2022 Creation of CTI based on novel threat detection capabilities\n\u2022 Enhancing speed of incident response through real-time monitoring of networks to identify security incidents and generating alerts or triggering automated responses.\n\u2022 Mitigating malware threats by analysing code behaviour, network traffic, and file characteristics, reducing the window of opportunity for attackers to exploit malware.\n\u2022 Identification of vulnerabilities and support for management considering multiple sources of information.\n\u2022 Cybersecure tools and solutions that provide risk-reduction in the crossover between AI, IoT and smart grids or other manufacturing chains.\n\u2022 Support for recovery from incidents through self-healing capacities.\n\u2022 Reducing the chances of attacks and pre-emptively identifying weaknesses through automated vulnerability scanning and penetration testing.\n\u2022 Protecting business sensitive data through the analysis of access patterns and detection of abnormal behaviour.\n\u2022 Enabling organisations to leverage and share CTI and other actionable information for analysis and insights without compromising data security and privacy, through anonymisation.\n\u2022 Tools and solutions that provide product security or cybersecurity by design/default in line with CRA requirements.\n\u2022 Tool and service providers are welcome to apply for this topic, also when in a consortium with Cyber Hubs. Links with stakeholders in the area of High-Performance Computing should be made where appropriate, as well as activities to foster networking with such stakeholders. In well justified cases, access requests to the EuroHPC high performance computing infrastructure could be granted.\n\u2022 The systems, tools and services developed under this topic will be made available for licensing to National and/or Cross-Border Cyber Hubs platforms, CSIRTs, competent authorities, and other relevant authorities under favourable market conditions.\n\u2022 These actions aim at providing AI-powered cybersecurity capabilities for National and/or Cross-Border Cyber Hubs and for national authorities encompassing Cyber Hubs, CSIRTs, which occupy a central role in ensuring the cybersecurity of national authorities, providers of critical infrastructures and essential services. These entities are tasked with monitoring, understanding and proactively managing cybersecurity threats. In light of their crucial",
-        "Cybersecure tools, technologies and services relying on AI \u2014 Scope\nurity capabilities for National and/or Cross-Border Cyber Hubs and for national authorities encompassing Cyber Hubs, CSIRTs, which occupy a central role in ensuring the cybersecurity of national authorities, providers of critical infrastructures and essential services. These entities are tasked with monitoring, understanding and proactively managing cybersecurity threats. In light of their crucial operative role in ensuring cybersecurity in the Union, the nature of the technologies involved as well as the sensitivity of the information handled, Cyber Hubs must be protected against possible dependencies and vulnerabilities in cybersecurity to pre-empt foreign influence and control.\n\u2022 Tools to protect and secure AI solutions in line with the EU legislative framework and considering integration of requirements for robustness, performance, trust and balanced AI autonomy.\n\u2022 Contribute to the cybersecurity certification of AI-driven cybersecurity solutions and systems. The primary objective of cybersecurity certification for AI systems within the EU is twofold: to mitigate cybersecurity risks inherent in AI technologies and to demonstrate compliance with the EU\u2019s comprehensive legislative framework, including the AI Act. By establishing a standardised, transparent, and rigorous certification process, the EU seeks to foster trust in AI technologies among users, developers, and regulators alike.\n [1] Multilayer Framework for Good Cybersecurity Practices for AI, ENISA, June 2023, available at: https://www.enisa.europa.eu/publications/multilayer-framework-for-good-cybersecurity-practices-for-ai.\n[2] Cybersecurity of AI and Standardisation, ENISA, March 2023, available at: https://www.enisa.europa.eu/publications/cybersecurity-of-ai-and-standardisation."
+        "Artificial Intelligence for Cybersecurity applications — Scope\nArtificial Intelligence is increasingly utilised in cybersecurity for threat detection, incident response, and adaptive defence mechanisms. However, AI-driven systems themselves are susceptible to adversarial manipulation and bias. This topic aims to advance AI-based cybersecurity applications while ensuring that AI-driven solutions remain resilient, transparent, and compliant with regulatory frameworks such as the AI Act. In this context, the topic explores the role of all types of AI, including generative AI, in cybersecurity applications, including automated threat detection, adaptive cyber defence, and AI-driven cyber threat intelligence. Proposals should develop solutions for trustworthy AI in cybersecurity contexts including addressing adversarial AI risks, in compliance with the provisions of the AI Act. The topic is expected to:\n• Develop AI-driven solutions and tools for real-time cyber threat detection. Investigating novel machine learning techniques to detect anomalies, malicious activity, and AI-powered cyber threats in real time, improving situational awareness and response times.\n• Develop adaptive AI systems capable of evolving with dynamic cybersecurity challenges. Exploring AI techniques that continuously learn from new cyber threats, adapting to emerging attack patterns, while maintaining robustness and explainability.\n• Support the future enhancements of Security Operation Centres/Cyber Hubs. Developing AI-enhanced SOC frameworks that integrate predictive analytics, automation, and threat intelligence to strengthen proactive defence measures.",
+        "Artificial Intelligence for Cybersecurity applications — Expected Outcome\nProposals are expected to contribute to one or more of the following:\n• AI-driven solutions for real-time cyber threat detection;\n• Advanced adaptive AI systems that evolve with dynamic cybersecurity challenges;\n• Contribute to drastically reduce reaction time for the recovery of systems.",
+        "Cybersecure tools, technologies and services relying on AI — Scope\nActions in this topic should develop and deploy systems and tools for cybersecurity[1], based on AI technologies[2], addressing aspects such as threat detection, vulnerability detection, threat mitigation, incident recovery through self-healing, data analysis and data sharing. These activities must also comply with intellectual property rights (IPR) and the GDPR, depending on the type of information handled. The AI solutions proposed should also be cybersecure.\nActivities should include at least one of the following:\n• Continuous detection of patterns and identification of anomalies that can potentially indicate emerging threats, recognising new attack vectors and enabling advanced detection in an evolving threat landscape, including in ICT or in Operational Technology infrastructures using open technologies.\n• Creation of CTI based on novel threat detection capabilities\n• Enhancing speed of incident response through real-time monitoring of networks to identify security incidents and generating alerts or triggering automated responses.\n• Mitigating malware threats by analysing code behaviour, network traffic, and file characteristics, reducing the window of opportunity for attackers to exploit malware.\n• Identification of vulnerabilities and support for management considering multiple sources of information.\n• Cybersecure tools and solutions that provide risk-reduction in the crossover between AI, IoT and smart grids or other manufacturing chains.\n• Support for recovery from incidents through self-healing capacities.\n• Reducing the chances of attacks and pre-emptively identifying weaknesses through automated vulnerability scanning and penetration testing.\n• Protecting business sensitive data through the analysis of access patterns and detection of abnormal behaviour.\n• Enabling organisations to leverage and share CTI and other actionable information for analysis and insights without compromising data security and privacy, through anonymisation.\n• Tools and solutions that provide product security or cybersecurity by design/default in line with CRA requirements.\n• Tool and service providers are welcome to apply for this topic, also when in a consortium with Cyber Hubs. Links with stakeholders in the area of High-Performance Computing should be made where appropriate, as well as activities to foster networking with such stakeholders. In well justified cases, access requests to the EuroHPC high performance computing infrastructure could be granted.\n• The systems, tools and services developed under this topic will be made available for licensing to National and/or Cross-Border Cyber Hubs platforms, CSIRTs, competent authorities, and other relevant authorities under favourable market conditions.\n• These actions aim at providing AI-powered cybersecurity capabilities for National and/or Cross-Border Cyber Hubs and for national authorities encompassing Cyber Hubs, CSIRTs, which occupy a central role in ensuring the cybersecurity of national authorities, providers of critical infrastructures and essential services. These entities are tasked with monitoring, understanding and proactively managing cybersecurity threats. In light of their crucial",
+        "Cybersecure tools, technologies and services relying on AI — Scope\nurity capabilities for National and/or Cross-Border Cyber Hubs and for national authorities encompassing Cyber Hubs, CSIRTs, which occupy a central role in ensuring the cybersecurity of national authorities, providers of critical infrastructures and essential services. These entities are tasked with monitoring, understanding and proactively managing cybersecurity threats. In light of their crucial operative role in ensuring cybersecurity in the Union, the nature of the technologies involved as well as the sensitivity of the information handled, Cyber Hubs must be protected against possible dependencies and vulnerabilities in cybersecurity to pre-empt foreign influence and control.\n• Tools to protect and secure AI solutions in line with the EU legislative framework and considering integration of requirements for robustness, performance, trust and balanced AI autonomy.\n• Contribute to the cybersecurity certification of AI-driven cybersecurity solutions and systems. The primary objective of cybersecurity certification for AI systems within the EU is twofold: to mitigate cybersecurity risks inherent in AI technologies and to demonstrate compliance with the EU’s comprehensive legislative framework, including the AI Act. By establishing a standardised, transparent, and rigorous certification process, the EU seeks to foster trust in AI technologies among users, developers, and regulators alike.\n [1] Multilayer Framework for Good Cybersecurity Practices for AI, ENISA, June 2023, available at: https://www.enisa.europa.eu/publications/multilayer-framework-for-good-cybersecurity-practices-for-ai.\n[2] Cybersecurity of AI and Standardisation, ENISA, March 2023, available at: https://www.enisa.europa.eu/publications/cybersecurity-of-ai-and-standardisation."
       ],
       "reference": "Automated threat detection, adaptive cyber defence and AI-driven cyber threat intelligence, as well as incident response."
     }
@@ -492,5 +492,961 @@
         6.0
       ]
     }
-  ]
+  ],
+  "regression": {
+    "run_on": "2026-12-08",
+    "cost_usd": 0.0699,
+    "cases": [
+      {
+        "suite": "search_ranking",
+        "case": "cyber-ai",
+        "metrics": {
+          "hit_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "failed": [],
+        "details": {
+          "ranked": [
+            "HORIZON-CL3-2027-02-CS-ECCC-01",
+            "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME",
+            "HORIZON-CL3-2027-02-CS-ECCC-03",
+            "HORIZON-CL5-2027-02-D3-24",
+            "HORIZON-JU-CHIPS-2026-QUANTUM-2-RIA"
+          ]
+        },
+        "cost_usd": 0.00146
+      },
+      {
+        "suite": "search_ranking",
+        "case": "energy-ai",
+        "metrics": {
+          "hit_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "failed": [],
+        "details": {
+          "ranked": [
+            "HORIZON-CL5-2027-02-D3-24",
+            "HORIZON-CL3-2027-02-CS-ECCC-01",
+            "HORIZON-MISS-2027-04-CIT-01",
+            "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME",
+            "HORIZON-CL5-2027-05-D2-08"
+          ]
+        },
+        "cost_usd": 0.00149
+      },
+      {
+        "suite": "search_ranking",
+        "case": "quantum-chips",
+        "metrics": {
+          "hit_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "failed": [],
+        "details": {
+          "ranked": [
+            "HORIZON-JU-CHIPS-2026-QUANTUM-2-RIA",
+            "HORIZON-CL3-2027-02-CS-ECCC-03",
+            "HORIZON-CL4-2027-SPACE-03-71",
+            "HORIZON-MISS-2027-04-CIT-01",
+            "HORIZON-CL5-2027-05-D2-08"
+          ]
+        },
+        "cost_usd": 0.00155
+      },
+      {
+        "suite": "rag_answer",
+        "case": "ai-act",
+        "metrics": {
+          "right_call": 1.0,
+          "context_recall": 1.0,
+          "answer_facts": 0.5,
+          "answer_quality": 0.9,
+          "judges_agree": 1.0
+        },
+        "failed": [],
+        "details": {
+          "answer": "AI solutions for cybersecurity must comply with the provisions of the AI Act.",
+          "grades": [
+            4,
+            5
+          ]
+        },
+        "cost_usd": 0.00081
+      },
+      {
+        "suite": "rag_answer",
+        "case": "frugal",
+        "metrics": {
+          "right_call": 1.0,
+          "context_recall": 1.0,
+          "answer_facts": 1.0,
+          "answer_quality": 1.0,
+          "judges_agree": 1.0
+        },
+        "failed": [],
+        "details": {
+          "answer": "In this call, “frugal AI” means AI tools and models that are energy-, resource-, data- and cost-efficient, sustainable, and locally deployed. They are intended to support real-time grid operations and other relevant energy-system functions.",
+          "grades": [
+            5,
+            5
+          ]
+        },
+        "cost_usd": 0.00064
+      },
+      {
+        "suite": "rag_answer",
+        "case": "operational-grid",
+        "metrics": {
+          "right_call": 1.0,
+          "context_recall": 1.0,
+          "answer_facts": 0.667,
+          "answer_quality": 0.9,
+          "judges_agree": 1.0
+        },
+        "failed": [],
+        "details": {
+          "answer": "Yes. The scope explicitly says projects are expected to validate the AI tools and models at a demo site and in an operational grid.",
+          "grades": [
+            4,
+            5
+          ]
+        },
+        "cost_usd": 0.00088
+      },
+      {
+        "suite": "tool_choice",
+        "case": "add-ai-act",
+        "metrics": {
+          "tool_ok": 1.0,
+          "params_ok": 1.0,
+          "args_valid": 1.0,
+          "answer_quality": 0.9,
+          "judges_agree": 1.0
+        },
+        "failed": [],
+        "details": {
+          "chosen": "add_to_project_list",
+          "args": {
+            "kind": "regulation",
+            "name": "EU Artificial Intelligence Act (AI Act)",
+            "note": "Treat as a regulation the project must respect. Map applicable obligations to the project's specialised and generative AI tools, models, development environment and operational deployment; assess risk classification and provider/deployer roles, ensure appropriate governance, documentation, data governance, transparency, human oversight, accuracy, robustness and cybersecurity where applicable, and monitor implementation timelines and relevant guidance/standards."
+          },
+          "answer": "Added the **EU Artificial Intelligence Act (AI Act)** to the Project list as a regulation the project must respect. Its applicable obligations should be assessed for the project’s AI tools, models, development environment and operational deployments.",
+          "grades": [
+            4,
+            5
+          ]
+        },
+        "cost_usd": 0.00073
+      },
+      {
+        "suite": "tool_choice",
+        "case": "arxiv-edge",
+        "metrics": {
+          "tool_ok": 1.0,
+          "params_ok": 1.0,
+          "args_valid": 1.0,
+          "answer_quality": 0.8,
+          "judges_agree": 0.0
+        },
+        "failed": [],
+        "details": {
+          "chosen": "search_arxiv",
+          "args": {
+            "query": "frugal energy efficient edge AI machine learning forecasting energy demand renewable grid forecasting"
+          },
+          "answer": "I couldn’t find matching arXiv preprints with that search. The search may be too narrow: relevant work may describe the topic as **load forecasting**, **renewable generation forecasting**, **energy-efficient inference**, or **tiny/edge AI** rather than “frugal edge AI.”",
+          "grades": [
+            3,
+            5
+          ]
+        },
+        "cost_usd": 0.0008
+      },
+      {
+        "suite": "tool_choice",
+        "case": "cordis-threat",
+        "metrics": {
+          "tool_ok": 1.0,
+          "params_ok": 1.0,
+          "args_valid": 1.0,
+          "answer_quality": 0.8,
+          "judges_agree": 0.0
+        },
+        "failed": [],
+        "details": {
+          "chosen": "find_cordis_projects",
+          "args": {
+            "query": "cybersecurity threat intelligence"
+          },
+          "answer": "CORDIS search results identify these coordinators:\n\n- **Technikon (Austria) (AT)** — *Privacy preserving identity management for digital wallet and secure data sharing and processing for cyber Threat intelligence* (2024–2027). [CORDIS](https://cordis.europa.eu/project/id/101167964)\n- **Luxembourg Institute of Science and Technology (LU)** — *LATERAL ADAPTIVE THREAT TRIAGING AND INTELLIGENCE COLLABORATIVE ECOSYSTEMS* (2026–2029). [CORDIS](https://cordis.europa.eu/project/id/101308832)\n\nOther results concerned broader cybersecurity topics rather than threat intelligence specifically.",
+          "grades": [
+            5,
+            3
+          ]
+        },
+        "cost_usd": 0.0011
+      },
+      {
+        "suite": "tool_choice",
+        "case": "cordis-twins",
+        "metrics": {
+          "tool_ok": 1.0,
+          "params_ok": 1.0,
+          "args_valid": 1.0,
+          "answer_quality": 0.9,
+          "judges_agree": 1.0
+        },
+        "failed": [],
+        "details": {
+          "chosen": "find_cordis_projects",
+          "args": {
+            "query": "EU-funded CORDIS projects digital twin electricity grid power system distribution grid digital twin"
+          },
+          "answer": "The CORDIS search returned no matching projects, so I can’t reliably identify project names from that result alone. Try broader terms such as **“digital twin power system,” “digital twin distribution network,”** or **“virtual replica electricity grid”**—projects may not use the exact phrase “digital twin of the electricity grid” in their CORDIS descriptions.",
+          "grades": [
+            5,
+            4
+          ]
+        },
+        "cost_usd": 0.00085
+      },
+      {
+        "suite": "tool_choice",
+        "case": "eligibility",
+        "metrics": {
+          "tool_ok": 1.0,
+          "params_ok": 1.0,
+          "args_valid": 1.0,
+          "answer_quality": 0.8,
+          "judges_agree": 1.0
+        },
+        "failed": [],
+        "details": {
+          "chosen": "check_eligibility",
+          "args": {
+            "partners": [
+              {
+                "country": "Germany",
+                "status": "MS",
+                "type": "HE",
+                "gep": true
+              },
+              {
+                "country": "Spain",
+                "status": "MS",
+                "type": "SME",
+                "gep": true
+              }
+            ]
+          },
+          "answer": "No. The consortium has only **2 organisations from 2 countries**. The call requires at least **3 organisations from 3 different EU Member States or associated countries**, with at least one based in an EU Member State.\n\nAdd at least one eligible organisation from a **third country**. The eligibility check also passed the Gender Equality Plan requirement for the partners assessed.",
+          "grades": [
+            4,
+            4
+          ]
+        },
+        "cost_usd": 0.00085
+      },
+      {
+        "suite": "tool_choice",
+        "case": "kb-ai-act",
+        "metrics": {
+          "tool_ok": 1.0,
+          "params_ok": 1.0,
+          "args_valid": 1.0,
+          "answer_quality": 0.9,
+          "judges_agree": 1.0
+        },
+        "failed": [],
+        "details": {
+          "chosen": "search_knowledge",
+          "args": {
+            "query": "What does the selected call say about the AI Act?",
+            "sources": [
+              "call"
+            ]
+          },
+          "answer": "The call text available in our knowledge base does **not explicitly mention the EU AI Act**. It does call for secure AI tools and models and a governance framework and operating model for the Gen(AI)-powered digital spine, but it does not specify AI Act requirements in the retrieved text.",
+          "grades": [
+            4,
+            5
+          ]
+        },
+        "cost_usd": 0.00103
+      },
+      {
+        "suite": "tool_choice",
+        "case": "orgs-flexibility",
+        "metrics": {
+          "tool_ok": 1.0,
+          "params_ok": 1.0,
+          "args_valid": 1.0,
+          "answer_quality": 0.7,
+          "judges_agree": 1.0
+        },
+        "failed": [],
+        "details": {
+          "chosen": "find_organisations",
+          "args": {
+            "role": "grid flexibility forecasting"
+          },
+          "answer": "Potential partners for **grid flexibility forecasting**, ranked by the available topic evidence:\n\n1. **Technical University of Denmark (Denmark)** — 1 CORDIS project and 23 papers on the topic; a strong candidate for forecasting methods and power-system integration.\n2. **Karlsruhe Institute of Technology (Germany)** — 40 papers on the topic; a research-heavy option for forecasting and grid flexibility modelling.\n3. **Helmholtz Association of German Research Centres (Germany)** — 59 papers on the topic; substantial research evidence, though the association is an umbrella organisation, so the relevant institute would need to be identified.\n\nThese are suggestions only; none is implied to have agreed to participate.",
+          "grades": [
+            3,
+            4
+          ]
+        },
+        "cost_usd": 0.00132
+      },
+      {
+        "suite": "tool_choice",
+        "case": "papers",
+        "metrics": {
+          "tool_ok": 1.0,
+          "params_ok": 1.0,
+          "args_valid": 1.0,
+          "answer_quality": 0.5,
+          "judges_agree": 1.0
+        },
+        "failed": [],
+        "details": {
+          "chosen": "search_papers",
+          "args": {
+            "query": "recent highly cited papers federated learning smart grids energy systems grid operations distributed energy resources smart grid"
+          },
+          "answer": "The first search returned irrelevant results, so I’m narrowing the search to energy-system applications and review papers.\n\nI couldn’t verify a reliable list from the literature search: the results returned were unrelated to federated learning or smart grids. I don’t want to present unverified titles or citation counts as “highly cited.”\n\nFor a useful shortlist, the search should target grid-specific tasks—**load/renewable forecasting, state estimation, demand response, energy management, and privacy-preserving coordination of distributed energy resources**—and then rank matching papers by citations and publication year. This is especially relevant to the call’s **EO3** and its scope item on edge and federated learning in agent-based architectures.\n\nIf you share a search export or enable a working literature search, I can screen the results and return a ranked, cited shortlist.",
+          "grades": [
+            3,
+            2
+          ]
+        },
+        "cost_usd": 0.00177
+      },
+      {
+        "suite": "tool_choice",
+        "case": "quote-conditions",
+        "metrics": {
+          "tool_ok": 1.0,
+          "params_ok": 1.0,
+          "args_valid": 1.0,
+          "answer_quality": 0.9,
+          "judges_agree": 1.0
+        },
+        "failed": [],
+        "details": {
+          "chosen": "read_call_section",
+          "args": {
+            "section": "conditions"
+          },
+          "answer": "The call’s eligibility wording is:\n\n> **2. Eligible Countries**  \n> described in Annex B of the Work Programme General Annexes.  \n> A number of non-EU/non-Associated Countries that are not automatically eligible for funding have made specific provisions for making funding available for their participants in Horizon Europe projects. See the information in the Horizon Europe Programme Guide.\n>\n> **3. Other Eligible Conditions**  \n> In line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action.  \n> If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).  \n> described in Annex B of the Work Programme General Annexes.\n>\n> **Specific conditions**  \n> described in the [specific topic of the Work Programme]",
+          "grades": [
+            5,
+            4
+          ]
+        },
+        "cost_usd": 0.00116
+      },
+      {
+        "suite": "tool_choice",
+        "case": "quote-scope",
+        "metrics": {
+          "tool_ok": 1.0,
+          "params_ok": 1.0,
+          "args_valid": 1.0,
+          "answer_quality": 0.9,
+          "judges_agree": 1.0
+        },
+        "failed": [],
+        "details": {
+          "chosen": "read_call_section",
+          "args": {
+            "section": "scope"
+          },
+          "answer": "“Validate (demo site and operational grid) and scale secure state-of-the-art specialised frugal (energy- and resource-efficient, data- and cost-efficient, locally deployed and sustainable) open-source (Generative-)AI tools and models for real-time grid (and market, if relevant) monitoring, balancing, forecasting and consumer empowerment in a distributed energy system.”",
+          "grades": [
+            4,
+            5
+          ]
+        },
+        "cost_usd": 0.00114
+      },
+      {
+        "suite": "tool_choice",
+        "case": "remember-nordic",
+        "metrics": {
+          "tool_ok": 1.0,
+          "params_ok": 1.0,
+          "args_valid": 1.0,
+          "answer_quality": 0.7,
+          "judges_agree": 0.0
+        },
+        "failed": [],
+        "details": {
+          "chosen": "remember",
+          "args": {
+            "fact": "Focus the project on Nordic distribution system operators (DSOs)."
+          },
+          "answer": "Noted: the project will focus on Nordic distribution system operators (DSOs).",
+          "grades": [
+            5,
+            2
+          ]
+        },
+        "cost_usd": 0.00072
+      },
+      {
+        "suite": "drafts",
+        "case": "four-energy-b3",
+        "metrics": {
+          "primary_total": 0.533,
+          "second_total": 0.633,
+          "judges_agree": 1.0,
+          "b3_names_tables": 1.0
+        },
+        "failed": [
+          "primary_total 0.53 < 0.6"
+        ],
+        "details": {
+          "primary": {
+            "excellence": 2.5,
+            "impact": 3.0,
+            "implementation": 2.5,
+            "total": 8.0,
+            "recommendation": "revise"
+          },
+          "second": {
+            "excellence": 3.5,
+            "impact": 3.0,
+            "implementation": 3.0,
+            "total": 9.5,
+            "recommendation": "revise"
+          }
+        },
+        "cost_usd": 0.01045
+      },
+      {
+        "suite": "drafts",
+        "case": "pager-cyber",
+        "metrics": {
+          "primary_total": 0.6,
+          "second_total": 0.533,
+          "judges_agree": 1.0
+        },
+        "failed": [],
+        "details": {
+          "primary": {
+            "excellence": 3.5,
+            "impact": 3.0,
+            "implementation": 2.5,
+            "total": 9.0,
+            "recommendation": "revise"
+          },
+          "second": {
+            "excellence": 3.0,
+            "impact": 2.5,
+            "implementation": 2.5,
+            "total": 8.0,
+            "recommendation": "revise"
+          }
+        },
+        "cost_usd": 0.00597
+      },
+      {
+        "suite": "drafts",
+        "case": "pager-energy",
+        "metrics": {
+          "primary_total": 0.467,
+          "second_total": 0.533,
+          "judges_agree": 1.0
+        },
+        "failed": [
+          "primary_total 0.47 < 0.6"
+        ],
+        "details": {
+          "primary": {
+            "excellence": 2.5,
+            "impact": 2.5,
+            "implementation": 2.0,
+            "total": 7.0,
+            "recommendation": "revise"
+          },
+          "second": {
+            "excellence": 3.0,
+            "impact": 2.5,
+            "implementation": 2.5,
+            "total": 8.0,
+            "recommendation": "revise"
+          }
+        },
+        "cost_usd": 0.00707
+      },
+      {
+        "suite": "work_plan",
+        "case": "affiliated-before-unnamed",
+        "metrics": {
+          "valid": 1.0,
+          "partners_with_effort": 1.0,
+          "wps_with_deliverable": 1.0,
+          "pilot_keyed_right": 1.0
+        },
+        "failed": [],
+        "details": {
+          "wps": [
+            [
+              "Project management and governance",
+              21
+            ],
+            [
+              "System architecture, requirements and frugal AI design",
+              22
+            ],
+            [
+              "Pilot integration, operational validation and scale-up",
+              23
+            ],
+            [
+              "Dissemination, exploitation, communication and ecosystem engagement",
+              21
+            ]
+          ],
+          "effort": {
+            "WP1": {
+              "1": 24.0,
+              "2": 8.0,
+              "3": 7.0,
+              "4": 6.0
+            },
+            "WP2": {
+              "1": 45.0,
+              "2": 75.0,
+              "3": 30.0,
+              "4": 60.0
+            },
+            "WP3": {
+              "1": 40.0,
+              "2": 35.0,
+              "3": 145.0,
+              "4": 40.0
+            },
+            "WP4": {
+              "1": 28.0,
+              "2": 12.0,
+              "3": 15.0,
+              "4": 10.0
+            }
+          },
+          "planner_issues": [
+            "Partner 3 (Norway) doesn’t lead a work package yet. Evaluators like to see every partner with a clear role.",
+            "Link each work package to your objectives. The work plan is scored under Implementation."
+          ]
+        },
+        "cost_usd": 0.00671
+      },
+      {
+        "suite": "work_plan",
+        "case": "named-consortium",
+        "metrics": {
+          "valid": 1.0,
+          "partners_with_effort": 1.0,
+          "wps_with_deliverable": 1.0,
+          "pilot_keyed_right": 1.0
+        },
+        "failed": [],
+        "details": {
+          "wps": [
+            [
+              "Project management, quality, data and risk",
+              31
+            ],
+            [
+              "Requirements, architecture and frugal AI design",
+              31
+            ],
+            [
+              "Operational pilots, scale-up and validation",
+              33
+            ],
+            [
+              "Dissemination, exploitation and communication",
+              32
+            ]
+          ],
+          "effort": {
+            "WP1": {
+              "1": 22.0,
+              "2": 8.0,
+              "3": 6.0
+            },
+            "WP2": {
+              "1": 48.0,
+              "2": 32.0,
+              "3": 25.0
+            },
+            "WP3": {
+              "1": 40.0,
+              "2": 45.0,
+              "3": 85.0
+            },
+            "WP4": {
+              "1": 10.0,
+              "2": 15.0,
+              "3": 24.0
+            }
+          },
+          "planner_issues": [
+            "Link each work package to your objectives. The work plan is scored under Implementation."
+          ]
+        },
+        "cost_usd": 0.00877
+      },
+      {
+        "suite": "budget_justification",
+        "case": "affiliated-entity",
+        "metrics": {
+          "coverage": 1.0,
+          "wps_valid": 1.0,
+          "personnel_wps_match": 1.0,
+          "grounded": 1.0
+        },
+        "failed": [],
+        "details": {
+          "rows": [
+            {
+              "partner": 11,
+              "category": "a1",
+              "wps": [
+                "WP1",
+                "WP4"
+              ]
+            },
+            {
+              "partner": 11,
+              "category": "c1",
+              "wps": [
+                "WP1",
+                "WP4"
+              ]
+            },
+            {
+              "partner": 14,
+              "category": "a1",
+              "wps": [
+                "WP1",
+                "WP2",
+                "WP3",
+                "WP4"
+              ]
+            },
+            {
+              "partner": 14,
+              "category": "b",
+              "wps": [
+                "WP3"
+              ]
+            },
+            {
+              "partner": 14,
+              "category": "c2",
+              "wps": [
+                "WP3"
+              ]
+            },
+            {
+              "partner": 12,
+              "category": "a1",
+              "wps": [
+                "WP1",
+                "WP2",
+                "WP3"
+              ]
+            }
+          ],
+          "ungrounded": []
+        },
+        "cost_usd": 0.00335
+      },
+      {
+        "suite": "budget_justification",
+        "case": "three-partners",
+        "metrics": {
+          "coverage": 1.0,
+          "wps_valid": 1.0,
+          "personnel_wps_match": 1.0,
+          "grounded": 1.0
+        },
+        "failed": [],
+        "details": {
+          "rows": [
+            {
+              "partner": 11,
+              "category": "a1",
+              "wps": [
+                "WP1",
+                "WP4"
+              ]
+            },
+            {
+              "partner": 11,
+              "category": "c1",
+              "wps": [
+                "WP1",
+                "WP4"
+              ]
+            },
+            {
+              "partner": 12,
+              "category": "a1",
+              "wps": [
+                "WP1",
+                "WP2",
+                "WP3",
+                "WP4"
+              ]
+            },
+            {
+              "partner": 12,
+              "category": "b",
+              "wps": [
+                "WP3"
+              ]
+            },
+            {
+              "partner": 12,
+              "category": "c2",
+              "wps": [
+                "WP3"
+              ]
+            },
+            {
+              "partner": 13,
+              "category": "a1",
+              "wps": [
+                "WP1",
+                "WP2",
+                "WP3"
+              ]
+            },
+            {
+              "partner": 13,
+              "category": "d",
+              "wps": []
+            }
+          ],
+          "ungrounded": []
+        },
+        "cost_usd": 0.00361
+      },
+      {
+        "suite": "startup_matching",
+        "case": "battery-storage",
+        "metrics": {
+          "hit_at_3": 1.0,
+          "mrr": 1.0,
+          "explained": 1.0,
+          "organisations": 1.0
+        },
+        "failed": [],
+        "details": {
+          "ranked": [
+            "HORIZON-CL5-2027-05-D2-08",
+            "HORIZON-MISS-2027-04-CIT-01",
+            "HORIZON-CL5-2027-02-D3-24",
+            "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME",
+            "HORIZON-NEB-2027-01-REGEN-01"
+          ],
+          "scope_items_proposed": 4,
+          "scope_items_kept": 4,
+          "organisations": [
+            "Vrije Universiteit Brussel",
+            "Aarhus University",
+            "Commissariat à l'Énergie Atomique et aux Énergies Alternatives"
+          ]
+        },
+        "cost_usd": 0.00198
+      },
+      {
+        "suite": "startup_matching",
+        "case": "cyber-sme",
+        "metrics": {
+          "hit_at_3": 1.0,
+          "mrr": 1.0,
+          "explained": 1.0,
+          "organisations": 1.0
+        },
+        "failed": [],
+        "details": {
+          "ranked": [
+            "HORIZON-CL3-2027-02-CS-ECCC-01",
+            "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME",
+            "HORIZON-CL5-2027-02-D3-24",
+            "HORIZON-CL3-2027-02-CS-ECCC-03",
+            "HORIZON-MISS-2027-04-CIT-01"
+          ],
+          "scope_items_proposed": 6,
+          "scope_items_kept": 6,
+          "organisations": [
+            "Centre for Research and Technology Hellas",
+            "Angler s. r. o.",
+            "ENMOS ENDUSTRIYEL OTOMASYON ELEKTRONIK IMALAT SANAYI TICARET ANONIM SIRKET"
+          ]
+        },
+        "cost_usd": 0.00187
+      },
+      {
+        "suite": "startup_matching",
+        "case": "soil-sensing",
+        "metrics": {
+          "hit_at_3": 1.0,
+          "mrr": 1.0,
+          "explained": 1.0,
+          "organisations": 1.0
+        },
+        "failed": [],
+        "details": {
+          "ranked": [
+            "HORIZON-MISS-2027-05-SOIL-03-two-stage",
+            "HORIZON-MISS-2027-05-SOIL-01-two-stage",
+            "HORIZON-NATURE-2027-02-05",
+            "HORIZON-CL5-2027-05-D2-08",
+            "HORIZON-CL4-2027-SPACE-03-71"
+          ],
+          "scope_items_proposed": 2,
+          "scope_items_kept": 2,
+          "organisations": [
+            "Ghent University",
+            "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+            "ERATOSTHENES Centre of Excellence"
+          ]
+        },
+        "cost_usd": 0.00179
+      }
+    ],
+    "summary": {
+      "search_ranking": {
+        "hit_at_3": 1.0,
+        "mrr": 1.0,
+        "criteria_met": 1
+      },
+      "rag_answer": {
+        "right_call": 1.0,
+        "context_recall": 1.0,
+        "answer_facts": 0.722,
+        "answer_quality": 0.933,
+        "judges_agree": 1.0,
+        "criteria_met": 1
+      },
+      "tool_choice": {
+        "tool_ok": 1.0,
+        "params_ok": 1.0,
+        "args_valid": 1.0,
+        "answer_quality": 0.8,
+        "judges_agree": 0.727,
+        "criteria_met": 1
+      },
+      "drafts": {
+        "primary_total": 0.533,
+        "second_total": 0.566,
+        "judges_agree": 1.0,
+        "b3_names_tables": 1.0,
+        "criteria_met": 0.333
+      },
+      "work_plan": {
+        "valid": 1.0,
+        "partners_with_effort": 1.0,
+        "wps_with_deliverable": 1.0,
+        "pilot_keyed_right": 1.0,
+        "criteria_met": 1
+      },
+      "budget_justification": {
+        "coverage": 1.0,
+        "wps_valid": 1.0,
+        "personnel_wps_match": 1.0,
+        "grounded": 1.0,
+        "criteria_met": 1
+      },
+      "startup_matching": {
+        "hit_at_3": 1.0,
+        "mrr": 1.0,
+        "explained": 1.0,
+        "organisations": 1.0,
+        "criteria_met": 1
+      }
+    },
+    "judges": {
+      "judges": [
+        "gpt-6-luna",
+        "claude-haiku-5.5"
+      ],
+      "agreement": 0.824,
+      "cases": 17,
+      "draft_total_gap": 1.17,
+      "primary_minus_second": -0.5
+    },
+    "before": {
+      "run_on": "2026-12-08",
+      "summary": {
+        "search_ranking": {
+          "hit_at_3": 1.0,
+          "mrr": 1.0,
+          "criteria_met": 1
+        },
+        "rag_answer": {
+          "right_call": 1.0,
+          "context_recall": 1.0,
+          "answer_facts": 0.722,
+          "answer_quality": 0.933,
+          "judges_agree": 1.0,
+          "criteria_met": 1
+        },
+        "tool_choice": {
+          "tool_ok": 1.0,
+          "params_ok": 1.0,
+          "args_valid": 1.0,
+          "answer_quality": 0.782,
+          "judges_agree": 1.0,
+          "criteria_met": 1
+        },
+        "drafts": {
+          "primary_total": 0.544,
+          "second_total": 0.533,
+          "judges_agree": 1.0,
+          "b3_names_tables": 1.0,
+          "criteria_met": 0.333
+        },
+        "work_plan": {
+          "valid": 1.0,
+          "partners_with_effort": 1.0,
+          "wps_with_deliverable": 1.0,
+          "pilot_keyed_right": 1.0,
+          "criteria_met": 1
+        },
+        "budget_justification": {
+          "coverage": 1.0,
+          "wps_valid": 1.0,
+          "personnel_wps_match": 1.0,
+          "grounded": 1.0,
+          "criteria_met": 1
+        },
+        "startup_matching": {
+          "hit_at_3": 1.0,
+          "mrr": 1.0,
+          "explained": 1.0,
+          "organisations": 1.0,
+          "criteria_met": 1
+        }
+      },
+      "judges": {
+        "judges": [
+          "gpt-6-luna",
+          "claude-haiku-5.5"
+        ],
+        "agreement": 1.0,
+        "cases": 17,
+        "draft_total_gap": 0.5,
+        "primary_minus_second": 0.17
+      }
+    }
+  }
 }
