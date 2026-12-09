@@ -2,7 +2,10 @@
 # No secrets inside: settings come from the environment at run time (compose.yaml's env_file);
 # .dockerignore keeps .env, the local database and backend/private out of the build context.
 
-FROM ghcr.io/astral-sh/uv:0.12.18-python3.12-bookworm-slim AS build
+# uv publishes its pinned versions only as a bare binary image or on Debian trixie, so the build
+# stage is the same bookworm Python as the run stage, with the pinned uv binary copied in.
+FROM python:3.12-slim-bookworm AS build
+COPY --from=ghcr.io/astral-sh/uv:0.12.18 /uv /uvx /bin/
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=0
 WORKDIR /app
 # dependencies first: this layer is reused until uv.lock changes

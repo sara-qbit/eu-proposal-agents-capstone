@@ -86,7 +86,7 @@ ticket leaves, always with an owner ticket.
 | C73 | Suggested organisations still over-represent France, the UK and Korea | 27 | 24 | open |
 | C74 | The cyber startup case's top PM Organisations coordinate projects on other topics (org_relevance 0.33) | 27 | 24, 17 | open |
 | C75 | `tool_choice/cordis-threat` chose `search_knowledge` instead of `find_cordis_projects` in one live run | 27 | 24, 23 | open |
-| C76 | The Docker Compose stack has not been run yet (Docker is not installed on the development PC) | 25 | 26 | open |
+| C76 | The Docker Compose stack has not been run yet (Docker is not installed on the development PC) | 25 | 26 | solved (ticket 25: Docker run, healthy, no secrets in images, Search worked) |
 | C77 | A browser that leaves mid-run still pays for the model call in flight | 25 | 27 | decided (ticket 25: accepted, README Known limits) |
 
 ## C1: Refused agent-data edit is lost without a message
@@ -1117,7 +1117,7 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Solve in 25:** after the user installs Docker Desktop: from a clean clone, copy the env example, `docker compose up --build`, register with the invite code, run a Search; `docker compose ps` shows every service healthy; list the image files to show no `.env` or `private/` inside. Related: 26 builds the same images for the demo.
 
-**Status:** open
+**Status:** solved (2026-12-09). Docker Desktop installed; `docker compose up --build -d` built all images after one fix (the pinned uv image tag did not exist: the build stage is now `python:3.12-slim-bookworm` with the pinned uv binary copied in); db, backend and frontend healthy; `cordis-import` imported 330,445 participants and exited 0; no `.env*` or `private/` in either image and no secret in `docker history`; the user registered and ran a Search. Run from the working tree with the existing `.env` (no `INVITE_CODE` set, so no code was needed); the invite path is checked with ticket 26's demo.
 
 **Also in 25 (the user's choice, 2026-12-09):** the Compose database password has no default any more: `POSTGRES_PASSWORD` is required from `.env` next to `compose.yaml` (`.env.example` added; Compose stops with a message without it, checked with `docker compose config`). A local `.env` with a random password was created on the development PC. WSL2 and Docker Desktop 4.102 are installed; the PC needs a restart before the run.
 
