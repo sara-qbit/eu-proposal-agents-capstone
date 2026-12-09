@@ -433,6 +433,7 @@ PostgreSQL with pgvector, the backend and the frontend, each with a health check
 
 ```bash
 cp backend/.env.example backend/.env   # fill in OPENROUTER_API_KEY and an INVITE_CODE
+cp .env.example .env                   # choose POSTGRES_PASSWORD (letters and digits)
 docker compose up --build              # http://localhost:3000; stop with Ctrl+C or `docker compose down`
 ```
 
@@ -440,8 +441,10 @@ docker compose up --build              # http://localhost:3000; stop with Ctrl+C
   is healthy when `GET /api/health` returns 200 (it returns 503 while the database is down); `frontend`
   starts after the backend and is healthy when its home page answers. `docker compose ps` shows the states.
 - **Configuration.** The backend and the `cordis-import` job read `backend/.env` at run time (the table below). Compose replaces
-  `DATABASE_URL` with its own database; set `POSTGRES_PASSWORD` in a `.env` file next to `compose.yaml`
-  to change the database password (the database is not published to your machine). Keep
+  `DATABASE_URL` with its own database. The database password has no default: `POSTGRES_PASSWORD` in
+  the `.env` file next to `compose.yaml` (from `.env.example`, git-ignored) is required, and Compose stops
+  with a message until it is set. It applies when the database volume is first created; to change it
+  later, `docker compose down -v` (deletes the data). The database is not published to your machine. Keep
   `COOKIE_SECURE=false` for http://localhost; set it to `true` only behind HTTPS.
 - **No secrets in images.** `.dockerignore` keeps `.env` files, the local database and `backend/private/`
   out of both images. `backend/private/` (optional drafting guidance) is mounted read-only; when it is missing, Docker
@@ -582,3 +585,5 @@ a larger reference set reviewed by partners, and a second judge model to reduce 
 - The TRL is read from each topic's own Work Programme text; most RIA (88%) and CSA topics state none, and then the app says so instead of guessing.
 - Call search covers all Open and Forthcoming topics of Horizon Europe, Digital Europe and CEF (no fixed years); the next framework programme (FP10, from 2028) will need its new Portal programme ID added.
 - Financial Administration/Budget and the Full-Proposal come in the Capstone Project.
+- Closing the browser while an agent works stops the run, but the model call already in progress
+  still finishes (and is paid for) first; nothing more is called after it (C77, accepted).

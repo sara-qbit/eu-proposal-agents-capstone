@@ -2,11 +2,13 @@
 # and a one-off import of the CORDIS participant data.
 #
 #   cp backend/.env.example backend/.env    # then fill in OPENROUTER_API_KEY and INVITE_CODE
+#   cp .env.example .env                    # then choose POSTGRES_PASSWORD (letters and digits)
 #   docker compose up --build               # open http://localhost:3000
 #
 # Settings come from backend/.env at run time; no image contains a secret. DATABASE_URL in that
-# file is replaced here by the Compose database. The database password can be changed with
-# POSTGRES_PASSWORD in a .env file next to this one (the database is not published to the host).
+# file is replaced here by the Compose database. The database password has no default: Compose
+# stops with a message until POSTGRES_PASSWORD is set in .env next to this file (git-ignored).
+# The database is not published to the host.
 
 name: eu-proposal-agents
 
@@ -15,7 +17,7 @@ x-backend: &backend
   image: eu-proposal-agents-backend:local
   env_file: backend/.env
   environment:
-    DATABASE_URL: postgresql://eu_agents:${POSTGRES_PASSWORD:-eu_agents_local}@db:5432/eu_agents
+    DATABASE_URL: postgresql://eu_agents:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env next to compose.yaml (copy .env.example)}@db:5432/eu_agents
   # C26: COOKIE_SECURE stays false (backend/.env) for http://localhost:3000; set it to true only
   # when this stack is served over HTTPS (the public demo, ticket 26)
 
@@ -25,7 +27,8 @@ services:
     environment:
       POSTGRES_DB: eu_agents
       POSTGRES_USER: eu_agents
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-eu_agents_local}
+      # used when the volume is first created; after a change: docker compose down -v (deletes data)
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env next to compose.yaml (copy .env.example)}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:

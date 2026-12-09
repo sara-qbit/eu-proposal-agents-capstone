@@ -87,7 +87,7 @@ ticket leaves, always with an owner ticket.
 | C74 | The cyber startup case's top PM Organisations coordinate projects on other topics (org_relevance 0.33) | 27 | 24, 17 | open |
 | C75 | `tool_choice/cordis-threat` chose `search_knowledge` instead of `find_cordis_projects` in one live run | 27 | 24, 23 | open |
 | C76 | The Docker Compose stack has not been run yet (Docker is not installed on the development PC) | 25 | 26 | open |
-| C77 | A browser that leaves mid-run still pays for the model call in flight | 27 | 25 | open |
+| C77 | A browser that leaves mid-run still pays for the model call in flight | 25 | 27 | decided (ticket 25: accepted, README Known limits) |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -1119,6 +1119,8 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Status:** open
 
+**Also in 25 (the user's choice, 2026-12-09):** the Compose database password has no default any more: `POSTGRES_PASSWORD` is required from `.env` next to `compose.yaml` (`.env.example` added; Compose stops with a message without it, checked with `docker compose config`). A local `.env` with a random password was created on the development PC. WSL2 and Docker Desktop 4.102 are installed; the PC needs a restart before the run.
+
 ## C77: A browser that leaves mid-run still pays for the model call in flight
 
 **Found in:** 25: Docker Compose (C69 test)
@@ -1128,3 +1130,5 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 **Solve in 27:** ask the user whether this is acceptable (one model call's cost at most) and, if so, list it in the README's Known limits; otherwise cancel the node task on disconnect. Owner set provisionally to 27.
 
 **Status:** open
+
+**Decided (25, the user, 2026-12-09):** accepted as a known limit (one model call at most); listed in the README's Known limits. No code change.

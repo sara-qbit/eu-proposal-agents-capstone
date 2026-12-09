@@ -24,5 +24,6 @@
 - Added: `compose.yaml` (db pgvector/pg17 with `pg_isready`, backend with `/api/health`, frontend with its home page, one-off `cordis-import --if-empty` for C63), `backend/Dockerfile`, `frontend/Dockerfile` (Next standalone, `BACKEND_URL` build argument), `.dockerignore` files that keep `.env*`, `private/` and the local database out; README "With Docker Compose".
 - Checked: the standalone frontend server proxies `/api` and passed Playwright 41/41 (31 deterministic, then 10 @live with one worker); both health-check commands return 200.
 - Open: the two checkboxes above wait for Docker Desktop (C76, owner 25).
+- Later the same day (the user): the database password is required from `.env` next to `compose.yaml` (`.env.example`); C77 accepted as a known limit (README). WSL2 + Docker Desktop installed; the run waits for the PC restart.
 - Carry-over: C14, C22 (+ both flaky backend tests, one a real checkpoint race fixed in `_run_action`), C37, C39, C45, C63, C69 solved; new C76 (owner 25), C77 (owner 27).
 - Gates: ruff check and format clean; pytest 485 passed (coverage 94%); frontend tsc, eslint, Vitest 11 passed; Playwright 41/41.
