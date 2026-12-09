@@ -110,7 +110,9 @@ export default function SignInScreen() {
               Invite code
               <input type="text" autoComplete="off" required value={invite} onChange={(e) => setInvite(e.target.value)} style={INPUT} />  {/* prettier-ignore */}
               <span style={{ fontWeight: 400, fontSize: "13px", color: "#6b7280" }}>
-                Ask the demo operator for the invite code.
+                {shareLink
+                  ? "Ask the Workspace owner who sent you this link for the invite code."
+                  : "Ask the demo operator for the invite code."}
               </span>
             </label>
           )}

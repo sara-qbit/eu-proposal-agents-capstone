@@ -38,6 +38,16 @@ def offline_settings():
     yield settings
 
 
+@pytest.fixture(autouse=True)
+def fresh_rate_limits():
+    """Ticket 26: every test starts with no sign-in, register or join attempts counted."""
+    from app.api import rate_limits
+
+    rate_limits.reset()
+    yield
+    rate_limits.reset()
+
+
 @pytest_asyncio.fixture(scope="session")
 async def db():
     tmp = Path(tempfile.mkdtemp(prefix="pgtest-"))

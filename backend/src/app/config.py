@@ -107,6 +107,11 @@ class Settings(BaseSettings):
     invite_code: str = ""
     # the session cookie is sent only over HTTPS when true (the public demo); false locally
     cookie_secure: bool = False
+    # ticket 26: sign-in, register, add member and share-link join, per client address and
+    # route; and wrong passwords per email, within the same window
+    requests_per_address: int = 10
+    failed_sign_ins_per_email: int = 5
+    rate_limit_minutes: int = 15
 
     cors_origins: list[str] = ["http://localhost:3000"]
     actions_per_hour: int = 30

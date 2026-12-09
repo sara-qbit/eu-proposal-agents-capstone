@@ -35,15 +35,15 @@ ticket leaves, always with an owner ticket.
 | C22 | Playwright journeys can fail for reasons outside the code (parallel load, live model) | 25 | 11, 12, 14 | solved (ticket 25 commit: @live project after the others, 1 worker, 1 retry; both flaky backend tests fixed, one a real checkpoint race) |
 | C23 | In private browser mode a reload loses unsaved edits without a warning | 11 |  | solved (30b2bf4) |
 | C24 | Two overlapping Workspace saves can lose an edit | 08 | 11 | solved (7b08314) |
-| C25 | No rate limit on sign-in and register | 26 | 17 | open |
-| C26 | The session cookie must be HTTPS-only on the public demo | 26 | 25 | open (25: Compose keeps `COOKIE_SECURE` from backend/.env, false for http://localhost) |
+| C25 | No rate limit on sign-in and register | 26 | 17 | solved (ticket 26 commit) |
+| C26 | The session cookie must be HTTPS-only on the public demo | 26 | 25 | open (26: `COOKIE_SECURE=true` in render.yaml; check `Set-Cookie` on the live demo) |
 | C27 | Overlapping saves of the same agent-data key still lose one side | 13 | 11 | solved (7ad3d18) |
 | C28 | A changed role shows only after a reload | 09 | 21 | solved (227b876) |
 | C29 | A viewer's reads can spend LLM credit and write a repair | 17 | 26 | solved (ticket 17 commit) |
-| C30 | Adding a member by email tells an owner whether an account exists | 26 | 09 | open |
-| C31 | A refused share link answers 403, the spec's example says 401 | 26 | 27 | open |
-| C32 | Share-link joins are not rate-limited | 26 |  | open |
-| C33 | A guest invited by share link still needs the invite code to register | 26 | 27 | open |
+| C30 | Adding a member by email tells an owner whether an account exists | 26 | 09 | solved (ticket 26 commit) |
+| C31 | A refused share link answers 403, the spec's example says 401 | 26 | 27 | decided (26: keep 403, spec line corrected) |
+| C32 | Share-link joins are not rate-limited | 26 |  | solved (ticket 26 commit) |
+| C33 | A guest invited by share link still needs the invite code to register | 26 | 27 | solved (ticket 26 commit: reminders on the sign-in screen and Share links) |
 | C34 | The share-link lengths (1, 7, 30 days) are written in the frontend and the backend | 21 |  | solved (ticket 21 commit) |
 | C35 | The OpenWiki pages must describe the final code at submission | 27 | 10-26 | open |
 | C36 | An Action running while its Workspace is deleted can leave memories or checkpoints behind | 13 | 17 | solved (7ad3d18) |
@@ -67,7 +67,7 @@ ticket leaves, always with an owner ticket.
 | C54 | "Team size" stands for the SME headcount, which the EU counts in annual work units | 19 | 16 | open |
 | C55 | Find matches answers in one request, with no progress events | 21 | 17 | decided (ticket 21) |
 | C56 | Scope items the model paraphrased are dropped, so a call can show none | 23 | 17 | solved (ticket 23 commit: measured, none dropped) |
-| C57 | The Find matches limit counts finished runs only | 26 | 17, 18 | open |
+| C57 | The Find matches limit counts finished runs only | 26 | 17, 18 | solved (ticket 26 commit) |
 | C58 | A rank-only run (guard down, model failed) replaces fuller saved matches | 21 | 17 | solved (ticket 21 commit) |
 | C59 | Startup labels, the outreach limit and the disclaimer are written in the backend and the frontend | 21 | 16, 18 | solved (ticket 21 commit) |
 | C60 | Find matches and Draft outreach repeat the same run steps (limit, run, usage log) | 21 | 17, 18 | solved (ticket 21 commit) |
@@ -88,6 +88,7 @@ ticket leaves, always with an owner ticket.
 | C75 | `tool_choice/cordis-threat` chose `search_knowledge` instead of `find_cordis_projects` in one live run | 27 | 24, 23 | open |
 | C76 | The Docker Compose stack has not been run yet (Docker is not installed on the development PC) | 25 | 26 | solved (ticket 25: Docker run, healthy, no secrets in images, Search worked) |
 | C77 | A browser that leaves mid-run still pays for the model call in flight | 25 | 27 | decided (ticket 25: accepted, README Known limits) |
+| C78 | The per-address limit trusts `X-Forwarded-For`, which a direct call to the Render address can forge | 26 | 27 | open (user to decide: accept, or a shared proxy secret) |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -508,6 +509,8 @@ message, and test it.
 
 **Status:** open
 
+**Solved in 26:** `app/api/rate_limits.py`: sign-in, register, add member and share-link join allow 10 requests per client address and route in 15 minutes, and 5 wrong passwords per email (any address); then 429 `too_many_requests` "Too many attempts. Please wait 15 minutes and try again." Settings `REQUESTS_PER_ADDRESS`, `FAILED_SIGN_INS_PER_EMAIL`, `RATE_LIMIT_MINUTES`. Tests: `tests/test_rate_limits.py`. Kept in memory (the demo has one backend process; a restart forgets counts).
+
 ## C26: The session cookie must be HTTPS-only on the public demo
 
 **Found in:** 07: Accounts and sign-in (spec review)
@@ -519,6 +522,8 @@ session cookie could be sent over plain http.
 behind HTTPS), and check the `Set-Cookie` header of the deployed demo.
 
 **Status:** open
+
+**Seen in 26:** `render.yaml` sets `COOKIE_SECURE=true` for the demo backend. Still to check: the `Set-Cookie` header of the deployed demo shows `Secure`.
 
 ## C27: Overlapping saves of the same agent-data key still lose one side
 
@@ -579,6 +584,8 @@ links are the way to invite someone without an account.
 
 **Status:** open
 
+**Solved in 26:** `POST /members` shares the per-address limit (C25).
+
 ## C31: A refused share link answers 403, the spec's example says 401
 
 **Found in:** 09: Share tokens (spec review)
@@ -592,6 +599,8 @@ user is signed in, and the frontend treats 401 `not_signed_in` as "signed out". 
 
 **Status:** open
 
+**Decided (26, the user, 2026-12-09):** keep 403 (the user stays signed in); the spec's example now reads "a revoked share link returns 403 and the user stays signed in".
+
 ## C32: Share-link joins are not rate-limited
 
 **Found in:** 09: Share tokens
@@ -602,6 +611,8 @@ guessing is not practical, but each call is a database query and the public demo
 **Solve in 26:** include `/api/share-links/join` in the rate limit for sign-in and register (C25).
 
 **Status:** open
+
+**Solved in 26:** `/api/share-links/join` shares the per-address limit (C25).
 
 ## C33: A guest invited by share link still needs the invite code to register
 
@@ -615,6 +626,8 @@ the link. Whether a valid share link should replace the invite code is the user'
 or say on the sign-in screen that the owner also has to send the invite code (and in the README, ticket 27).
 
 **Status:** open
+
+**Decided and solved (26, the user, 2026-12-09):** the invite code stays required. When registration needs it, a guest who opened a share link reads "Ask the Workspace owner who sent you this link for the invite code.", and the owner's Share links section says to send the code with the link. Playwright: `e2e/v37.spec.ts`. README text: ticket 27.
 
 ## C34: The share-link lengths (1, 7, 30 days) are written in the frontend and the backend
 
@@ -917,6 +930,8 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Status:** open
 
+**Solved in 26:** `repo.start_user_action` writes the run's `usage_log` row when it starts (model `unfinished`), under a per-user advisory lock, and `finish_user_action` fills in its usage; parallel requests at the limit are refused and a failed run still counts (Find matches and Draft outreach share `run_action`). Tests: `test_parallel_match_searches_cannot_pass_the_limit`, `test_a_match_search_that_failed_still_counts`.
+
 ## C58: A rank-only run (guard down, model failed) replaces fuller saved matches
 
 **Found in:** 17: EU Funding for Startups: "Find matches" (spec review)
@@ -1132,3 +1147,17 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 **Status:** open
 
 **Decided (25, the user, 2026-12-09):** accepted as a known limit (one model call at most); listed in the README's Known limits. No code change.
+
+## C78: The per-address limit trusts X-Forwarded-For
+
+**Found in:** 26: Public demo
+
+**Problem:** the browser's address reaches the backend in `X-Forwarded-For`, which Vercel sets. The Render
+address is public too: a client calling it directly can put any address in that header and so avoid the
+per-address limit. The per-email limit on wrong passwords still holds for every account, and registration
+needs the invite code.
+
+**Solve in 26:** ask the user: accept it as a known limit (README Known limits), or have the frontend proxy
+send a shared secret header that the backend requires.
+
+**Status:** open

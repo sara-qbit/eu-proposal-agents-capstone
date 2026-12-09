@@ -5,6 +5,7 @@ from fastapi import APIRouter
 from pydantic import BaseModel
 
 from app.api.auth import CurrentMembership, require_owner
+from app.api.rate_limits import per_address
 from app.db import accounts
 from app.db.accounts import Member
 from app.domain import accounts as rules
@@ -40,7 +41,7 @@ async def list_members(workspace_id: str, me: CurrentMembership) -> MembersView:
     return await _view(workspace_id, me)
 
 
-@router.post("")
+@router.post("", dependencies=[per_address("add-member")])
 async def add_member(workspace_id: str, body: NewMember, me: CurrentMembership) -> MembersView:
     """Add someone who already has an account, by their email."""
     require_owner(me)

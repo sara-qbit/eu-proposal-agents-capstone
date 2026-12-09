@@ -3,6 +3,7 @@ Startup Profile with the call embeddings and keywords, PM Organisations ranked b
 CORDIS Projects they coordinated, and one structured LLM call that explains each call. Tested
 through the API with recorded Portal, OpenAlex and LLM responses."""
 
+import asyncio
 import json
 
 import httpx
@@ -324,3 +325,37 @@ async def test_a_rank_only_run_keeps_the_earlier_explanations_of_calls_still_mat
     assert startup_matches.KEPT_EXPLANATIONS in again["notices"]
     saved = (await client.get("/api/startups/profile")).json()["matches"]
     assert saved["calls"][0]["why"] == first["calls"][0]["why"]
+
+
+async def test_parallel_match_searches_cannot_pass_the_limit(client, llm, services, llm_on):
+    """C57: a run counts when it starts, so requests sent at once do not all pass the check."""
+    llm_on.actions_per_hour = 1
+    try:
+        await client.put("/api/startups/profile", json=PROFILE)
+        results = await asyncio.gather(
+            *(client.post("/api/startups/matches", json={}) for _ in range(3))
+        )
+        assert sorted(r.status_code for r in results) == [200, 422, 422]
+    finally:
+        llm_on.actions_per_hour = 30
+
+
+async def test_a_match_search_that_failed_still_counts(client, llm, services, llm_on, monkeypatch):
+    """C57: a run that stopped with an error used the limit too."""
+
+    def broken_graph():
+        class Graph:
+            async def ainvoke(self, state):
+                raise ExternalAPIError("portal", "The Portal is down.")
+
+        return Graph()
+
+    llm_on.actions_per_hour = 1
+    try:
+        monkeypatch.setattr(startup_matches, "graph", broken_graph)
+        assert (await find(client)).status_code == 502
+        r = await client.post("/api/startups/matches", json={})
+        assert r.status_code == 422
+        assert r.json()["message"].startswith("You reached the limit of 1 match searches per hour")
+    finally:
+        llm_on.actions_per_hour = 30

@@ -79,6 +79,16 @@ class ForbiddenError(AppError):
         super().__init__(user_message, detail=detail)
 
 
+class TooManyRequestsError(AppError):
+    """Too many sign-in, register, add-member or share-link attempts (ticket 26)."""
+
+    status_code = 429
+    code = "too_many_requests"
+
+    def __init__(self, minutes: int) -> None:
+        super().__init__(f"Too many attempts. Please wait {minutes} minutes and try again.")
+
+
 VIEWER_REFUSED = "Viewers can read this Workspace but cannot change it or run agent Actions."
 OWNER_ONLY = "Only an owner can manage the members of this Workspace."
 OWNER_ONLY_PRIVACY = "Only an owner can change whether this Workspace shares traces."

@@ -469,12 +469,36 @@ docker compose up --build              # http://localhost:3000; stop with Ctrl+C
 | `OPENALEX_API_KEY` | no | Free OpenAlex key: $1/day of credits instead of $0.10/day shared per IP |
 | `INVITE_CODE` | no | Registration needs this code (set it on any shared server); empty = anyone can register |
 | `COOKIE_SECURE` | no | `true` on HTTPS: the session cookie is then sent only over HTTPS (default `false` for local use) |
+| `REQUESTS_PER_ADDRESS`, `FAILED_SIGN_INS_PER_EMAIL`, `RATE_LIMIT_MINUTES` | no | Sign-in, register, add member and share-link join: 10 per client address and route, and 5 wrong passwords per email, in 15 minutes; then 429 "Too many attempts". Set `REQUESTS_PER_ADDRESS=1000` for the Playwright journeys |
 
 The browser calls `/api/*` on the frontend's own address; Next.js forwards it to the backend at
 `BACKEND_URL` (default `http://127.0.0.1:8000`, see `frontend/.env.local.example`). So the session
 cookie (httpOnly, SameSite=Lax, 14 days) stays first-party. Passwords are stored only as Argon2id
 hashes and session tokens only as SHA-256 digests.
 The model selector is on the Overview page; the choice is stored in your browser.
+
+### Public demo (Vercel + Render + Neon)
+
+The demo runs the same code: the frontend on **Vercel** (project root `frontend/`), the backend on
+**Render** (`render.yaml` Blueprint: `backend/Dockerfile`, region Frankfurt) and PostgreSQL +
+pgvector on **Neon** (the backend runs `CREATE EXTENSION vector` at its first start). Every secret is
+set in the platform's own settings, never in git.
+
+- **Release:** merge to `main` → Vercel and Render build and deploy automatically → Render switches
+  to the new backend only when `GET /api/health` answers 200. A failed check keeps the old version
+  running and marks the deploy as failed in Render's Events. "Manual Deploy → Deploy latest commit"
+  redeploys `main`.
+- **Render settings** (asked by the Blueprint): `DATABASE_URL` (Neon, direct connection, not the
+  pooled one), `OPENROUTER_API_KEY` (a key with a spending limit set at openrouter.ai),
+  `INVITE_CODE`, `OPENALEX_API_KEY`. Set by the Blueprint: `COOKIE_SECURE=true`, `PORT=8000`.
+- **Vercel settings:** Root Directory `frontend`, environment variable `BACKEND_URL` = the Render
+  address (`https://….onrender.com`). The browser only talks to the Vercel address, which forwards
+  `/api/*` to Render, so the session cookie stays first-party and `Secure`.
+- **CORDIS participants** (the SME figure) are imported once from your own computer into Neon:
+  `uv run python -m app.import_cordis --if-empty` in `backend/`, with `DATABASE_URL` set in that
+  terminal only.
+- On Render's free plan the backend sleeps after 15 minutes without requests; the first request
+  then takes about a minute.
 
 ### Checks
 
@@ -488,6 +512,8 @@ cd ../frontend
 npx tsc --noEmit && npx eslint .
 npm test                      # Vitest: the shared load and step hooks (debounce, polling, Retry, overtaken loads)
 npx playwright test           # end-to-end click tests against the running app (backend + frontend up)
+                              # start the backend with REQUESTS_PER_ADDRESS=1000: every journey registers
+                              # from one address, past the demo's limit of 10 per 15 minutes
                               # project "deterministic": recorded agent answers, run in parallel;
                               # project "live" (@live: live model, Portal, OpenAlex): after it, one at a time, retried once
 npx playwright test --project=deterministic       # only the journeys that cost nothing
@@ -587,3 +613,6 @@ a larger reference set reviewed by partners, and a second judge model to reduce 
 - Financial Administration/Budget and the Full-Proposal come in the Capstone Project.
 - Closing the browser while an agent works stops the run, but the model call already in progress
   still finishes (and is paid for) first; nothing more is called after it (C77, accepted).
+- The per-address limits read the client address from `X-Forwarded-For`, which Vercel sets. A
+  client calling the Render address directly can forge that header; the per-email limit on wrong
+  passwords still holds for every account (C78).

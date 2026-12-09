@@ -11,6 +11,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel
 
+from app.api.rate_limits import check_failed_sign_ins, per_address, record_failed_sign_in
 from app.config import get_settings
 from app.db import accounts
 from app.db import repositories as repo
@@ -74,7 +75,7 @@ async def auth_config() -> AuthConfig:
     return AuthConfig(invite_required=bool(get_settings().invite_code))
 
 
-@router.post("/register")
+@router.post("/register", dependencies=[per_address("register")])
 async def register(body: Registration, request: Request, response: Response) -> Me:
     """Create an account and sign it in."""
     email = rules.check_registration(
@@ -89,14 +90,17 @@ async def register(body: Registration, request: Request, response: Response) -> 
     return Me(email=user.email)
 
 
-@router.post("/sign-in")
+@router.post("/sign-in", dependencies=[per_address("sign-in")])
 async def sign_in(body: Credentials, request: Request, response: Response) -> Me:
-    user = await accounts.find_user(rules.normalise_email(body.email))
+    email = rules.normalise_email(body.email)
+    check_failed_sign_ins(email)  # C25: password guessing on one account, from any address
+    user = await accounts.find_user(email)
     stored = user.password_hash if user else None
     too_long = len(body.password) > rules.PASSWORD_MAX  # never hash unbounded input
     # an unknown email is checked against a stand-in hash: it takes as long as a wrong password
     ok = not too_long and await asyncio.to_thread(rules.verify_password, stored, body.password)
     if user is None or not ok:
+        record_failed_sign_in(email)  # unknown emails too: the answer never tells them apart
         raise NotSignedInError("The email or password is wrong.")
     if rules.needs_rehash(user.password_hash):  # stronger hash settings since it was saved
         new_hash = await asyncio.to_thread(rules.hash_password, body.password)

@@ -255,16 +255,45 @@ async def log_usage(
         )
 
 
-async def user_actions_last_hour(user_id: str, action: str) -> int:
-    """How often a user ran an Action without a Workspace in the last hour (rate limit)."""
-    async with get_pool().connection() as conn:
+UNFINISHED = "unfinished"
+"""The model of a run that started and has not logged its usage (yet): it still counts (C57)."""
+
+
+async def start_user_action(user_id: str, action: str, limit: int) -> int | None:
+    """Count a run of an Action without a Workspace when it starts (C57): its usage_log row is
+    written now, under a per-user lock, so parallel requests cannot all pass the hourly check
+    and a run that fails still counts. Returns the row's ID, or None at the limit."""
+    async with get_pool().connection() as conn, conn.transaction():
+        await conn.execute(
+            "SELECT pg_advisory_xact_lock(hashtext(%s))", (f"usage:{user_id}:{action}",)
+        )
         cur = await conn.execute(
             """SELECT COUNT(*) FROM usage_log WHERE user_id = %s AND action = %s
                AND created_at > now() - interval '1 hour'""",
             (user_id, action),
         )
         row = await cur.fetchone()
+        if int(row[0]) >= limit:
+            return None
+        cur = await conn.execute(
+            """INSERT INTO usage_log (workspace_id, action, model, user_id)
+               VALUES (NULL, %s, %s, %s) RETURNING id""",
+            (action, UNFINISHED, user_id),
+        )
+        row = await cur.fetchone()
     return int(row[0])
+
+
+async def finish_user_action(
+    row_id: int, model: str, tokens_in: int, tokens_out: int, cost: float
+) -> None:
+    """The finished run's model and usage, on the row written when it started."""
+    async with get_pool().connection() as conn:
+        await conn.execute(
+            """UPDATE usage_log SET model = %s, input_tokens = %s, output_tokens = %s,
+               cost_usd = %s WHERE id = %s""",
+            (model, tokens_in, tokens_out, cost, row_id),
+        )
 
 
 async def usage_summary(workspace_id: str) -> dict:

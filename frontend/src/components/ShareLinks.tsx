@@ -5,7 +5,7 @@
 // after it is made; the backend keeps only a hash of it. The token travels after `#`, so it
 // never reaches a server log or a Referer header.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api, JOIN_PATH, type CreatedShareLink, type ShareLink, type ShareOptions } from "@/lib/api";
 import { ERROR_KEYS } from "@/lib/errorKeys";
 import { useErrors } from "@/lib/errors";
@@ -41,6 +41,13 @@ export default function ShareLinks({ workspaceId }: { workspaceId: string }) {
   const [created, setCreated] = useState<{ url: string; role: string } | null>(null);
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
+  // C33 (ticket 26): a guest without an account also needs the invite code to register
+  const [inviteRequired, setInviteRequired] = useState(false);
+  useEffect(() => {
+    api<{ invite_required: boolean }>("/api/auth/config")
+      .then((c) => setInviteRequired(c.invite_required))
+      .catch(() => setInviteRequired(false)); // only a reminder: no error to show
+  }, []);
 
   const path = `/api/workspaces/${workspaceId}/share-links`;
   const links = useReportedLoad<ShareLink[]>(
@@ -90,6 +97,11 @@ export default function ShareLinks({ workspaceId }: { workspaceId: string }) {
       <p style={{ margin: 0, fontSize: "15px", color: "#4b5563", lineHeight: 1.5 }}>
         Invite partners with a link, also before they have an account. Whoever opens it while signed in joins with its role until it expires or you revoke it. Anyone holding the link can use it, so send it only to the people you mean.  {/* prettier-ignore */}
       </p>
+      {inviteRequired && (
+        <p style={{ margin: 0, fontSize: "15px", color: "#4b5563", lineHeight: 1.5 }}>
+          Creating an account on this site needs an invite code: send it together with the link to partners who have no account yet.  {/* prettier-ignore */}
+        </p>
+      )}
       <form onSubmit={create} style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "flex-end" }}>  {/* prettier-ignore */}
         <label style={LABEL}>
           Role

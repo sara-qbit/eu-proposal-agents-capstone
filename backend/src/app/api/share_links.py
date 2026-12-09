@@ -8,6 +8,7 @@ from fastapi import APIRouter
 from pydantic import BaseModel
 
 from app.api.auth import CurrentMembership, CurrentUser, require_owner
+from app.api.rate_limits import per_address
 from app.db import accounts
 from app.db.accounts import Joined, ShareLink
 from app.domain import accounts as rules
@@ -71,7 +72,7 @@ async def revoke_share_link(
     return await accounts.share_links_of(workspace_id)
 
 
-@router.post("/api/share-links/join")
+@router.post("/api/share-links/join", dependencies=[per_address("join")])
 async def join_with_share_link(body: ShareToken, user: CurrentUser) -> Joined:
     """Become a member of the link's Workspace with the link's role (never a lower one)."""
     token = body.token.strip()

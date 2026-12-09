@@ -1,0 +1,29 @@
+# Render Blueprint for the public demo's backend (ticket 26). Render builds backend/Dockerfile
+# from `main` on every push (release = merge to main), and switches to the new version only when
+# GET /api/health answers 200; a failed check keeps the old version and shows the failed deploy.
+# Values marked `sync: false` are secrets: Render asks for them in its dashboard; none is in git.
+services:
+  - type: web
+    name: eu-proposal-agents-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: commit
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT  # the Dockerfile's uvicorn listens on 8000
+        value: "8000"
+      - key: COOKIE_SECURE  # C26: the session cookie only over HTTPS
+        value: "true"
+      - key: DATABASE_URL  # Neon, direct connection (not the pooled one)
+        sync: false
+      - key: OPENROUTER_API_KEY  # a key with a spending limit
+        sync: false
+      - key: INVITE_CODE  # registration needs it on the demo
+        sync: false
+      - key: OPENALEX_API_KEY
+        sync: false
