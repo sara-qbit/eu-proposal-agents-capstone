@@ -6,7 +6,7 @@
 
 **Blocked by:** 23: Evals, 24: Bias and grounding audit, 26: Public demo
 
-**Status:** ready-for-agent
+**Status:** done (2026-12-10)
 
-- [ ] Every number in the README matches the code
-- [ ] Each review topic points to its evidence
+- [x] Every number in the README matches the code (498 pytest, 11 Vitest, 43 Playwright journeys, 29 eval cases, 27 prompts, 10 tools: counted from the code)
+- [x] Each review topic points to its evidence (README "Capstone criteria and review topics"; `docs/ethics-and-audit.md`). Showcase link: ticket 28
