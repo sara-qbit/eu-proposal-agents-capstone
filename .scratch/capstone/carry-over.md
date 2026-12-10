@@ -89,6 +89,7 @@ ticket leaves, always with an owner ticket.
 | C76 | The Docker Compose stack has not been run yet (Docker is not installed on the development PC) | 25 | 26 | solved (ticket 25: Docker run, healthy, no secrets in images, Search worked) |
 | C77 | A browser that leaves mid-run still pays for the model call in flight | 25 | 27 | decided (ticket 25: accepted, README Known limits) |
 | C78 | The per-address limit trusts `X-Forwarded-For`, which a direct call to the Render address can forge | 26 | 27 | decided (26: accepted, README Known limits) |
+| C79 | The README's release line does not say Render rebuilds only when `backend/` changes | 27 | 26 | open |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -1165,3 +1166,15 @@ send a shared secret header that the backend requires.
 **Checked on the demo (26):** 11 share-link joins through the Vercel address, each with another forged `X-Forwarded-For`, were all answered (no 429): Vercel passes the claimed address on, so the limit can be avoided through the public site too.
 
 **Decided (26, the user, 2026-12-10):** accepted as a known limit (README Known limits). Still in place: 5 wrong passwords per email, the invite code, the hourly Action limit and the OpenRouter key's spending limit.
+
+## C79: Render rebuilds only when backend/ changes
+
+**Found in:** 26: Public demo (commit 61600dc changed only docs: Vercel redeployed, Render did not)
+
+**Problem:** with `rootDir: backend`, Render deploys a push to `main` only when it changes files under
+`backend/`; Vercel deploys every push. The README's release line says both deploy on every merge.
+
+**Solve in 27:** say so in the README's release line ("Render: when `backend/` changed; Manual Deploy for
+anything else").
+
+**Status:** open
