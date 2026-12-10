@@ -45,7 +45,7 @@ ticket leaves, always with an owner ticket.
 | C32 | Share-link joins are not rate-limited | 26 |  | solved (ticket 26 commit) |
 | C33 | A guest invited by share link still needs the invite code to register | 26 | 27 | solved (ticket 26 commit: reminders on the sign-in screen and Share links; 27: README text) |
 | C34 | The share-link lengths (1, 7, 30 days) are written in the frontend and the backend | 21 |  | solved (ticket 21 commit) |
-| C35 | The OpenWiki pages must describe the final code at submission | 27 | 10-26 | open |
+| C35 | The OpenWiki pages must describe the final code at submission | 27 | 10-26 | solved (27: `openwiki --update` complete at 4676908, spot-checked) |
 | C36 | An Action running while its Workspace is deleted can leave memories or checkpoints behind | 13 | 17 | solved (7ad3d18) |
 | C37 | The Four Page Proposal's AI label has no Playwright check | 25 |  | solved (ticket 25 commit: e2e/v36) |
 | C38 | The agent still writes the old work plan shape and non-form deliverable types | 13 | | solved (bd0d95a) |
@@ -668,6 +668,8 @@ per Workspace by its owner, and redacted (`backend/src/app/tracing.py`). Not ref
 wiki at 27 covers tickets 10-26. Until then, an agent reading the wiki about tracing should read `tracing.py`.
 
 **Status:** open
+
+**Solved (27, 2026-12-10):** `openwiki --update --print` ran to `complete` at 4676908 (10 pages rewritten, new page `workflows/startup-matching-and-follow-up.md`). Spot-checked against the code: tracing is described as off by default, owner opt-in and redacted (`tracing.py`); the budget justification stage, the guard failing closed, Roles and Workspace deletion match the code.
 
 ## C36: An Action running while its Workspace is deleted can leave memories or checkpoints behind
 

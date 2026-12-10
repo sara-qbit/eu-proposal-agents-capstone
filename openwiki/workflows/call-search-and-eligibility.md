@@ -5,7 +5,7 @@ description: Traces how persisted workspace search inputs become Portal or examp
 tags: [call-search, eligibility, workflow, funding-portal, ranking]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-04T06:22:34.463Z
+    at: 2026-12-10T12:40:11.696Z
 sources:
   - id: openwiki-source-965cc6f8f01a0788709d401a
     resource: repo://backend/src/app/agents/call_rules.py
@@ -33,16 +33,18 @@ sources:
     resource: repo://backend/tests/test_eligibility.py
   - id: openwiki-source-4dc09bbaca244759f710e7bc
     resource: repo://backend/tests/test_search_and_rules.py
+  - id: openwiki-source-aee2431709c5b31c539b4abe
+    resource: repo://frontend/src/app/eligibility/page.tsx
   - id: openwiki-source-4e786608e5eeb4e68dec0cef
     resource: repo://frontend/src/app/search/page.tsx
-generated: { by: "openwiki/0.9.0", at: "2026-12-04T06:22:34.463Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T12:40:11.696Z" }
 ---
 
 # Call Search and Eligibility Workflow
 
-Call search and eligibility are related user journeys, but they do different work. Search retrieves and ranks calls, then attaches a quick consortium badge from rules already available without asking an LLM. Opening **Check eligibility** selects one call as the workspace target and invokes a separate evaluator that can extract and cache that call's conditions. Treat the search badge as a screening aid, not as the full call-specific assessment.
+Call search and eligibility are related user journeys, but they do different work. Search retrieves and ranks calls, then attaches a quick consortium badge from rules already available without asking an LLM. Opening **Check eligibility** requests a separate assessment for that call; the selected call is temporary until the user saves it as the workspace target. The full check can extract and cache that call's conditions. Treat the search badge as a screening aid, not as the full call-specific assessment.
 
-The persisted inputs belong to the workspace: `search.query`, `search.extra`, programme/action/cluster filters, `search.only_eligible`, partner details, saved-call flags, and the eligibility `target`. The frontend saves the relevant search or target-and-partner fields before invoking the corresponding API action. See [Workspace and Persistence](../concepts/workspace-and-persistence.md) for workspace ownership and [External Data Sources](../integrations/external-data-sources.md) for the Portal boundary.
+The workspace owns `search.query`, `search.extra`, programme/action/cluster filters, `search.only_eligible`, partner details, saved-call flags, and the selected eligibility `target`. Before search, the UI saves search inputs and partners; before an eligibility read, it saves partner edits. A call selected for a check through the `call` query parameter is temporary: checking it does not change `Workspace.target`. The Eligibility screen changes the workspace target only when the user chooses **Save**. See [Workspace and Persistence](../concepts/workspace-and-persistence.md) for workspace ownership and [External Data Sources](../integrations/external-data-sources.md) for the Portal boundary.
 
 ## Search request and ranking
 
@@ -112,7 +114,7 @@ For live, non-fallback results with LLM access, the agent indexes the top 20 car
 
 Every search card is evaluated against `cached_rules_for(call)`, which never calls the LLM. It uses embedded example rules when present, otherwise previously stored call rules, otherwise programme/action defaults. This keeps search badges inexpensive and available in preview mode, but a newly seen live call may still have only general rules at this point. `only_eligible` filters against this same quick evaluation; it does not force call-condition extraction.
 
-The separate eligibility screen persists `target` and partners, then requests `/api/workspaces/{workspace_id}/eligibility` and `/targets`. The target list starts with general RIA, IA, and CSA rules, adds calls recorded in `agent_data.last_search`, and adds the current target if it is not already listed and resolves to a stored Portal call or built-in example. Choosing a result's **Check eligibility** action sets that call ID as the target and opens the eligibility screen. Partners and target edits cause the frontend to rerun the check after a short debounce.
+The separate eligibility screen saves partner edits before reading `/api/workspaces/{workspace_id}/eligibility` and `/targets`. The target list starts with general RIA, IA, and CSA rules, adds calls recorded in `agent_data.last_search`, then adds a resolvable workspace target or requested `call` if not already listed. Choosing a result's **Check eligibility** action opens the page with `?call=<id>`; that request checks and offers the call without changing `Workspace.target`. The target becomes the workspace's selected call only on **Save**. Partner and target edits cause the frontend to rerun the check after a short debounce.
 
 ```mermaid
 sequenceDiagram

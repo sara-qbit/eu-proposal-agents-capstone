@@ -1,3 +1,3 @@
 # Files
 
-- [Validation and Test Strategy](validation-strategy.md) - Explains how isolated backend tests, static checks, browser journeys, and live model evaluation protect different contracts. Shows where fixtures and mocks isolate external services, which end-to-end checks require running services or credentials, and how to select focused validation for changes across agent, workspace, API, and integration boundaries.
+- [Validation Strategy](validation-strategy.md) - Explains how backend tests, frontend unit and browser journeys, failure-path checks, and recorded or live evaluation suites protect behavioral and safety invariants. Distinguishes offline evidence from checks that require running services, credentials, or live model behavior.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:78c4cb04dfb3e57451710851eee9c9be9779596ad2047e3c6cb1a2dfb01f8c29",
+  "pageVersion": "sha256:f0ec0863cb92db9fc295448864ff5d754aaf3c36304eba0b1274de1f74f0ac85",
   "claims": [
     {
       "id": "claim_ae57fefe50684604a83b1d7597e62737",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://backend/pyproject.toml",
-          "version": "repo-file-v1:sha256:b909d1e6ba4697d5f58093e231b6fb5774c7d998261a17a5b123d1a304d44dca"
+          "version": "repo-file-v1:sha256:4c6e8c8cba76f76f85322ffc3e7de30a43612b3e7e3e2bcee8479a187fdd8937"
         },
         {
           "resource": "repo://backend/src/app/__main__.py",
@@ -22,11 +22,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/db/database.py",
-          "version": "repo-file-v1:sha256:6239cfb7c0ea7b53444e46ec471e86c19334fd4e57217b18776240068a67d4e4"
+          "version": "repo-file-v1:sha256:05e327c67057be51ebc784851fadc08bf728595798aff761b8a6ee9edce14da2"
         }
       ]
     },
@@ -36,15 +36,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/config.py",
-          "version": "repo-file-v1:sha256:2c80499471bcd37898c5843214813cc33a6bb475534a8ab5d1815ddab31cd79c"
+          "version": "repo-file-v1:sha256:deb2b890cb5b3482b041d5c2b3a0e370c0026db4729acf1943c842d41c5b6972"
         },
         {
           "resource": "repo://frontend/next.config.ts",
-          "version": "repo-file-v1:sha256:569bc2c5ec3145dc69a6ce36d34b0e640d81924c76b274198ab0a1547e7e2da0"
+          "version": "repo-file-v1:sha256:9c2021966891d2c66e3e831a4ecc6bbdceff988b4fb7ef6428f63339f1fc8c89"
         },
         {
           "resource": "repo://frontend/src/lib/api.ts",
-          "version": "repo-file-v1:sha256:7b60cf752dd16eaa5fcdb37041a029358edeb082b35d906c0d09e1270a239d79"
+          "version": "repo-file-v1:sha256:40ca1de2e7f837a532533452525b45b347d1e2b23f9fc9e9f78fbd391510525e"
         }
       ]
     },
@@ -54,15 +54,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/config.py",
-          "version": "repo-file-v1:sha256:2c80499471bcd37898c5843214813cc33a6bb475534a8ab5d1815ddab31cd79c"
+          "version": "repo-file-v1:sha256:deb2b890cb5b3482b041d5c2b3a0e370c0026db4729acf1943c842d41c5b6972"
         },
         {
           "resource": "repo://frontend/next.config.ts",
-          "version": "repo-file-v1:sha256:569bc2c5ec3145dc69a6ce36d34b0e640d81924c76b274198ab0a1547e7e2da0"
+          "version": "repo-file-v1:sha256:9c2021966891d2c66e3e831a4ecc6bbdceff988b4fb7ef6428f63339f1fc8c89"
         }
       ]
     },
@@ -72,15 +72,15 @@
       "evidence": [
         {
           "resource": "repo://backend/.env.example",
-          "version": "repo-file-v1:sha256:dcb127d026f823b4a81c96bdad3f955d6bbe1672eef1cfcd1fdaad6348753cdf"
+          "version": "repo-file-v1:sha256:c8010de86972f2a06dc57ca03990cc423b606139600258a9f993364b9ff6da6c"
         },
         {
           "resource": "repo://backend/src/app/config.py",
-          "version": "repo-file-v1:sha256:2c80499471bcd37898c5843214813cc33a6bb475534a8ab5d1815ddab31cd79c"
+          "version": "repo-file-v1:sha256:deb2b890cb5b3482b041d5c2b3a0e370c0026db4729acf1943c842d41c5b6972"
         },
         {
           "resource": "repo://backend/src/app/db/database.py",
-          "version": "repo-file-v1:sha256:6239cfb7c0ea7b53444e46ec471e86c19334fd4e57217b18776240068a67d4e4"
+          "version": "repo-file-v1:sha256:05e327c67057be51ebc784851fadc08bf728595798aff761b8a6ee9edce14da2"
         }
       ]
     },
@@ -90,29 +90,29 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/db/database.py",
-          "version": "repo-file-v1:sha256:6239cfb7c0ea7b53444e46ec471e86c19334fd4e57217b18776240068a67d4e4"
+          "version": "repo-file-v1:sha256:05e327c67057be51ebc784851fadc08bf728595798aff761b8a6ee9edce14da2"
         },
         {
           "resource": "repo://backend/src/app/db/repositories.py",
-          "version": "repo-file-v1:sha256:72d7711b2005c69780fd3d4b38f3c0b6aeadcdc47c1cfc50abcd8ec390279ca5"
+          "version": "repo-file-v1:sha256:900888eaece485e60be98c7cdb5bc576776a6fb1e87a2b111a8a173aed844850"
         }
       ]
     },
     {
       "id": "claim_294c666de40e48f2a0f646a0a74b1d8e",
-      "statement": "LangSmith tracing is enabled only when both the tracing flag and API key are configured; startup copies tracing settings into the process environment using setdefault, preserving already-defined environment values.",
+      "statement": "Global LangSmith tracing is disabled at backend startup. A run is traced only when server tracing is enabled, an API key is configured, and that workspace has opted in; the tracing client anonymizes run inputs, outputs, errors, and metadata before transmission.",
       "evidence": [
         {
-          "resource": "repo://backend/.env.example",
-          "version": "repo-file-v1:sha256:dcb127d026f823b4a81c96bdad3f955d6bbe1672eef1cfcd1fdaad6348753cdf"
+          "resource": "repo://backend/src/app/api/main.py#L54-L62",
+          "version": "repo-lines-v1:sha256:695c709629f4943d824eff7ee96c540145ccea45151dbda9b278686b69a25760:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTUxMmFjYTU5ODc0NzBkY2JlMmY3MmU3ZjM4OWRkYmJkM2VkMDEyYjBlN2I2Mjc0MDc4Zjc5MGZkMTI5MTg0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjExNjQyOGJlYTczNzI4MDU4ZTJjMDI5Njk2OGMzOTRiMTA5NzY1ZTAyMWU5ZDJkMDU1MjZhOTNjZDQ3YWU4MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjU2NzY2NGMzMGNmZWRmYzRmMDg5YWVlNTliYmRjYTJjYjIxMzcxNTA5ZGQyODk5Y2EwYjFjMjI0ODE1Mzk0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTcxZmNlN2M4YzNhNTRmY2FhMjdjMDUwMDg0ZmNmYjQ5YzQ4ZGNhNmQyZjk5NmNhMzlhNDlhZjYzYjllMmNlYyJ9"
         },
         {
-          "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "resource": "repo://backend/src/app/api/privacy.py#L23-L40",
+          "version": "repo-lines-v1:sha256:45536311563a26bf40507c935024f7cfe86f3886a31853e7bed8543f7d6afbe4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlZTE5MTZlNzg0ODBkMmExMzE1OTNjNzYxNjJjOGJmN2EzOTY3NTE2MDM3YWI2YjdjYWQwODVhZDgwYjZjZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxOTAyOWVmODRlYjU5Yjc4MmM0MzdkM2MxMzNmZWE3MWRhMTkyOGRhZmU2Njk3ZDI0ODBmOWY1YTA5ZDNhNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwNmIyZDMxMWMyNDk1NmFjZDVmOGYwNzU5OGNjZDI3NGRkOTBhNGE5NGEwZjcxY2FhZDYwZjgyODRiYzY2MjgifQ"
         },
         {
-          "resource": "repo://backend/src/app/config.py",
-          "version": "repo-file-v1:sha256:2c80499471bcd37898c5843214813cc33a6bb475534a8ab5d1815ddab31cd79c"
+          "resource": "repo://backend/src/app/tracing.py#L84-L123",
+          "version": "repo-lines-v1:sha256:7dba94a16e74d9c82e894c447f1b32002265e00cda33a4e91ca67db12829dc1d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNzcxNmJkMDNjZjRkYTU0MjI5MzFlN2QzN2Y2MjhlNzM2ZDU0Y2JmYzJjZTA5MWUzZWQ5Yjk1YTVhMDgwOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliNzM2NGU4MTFiMWQ4OTE2N2YyYTZmY2U4Y2JjN2UxZmE0OGM0ZjI5NWNiZjBmZGY0ODhmZjI3NWE2NmQxM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -122,7 +122,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/config.py",
-          "version": "repo-file-v1:sha256:2c80499471bcd37898c5843214813cc33a6bb475534a8ab5d1815ddab31cd79c"
+          "version": "repo-file-v1:sha256:deb2b890cb5b3482b041d5c2b3a0e370c0026db4729acf1943c842d41c5b6972"
         },
         {
           "resource": "repo://backend/src/app/llm.py",
@@ -136,11 +136,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/config.py",
-          "version": "repo-file-v1:sha256:2c80499471bcd37898c5843214813cc33a6bb475534a8ab5d1815ddab31cd79c"
+          "version": "repo-file-v1:sha256:deb2b890cb5b3482b041d5c2b3a0e370c0026db4729acf1943c842d41c5b6972"
         },
         {
           "resource": "repo://backend/src/app/llm.py",
@@ -148,11 +148,11 @@
         },
         {
           "resource": "repo://frontend/src/app/eligibility/page.tsx",
-          "version": "repo-file-v1:sha256:6d6004c97f363bd54dbc46c3d29ef164b539aca73ecd68d97142d7ef10acfb11"
+          "version": "repo-file-v1:sha256:7e7e777a48a142396c083dfdf94129f426887b94f89df5cf89d8edc854bd38b2"
         },
         {
           "resource": "repo://frontend/src/app/search/page.tsx",
-          "version": "repo-file-v1:sha256:37879417d414546f8da44d76535b88c11f6d7c539068fee6753fe88e4db882a7"
+          "version": "repo-file-v1:sha256:2b4b4577ee8d8441623294c7a9e7842de82193ccf8f4cebf2d6f0524247ba9b0"
         },
         {
           "resource": "repo://frontend/src/components/ModelSelector.tsx",
@@ -160,7 +160,7 @@
         },
         {
           "resource": "repo://frontend/src/lib/workspace.tsx",
-          "version": "repo-file-v1:sha256:c65bd81164c8d3caa42b0a1b710032ee8dbf1f92e7580ce526a6c6357558a37e"
+          "version": "repo-file-v1:sha256:dedbc2b266cbdf41308c6f5810887b3725932a8e7a321d4b18e1ffb4e3c884bb"
         }
       ]
     },
@@ -170,11 +170,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/search.py",
-          "version": "repo-file-v1:sha256:8758d4eec7c727b5cf7aa052eee90d75749e41cd238a3772b3b4d5ebd625cd1a"
+          "version": "repo-file-v1:sha256:1dca164435239df8c1efea267b29f557ee03bafd6d8c322228d8fbfe13c1d56d"
         },
         {
           "resource": "repo://frontend/src/app/search/page.tsx",
-          "version": "repo-file-v1:sha256:37879417d414546f8da44d76535b88c11f6d7c539068fee6753fe88e4db882a7"
+          "version": "repo-file-v1:sha256:2b4b4577ee8d8441623294c7a9e7842de82193ccf8f4cebf2d6f0524247ba9b0"
         },
         {
           "resource": "repo://frontend/src/components/ModelSelector.tsx",
@@ -198,11 +198,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/errors.py",
-          "version": "repo-file-v1:sha256:00158209deb4d275a98bb63bb1e483ba5b99d400c53faf8719880f28f7676a5b"
+          "version": "repo-file-v1:sha256:67b66674fcd1d0f6055b987cc5744ee1752965b94f3d74d388fd2fee095e376f"
         }
       ]
     },
@@ -211,8 +211,8 @@
       "statement": "Backend tests run with real external services disabled and use a temporary embedded PostgreSQL server; API tests exercise model metadata, workspace and eligibility behavior, and validation-error responses.",
       "evidence": [
         {
-          "resource": "repo://backend/tests/conftest.py#L28-L68",
-          "version": "repo-lines-v1:sha256:8220908b6622629ffbe3e27864e0b4057ab581cdfe677d12d56bb134ca0f93ae:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZmRmNzJjNjc4OTJmNzgzODZiMGViYmE3N2Y0MjI2MmJlZTk4ZjU2NjBmODk1NGJhN2JhOTRlMzFhODlkYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzZjM2NmI5YmQ5YThkMGYzNDBhMmJjMGJlMWUyMmVlYTIwNTY4ZGQ3OGE0NTI4MWI3MjFiMzBmMjJkMDg3ZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5YmQ3YTUwMDU3OTAwNGNlOGJjZGQzZTMyYjExYmRjZmZjZjc1YzllNTQyZTViMThiZGUxMzhiNDQzZjA2YmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzODA5NjJlMzhjODU4NTA0YmE4MTI5NzcwMTE1ZDk1M2ExNTM2NDY0ZmJmYTAxZmMzZTQxOTQ4NDBjY2I1NWEifQ"
+          "resource": "repo://backend/tests/conftest.py#L28-L78",
+          "version": "repo-lines-v1:sha256:ae05380a64ca55257e1795ff6d9d343b55905ea080f86c71f90187529b5d4cb8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZmRmNzJjNjc4OTJmNzgzODZiMGViYmE3N2Y0MjI2MmJlZTk4ZjU2NjBmODk1NGJhN2JhOTRlMzFhODlkYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzZjM2NmI5YmQ5YThkMGYzNDBhMmJjMGJlMWUyMmVlYTIwNTY4ZGQ3OGE0NTI4MWI3MjFiMzBmMjJkMDg3ZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5YmQ3YTUwMDU3OTAwNGNlOGJjZGQzZTMyYjExYmRjZmZjZjc1YzllNTQyZTViMThiZGUxMzhiNDQzZjA2YmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzODA5NjJlMzhjODU4NTA0YmE4MTI5NzcwMTE1ZDk1M2ExNTM2NDY0ZmJmYTAxZmMzZTQxOTQ4NDBjY2I1NWEifQ"
         },
         {
           "resource": "repo://backend/tests/test_api.py#L1-L54",
@@ -226,33 +226,33 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/db/database.py",
-          "version": "repo-file-v1:sha256:6239cfb7c0ea7b53444e46ec471e86c19334fd4e57217b18776240068a67d4e4"
+          "version": "repo-file-v1:sha256:05e327c67057be51ebc784851fadc08bf728595798aff761b8a6ee9edce14da2"
         },
         {
           "resource": "repo://backend/src/app/graphs/runtime.py",
-          "version": "repo-file-v1:sha256:8124f11894e6a75c82e3e64ee6dcead54007eae91e1233ca2e798367b317fde7"
+          "version": "repo-file-v1:sha256:ad3f9f0c443b709f43a077d77b2307a01ad2d9a170c5a11d661f870e542d7971"
         }
       ]
     },
     {
       "id": "claim_e2a8c684512745c7997a2e7a582b4631",
-      "statement": "Backend startup configures LangSmith tracing only when tracing is enabled and an API key is present, initializes the application database and then LangGraph PostgreSQL persistence before serving, and closes both pools on shutdown; failure in required initialization prevents normal service.",
+      "statement": "Backend startup disables global tracing, then initializes the application database and LangGraph PostgreSQL persistence before serving; model checks start asynchronously and do not gate startup. Normal shutdown cancels model checks and closes both database pools; failure in required persistence initialization prevents normal service.",
       "evidence": [
         {
-          "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "resource": "repo://backend/src/app/api/main.py#L54-L65",
+          "version": "repo-lines-v1:sha256:be4c8ffb578f0b7628ebb03383bc03e1e48b722b9d91b75891302762b9042a43:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1MTJhY2E1OTg3NDcwZGNiZTJmNzJlN2YzODlkZGJiZDNlZDAxMmIwZTdiNjI3NDA3OGY3OTBmZDEyOTE4NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzMjM5OTI3OGY0NWViN2NkNWU3M2QyZDYxOGQ2NGEwNWI5Yzg4NGUyNjg2MWQzMWYwMzAzZWI5ZDUxMDIwOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1Njc2NjRjMzBjZmVkZmM0ZjA4OWFlZTU5YmJkY2EyY2IyMTM3MTUwOWRkMjg5OWNhMGIxYzIyNDgxNTM5NDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjMjAzNTI1NzRkZTc4YjhlOWRjNWJiNDdiZjk2MmI2ZjFhYWEwZGM2MWYwZDRlNGQ4MmE4ZmFkMzQ3Nzk1ZmMifQ"
         },
         {
-          "resource": "repo://backend/src/app/db/database.py",
-          "version": "repo-file-v1:sha256:6239cfb7c0ea7b53444e46ec471e86c19334fd4e57217b18776240068a67d4e4"
+          "resource": "repo://backend/src/app/db/database.py#L148-L187",
+          "version": "repo-lines-v1:sha256:e9a0f4c5cb2d80d4c91e248d3be0606c92bc5d6b7cde405e66fd15c763ca8b9f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYjk1ZjUwN2FiMTE2MWNkNTNmODUzZWVhMzdhYTA3ZjkxMzQ2ZjhkOWQ4YzhmZTg3YzhmYmYzZTA0MGRmZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjZTc1M2NiZDk4YWI1YTBhMThmYjA1OWRmOWI4ZjU0MDZkMGQ4MzM1NTIxMGFjYmFlMWM3NzM0NzRkNjE2YzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzNmJiZGM0N2EyZWNhMGMxN2M0ZDM2MDVjNjI5NGI4ZDg1YTMzNjNjYWYxMmVkZGY0MGRkY2VjYWU4ZDg5ZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjNjMxZTVjNTA2NzYxYmQ3OTJmZjBjMDRiOTBmYjQ2ZjYyYzY1Y2Y0Y2ExOWY4ODQxNzZmYThhN2ZlZDAyZGEifQ"
         },
         {
-          "resource": "repo://backend/src/app/graphs/runtime.py",
-          "version": "repo-file-v1:sha256:8124f11894e6a75c82e3e64ee6dcead54007eae91e1233ca2e798367b317fde7"
+          "resource": "repo://backend/src/app/graphs/runtime.py#L15-L42",
+          "version": "repo-lines-v1:sha256:9e55411fb1e4d57c03e6eddf364372f26e731dc43807a9e8e300216bf33512e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjOWRkNWQ0NDczYjQwZDExMWQyNmI0NjNkNWFmMjY2NTg3ZDQ2ZjZlMTQyODQ1N2E5OWRiODVkOTQ4NWYwOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5NjVjNmNlYjY1MWUwNDkzNTRlNDMwYjRlMmEzOWRmNzNjMzBiMjVhZWViN2U3MTA1N2RkZjRmMTBlZGI2ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhMzE4MjM0ZTE4MzYwNzRhNGY0NmFhYWNmMWY0ZWMwZGRmYjA5NjQ4NjcyZGY3Mjc0MzQ3MWJmNWVmMjdkZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzMTIxNTkyNzlkNTc4Nzc4ZGRiM2Y2ZDg2NzY0ODBiYjU2NjM4ZTgwMDM3Mzg1NjY4YWQxZjczN2VkOTliZjcifQ"
         }
       ]
     },
@@ -262,15 +262,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/config.py",
-          "version": "repo-file-v1:sha256:2c80499471bcd37898c5843214813cc33a6bb475534a8ab5d1815ddab31cd79c"
+          "version": "repo-file-v1:sha256:deb2b890cb5b3482b041d5c2b3a0e370c0026db4729acf1943c842d41c5b6972"
         },
         {
           "resource": "repo://backend/src/app/db/database.py",
-          "version": "repo-file-v1:sha256:6239cfb7c0ea7b53444e46ec471e86c19334fd4e57217b18776240068a67d4e4"
+          "version": "repo-file-v1:sha256:05e327c67057be51ebc784851fadc08bf728595798aff761b8a6ee9edce14da2"
         },
         {
           "resource": "repo://backend/tests/conftest.py",
-          "version": "repo-file-v1:sha256:b5106201b0971af2d6f316a2163721d69c5863552128afcd8523efbc36954feb"
+          "version": "repo-file-v1:sha256:dd6abe34292abe8226711d3db044fac888dc3d88e66fac336354a094b77aae47"
         }
       ]
     },
@@ -280,15 +280,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/config.py",
-          "version": "repo-file-v1:sha256:2c80499471bcd37898c5843214813cc33a6bb475534a8ab5d1815ddab31cd79c"
+          "version": "repo-file-v1:sha256:deb2b890cb5b3482b041d5c2b3a0e370c0026db4729acf1943c842d41c5b6972"
         },
         {
           "resource": "repo://frontend/next.config.ts",
-          "version": "repo-file-v1:sha256:569bc2c5ec3145dc69a6ce36d34b0e640d81924c76b274198ab0a1547e7e2da0"
+          "version": "repo-file-v1:sha256:9c2021966891d2c66e3e831a4ecc6bbdceff988b4fb7ef6428f63339f1fc8c89"
         },
         {
           "resource": "repo://frontend/src/lib/api.ts",
-          "version": "repo-file-v1:sha256:7b60cf752dd16eaa5fcdb37041a029358edeb082b35d906c0d09e1270a239d79"
+          "version": "repo-file-v1:sha256:40ca1de2e7f837a532533452525b45b347d1e2b23f9fc9e9f78fbd391510525e"
         }
       ]
     },
@@ -298,7 +298,7 @@
       "evidence": [
         {
           "resource": "repo://frontend/src/lib/workspace.tsx",
-          "version": "repo-file-v1:sha256:c65bd81164c8d3caa42b0a1b710032ee8dbf1f92e7580ce526a6c6357558a37e"
+          "version": "repo-file-v1:sha256:dedbc2b266cbdf41308c6f5810887b3725932a8e7a321d4b18e1ffb4e3c884bb"
         }
       ]
     },
@@ -308,19 +308,19 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/src/app/agents/search.py",
-          "version": "repo-file-v1:sha256:8758d4eec7c727b5cf7aa052eee90d75749e41cd238a3772b3b4d5ebd625cd1a"
+          "version": "repo-file-v1:sha256:1dca164435239df8c1efea267b29f557ee03bafd6d8c322228d8fbfe13c1d56d"
         },
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/config.py",
-          "version": "repo-file-v1:sha256:2c80499471bcd37898c5843214813cc33a6bb475534a8ab5d1815ddab31cd79c"
+          "version": "repo-file-v1:sha256:deb2b890cb5b3482b041d5c2b3a0e370c0026db4729acf1943c842d41c5b6972"
         }
       ]
     },
@@ -330,11 +330,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/config.py",
-          "version": "repo-file-v1:sha256:2c80499471bcd37898c5843214813cc33a6bb475534a8ab5d1815ddab31cd79c"
+          "version": "repo-file-v1:sha256:deb2b890cb5b3482b041d5c2b3a0e370c0026db4729acf1943c842d41c5b6972"
         },
         {
           "resource": "repo://backend/src/app/llm.py",
@@ -346,29 +346,29 @@
         },
         {
           "resource": "repo://frontend/src/lib/workspace.tsx",
-          "version": "repo-file-v1:sha256:c65bd81164c8d3caa42b0a1b710032ee8dbf1f92e7580ce526a6c6357558a37e"
+          "version": "repo-file-v1:sha256:dedbc2b266cbdf41308c6f5810887b3725932a8e7a321d4b18e1ffb4e3c884bb"
         }
       ]
     },
     {
       "id": "claim_a94d65633d5c4400b49021f6a9efbef0",
-      "statement": "Workspace usage records are aggregated by the usage API, and the shared-header UsageBadge polls the endpoint every ten seconds and displays cumulative tokens, estimated cost, and action-record count when records exist.",
+      "statement": "The usage API aggregates each workspace's token totals, cost, record count, and cost grouped by answering model; the shared-header UsageBadge polls the API every ten seconds and displays totals and action count when records exist.",
       "evidence": [
         {
-          "resource": "repo://backend/src/app/api/main.py#L276-L278",
-          "version": "repo-lines-v1:sha256:96852af8e8b5482330b626f1baa17534c7dc5e741e8566cc1fadabd9de3e5673:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc5NDcyOGViMjM3ODIwNjU1NjM4ZmZhYmI2OGUyYjEzODA0NjI0N2Q4MTVlZTlkZDU2NjcxMmQxYjdmODJkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZiMDlkYTg5ZDljYTExNDQ2NGFlNTMyMjUzNmNkYTMyMGQzYzJhNjY4NzYxNzdhMTA2MmE1NzBmM2RjMWU3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjNhN2UwYWFhZjg4ZDViZDBkZTVjZTM0MDU2Y2MwODU0ODEwNzY1MGFiYjUyNjdhYmVhNjFlMzdiMzliY2I1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2FiYzk4MGNjMjk5ZTYwY2Y5ODlmMzE2MjMzZjI0ZDhmZDFjY2IzNTM1NGIxMDRhMGQ0NjU5NjVjY2YyZDgzZCJ9"
+          "resource": "repo://backend/src/app/api/main.py#L332-L333",
+          "version": "repo-lines-v1:sha256:55c9dd985497534e83678cd3f90f2848e5d2f89cf6ced0bf801d1850aa919abc:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzk3MDFlZTg2ODM0MzYxNzE4M2E3YWM2ZmVjMDgxY2JiOGMyMTI2MTlmOTlhNDY4MWQ2ODUxNmRlZTkzMTI3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjYyMDJlNjgxMDI0NzI3YjQzYmRjZTQ0MGRmNDUwMDY0N2MyYjkyYWM5YzMxMWMzNjI3NzRmZjQ3MDJhNmUxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGE1ODk0Yjk5YjUxYThlNTBlMjgyOTI0YmJiZmY5OTlkZWI3MDlhZGM1NTNhY2I2ZTFjODE4NTFhM2JjZjQ0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODQ5MjdhZWRlODc1NDgyNmY5ZTBkOWIyM2U4YTFhZTQ1MDlkMWI0NGMwMzFmYjBmNzc2ZmNmN2RjZTMxNTYwZiJ9"
         },
         {
-          "resource": "repo://backend/src/app/db/repositories.py#L195-L238",
-          "version": "repo-lines-v1:sha256:fb5067c7414d4168191376f93ceb3aa6f286ee48cc9b3356c13c79c55200c097:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5NzNiODljNTg0NGFmYTg5MjEzMmVhMDVmYzUyM2NhNmQ5YWU2N2I4YjFlMjBjYzZhOGRkYzA4ZmU0NDdiMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhNzk3ZjZkYjk0ZWQzOWZiZThmYTM5NGNjODI4NjkxMzc1ODJkZmZjMDgxZjE4MzhjMWVlMTU1ZDFjNGI4NDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4NGRmMTUyNjk0MGYwNTc0ZjU2NjA2ZDRkZDM1ZTc1ODllZGI2MDAwYmY5M2U3MWNmMGM0ODYxMzEwMTMwNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://backend/src/app/db/repositories.py#L299-L318",
+          "version": "repo-lines-v1:sha256:2eeda3ab05180faf32befb8e75ee9a746dbfab748cf8ef306243b028de4461e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMjJiNWRjYTJlNjYzMTJlMmM3NGY1MTUyMzBjNWJiZTkzZTYwYjI2NDljYzI1MGZkZTQ1ZDliYjIyYzA5MmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExMWNlOTEzMTUyNDQ1OTA0YjgzOWViOWIzZWRlOGI2YTQzNzhiYjZkMjEzMjhiMGMxZDhhNTIzMzhiYzE1NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZGYyYWNmMDZlOGMzZjAzYzcxMzVjNmU4YWM1YTljYTU0MzJhYmUwNmE3NGFjYTBmZGQ5YTUzYTAwOGY5ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmYmQwMDkzMTRiYzI3MDg0MTY3MzRhMDJhZTVmZjM5YTFlNDhhMDUwYmU5MWY0M2IyZmFhOTIwMDJjNjJiZmMifQ"
         },
         {
-          "resource": "repo://frontend/src/components/Header.tsx#L5-L9",
-          "version": "repo-lines-v1:sha256:ef12d61d59dc5cb79ba2ca718e14d0f0f111bcab51a71b506243a7964c91f835:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2MzNGM4NzM1MzRkYTE4MzhmOGU3YmRlYzkwOTU2NTM4YTdmMGQ1MTZkYzczOWRlYWJmMjYxZTBmODk0MzQ0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ViNzAyNTc1OTNkYTA2ZjY4MmEzZGRkYTU0YTlkMjYwZDRmYzUxNGY2NDUyMzdmNWNhNzRiMDhmOGRhNjFhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjYzNTk0MDEwZDQ1NGZlMWI0MmZkZjY1YTQxZDk4OTQ0ZTUyMzFiMWU3ZWFkYmUyYjcyM2Q4MjAwNDUzMWJkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWE2ZDMyMGFjYzI1ZDRiNzM1YzM3ZDU0NzQ3ODE3Y2NhYmEzYWE5ZGI1NjcxMTJmZDFmMTUxM2FlYmQwY2Q2MyJ9"
+          "resource": "repo://frontend/src/components/Header.tsx#L36-L64",
+          "version": "repo-lines-v1:sha256:9adfd6d5a6697f36f7ecdb54dd9c28b17e7717ec1ebb664dd6f6a4c46548b833:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5Yzg1ZWQ5ZjM4MTQ4YzU5YWYyOGExNmM1YWNjZGFjZDIxZjJiNjY4NmRjYTNlNGI4NjFlZjc0MjMxY2YwZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMjU5N2VkM2RlMzU3OTJmYTM0ZWI1ZTVjYTI4NGQ4ZDk3OTE2ZGJjMzI5ZjNmYTZlZGQ2NmNkYmVhNjk5NmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3ZWRlOWNmYzUwN2ZkMGIyYzBkMDYxNmZiNzc1MDdjZjAzNTE0N2I2Y2U5ZjY2ODA2MDFiMGQyZmE4ZDU2OTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiYWNhYmUwNmFjNDJkMmI4MzdhODM5YTgxMmEwZmY2OTNkNjJhYTM5NmFjZTVhNWQ4ZDI3NmQxMmVjM2ViMzgifQ"
         },
         {
-          "resource": "repo://frontend/src/components/UsageBadge.tsx#L13-L30",
-          "version": "repo-lines-v1:sha256:33a0ea6e6e2487ee5691f9cfdd6f03293b11d1339c0535962a29527e52a91380:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhZWJkNGY1YmNiMDBhNTQ1NTY2MTRhNDFjZTA3ODNjNDNhNzkzNzIwMzRmNzdiNzUyNDUwYTllNzcwNTY0MzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkN2Q2MDQ2MGU4OTYzODA3NjNjZjMzNWNlYmQ2MDQwNGQ0ZDY2NzAwNDNlNjhmOTA0NzkwYTVmZTA0MjY5OTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1N2E0NjdhOTFhZTc3ZmZiYTQ4MzNjODk1OTUzN2Q0ZWZkOGMxMjlkYjQ2ZmZmNDNlODRiOWQ0ZDEwMjViOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhZWQxYmMzOTNhMDEyNjAyNjlhNWQ3OGRhMjllN2NmMzAzYzAzOTNmYjA0NGJjZTk2MjE3YTQzMWFiNWMwYjkifQ"
+          "resource": "repo://frontend/src/components/UsageBadge.tsx#L11-L31",
+          "version": "repo-lines-v1:sha256:63f4773bbd4b1fbf191df479e79d0dc7f5af054816258c8be312aa3732302b7e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMWMxOTViYmMzMzgxZjVlMjJiYjhmZmM4MWQ3OTBhYWYwZTY2ZTVkM2QzNjA2YjJlMTE1ZWEwYmYwMWU3ZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0ZTM4ZmUxMzI5ZWFiNGZkMDlhNWM1NTIwNmY1M2U5Mjc0MzRmZmRjZDZlM2MxZmI2MzZiN2QwYmYyYjRlMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3MTc3N2UyNzg4ZjNmOGRmMWMzNTQyN2E0OTYzNzYwNDgzMjdhMjVmOTQ5Y2E4NWM0YjQ4YWQ4NDhmYTY5YWYifQ"
         }
       ]
     },
@@ -377,22 +377,8 @@
       "statement": "Backend tests clear provider keys and use an empty DATABASE_URL with a temporary embedded PostgreSQL directory; they mock external integrations, clean database tables between tests, and close/remove the temporary database during teardown.",
       "evidence": [
         {
-          "resource": "repo://backend/tests/conftest.py#L28-L67",
-          "version": "repo-lines-v1:sha256:67faa061a42196f29ef774b484b62c58f71c61586acdf5b98ca62f56c0d8a49f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZmRmNzJjNjc4OTJmNzgzODZiMGViYmE3N2Y0MjI2MmJlZTk4ZjU2NjBmODk1NGJhN2JhOTRlMzFhODlkYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5YmQ3YTUwMDU3OTAwNGNlOGJjZGQzZTMyYjExYmRjZmZjZjc1YzllNTQyZTViMThiZGUxMzhiNDQzZjA2YmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4Y2MyNDI4ODQxYWVjY2FjMzgxZWM0NjVkMTViNmJiNDFlOTI4ODU5NDA5YTE4MzJkMjZkNmI3ZGRlOTNjODEifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_4694192d0fd042dfa9223e6292c3ae8e",
-      "statement": "The API exception handler maps user-input errors to HTTP 422 with a field when supplied, external-service and invalid structured-output errors to HTTP 502, returns safe messages, and logs diagnostic detail server-side.",
-      "evidence": [
-        {
-          "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
-        },
-        {
-          "resource": "repo://backend/src/app/errors.py",
-          "version": "repo-file-v1:sha256:00158209deb4d275a98bb63bb1e483ba5b99d400c53faf8719880f28f7676a5b"
+          "resource": "repo://backend/tests/conftest.py#L28-L77",
+          "version": "repo-lines-v1:sha256:f410a70d9bc1c2959a2f9d330fc66c6b76f1abaa359375b5049fe6d51787c2e8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZmRmNzJjNjc4OTJmNzgzODZiMGViYmE3N2Y0MjI2MmJlZTk4ZjU2NjBmODk1NGJhN2JhOTRlMzFhODlkYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5YmQ3YTUwMDU3OTAwNGNlOGJjZGQzZTMyYjExYmRjZmZjZjc1YzllNTQyZTViMThiZGUxMzhiNDQzZjA2YmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4Y2MyNDI4ODQxYWVjY2FjMzgxZWM0NjVkMTViNmJiNDFlOTI4ODU5NDA5YTE4MzJkMjZkNmI3ZGRlOTNjODEifQ"
         }
       ]
     },
@@ -402,17 +388,85 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/model_checks.py",
           "version": "repo-file-v1:sha256:b842cbb6fd4328fe08f14e3e074d833ce157307f3b358fa3f31f4295fe3635a4"
         }
       ]
+    },
+    {
+      "id": "claim_3697cfbb38764570b838c71b8e2f79a4",
+      "statement": "Compose deployment requires POSTGRES_PASSWORD from the root .env, does not publish the database port, and persists database state in a named volume; the database health check gates backend startup and backend health gates frontend startup.",
+      "evidence": [
+        {
+          "resource": "repo://backend/Dockerfile#L25-L31",
+          "version": "repo-lines-v1:sha256:39e084421e7009ddff1ae1e2dc9d40ce059ad4feef8de13c587e1342bc8fb945:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhmZTJjZmFlZDJjMzM4ZDEzNzAwMTAzZDU0ZDdkM2Q2YjdhNWY1ZTQ2YmNjY2VhNzA0ZDJmZTcxMDFlYmFlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ0NmNkNTA4M2IzMDg4MGZkNjYwNDBjNjk1ZGQ5M2ZmNmJhZTk1NWFlYTNmOGRjY2VhNzNlYzAwNDM5YjYwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmFlYTc5M2Q4OTYzMDZiZmIxNjI2MjNmZjgwODQ3NDNkMWNjOGVhMzE4OGE5ZjYxY2ZmMjA1Yzk0MmE3MmNhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://compose.yaml#L7-L40",
+          "version": "repo-lines-v1:sha256:e865096703763365a6a48fce4f6edc535d654a0da6632bd6917ef6a5c53cefa2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyYzQ4NThlMjJjYzJjOTY3YjQyMTUwZmE1NTA1NjJhMmM4MzljMmNlYmNhYWI5MWNhYmRmNmY0ZGEwMjAwMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhZDNiNjQ2NjY5Y2RlZjRjNmExZmZlODQ5NWIzZWZlOTJmNzY3MTg4NzRmN2I2MmQ1NDkyZjU0NzdjNGZhYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkNGUyYjdhNDZiM2RlNDA0MjE2ZmVkMzE3ZDI3ZGM4YTc5MWYyODY0NWVmMmNkMjAxMTY5NDA5MDdmNWIwNzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e99622d9f96243be8e9a57c806d788ea",
+      "statement": "Compose runs the CORDIS participant importer as a one-off service after backend health; its initial --if-empty run skips when participant rows already exist, while a manual refresh without that flag replaces imported participant rows.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/db/cordis.py#L13-L31",
+          "version": "repo-lines-v1:sha256:439284c11213a4d6e63dcb55a2bdaf30c29b26ddf927b2307552ed1191a55d58:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmOTI4ZTk3NGQyNzY4NGNiOWUzNTNkMjU1ZmY3NWJlZmFjZmYwMTk2NDEzZTAzZDZhYzkwOGU1OTJhODMxMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4YzI1Zjk4ZDFiYWE5MWU5ZGFhM2YwYmIwNWE1NTk3OTk1N2M4NmIyNWQ2ZjIzYzZlZDNkZjJiZTk1MjcyNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiODkyN2Y5NGQyZjkwMDAxNDE3YjYzOGJhMWYzYjYyNjJiZDlhNTBhOTE4NjAxOGUxNWNiMDg3YTlmYTliZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmNGQ4MDdhMDk4NGM1MzQwMDFkZDEzNGE4MzI3YmFkYzJiOTRlY2IzMmUzYzNiMTUyMjk0ZWU2ODE0Nzc3OGUifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/import_cordis.py#L25-L55",
+          "version": "repo-lines-v1:sha256:3bb352d1dcb04ee27b41a1f7832a1412cac5a011d5b0a492daf445e6a7ca9518:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzNjg4YzU3MjY3YTJmNGM5MTRjNzgwZDgwYzc0MTRiYTJmZjcyNTIxM2QxOWJiZjU2MjlhYmE3ZTUxNzIxMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczM2RiZjVjNGQyOTUxMGU3ZjY4Yzc3ZjRmNTM4ZmZhZTNhMTBlN2I1YTM5ZTUzM2Y0ZTVkN2U1NDRjYWViOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxNjY2YmUyZDRjYTc0Y2Y3OWE5ZGU1NmFhMTI1MjE1YjQzMzZjMjA1ZGRlNThmNDU5Yzg4YWExYmIzMWU2YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0OWQ4ZjI5MDRlZGM4NTgyNWQzZmIwMTMzNjIzMzM2ZDljZjJiZTk3YmQxMGZlZWMxMGJjZTNhY2E0ZWNlYjgifQ"
+        },
+        {
+          "resource": "repo://compose.yaml#L41-L59",
+          "version": "repo-lines-v1:sha256:b34057f0570f3df59c33dfc0af904590c96a2fbf295f7b22f12a12c144f783ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2YzgyZWI0NzlhN2VlMWRjMmU4Y2QxMjZjZjA4NTg5ODc2ZjM4ZGFkYWI1NjVhYzMwZjQ0YmQ3OGY2YzMyYjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyYzY4MGY2ZWU0YTBhMjMwMWQ2YzE0YjdmZWMxNzcxNGUwYmE2YTk3ZWY4ZDRlMmUyYzk2MDU1ZmEzMWRjOTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxMzdhNzc4YTM0MjE0YTQ1NDgwYmQ2MmJiZmRmNGNlMDQ5YTljODFmY2NmMDI4OTI1NWJjMTgxNWQ1ZDFlYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5MDgyNGIyMzU3Y2NkOGQwMWMwZWU0ZTMzZTdiYmY2NTg2YzQ1ZTQzMjkwODU3MWQ2ZTdkMjUyZDA1YWJkNzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_06a1f893905b4e0b9191f68b50625b3a",
+      "statement": "In the standalone frontend Docker image, BACKEND_URL is supplied as a build argument and Next.js rewrites are fixed at build time; Compose builds that proxy destination as http://backend:8000 rather than exposing it to the browser.",
+      "evidence": [
+        {
+          "resource": "repo://compose.yaml#L61-L69",
+          "version": "repo-lines-v1:sha256:f91a4e5635752dbbb62e6c1396b12660eb35ed91a3bb56b7283e08bef17fb6de:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTdiZDljMDkzNzg0ZWE4Njc1ZjE5MGU3MjRlYTE2NjgzNjQ1YzczNzJiN2Q4OTUzYjAyNjM3ZmU5ZDY3NGMzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2U5OGM3M2RlMDliOTBmMmM4MWViMTRiZTg2ZWIxODhhOTNiODVhMjRmZTU2MGFlNTk4MzhkMDBhYTJkYWUwMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmViNDI3MWI0N2RhODdmODVlOTE0NmMyMTllYzNiMzJjOTFkOTBlNmU3MGY2Yzk4YmYyMzgyZGQ5NjQ4MjI0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJhYzhmYzg4MjM3ZTk0ODMzN2YwZTRjODE0MzUwNzc1NzY5N2VmN2Q1NGJhNmI5ZWRkMWExMjJkZWU1ZGExMCJ9"
+        },
+        {
+          "resource": "repo://frontend/Dockerfile#L7-L13",
+          "version": "repo-lines-v1:sha256:e5b666e75feb4c76202a86a76849dffa33232d024df0e1afbe8782fe052dffd9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2YxNWVjNTY1NjViY2RlZTk3N2Q0ZTQwZGYzNjdhOGUyYWE3MGQ0NzliNTdlOGNiMjAwNDE1OWYzYzA4MjM3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGNmMGJlMzBlYzBhYTEyZWI5NTdhYjM2NTkxNTU0Yjg1MDM5NGIzYjJmMzQ1YTA4Y2UxNGMwY2E3NmM1ZmIxNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWY0NDk0MDk1YzI0YjM0YzJiNjVjN2FhOGYyYzhjYmE4YmVlZmNkN2VmMmY0YWRjOGQyYWZjMGNhMWU3ZmYzYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2EwNzUwMzVhNmYxM2UyZTVhZTZlOWRiNDk0ODM4NmM5M2ZmNzM0ZGYxMWRhNzE1N2E5ZDE1NzNmMjYzMTNhNSJ9"
+        },
+        {
+          "resource": "repo://frontend/next.config.ts#L3-L18",
+          "version": "repo-lines-v1:sha256:60aeea134448d4424c997431a2265f04e769e9bfeaea1cf07a6c11351f509a12:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzOTFlYmI3MmM0OTM1ZjM0ZmYzNGU2NmQzZTkwNGNlNDQ1OTMxZTZlMzU3YzViMzYwZGYxYTIyNDE5ZTY3ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyNWIzNWQzMWY0ZTI4YmM0MzVjMzY3ZGY3YmI1ZGQwMjljMzM3YWUyNTM0NzljOWZmZjY1NWM3ZDRhMDk1YWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzMTNiNzljZmY3ODk3NmJkY2FmNDdkNGM4Yzg0NGI0MGUxMzExMzU3ZDBmMjlkY2QyYzIyZjYwZDU2Mzk0OTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0219a86a0d84488932e1bb7ba6c60b7",
+      "statement": "LangSmith trace sharing is an owner-controlled per-workspace setting that defaults off, and the tracing anonymizer preserves only allowlisted run mechanics while replacing ordinary content values with [redacted] before traces are sent.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/api/privacy.py#L23-L40",
+          "version": "repo-lines-v1:sha256:45536311563a26bf40507c935024f7cfe86f3886a31853e7bed8543f7d6afbe4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlZTE5MTZlNzg0ODBkMmExMzE1OTNjNzYxNjJjOGJmN2EzOTY3NTE2MDM3YWI2YjdjYWQwODVhZDgwYjZjZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxOTAyOWVmODRlYjU5Yjc4MmM0MzdkM2MxMzNmZWE3MWRhMTkyOGRhZmU2Njk3ZDI0ODBmOWY1YTA5ZDNhNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwNmIyZDMxMWMyNDk1NmFjZDVmOGYwNzU5OGNjZDI3NGRkOTBhNGE5NGEwZjcxY2FhZDYwZjgyODRiYzY2MjgifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/db/database.py#L19-L20",
+          "version": "repo-lines-v1:sha256:ed7ee1876644f8d454f759892ee0a9139549ce7757e8c1dd7a7d3465b2b3fbe2:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGFjYTQ0YjU3MzJmYmRkYTA4MjFkNmVjNTBkODkwMjY0NDMwNzQ5Yzk3ZGIyYmRjZjQ5ZmNjYmY3OWRjOTJhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmI5YzVlYzUwYWVhMTgxZWExOTQ2OWUyYzdhMmNkN2MxOTJkMmU4NTY2Y2JkOTNkMmI3ODNjZTFmYTRiZWZkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTg2ZDBhMzgwOTUxNTgzODEzMWU3M2RjN2RiN2Y1NzdkMWYyZjAzZDc1MTA2MzQzNGJhNDljYWNjZjU5OWI0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzFkZjQyZjRmYWE1MzVhMjJlYjExMjcwNTEwMzMxMGZhYzQ5M2YzYjgwNDMxYjhhM2FhM2U4NjI5Nzg5YmNlMyJ9"
+        },
+        {
+          "resource": "repo://backend/src/app/tracing.py#L1-L82",
+          "version": "repo-lines-v1:sha256:79f7fcc8dbc9984b935775feff209674e63eb39437083bab459cf84712eb6410:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkYmQ5NjUxZTY4YTc0YTZlOTYwMDQyYzYyMWQ2YWUxZTc1MWMxNjdjZTJhZjY5ZTE1NzhmOGUwYWQ5NjhmY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyZDUyMjUyMjQzMzE3ZjI4ODEwMjIyMjY0M2QzZDlkMTk4NzQyZTU5NGQ4MjhmNGQ2N2NiMzBhMTIyMDg3ZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhZGI3NDMxZTBjZGNhNzA0YzU5YWJjZGJlNDBiNzNhM2UzMmIxZWFkMTg2YWEyZmRmMDU0ODU5OTRiNTUzY2EifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-04T06:22:34.463Z"
+    "at": "2026-12-10T12:40:11.696Z"
   }
 }

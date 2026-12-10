@@ -1,11 +1,11 @@
 ---
 type: concept
-title: Workspace State, Persistence, and Shared Knowledge
-description: Explains how account membership governs Workspace access, how browser edits and concurrent backend saves reach JSONB, and how call-specific state, LangGraph persistence, usage, caches, and scoped RAG remain separate.
+title: Workspace and Persistence
+description: Explains Workspace state ownership, membership-scoped access, JSONB save and merge behavior, call isolation, and the separate LangGraph, RAG, usage, cache, and account-owned startup persistence surfaces.
 tags: [workspace, persistence, state-management, authorization, database, rag, agent-memory]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-04T06:51:15.176Z
+    at: 2026-12-10T12:40:11.696Z
 sources:
   - id: openwiki-source-f924408b63f89024bfd24aab
     resource: repo://backend/src/app/agents/actions.py
@@ -19,14 +19,22 @@ sources:
     resource: repo://backend/src/app/api/main.py
   - id: openwiki-source-0ca965c1b29ace25d0838450
     resource: repo://backend/src/app/api/members.py
+  - id: openwiki-source-6187e224b3e09993b9803cf3
+    resource: repo://backend/src/app/api/privacy.py
   - id: openwiki-source-9dc8e454a2e1d4790ef79daf
     resource: repo://backend/src/app/api/share_links.py
+  - id: openwiki-source-dd1589e29b5baccc38a895e2
+    resource: repo://backend/src/app/api/startups.py
   - id: openwiki-source-5827e049e3f368e3b3628b88
     resource: repo://backend/src/app/clients/http_cache.py
   - id: openwiki-source-5f5b5d674da5ea4076e7b870
     resource: repo://backend/src/app/db/database.py
   - id: openwiki-source-5eadff611e4405686296ded0
     resource: repo://backend/src/app/db/repositories.py
+  - id: openwiki-source-95cb9d0fcb47ad2fb115e78a
+    resource: repo://backend/src/app/db/startups.py
+  - id: openwiki-source-b63d4596c5797ad2b716f3cf
+    resource: repo://backend/src/app/domain/startup_follow_up.py
   - id: openwiki-source-1c52d61998c9b54a7735287a
     resource: repo://backend/src/app/domain/workspace.py
   - id: openwiki-source-fbbc81006e81fba0b3ef83ba
@@ -45,8 +53,12 @@ sources:
     resource: repo://backend/tests/test_api.py
   - id: openwiki-source-a94c890f49af6c006888b518
     resource: repo://backend/tests/test_call_scope.py
+  - id: openwiki-source-5149d8c92ee2f36accaea89b
+    resource: repo://backend/tests/test_draft_work_plan.py
   - id: openwiki-source-68438fb3ab831d26580ff285
     resource: repo://backend/tests/test_preview.py
+  - id: openwiki-source-ec5e75678097029d369dbfd0
+    resource: repo://backend/tests/test_privacy.py
   - id: openwiki-source-5193294efbcd853b0af545c9
     resource: repo://backend/tests/test_v02_backend.py
   - id: openwiki-source-3ac17dafb75eec50d34cea93
@@ -59,20 +71,20 @@ sources:
     resource: repo://frontend/src/app/search/page.tsx
   - id: openwiki-source-bf04404809e776f90d2d89b5
     resource: repo://frontend/src/lib/workspace.tsx
-generated: { by: "openwiki/0.9.0", at: "2026-12-04T06:51:15.176Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T12:40:11.696Z" }
 ---
 
-# Workspace State, Persistence, and Shared Knowledge
+# Workspace and Persistence
 
 A **Workspace** is the persisted project context consumed by search, eligibility, planning, and proposal agents. Editable project inputs and most agent-produced data share a PostgreSQL JSONB document, but access is controlled by signed-in account membership—not by knowing its id. Browser edits, server-side field merging, call switching, graph checkpoints, Store records, usage, caches, and RAG documents each have different boundaries and failure behavior.
 
-See [System Boundaries](../architecture/system-boundaries.md) for component ownership and [Call Search and Eligibility](../workflows/call-search-and-eligibility.md) for how actions consume Workspace inputs.
+See [System Boundaries](../architecture/system-boundaries.md) for component ownership and [Agent Actions and Proposal Drafting](../workflows/agent-actions-and-proposal-drafting.md) for how Actions use and persist Workspace inputs.
 
 ## Workspace model and authority
 
-`app.domain.workspace.Workspace` is the backend Pydantic schema at the API and persistence boundary. It contains identity and name, selected `target`, consortium `partners`, `search` criteria, proposal context (`projects`, `pubs`, TRLs and `key_answers`), work packages and costs, progress flags, and flexible `agent_data`. Defaults produce a starter project with three partners, a `gen-RIA` target, four work packages, and baseline partner costs. `extra="ignore"` applies when Pydantic validates a model; the Workspace PATCH handler separately rejects unknown root keys. The frontend type is a client-side mirror, not the authority for accepted fields or persistence.
+`app.domain.workspace.Workspace` is the backend Pydantic schema at the API and persistence boundary. It contains identity and name, selected `target`, consortium `partners`, `search` criteria, proposal context (`projects`, `pubs`, TRLs and `key_answers`), work packages and costs, progress flags, and flexible `agent_data`. Defaults produce a starter project with three partners, a `gen-RIA` target, and four work packages; budget fields start empty. `extra="ignore"` applies when Pydantic validates a model; the Workspace PATCH handler separately rejects unknown root keys. The frontend type is a client-side mirror, not the authority for accepted fields or persistence.
 
-Workspace ids are 12-character hexadecimal strings. The repository stores the complete model JSON in `workspaces.data` (JSONB), keyed by id; writes refresh `updated_at`. `get_workspace` remembers the JSON loaded into a model copy. On save, the repository locks the row, compares this copy with its remembered base, and merges only changed top-level Workspace fields and changed `agent_data` keys into the latest stored JSON. This prevents concurrent changes to different root fields or agent-data keys from overwriting each other. It is not a recursive merge: concurrent edits within one top-level value such as `partners` are conflicts at that root key, and concurrent edits to the same agent-data key can replace one another. A Workspace never loaded from storage has no comparison base and is written whole. The role tests exercise overlapping distinct-field saves and a simultaneous Workspace/agent-data edit.
+Workspace ids are 12-character hexadecimal strings. The repository stores the complete model JSON in `workspaces.data` (JSONB), keyed by id; writes refresh `updated_at`. `get_workspace` remembers the JSON loaded into a model copy. On save, the repository locks the row, compares this copy with its remembered base, and merges only changed top-level Workspace fields and changed `agent_data` keys into the latest stored JSON. This prevents concurrent changes to different root fields or agent-data keys from overwriting each other. It is not a general recursive merge: concurrent edits within one top-level value such as `partners` are conflicts at that root key, and concurrent edits to the same agent-data key can replace one another. The special `agent_data.pending` map is merged per run, so concurrent Action pauses/completions for distinct runs preserve each other's entries. A Workspace never loaded from storage has no comparison base and is written whole. A loaded copy whose row was deleted is refused rather than reinserted, preventing a racing save from resurrecting a deleted Workspace. The role tests exercise overlapping distinct-field saves and a simultaneous Workspace/agent-data edit; privacy tests cover deletion racing with a save.
 
 The ordinary Workspace PATCH overlays submitted root fields, validates the rebuilt model, and saves it. Nested structures are replaced as a root value, not recursively patched. `id` and `agent_data` are ignored through this route; unknown root fields and invalid values are rejected. A target change first shelves/restores call-specific data; a simultaneous `key_answers` patch is discarded so it cannot be applied to the newly selected call. Patches affecting `projects`, `pubs`, or `target` also reindex Workspace-local knowledge. Agent code saves `agent_data` through the repository. The separate `/agent-data` endpoint validates edits against its allowlist before saving.
 
@@ -110,7 +122,7 @@ The diagram distinguishes authenticated membership access from the one-time link
 
 `WorkspaceProvider.update` optimistically updates the displayed Workspace and queues changed root fields; normal Workspace edits debounce for 500 ms, while a target switch schedules immediately. Agent-result edits use a separate `/agent-data` saver. The saver keeps in-flight and pending edits in a local-storage backup per Workspace. On ordinary transport/server failures it keeps the failed patch, merges newer edits over it, surfaces a Retry action, and restores the backup on the next load. For a `user_input_error`, it sets refused keys aside so one rejected field cannot prevent other edits from being retried; those keys wait for a user change. This is retryable client behavior, not a guarantee that browser shutdown flushes outstanding timers or that storage is available.
 
-`saveNow` sends its supplied patch immediately and waits for the backend response; it is a direct call rather than a drain of every debounced queue. Action entrypoints explicitly use it when they need server state to reflect current UI values: search saves `search` and `partners` before requesting results; eligibility saves `target` and `partners` before reading eligibility and target options. Planning and draft flows also save the relevant fields before requests. A failed explicit save prevents that caller's subsequent request. `saveAll` flushes both queues before sign-out or workspace navigation, and reports whether unsaved edits remain. A viewer is read-only in the provider and its saver paths do not send edits; the API still enforces role on every request.
+`saveNow` sends its supplied patch immediately and waits for the backend response; it is a direct call rather than a drain of every debounced queue. Action entrypoints explicitly use it when they need server state to reflect current UI values: search saves `search` and `partners` before requesting results; the eligibility check saves `partners` before loading the selected target's rules and options. Choosing another eligibility target does not itself change the Workspace's saved `target`; that occurs only when the user explicitly saves the call and Workspace name. Planning and draft flows also save the relevant fields before requests. A failed explicit save prevents that caller's subsequent request. `saveAll` flushes both queues before sign-out or workspace navigation, and reports whether unsaved edits remain. A viewer is read-only in the provider and its saver paths do not send edits; the API still enforces role on every request.
 
 ```mermaid
 flowchart TD
@@ -154,6 +166,8 @@ Application startup initializes the primary PostgreSQL schema and a separate Lan
 | --- | --- | --- |
 | `workspaces` | One complete Workspace JSONB document per id. | Editable inputs and most agent results; `updated_at` tracks saves. |
 | `users`, `sessions`, `memberships`, `share_tokens` | Accounts, hashed session/share tokens, roles and invitations. | Authorize Workspace API access; not Workspace document contents. |
+| `startup_profiles` | One profile per account plus saved matches, outreach, shortlist, and visit timestamps. | Startup matching/follow-up data belongs to the user, not a Workspace; profile removal follows account deletion. |
+| `cordis_participants` | Imported participant funding figures used as aggregate reference data. | Shared imported dataset, not user or Workspace-owned content. |
 | `calls`, `call_rules` | Shared call records and eligibility rules. | Not copied into each Workspace. Call embeddings are invalidated when matching text changes. |
 | `api_cache` | External response bodies with key, source, and fetch time. | Shared cache, not keyed by Workspace; callers select freshness TTL. |
 | `documents` | Chunked RAG text, metadata, full-text vector and optional embedding. | Empty `workspace_id` means global; a nonempty id scopes the row to that Workspace. |
@@ -171,11 +185,11 @@ The `documents` table stores overlapping chunks (up to 3,200 characters, with a 
 
 Retrieval admits global rows (`workspace_id=''`) and rows for the requesting Workspace. When a caller supplies `call_id`, call-source documents must also match that reference; an empty call id excludes call-source documents. Agent knowledge search and drafting pass the selected call. Other Workspaces' local documents are excluded by the Workspace predicate.
 
-Call search results and externally sourced papers, CORDIS projects, and arXiv content are global by default. The consortium's own funded projects and publications are local to its Workspace. The Project list is stored in LangGraph Store by Workspace and call, and its RAG projection is Workspace-scoped. The Workspace PATCH handler reindexes after changes to `projects`, `pubs`, or `target`; API Project list add/delete endpoints also reindex. Reindex deletes the prior scoped `funded_project`, `publication`, and `project_list` rows, then recreates the projection from current inputs and the selected call's list. Agent tool additions write the Project list Store but do not themselves call this API reindex path, so do not assume every Store write immediately refreshes the RAG projection.
+Call search results and externally sourced papers, CORDIS projects, and arXiv content are global by default. The consortium's own funded projects and publications are local to its Workspace. Startup Profile data and its saved match/outreach/shortlist records remain in `startup_profiles` and are not copied into the Workspace unless a user explicitly opens a matching or shortlisted call as a new Workspace; that flow seeds partner 1 from the startup profile and selects/saves the call. The Project list is stored in LangGraph Store by Workspace and call, and its RAG projection is Workspace-scoped. The Workspace PATCH handler reindexes after changes to `projects`, `pubs`, or `target`; API Project list add/delete endpoints also reindex. Reindex deletes the prior scoped `funded_project`, `publication`, and `project_list` rows, then recreates the projection from current inputs and the selected call's list. Agent tool additions write the Project list Store but do not themselves call this API reindex path, so do not assume every Store write immediately refreshes the RAG projection.
 
 ## Agent data, checkpoints, memories, and usage
 
-`agent_data` stays in Workspace JSON because Action stages consume and update it together with project inputs. Search saves a compact `last_search` call list there; the targets endpoint offers general-rule options, recent search results, and the current target. A completed live Action stage applies its result and saves Workspace JSON before rebuilding context for a later stage. When an Action interrupts, Workspace `agent_data.pending` stores action, stage, model, parameters, and target for the API resume route, while LangGraph checkpoints separately hold the paused graph state. Draft-review details may also be copied into the stage result. Public agent-data responses omit `pending`; the dedicated edit endpoint accepts only validated user-editable keys. The graph state and Workspace's resume metadata are complementary records: neither substitutes for the other.
+`agent_data` stays in Workspace JSON because Action stages consume and update it together with project inputs. Search saves a compact `last_search` call list there; the targets endpoint offers general-rule options, recent search results, and the current target. A completed live Action stage applies its result and saves Workspace JSON before rebuilding context for a later stage. When an Action interrupts, Workspace `agent_data.pending` stores action, stage, model, parameters, and target for the API resume route; concurrent changes to this map merge per run so one run ending does not erase another paused run. LangGraph checkpoints separately hold the paused graph state. Draft-review details may also be copied into the stage result. Public agent-data responses omit `pending`; the dedicated edit endpoint accepts only validated user-editable keys. The graph state and Workspace's resume metadata are complementary records: neither substitutes for the other.
 
 The LangGraph runtime initializes an `AsyncPostgresSaver` checkpointer and an `AsyncPostgresStore`. Compiled agent and drafting graphs use the checkpointer. Chat history reads the target-specific chat thread, while per-stage action threads are freshly generated. `AgentContext` is a temporary runtime context rebuilt from Workspace and related data at run/resume time; it is not itself the persisted Workspace or checkpoint. Long-term memory facts use the Store namespace `("workspace", workspace_id, "memories")`, tagged with a call or an empty all-calls marker. The `remember` tool writes there; context construction reads the applicable facts. Memory endpoints validate Workspace membership and list/delete these facts independently of JSONB. Store Project list entries use `("workspace", workspace_id, "projects", call_id)`.
 
@@ -227,6 +241,31 @@ erDiagram
 
 This application-level view emphasizes membership ownership and Workspace-scoped documents and usage; LangGraph persistence is a separate PostgreSQL runtime.
 
+## Account-owned Startup Profile and deletion lifecycle
+
+The startup product has a different owner boundary from consortium Workspaces. `startup_profiles` has `user_id` as its primary key and a foreign key to `users` with `ON DELETE CASCADE`; it stores the user's `StartupProfile` JSON plus saved matches, outreach drafts, shortlist, and visit timestamps. `/api/startups/profile`, matches, outreach, and follow-up routes use the signed-in `CurrentUser` id, so callers do not choose another profile's id. The public country/options endpoints are exceptions, not profile data access. A missing profile is returned as an empty profile view; saving a profile creates or replaces only that user's row. Matching and outreach replace the saved result for that account. Opening a startup call as a consortium project is an explicit bridge: only a matching or shortlisted, non-closed call is accepted; the server creates a separate Workspace, seeds its first partner from the profile, selects/saves the call, and gives the user owner membership. The original profile and results remain separate.
+
+Workspace deletion is owner-only (`DELETE /api/workspaces/{workspace_id}`) and is deliberately sequenced across two persistence systems. It first deletes the Workspace's LangGraph Store items under `("workspace", workspace_id, ...)` and checkpoint threads whose IDs begin with `workspace_id:`; only then does it delete Workspace-scoped RAG documents and usage rows, followed by the relational Workspace row. Database foreign keys cascade memberships and share tokens. This order is retryable if LangGraph cleanup raises before the relational delete: the Workspace remains listed and an owner can retry. The deletion API test seeds and verifies removal of each of these data classes and confirms an editor cannot delete.
+
+An Action may still be running as deletion happens. A loaded Workspace save refuses to recreate a missing row; the Action stream's final cleanup then removes any memories, checkpoints, usage, or Workspace-owned records the run wrote after the initial delete. The browser removes that Workspace's local unsaved-edit backup after successful deletion and navigates away; account sign-out clears the app's local storage. Deleting a Workspace does not delete its members' accounts or their account-owned Startup Profiles. A user account deletion would cascade its `startup_profiles`, sessions, and membership rows, but this codebase exposes no account-deletion endpoint.
+
+```mermaid
+sequenceDiagram
+    participant Owner
+    participant API
+    participant Graph as LangGraph Store and checkpoints
+    participant DB as Application PostgreSQL
+    Owner->>API: DELETE Workspace as owner
+    API->>Graph: Delete Workspace namespaces and threads
+    Graph-->>API: Cleanup complete
+    API->>DB: Delete scoped documents and usage
+    API->>DB: Delete Workspace row
+    DB-->>API: Cascade memberships and share tokens
+    API-->>Owner: Success
+```
+
+The order matters: graph cleanup runs before relational deletion so a failed cleanup leaves a retryable Workspace rather than inaccessible graph data.
+
 ## Failure modes and safe changes
 
 - An unknown or non-member Workspace returns 403; a signed-out request returns 401. The API never silently creates a Workspace from an id. The browser may create a first Workspace for a signed-in account with no existing entries.
@@ -240,6 +279,6 @@ This application-level view emphasizes membership ownership and Workspace-scoped
 
 ## Focused tests
 
-`backend/tests/test_accounts.py` exercises registration/sign-in, hashed password/session storage, session expiry behavior, authenticated route coverage, and 401/403 behavior for anonymous and non-member users. `backend/tests/test_roles.py` covers viewer/editor/owner permissions, owner retention, membership changes, and two concurrent saves of different Workspace fields plus a simultaneous Workspace and `agent_data` edit. `backend/tests/test_share_tokens.py` exercises joining, role scope and non-demotion, expiry/revocation, one-time token secrecy, and concurrent joins. These tests cover the access contract and selected race behaviors, not every possible concurrent update.
+`backend/tests/test_accounts.py` exercises registration/sign-in, hashed password/session storage, session expiry behavior, authenticated route coverage, and 401/403 behavior for anonymous and non-member users. `backend/tests/test_roles.py` covers viewer/editor/owner permissions, owner retention, membership changes, and concurrent saves of different Workspace fields plus a simultaneous Workspace and `agent_data` edit. `backend/tests/test_draft_work_plan.py` covers merging distinct `agent_data.pending` run entries and removing only the finishing run. `backend/tests/test_share_tokens.py` exercises joining, role scope and non-demotion, expiry/revocation, one-time token secrecy, and concurrent joins. These tests cover the access contract and selected race behaviors, not every possible concurrent update.
 
 `backend/tests/test_api.py` checks default Workspace creation, partner patching consumed by eligibility, unknown-field rejection, missing-Workspace refusal, and general-rule target options. `backend/tests/test_call_scope.py` checks target-specific shelving/restoration, target-specific chat ids, per-call memory filtering, and exclusion of other calls' indexed call text (including the empty-call case). `backend/tests/test_v15_backend.py` covers per-call Project list isolation and replacement of the Workspace knowledge projection during reindex. `backend/tests/test_preview.py` exercises saved preview results without LLM access and template-based preview chat; its chat assertion does not test checkpoint-backed history. `backend/tests/test_v02_backend.py` verifies RAG chunk/dedup behavior and keyword search without LLM embeddings, including global visibility and Workspace isolation. The autouse settings fixture clears external credentials and leaves `DATABASE_URL` empty; a session fixture supplies temporary embedded PostgreSQL and `clean_db` truncates application tables between tests. Test coverage is selected evidence, not a claim that all lifecycle cases have integration tests.

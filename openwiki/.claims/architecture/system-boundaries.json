@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:bb011ce4c2f13e3952e079ec30fe74288686dd83d3e2b535960c32faf8ce6266",
+  "pageVersion": "sha256:1dd2e547def9c170fdd1616bebb58d355164be138288170f70b1f1bad0f874aa",
   "claims": [
     {
       "id": "claim_a7c3cca0841b4d53be9ccdfc958334b6",
@@ -8,11 +8,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/graphs/runtime.py",
-          "version": "repo-file-v1:sha256:8124f11894e6a75c82e3e64ee6dcead54007eae91e1233ca2e798367b317fde7"
+          "version": "repo-file-v1:sha256:ad3f9f0c443b709f43a077d77b2307a01ad2d9a170c5a11d661f870e542d7971"
         }
       ]
     },
@@ -22,19 +22,19 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/db/database.py",
-          "version": "repo-file-v1:sha256:6239cfb7c0ea7b53444e46ec471e86c19334fd4e57217b18776240068a67d4e4"
+          "version": "repo-file-v1:sha256:05e327c67057be51ebc784851fadc08bf728595798aff761b8a6ee9edce14da2"
         },
         {
           "resource": "repo://backend/src/app/db/repositories.py",
-          "version": "repo-file-v1:sha256:72d7711b2005c69780fd3d4b38f3c0b6aeadcdc47c1cfc50abcd8ec390279ca5"
+          "version": "repo-file-v1:sha256:900888eaece485e60be98c7cdb5bc576776a6fb1e87a2b111a8a173aed844850"
         },
         {
           "resource": "repo://backend/src/app/domain/workspace.py",
-          "version": "repo-file-v1:sha256:1b28f44f598c115b5747c8563c85a581496104d49830e9c25bc10c157e969d68"
+          "version": "repo-file-v1:sha256:e421d04e8210785225f9a94882f155bed6da38672578ae053fa622418366781f"
         }
       ]
     },
@@ -44,7 +44,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://frontend/src/lib/auth.tsx",
@@ -52,7 +52,7 @@
         },
         {
           "resource": "repo://frontend/src/lib/workspace.tsx",
-          "version": "repo-file-v1:sha256:c65bd81164c8d3caa42b0a1b710032ee8dbf1f92e7580ce526a6c6357558a37e"
+          "version": "repo-file-v1:sha256:dedbc2b266cbdf41308c6f5810887b3725932a8e7a321d4b18e1ffb4e3c884bb"
         }
       ]
     },
@@ -62,33 +62,45 @@
       "evidence": [
         {
           "resource": "repo://frontend/src/app/eligibility/page.tsx",
-          "version": "repo-file-v1:sha256:6d6004c97f363bd54dbc46c3d29ef164b539aca73ecd68d97142d7ef10acfb11"
+          "version": "repo-file-v1:sha256:7e7e777a48a142396c083dfdf94129f426887b94f89df5cf89d8edc854bd38b2"
         },
         {
           "resource": "repo://frontend/src/app/search/page.tsx",
-          "version": "repo-file-v1:sha256:37879417d414546f8da44d76535b88c11f6d7c539068fee6753fe88e4db882a7"
+          "version": "repo-file-v1:sha256:2b4b4577ee8d8441623294c7a9e7842de82193ccf8f4cebf2d6f0524247ba9b0"
         },
         {
           "resource": "repo://frontend/src/lib/api.ts",
-          "version": "repo-file-v1:sha256:7b60cf752dd16eaa5fcdb37041a029358edeb082b35d906c0d09e1270a239d79"
+          "version": "repo-file-v1:sha256:40ca1de2e7f837a532533452525b45b347d1e2b23f9fc9e9f78fbd391510525e"
         },
         {
           "resource": "repo://frontend/src/lib/workspace.tsx",
-          "version": "repo-file-v1:sha256:c65bd81164c8d3caa42b0a1b710032ee8dbf1f92e7580ce526a6c6357558a37e"
+          "version": "repo-file-v1:sha256:dedbc2b266cbdf41308c6f5810887b3725932a8e7a321d4b18e1ffb4e3c884bb"
         }
       ]
     },
     {
       "id": "claim_597260ee72074b5e81719e30e73a7a0b",
-      "statement": "The API exposes Workspace create/get/patch, Search, Eligibility, target options, Planner, health, model metadata, usage, Action-adjacent chat/agent-data/memory routes, and project/call-brief routes. Search stores recent result identifiers in Workspace agent_data and logs nonzero usage; Eligibility logs usage when call-rule resolution incurred it.",
+      "statement": "FastAPI exposes Workspace CRUD, Search, Eligibility, target options, Planner, health, model metadata, usage, chat/agent-data/memory, project-list and call-brief routes, plus member, share-link, privacy, and account-scoped startup profile, matching, outreach, and follow-up routes. Search stores recent result identifiers in Workspace agent_data and logs nonzero usage; Eligibility logs usage when call-rule resolution incurred it.",
       "evidence": [
         {
-          "resource": "repo://backend/src/app/agents/search.py",
-          "version": "repo-file-v1:sha256:8758d4eec7c727b5cf7aa052eee90d75749e41cd238a3772b3b4d5ebd625cd1a"
+          "resource": "repo://backend/src/app/api/main.py",
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
-          "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "resource": "repo://backend/src/app/api/members.py",
+          "version": "repo-file-v1:sha256:45781494cfb5f73a3cdf74be318d5afac96aa35f9dc8d3cb747971650a4710a1"
+        },
+        {
+          "resource": "repo://backend/src/app/api/privacy.py",
+          "version": "repo-file-v1:sha256:940add30311d942a739a8825260c3f5c024f4361887acbb78d630ce8a0998706"
+        },
+        {
+          "resource": "repo://backend/src/app/api/share_links.py",
+          "version": "repo-file-v1:sha256:7d084360621361460edbdc688498d66d4002d80c602f057b4c892125cdc676e7"
+        },
+        {
+          "resource": "repo://backend/src/app/api/startups.py",
+          "version": "repo-file-v1:sha256:72444b4eb7e392e5c4a3cda9a180a4b6d2a18df0bb0b0943a3910f008877c811"
         }
       ]
     },
@@ -98,7 +110,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/search.py",
-          "version": "repo-file-v1:sha256:8758d4eec7c727b5cf7aa052eee90d75749e41cd238a3772b3b4d5ebd625cd1a"
+          "version": "repo-file-v1:sha256:1dca164435239df8c1efea267b29f557ee03bafd6d8c322228d8fbfe13c1d56d"
         },
         {
           "resource": "repo://backend/src/app/clients/funding_tenders.py",
@@ -116,25 +128,29 @@
         },
         {
           "resource": "repo://backend/src/app/agents/eligibility.py",
-          "version": "repo-file-v1:sha256:53038e800183aee01f35d8a64c62796875f53e37acfff902c5fa22cb6e404ea5"
+          "version": "repo-file-v1:sha256:6f4b07fd7b895e6cb8cbe994ce6fbf743602ce866be6aa13280a80dab0780a02"
         },
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         }
       ]
     },
     {
       "id": "claim_be27542200d54fba8dfe42c246ffae5c",
-      "statement": "PostgreSQL/pgvector is the durable backend store for workspaces, external API cache, calls and their embeddings, call rules, documents, and usage logs; the service uses DATABASE_URL when set or starts an embedded pgserver otherwise, and initializes an async pool capped at eight connections.",
+      "statement": "PostgreSQL/pgvector is the durable application store for Workspaces, account records, per-user Startup Profiles and their saved results, external API cache, calls and embeddings, call rules, documents, and usage logs. DATABASE_URL is used when set; otherwise the service starts an embedded pgserver, and the application pool is capped at eight connections.",
       "evidence": [
         {
           "resource": "repo://backend/src/app/db/database.py",
-          "version": "repo-file-v1:sha256:6239cfb7c0ea7b53444e46ec471e86c19334fd4e57217b18776240068a67d4e4"
+          "version": "repo-file-v1:sha256:05e327c67057be51ebc784851fadc08bf728595798aff761b8a6ee9edce14da2"
         },
         {
           "resource": "repo://backend/src/app/db/repositories.py",
-          "version": "repo-file-v1:sha256:72d7711b2005c69780fd3d4b38f3c0b6aeadcdc47c1cfc50abcd8ec390279ca5"
+          "version": "repo-file-v1:sha256:900888eaece485e60be98c7cdb5bc576776a6fb1e87a2b111a8a173aed844850"
+        },
+        {
+          "resource": "repo://backend/src/app/db/startups.py",
+          "version": "repo-file-v1:sha256:259bc105a223389fc3abf1ecf289df7e6e61e145ed4aace08c474a2d3a89bee5"
         }
       ]
     },
@@ -144,7 +160,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/config.py",
-          "version": "repo-file-v1:sha256:2c80499471bcd37898c5843214813cc33a6bb475534a8ab5d1815ddab31cd79c"
+          "version": "repo-file-v1:sha256:deb2b890cb5b3482b041d5c2b3a0e370c0026db4729acf1943c842d41c5b6972"
         },
         {
           "resource": "repo://backend/src/app/llm.py",
@@ -152,29 +168,37 @@
         },
         {
           "resource": "repo://frontend/next.config.ts",
-          "version": "repo-file-v1:sha256:569bc2c5ec3145dc69a6ce36d34b0e640d81924c76b274198ab0a1547e7e2da0"
+          "version": "repo-file-v1:sha256:9c2021966891d2c66e3e831a4ecc6bbdceff988b4fb7ef6428f63339f1fc8c89"
         }
       ]
     },
     {
       "id": "claim_ca90c8cb4d0e4471b3bb899d6bd40d16",
-      "statement": "Search and Eligibility use synchronous JSON APIs, Planning combines the deterministic Planner with SEA/PM Actions, and Pager/Four Page use streamed drafting and human review; Full-Proposal remains a coming-soon page. Offline backend tests cover API, domain, preview, roles, sharing, and graph behavior, while the current v11 Playwright test checks Planning impact-chat availability rather than complete provider workflows.",
+      "statement": "Search and Eligibility use synchronous JSON APIs, Planning combines deterministic Planner output with SEA/PM Actions, and Pager/Four Page use streamed drafting and human review. Offline backend tests cover API, domain, preview, roles, sharing, privacy/deletion, startup, and graph behavior; the current v11 Playwright test checks Planning impact-chat availability, not complete provider workflows.",
       "evidence": [
         {
           "resource": "repo://backend/tests/conftest.py",
-          "version": "repo-file-v1:sha256:b5106201b0971af2d6f316a2163721d69c5863552128afcd8523efbc36954feb"
+          "version": "repo-file-v1:sha256:dd6abe34292abe8226711d3db044fac888dc3d88e66fac336354a094b77aae47"
         },
         {
           "resource": "repo://backend/tests/test_api.py",
           "version": "repo-file-v1:sha256:f57ecf4e5b1c5b082a9ad6c6c6d9db3bbe1e142a1681e8d8bb8a465f9c3c726e"
         },
         {
+          "resource": "repo://backend/tests/test_privacy.py",
+          "version": "repo-file-v1:sha256:1e539ed3103aa931d913623b3e23c49cdabd2602fe3eac592d0b4203f4b26b76"
+        },
+        {
           "resource": "repo://backend/tests/test_roles.py",
-          "version": "repo-file-v1:sha256:a76f671faa3cb0f803de06a29e7ff89b90c6442f992163b457187621af428f5e"
+          "version": "repo-file-v1:sha256:48c355b84983218137915406aa51bb39b7bbe1fcfa57a93a255b2f372aae0824"
         },
         {
           "resource": "repo://backend/tests/test_share_tokens.py",
-          "version": "repo-file-v1:sha256:ee1187aba5c065becfdc321b85ce0958213037899ad66dda6f875719c59ee32e"
+          "version": "repo-file-v1:sha256:4e0739ac6643ae754183f81a4f443ee978d56f51f4f21f4d1d77cfbb45dd96b5"
+        },
+        {
+          "resource": "repo://backend/tests/test_startups.py",
+          "version": "repo-file-v1:sha256:095c53665aeff8e92d062c463b17366c58f9a0997e78f25330ab0f2882ed644e"
         },
         {
           "resource": "repo://frontend/e2e/v11.spec.ts",
@@ -182,23 +206,19 @@
         },
         {
           "resource": "repo://frontend/src/app/eligibility/page.tsx",
-          "version": "repo-file-v1:sha256:6d6004c97f363bd54dbc46c3d29ef164b539aca73ecd68d97142d7ef10acfb11"
-        },
-        {
-          "resource": "repo://frontend/src/app/full-proposal/page.tsx",
-          "version": "repo-file-v1:sha256:e035b050f12955bb628fc94f981c755f6fe0b6072a0ccd50b3c139354093b791"
+          "version": "repo-file-v1:sha256:7e7e777a48a142396c083dfdf94129f426887b94f89df5cf89d8edc854bd38b2"
         },
         {
           "resource": "repo://frontend/src/app/planning/page.tsx",
-          "version": "repo-file-v1:sha256:79a16719e5385ae9b2409d3eb80e92b1f63c172244cbc95c45defc17f8bde93b"
+          "version": "repo-file-v1:sha256:3c44cd39bf6257d9720144351eafe307df5fc9be40c286945b0cb5496feda6b2"
         },
         {
           "resource": "repo://frontend/src/app/search/page.tsx",
-          "version": "repo-file-v1:sha256:37879417d414546f8da44d76535b88c11f6d7c539068fee6753fe88e4db882a7"
+          "version": "repo-file-v1:sha256:2b4b4577ee8d8441623294c7a9e7842de82193ccf8f4cebf2d6f0524247ba9b0"
         },
         {
           "resource": "repo://frontend/src/components/DraftPage.tsx",
-          "version": "repo-file-v1:sha256:29e38aa05f1f9ff30c269f87166f1651c7d9d29e98681f476a76f76e804d7df1"
+          "version": "repo-file-v1:sha256:f9d6f4940bd1cef2914c544d13bed0e23bcbc8d6c8dbdaf729d1f0660cce7ecb"
         }
       ]
     },
@@ -208,19 +228,19 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/graphs/runtime.py",
-          "version": "repo-file-v1:sha256:8124f11894e6a75c82e3e64ee6dcead54007eae91e1233ca2e798367b317fde7"
+          "version": "repo-file-v1:sha256:ad3f9f0c443b709f43a077d77b2307a01ad2d9a170c5a11d661f870e542d7971"
         },
         {
           "resource": "repo://frontend/src/lib/actions.ts",
-          "version": "repo-file-v1:sha256:d2fc1e1b30d436e87332797bc929ee6cd929a44650836627245804a0a3e720c5"
+          "version": "repo-file-v1:sha256:8d0644d0ee519c583e0b73bfcde1d4b6d9fe77eb669dd47d74a522f7f207daca"
         }
       ]
     },
@@ -230,15 +250,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/db/database.py",
-          "version": "repo-file-v1:sha256:6239cfb7c0ea7b53444e46ec471e86c19334fd4e57217b18776240068a67d4e4"
+          "version": "repo-file-v1:sha256:05e327c67057be51ebc784851fadc08bf728595798aff761b8a6ee9edce14da2"
         },
         {
           "resource": "repo://backend/src/app/graphs/runtime.py",
-          "version": "repo-file-v1:sha256:8124f11894e6a75c82e3e64ee6dcead54007eae91e1233ca2e798367b317fde7"
+          "version": "repo-file-v1:sha256:ad3f9f0c443b709f43a077d77b2307a01ad2d9a170c5a11d661f870e542d7971"
         }
       ]
     },
@@ -248,25 +268,25 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/src/app/agents/preview.py",
-          "version": "repo-file-v1:sha256:94385a77392ea084cadc13bc1cf3fb449a78260050187fdd00a8b3a82eb83a83"
+          "version": "repo-file-v1:sha256:17975e189786b38b0d8fa9d34b8abdf98ec77d7f302d0e782ea402b51ff185b4"
         },
         {
           "resource": "repo://frontend/src/components/DraftPage.tsx",
-          "version": "repo-file-v1:sha256:29e38aa05f1f9ff30c269f87166f1651c7d9d29e98681f476a76f76e804d7df1"
+          "version": "repo-file-v1:sha256:f9d6f4940bd1cef2914c544d13bed0e23bcbc8d6c8dbdaf729d1f0660cce7ecb"
         }
       ]
     },
     {
       "id": "claim_7045b03b0165447a9a1fdb58cb0b8c75",
-      "statement": "Backend tests use offline settings with provider keys cleared and a temporary embedded PostgreSQL database; the per-test clean_db fixture truncates relevant tables, while the focused Playwright v11 test checks only the share-link button and Planning impact chat visibility.",
+      "statement": "Backend tests clear provider keys and use a temporary embedded PostgreSQL database; the per-test clean_db fixture truncates relevant tables. The current focused Playwright v11 test checks Planning impact-chat availability, not end-to-end provider workflows or Workspace access control.",
       "evidence": [
         {
-          "resource": "repo://backend/tests/conftest.py#L33-L62",
-          "version": "repo-lines-v1:sha256:e7c8b9c2f8c57f4385e5477c936f4179037117e89d0966889c3621cebe7fa0aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZjYyYzk4MTkwNDlhM2Y0MGNhYTU4YjI0ZWFmNGUwMTM1MTJmZGU5ZmRmMTY4MjlhZDVmNDA1ZmEyMDI0M2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxYmEyYWM1ZDYzMzNhNWI5ZmIzNTFmNjg3N2Q2Mzg5MjQxYTU5NzgzOGE1ODdhNmJmYzgyOTAxYzZkOTkyMmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzZDkzNGI4ZGMzOWJjNTZhNjQ5NWMzNjJmZDExMDdkOTY2OWFlM2Q2MzkxNGNkNzczMzExMDQwMWI1YmI5NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiMmRjZDRkMDA1YmQ2MzIzZGNkZWI0ZWQyYzJjNTljZjcwNDYzMjY5ZTcwMDY1NzYxZGE1NTBjNTI4MmE3ZmUifQ"
+          "resource": "repo://backend/tests/conftest.py#L33-L72",
+          "version": "repo-lines-v1:sha256:843b0efd46c42d1f097176b98eb5495e9ae088e37610b8860bde02d147076f6f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZjYyYzk4MTkwNDlhM2Y0MGNhYTU4YjI0ZWFmNGUwMTM1MTJmZGU5ZmRmMTY4MjlhZDVmNDA1ZmEyMDI0M2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkOGJhMDIzNTBlZGY2NGRkYTg5ODBjOTE5NTQ5MTQ2YTliYjFmMDE4N2EwMDgxZTRiZjJjZjlkNDU4MTJhNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzZDkzNGI4ZGMzOWJjNTZhNjQ5NWMzNjJmZDExMDdkOTY2OWFlM2Q2MzkxNGNkNzczMzExMDQwMWI1YmI5NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiMmRjZDRkMDA1YmQ2MzIzZGNkZWI0ZWQyYzJjNTljZjcwNDYzMjY5ZTcwMDY1NzYxZGE1NTBjNTI4MmE3ZmUifQ"
         },
         {
           "resource": "repo://frontend/e2e/v11.spec.ts#L1-L9",
@@ -280,33 +300,33 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/auth.py",
-          "version": "repo-file-v1:sha256:be410aa41e1b242c014c17d26999c1fae58385d270f7507b64225640a774d785"
+          "version": "repo-file-v1:sha256:08f8804153638d17bd2a9431fcef30f240187c33e3a94bf6b5b3613b1f10d691"
         },
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/api/members.py",
-          "version": "repo-file-v1:sha256:1c8055cd07eeb21b9d039b792046a276b58a1ecca76240ca58f849bf68f3db65"
+          "version": "repo-file-v1:sha256:45781494cfb5f73a3cdf74be318d5afac96aa35f9dc8d3cb747971650a4710a1"
         },
         {
           "resource": "repo://backend/src/app/api/share_links.py",
-          "version": "repo-file-v1:sha256:5baf059a5bc86d4b4fa8236a0505042fc95ba73b604dbe5c0d642f53db1bb820"
+          "version": "repo-file-v1:sha256:7d084360621361460edbdc688498d66d4002d80c602f057b4c892125cdc676e7"
         }
       ]
     },
     {
       "id": "claim_5d47bcea6a5245bc946d36450901f31d",
-      "statement": "`/api/health` returns a fixed `ok` indicator and whether an OpenRouter key is configured; it does not probe PostgreSQL or the LangGraph runtime, so it is not a database or graph-readiness check.",
+      "statement": "`/api/health` probes the application database with `SELECT 1` and returns 503 when the database is unreachable; it also reports whether LLM access is configured and the latest background model-check report, with provider reachability unknown until a check has run.",
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
-          "resource": "repo://backend/src/app/graphs/runtime.py",
-          "version": "repo-file-v1:sha256:8124f11894e6a75c82e3e64ee6dcead54007eae91e1233ca2e798367b317fde7"
+          "resource": "repo://backend/src/app/model_checks.py",
+          "version": "repo-file-v1:sha256:b842cbb6fd4328fe08f14e3e074d833ce157307f3b358fa3f31f4295fe3635a4"
         }
       ]
     },
@@ -316,15 +336,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/errors.py",
-          "version": "repo-file-v1:sha256:00158209deb4d275a98bb63bb1e483ba5b99d400c53faf8719880f28f7676a5b"
+          "version": "repo-file-v1:sha256:67b66674fcd1d0f6055b987cc5744ee1752965b94f3d74d388fd2fee095e376f"
         }
       ]
     },
@@ -334,11 +354,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/domain/workspace.py",
-          "version": "repo-file-v1:sha256:1b28f44f598c115b5747c8563c85a581496104d49830e9c25bc10c157e969d68"
+          "version": "repo-file-v1:sha256:e421d04e8210785225f9a94882f155bed6da38672578ae053fa622418366781f"
         }
       ]
     },
@@ -348,7 +368,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/search.py",
-          "version": "repo-file-v1:sha256:8758d4eec7c727b5cf7aa052eee90d75749e41cd238a3772b3b4d5ebd625cd1a"
+          "version": "repo-file-v1:sha256:1dca164435239df8c1efea267b29f557ee03bafd6d8c322228d8fbfe13c1d56d"
         }
       ]
     },
@@ -358,11 +378,11 @@
       "evidence": [
         {
           "resource": "repo://frontend/src/lib/actions.ts",
-          "version": "repo-file-v1:sha256:d2fc1e1b30d436e87332797bc929ee6cd929a44650836627245804a0a3e720c5"
+          "version": "repo-file-v1:sha256:8d0644d0ee519c583e0b73bfcde1d4b6d9fe77eb669dd47d74a522f7f207daca"
         },
         {
           "resource": "repo://frontend/src/lib/api.ts",
-          "version": "repo-file-v1:sha256:7b60cf752dd16eaa5fcdb37041a029358edeb082b35d906c0d09e1270a239d79"
+          "version": "repo-file-v1:sha256:40ca1de2e7f837a532533452525b45b347d1e2b23f9fc9e9f78fbd391510525e"
         }
       ]
     },
@@ -372,7 +392,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/auth.py",
-          "version": "repo-file-v1:sha256:be410aa41e1b242c014c17d26999c1fae58385d270f7507b64225640a774d785"
+          "version": "repo-file-v1:sha256:08f8804153638d17bd2a9431fcef30f240187c33e3a94bf6b5b3613b1f10d691"
         },
         {
           "resource": "repo://backend/src/app/db/accounts.py",
@@ -380,7 +400,7 @@
         },
         {
           "resource": "repo://backend/src/app/db/database.py",
-          "version": "repo-file-v1:sha256:6239cfb7c0ea7b53444e46ec471e86c19334fd4e57217b18776240068a67d4e4"
+          "version": "repo-file-v1:sha256:05e327c67057be51ebc784851fadc08bf728595798aff761b8a6ee9edce14da2"
         },
         {
           "resource": "repo://backend/src/app/domain/accounts.py",
@@ -394,7 +414,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/auth.py",
-          "version": "repo-file-v1:sha256:be410aa41e1b242c014c17d26999c1fae58385d270f7507b64225640a774d785"
+          "version": "repo-file-v1:sha256:08f8804153638d17bd2a9431fcef30f240187c33e3a94bf6b5b3613b1f10d691"
         },
         {
           "resource": "repo://backend/src/app/db/accounts.py",
@@ -412,7 +432,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/share_links.py",
-          "version": "repo-file-v1:sha256:5baf059a5bc86d4b4fa8236a0505042fc95ba73b604dbe5c0d642f53db1bb820"
+          "version": "repo-file-v1:sha256:7d084360621361460edbdc688498d66d4002d80c602f057b4c892125cdc676e7"
         },
         {
           "resource": "repo://backend/src/app/db/accounts.py",
@@ -420,7 +440,7 @@
         },
         {
           "resource": "repo://backend/src/app/db/database.py",
-          "version": "repo-file-v1:sha256:6239cfb7c0ea7b53444e46ec471e86c19334fd4e57217b18776240068a67d4e4"
+          "version": "repo-file-v1:sha256:05e327c67057be51ebc784851fadc08bf728595798aff761b8a6ee9edce14da2"
         },
         {
           "resource": "repo://backend/src/app/domain/accounts.py",
@@ -438,15 +458,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/config.py",
-          "version": "repo-file-v1:sha256:2c80499471bcd37898c5843214813cc33a6bb475534a8ab5d1815ddab31cd79c"
+          "version": "repo-file-v1:sha256:deb2b890cb5b3482b041d5c2b3a0e370c0026db4729acf1943c842d41c5b6972"
         },
         {
           "resource": "repo://frontend/next.config.ts",
-          "version": "repo-file-v1:sha256:569bc2c5ec3145dc69a6ce36d34b0e640d81924c76b274198ab0a1547e7e2da0"
+          "version": "repo-file-v1:sha256:9c2021966891d2c66e3e831a4ecc6bbdceff988b4fb7ef6428f63339f1fc8c89"
         },
         {
           "resource": "repo://frontend/src/lib/api.ts",
-          "version": "repo-file-v1:sha256:7b60cf752dd16eaa5fcdb37041a029358edeb082b35d906c0d09e1270a239d79"
+          "version": "repo-file-v1:sha256:40ca1de2e7f837a532533452525b45b347d1e2b23f9fc9e9f78fbd391510525e"
         }
       ]
     },
@@ -456,11 +476,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/db/repositories.py",
-          "version": "repo-file-v1:sha256:72d7711b2005c69780fd3d4b38f3c0b6aeadcdc47c1cfc50abcd8ec390279ca5"
+          "version": "repo-file-v1:sha256:900888eaece485e60be98c7cdb5bc576776a6fb1e87a2b111a8a173aed844850"
         },
         {
           "resource": "repo://backend/src/app/domain/workspace.py",
-          "version": "repo-file-v1:sha256:1b28f44f598c115b5747c8563c85a581496104d49830e9c25bc10c157e969d68"
+          "version": "repo-file-v1:sha256:e421d04e8210785225f9a94882f155bed6da38672578ae053fa622418366781f"
         }
       ]
     },
@@ -474,13 +494,61 @@
         },
         {
           "resource": "repo://backend/src/app/agents/search.py",
-          "version": "repo-file-v1:sha256:8758d4eec7c727b5cf7aa052eee90d75749e41cd238a3772b3b4d5ebd625cd1a"
+          "version": "repo-file-v1:sha256:1dca164435239df8c1efea267b29f557ee03bafd6d8c322228d8fbfe13c1d56d"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2a8708536604a5180853dc172ea31f4",
+      "statement": "Startup Profile data is keyed to the signed-in user account rather than a Workspace, and profile operations cannot read another user's profile. The public country/options endpoints are informational; opening a Workspace accepts only an open call from the user's saved matches or shortlist and creates a separately owned Workspace.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/api/startups.py",
+          "version": "repo-file-v1:sha256:72444b4eb7e392e5c4a3cda9a180a4b6d2a18df0bb0b0943a3910f008877c811"
+        },
+        {
+          "resource": "repo://backend/src/app/db/startups.py",
+          "version": "repo-file-v1:sha256:259bc105a223389fc3abf1ecf289df7e6e61e145ed4aace08c474a2d3a89bee5"
+        },
+        {
+          "resource": "repo://backend/src/app/domain/startup_follow_up.py",
+          "version": "repo-file-v1:sha256:14e0eec6d03d5863cc25f2e16ec158cdd9986acc464b092f0e97cd7eccfdf1fe"
+        },
+        {
+          "resource": "repo://backend/tests/test_startups.py",
+          "version": "repo-file-v1:sha256:095c53665aeff8e92d062c463b17366c58f9a0997e78f25330ab0f2882ed644e"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b032820ee96416087cc1da78b529d70",
+      "statement": "Workspace LangSmith tracing is opt-in by its owner and redacted before submission; deleting a Workspace removes LangGraph Store items and checkpoint threads before deleting application Workspace rows and scoped documents/usage, while related memberships and share tokens cascade.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/api/privacy.py",
+          "version": "repo-file-v1:sha256:940add30311d942a739a8825260c3f5c024f4361887acbb78d630ce8a0998706"
+        },
+        {
+          "resource": "repo://backend/src/app/db/repositories.py",
+          "version": "repo-file-v1:sha256:900888eaece485e60be98c7cdb5bc576776a6fb1e87a2b111a8a173aed844850"
+        },
+        {
+          "resource": "repo://backend/src/app/graphs/runtime.py",
+          "version": "repo-file-v1:sha256:ad3f9f0c443b709f43a077d77b2307a01ad2d9a170c5a11d661f870e542d7971"
+        },
+        {
+          "resource": "repo://backend/src/app/tracing.py",
+          "version": "repo-file-v1:sha256:aa3ce6d1817e084f1c74865a57d87ff42dd90aabedf98014e700ef9381c4f1d4"
+        },
+        {
+          "resource": "repo://backend/tests/test_privacy.py",
+          "version": "repo-file-v1:sha256:1e539ed3103aa931d913623b3e23c49cdabd2602fe3eac592d0b4203f4b26b76"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-04T06:22:34.463Z"
+    "at": "2026-12-10T12:40:11.696Z"
   }
 }

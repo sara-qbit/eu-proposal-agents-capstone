@@ -1,3 +1,3 @@
 # Files
 
-- [External Data Sources, Models, and Retrieval](external-data-sources.md) - Documents how Search and agent Actions use the Funding & Tenders Portal, OpenRouter, OpenAlex/CORDIS, arXiv, PostgreSQL caching, and hybrid RAG. Explains caller boundaries, source-specific failures, indexing and persistence choices, consent and resume behavior, configuration, and the limits of focused test coverage.
+- [External Data Sources](external-data-sources.md) - Traces how Search, agent Actions, and startup matching use the Funding & Tenders Portal, OpenRouter, OpenAlex, arXiv, and CORDIS, including their cache and persistence boundaries. Explains source-specific degradation, consent-gated retrieval, and the separate bulk CORDIS participant dataset.

@@ -1,11 +1,11 @@
 ---
 type: architecture concept
-title: Agent Runtime and Graph Execution
+title: Agent Runtime
 description: Explains how user-selected Actions dispatch to compiled LangGraph stages, construct request-scoped context, stream typed events, and persist stage outputs. Covers tool and structured-output safeguards, human pauses and resume, previews, model fallback, and runtime resource lifecycle.
 tags: [agents, LangGraph, runtime, actions, streaming, persistence]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-04T06:22:34.463Z
+    at: 2026-12-10T12:40:11.696Z
 sources:
   - id: openwiki-source-f924408b63f89024bfd24aab
     resource: repo://backend/src/app/agents/actions.py
@@ -33,10 +33,14 @@ sources:
     resource: repo://backend/src/app/graphs/runtime.py
   - id: openwiki-source-fa18f326a6ee2951d39b394c
     resource: repo://backend/src/app/llm.py
-  - id: openwiki-source-bfa4209ee0000968ee82a51e
-    resource: repo://backend/src/app/prompts.py
   - id: openwiki-source-80d02c0fb9359984aa961b68
     resource: repo://backend/src/app/tools/agent_tools.py
+  - id: openwiki-source-7cfac895bec7afe45a6f7773
+    resource: repo://backend/tests/test_agent_context.py
+  - id: openwiki-source-e6412d150457778d6fa12426
+    resource: repo://backend/tests/test_budget_justification.py
+  - id: openwiki-source-0695d564f671bc0e5897231d
+    resource: repo://backend/tests/test_failure_paths.py
   - id: openwiki-source-68438fb3ab831d26580ff285
     resource: repo://backend/tests/test_preview.py
   - id: openwiki-source-8805376ddddfcc1357588a7b
@@ -55,7 +59,7 @@ sources:
     resource: repo://frontend/src/lib/actions.ts
   - id: openwiki-source-565f14ed581b35eb127faed4
     resource: repo://frontend/src/lib/useAgent.tsx
-generated: { by: "openwiki/0.9.0", at: "2026-12-04T06:22:34.463Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T12:40:11.696Z" }
 ---
 
 # Agent Runtime and Graph Execution
@@ -74,6 +78,7 @@ An **Action** is a user-selected unit of agent work. The backend maps its key th
 | `key_questions` | `key_questions` | Typed `KeyAnswers`; selected keys, or all five by default, merge into existing answers |
 | `impact` | `impact` | Typed `ImpactPlan` saved as `impact_plan` |
 | `work_plan` | `work_plan` | Typed `WorkPlan` normalized into editable Workspace work packages and associated details |
+| `budget_justification` | `budget_justification` | Typed cost-item justifications; requires budget items, keeps the first usable answer per current cost item, and preserves saved rows the agent did not rewrite |
 | `chat_sea`, `chat_pm` | corresponding chat stage | Natural-language message in the selected agent's conversation for the current funding target |
 | `pager`, `four` | corresponding draft kind | Shared drafting graph with writing, evaluation, and a human-review interrupt |
 
@@ -83,7 +88,7 @@ The frontend's Action keys and event union are defined in [`frontend/src/lib/act
 
 FastAPI lifespan configures optional tracing, initializes the database and LangGraph PostgreSQL runtime before serving requests, starts background model checks, and closes the check task, graph runtime, and database on shutdown. The graph runtime provisions an `AsyncPostgresSaver` for checkpoints and an `AsyncPostgresStore` for long-term memories from a shared connection pool. Graphs compile against the initialized checkpointer. The checkpointer owns resumable graph state; the Workspace row is a separate durable store for user/project inputs and Action outputs.
 
-For a live Action, the runner validates the Action key and checks LLM availability. New live runs are subject to per-Workspace rate limiting; chat and idea-assessment messages are nonblank and at most 2,000 characters, and chat-like text passes a relevance and prompt-injection guard. Resume skips the new-run rate limit and guard. The runner resolves the funding target, loads applicable memories, call brief and project-list context, then builds an `AgentContext` with model choice, project/call context and rules, prior results, search query, partner countries, and deterministic arXiv eligibility.
+For a live Action, the runner validates the Action key and checks LLM availability. New live runs are subject to per-Workspace rate limiting; chat and idea-assessment messages are nonblank and at most 2,000 characters, and chat-like text passes a relevance and prompt-injection guard. Chat focus has a 500-character limit. The resume route caps its JSON decision at 20,000 characters, and the Action route caps the list of key-question selections at 500 characters. Resume skips the new-run rate limit and guard. The runner resolves the funding target, loads applicable memories, call brief and project-list context, then builds an `AgentContext` with model choice, project/call context and rules, prior results, search query, partner countries, and deterministic arXiv eligibility.
 
 `AgentContext` is request-scoped in a Python `ContextVar`, not serialized into graph state or retrieved by thread ID. Graph nodes and tools read it through `current_ctx()`. The runner binds it around each streamed stage and removes it when that stage exits, including pause and failure; a resumed request rebuilds context from the then-current Workspace. This isolates concurrent requests and means changed Workspace data can inform a resumed stage. Chat threads are stable per Workspace, agent, and funding target; other stages get fresh thread IDs. Stable chat threads preserve conversation state without mixing different selected calls.
 
@@ -204,6 +209,7 @@ Focused automated validation includes:
 - [`test_safeguards.py`](../../backend/tests/test_safeguards.py): guard fail-closed behavior, tool allowlists, eight-call budget, and input caps.
 - [`test_agent_context.py`](../../backend/tests/test_agent_context.py): request-context isolation, cleanup, concurrent Actions, and arXiv/draft pause and resume context.
 - [`test_v03_backend.py`](../../backend/tests/test_v03_backend.py): guard refusal, rate limiting, and draft structure/scoring helpers; [`frontend/e2e/v03.spec.ts`](../../frontend/e2e/v03.spec.ts) exercises live Pager review and chat refusal.
+- [`test_budget_justification.py`](../../backend/tests/test_budget_justification.py): budget prerequisites, result normalization, and incomplete-output failures.
 - [`test_model_checks.py`](../../backend/tests/test_model_checks.py): model health and model fallback behavior.
 
 These tests do not replace checking the PostgreSQL-backed recovery path in the integration environment when changing pause/resume behavior. See [Validation Strategy](../testing/validation-strategy.md) for the broader test approach.

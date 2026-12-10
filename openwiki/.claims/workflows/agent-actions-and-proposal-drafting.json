@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9fcc2d377bdc0388f934f07dfbb5a4d1ef4e04d7f47e3f891dd1e0183b8695ce",
+  "pageVersion": "sha256:f68bb3f0ef4ba74d6554b3e8e58728fbbb6523cfde56ddc451fb206acc6a6b80",
   "claims": [
     {
       "id": "claim_9b53a26469c64e02ac24017de1b1832f",
@@ -8,11 +8,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/planner.py",
-          "version": "repo-file-v1:sha256:d4c369da22b30d65f35b0e5690ec7d7caba3a7a2ba72e91458059c051d07a246"
+          "version": "repo-file-v1:sha256:baf564b3aa935c9f772fab8a4022d852bfeec1931ecb94d601ada315d59711f0"
         },
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         }
       ]
     },
@@ -22,11 +22,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/src/app/agents/context.py",
-          "version": "repo-file-v1:sha256:0533d354c672603682f18635863407b11791c01ec74b3236a281bf2a94cd7566"
+          "version": "repo-file-v1:sha256:16be64f97083cf4b5f1c33dc22a94ed3a252b38156760d873b643b293c6d1b3c"
         }
       ]
     },
@@ -36,7 +36,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/src/app/agents/call_brief.py",
@@ -44,7 +44,7 @@
         },
         {
           "resource": "repo://backend/src/app/agents/context.py",
-          "version": "repo-file-v1:sha256:0533d354c672603682f18635863407b11791c01ec74b3236a281bf2a94cd7566"
+          "version": "repo-file-v1:sha256:16be64f97083cf4b5f1c33dc22a94ed3a252b38156760d873b643b293c6d1b3c"
         },
         {
           "resource": "repo://backend/src/app/agents/project_list.py",
@@ -58,7 +58,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/graphs/react.py",
-          "version": "repo-file-v1:sha256:7882239111d304f2ff52ada1ab09ce8e15da4e3c3a6a9aef1030be48f494b12a"
+          "version": "repo-file-v1:sha256:a006fc1520d75bff90da315cd0ed8e28f897e3e6af7ffe56275519fa6bcc39ca"
         }
       ]
     },
@@ -72,7 +72,7 @@
         },
         {
           "resource": "repo://backend/src/app/tools/agent_tools.py",
-          "version": "repo-file-v1:sha256:9a9b55df2f34c1a62ce060534612a55faa0cfb2d847afdb77b303615b45dc274"
+          "version": "repo-file-v1:sha256:610bd94d2a7cc58e6ed8bcafcbfaceb6c963f03109711cc2398d86bc3501a146"
         }
       ]
     },
@@ -82,15 +82,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/context.py",
-          "version": "repo-file-v1:sha256:0533d354c672603682f18635863407b11791c01ec74b3236a281bf2a94cd7566"
+          "version": "repo-file-v1:sha256:16be64f97083cf4b5f1c33dc22a94ed3a252b38156760d873b643b293c6d1b3c"
         },
         {
           "resource": "repo://backend/src/app/tools/agent_tools.py",
-          "version": "repo-file-v1:sha256:9a9b55df2f34c1a62ce060534612a55faa0cfb2d847afdb77b303615b45dc274"
+          "version": "repo-file-v1:sha256:610bd94d2a7cc58e6ed8bcafcbfaceb6c963f03109711cc2398d86bc3501a146"
         },
         {
           "resource": "repo://backend/tests/test_v02_backend.py",
-          "version": "repo-file-v1:sha256:dbfedc0a7bae6fc4bb0762be32f8feb191a9bda9fcbf537a05c70526eb182100"
+          "version": "repo-file-v1:sha256:4692286cad9faee635946d0f1d6d08eb0d85907c64a82b53bc3c044093fc2946"
         }
       ]
     },
@@ -104,7 +104,7 @@
         },
         {
           "resource": "repo://backend/tests/test_v02_backend.py",
-          "version": "repo-file-v1:sha256:dbfedc0a7bae6fc4bb0762be32f8feb191a9bda9fcbf537a05c70526eb182100"
+          "version": "repo-file-v1:sha256:4692286cad9faee635946d0f1d6d08eb0d85907c64a82b53bc3c044093fc2946"
         }
       ]
     },
@@ -114,11 +114,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         }
       ]
     },
@@ -128,11 +128,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/src/app/graphs/runtime.py",
-          "version": "repo-file-v1:sha256:8124f11894e6a75c82e3e64ee6dcead54007eae91e1233ca2e798367b317fde7"
+          "version": "repo-file-v1:sha256:ad3f9f0c443b709f43a077d77b2307a01ad2d9a170c5a11d661f870e542d7971"
         }
       ]
     },
@@ -142,15 +142,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/src/app/agents/guard.py",
-          "version": "repo-file-v1:sha256:f1d2efa2ebb1f254d2a8b83fa8406314c42591d631ac0e339dbe0d078618cc69"
+          "version": "repo-file-v1:sha256:67bec458f75524e9c7124620fa046723416dc4024b9bb23c46c143c6c58e9050"
         },
         {
           "resource": "repo://backend/src/app/graphs/react.py",
-          "version": "repo-file-v1:sha256:7882239111d304f2ff52ada1ab09ce8e15da4e3c3a6a9aef1030be48f494b12a"
+          "version": "repo-file-v1:sha256:a006fc1520d75bff90da315cd0ed8e28f897e3e6af7ffe56275519fa6bcc39ca"
         }
       ]
     },
@@ -160,11 +160,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/tests/test_v10_backend.py",
-          "version": "repo-file-v1:sha256:c93b6bf5896546286b1bd682f53bf117bcad3fe614f102eb893186fdeb202226"
+          "version": "repo-file-v1:sha256:55c31b10e43d65402ce8925d843730cd3bb14b75820b6c7d7d8b2f84436ad707"
         }
       ]
     },
@@ -174,11 +174,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/drafting.py",
-          "version": "repo-file-v1:sha256:d58f559a7d9ac75e7cb4ba19b0011cd8a51ca4f3f8caf750ec19ea66103c8856"
+          "version": "repo-file-v1:sha256:7199ca6f6b7e3c99313daf5330aa922e7b14b14b2871e99eb47d2aa79fc22e67"
         },
         {
           "resource": "repo://backend/tests/test_v03_backend.py",
-          "version": "repo-file-v1:sha256:d8885607070608c7f1e931879fb59ca5e017c0edf8594764c124699f165db013"
+          "version": "repo-file-v1:sha256:c45e8190fe64ac1bd699d60747256169b9568a2f2cd6e382cf83bcebbb1eed9a"
         }
       ]
     },
@@ -188,11 +188,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/drafting.py",
-          "version": "repo-file-v1:sha256:d58f559a7d9ac75e7cb4ba19b0011cd8a51ca4f3f8caf750ec19ea66103c8856"
+          "version": "repo-file-v1:sha256:7199ca6f6b7e3c99313daf5330aa922e7b14b14b2871e99eb47d2aa79fc22e67"
         },
         {
           "resource": "repo://backend/tests/test_v03_backend.py",
-          "version": "repo-file-v1:sha256:d8885607070608c7f1e931879fb59ca5e017c0edf8594764c124699f165db013"
+          "version": "repo-file-v1:sha256:c45e8190fe64ac1bd699d60747256169b9568a2f2cd6e382cf83bcebbb1eed9a"
         }
       ]
     },
@@ -202,11 +202,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/src/app/agents/drafting.py",
-          "version": "repo-file-v1:sha256:d58f559a7d9ac75e7cb4ba19b0011cd8a51ca4f3f8caf750ec19ea66103c8856"
+          "version": "repo-file-v1:sha256:7199ca6f6b7e3c99313daf5330aa922e7b14b14b2871e99eb47d2aa79fc22e67"
         },
         {
           "resource": "repo://frontend/src/components/ReviewPanel.tsx",
@@ -220,15 +220,15 @@
       "evidence": [
         {
           "resource": "repo://frontend/src/components/DraftPage.tsx",
-          "version": "repo-file-v1:sha256:29e38aa05f1f9ff30c269f87166f1651c7d9d29e98681f476a76f76e804d7df1"
+          "version": "repo-file-v1:sha256:f9d6f4940bd1cef2914c544d13bed0e23bcbc8d6c8dbdaf729d1f0660cce7ecb"
         },
         {
           "resource": "repo://frontend/src/lib/actions.ts",
-          "version": "repo-file-v1:sha256:d2fc1e1b30d436e87332797bc929ee6cd929a44650836627245804a0a3e720c5"
+          "version": "repo-file-v1:sha256:8d0644d0ee519c583e0b73bfcde1d4b6d9fe77eb669dd47d74a522f7f207daca"
         },
         {
           "resource": "repo://frontend/src/lib/useAgent.tsx",
-          "version": "repo-file-v1:sha256:b4f8d41b8025d0330d8a7679beb815ba872191e4b492dc9a0445bc6c894a5e3d"
+          "version": "repo-file-v1:sha256:a0a014b864db11dbd8d17bf7eaa12e80035b1bdfb40c6482a4482ac7b02fa302"
         }
       ]
     },
@@ -238,23 +238,23 @@
       "evidence": [
         {
           "resource": "repo://backend/tests/test_v02_backend.py",
-          "version": "repo-file-v1:sha256:dbfedc0a7bae6fc4bb0762be32f8feb191a9bda9fcbf537a05c70526eb182100"
+          "version": "repo-file-v1:sha256:4692286cad9faee635946d0f1d6d08eb0d85907c64a82b53bc3c044093fc2946"
         },
         {
           "resource": "repo://backend/tests/test_v03_backend.py",
-          "version": "repo-file-v1:sha256:d8885607070608c7f1e931879fb59ca5e017c0edf8594764c124699f165db013"
+          "version": "repo-file-v1:sha256:c45e8190fe64ac1bd699d60747256169b9568a2f2cd6e382cf83bcebbb1eed9a"
         },
         {
           "resource": "repo://backend/tests/test_v10_backend.py",
-          "version": "repo-file-v1:sha256:c93b6bf5896546286b1bd682f53bf117bcad3fe614f102eb893186fdeb202226"
+          "version": "repo-file-v1:sha256:55c31b10e43d65402ce8925d843730cd3bb14b75820b6c7d7d8b2f84436ad707"
         },
         {
           "resource": "repo://frontend/e2e/v02.spec.ts",
-          "version": "repo-file-v1:sha256:5dcb35ad39313873b71e4bdae78f47d1bb6f42ef1dc1dd73fc027f0fb1c70050"
+          "version": "repo-file-v1:sha256:164d688d8ed1bcc534971e06a02cedcecf84066a9a305ef90bd1ce0b5ef7156c"
         },
         {
           "resource": "repo://frontend/e2e/v03.spec.ts",
-          "version": "repo-file-v1:sha256:defdde40bf678d851e5b4360c0d3fd8f3ce380a192c03b92eaa58a797286ba48"
+          "version": "repo-file-v1:sha256:1d9f87cd7e96fd347274536161546172cdc301970d700440fb1d65c08dbaf2f0"
         }
       ]
     },
@@ -264,29 +264,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/src/app/agents/preview.py",
-          "version": "repo-file-v1:sha256:94385a77392ea084cadc13bc1cf3fb449a78260050187fdd00a8b3a82eb83a83"
+          "version": "repo-file-v1:sha256:17975e189786b38b0d8fa9d34b8abdf98ec77d7f302d0e782ea402b51ff185b4"
         },
         {
           "resource": "repo://backend/tests/test_preview.py",
           "version": "repo-file-v1:sha256:84871bfa659d061294bc3185a76730d6928eccdfcd950cace6bef908cadeadff"
-        }
-      ]
-    },
-    {
-      "id": "claim_b1cd15a5d30049698b9d3d1f4d13edf7",
-      "statement": "The Planner endpoint computes deadlines, funding/budget and work-plan/impact feedback deterministically from Workspace state; its advisory outputs do not themselves generate or repair proposed plans.",
-      "evidence": [
-        {
-          "resource": "repo://backend/src/app/agents/planner.py",
-          "version": "repo-file-v1:sha256:d4c369da22b30d65f35b0e5690ec7d7caba3a7a2ba72e91458059c051d07a246"
-        },
-        {
-          "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
         }
       ]
     },
@@ -296,33 +282,29 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/drafting.py",
-          "version": "repo-file-v1:sha256:d58f559a7d9ac75e7cb4ba19b0011cd8a51ca4f3f8caf750ec19ea66103c8856"
+          "version": "repo-file-v1:sha256:7199ca6f6b7e3c99313daf5330aa922e7b14b14b2871e99eb47d2aa79fc22e67"
         },
         {
           "resource": "repo://backend/tests/test_v03_backend.py",
-          "version": "repo-file-v1:sha256:d8885607070608c7f1e931879fb59ca5e017c0edf8594764c124699f165db013"
+          "version": "repo-file-v1:sha256:c45e8190fe64ac1bd699d60747256169b9568a2f2cd6e382cf83bcebbb1eed9a"
         }
       ]
     },
     {
       "id": "claim_cb0cc69784644a46916d3972aa8cef29",
-      "statement": "Workspace persistence separates backend-owned Action results from editable input: the agent-data PATCH API allows only selected idea, key-answer, impact-plan and work-plan keys, while partner recommendations, draft outputs and pending run metadata cannot be patched through it. Generated work packages are applied to editable Workspace work packages, while their details and risks remain in agent data.",
+      "statement": "Workspace persistence separates backend-owned Action results from editable input: the agent-data PATCH API allows only selected idea, key-answer, impact-plan, work-plan and budget-justification keys, while partner recommendations, draft outputs and pending run metadata cannot be patched through it. Generated work packages are applied to editable Workspace work packages; their descriptions and section 3 data are stored in typed agent_data work-plan tables.",
       "evidence": [
         {
-          "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "resource": "repo://backend/src/app/agents/actions.py#L328-L376",
+          "version": "repo-lines-v1:sha256:8c98473a207a4810b81f198937df4e1233262d1b96debbf709758f793b3ad25c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1NWZlZGViOTZhM2YyNGQ4OTU5MzIxOTZmODAxODM0ODk5NzYwM2UzMDgwZGFkY2JlMjkxNWQzNWMyOWM2M2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiODI2ZWEwZDRiMzlhOGNhZGNjYjkzOTZmMDQ1NDNhNTQ4MzNiMjczMzQ4MjlmYzJmNWVjYzcyNzgxZmNhZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiZTBmZDY5NTI3MGM1NDFmNDEzMWI3MjhkOWI0ZmUzOTFjMjI2OWM0NzQ5YzUyMzYyZmQ0ZmM4NzFjMzEwNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0OWQzOGE3NzRiZDkyZmUzNmRkNGRjOWQ0OWY4Mzk4NmI0OTY4NjI0ZTBmOGE3NzAxYzAzMTAyYWViMjY5ZmMifQ"
         },
         {
-          "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "resource": "repo://backend/src/app/api/main.py#L350-L365",
+          "version": "repo-lines-v1:sha256:8024fd90cc9b6ce8364355e2a27000e36c4737af1cb1085087cd2d23444d6cdc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNWEzOGRiMmM4ZDI0MmNhNWFkNzU1MGU3M2E3OWU5NWRlN2I5ZjY5ZGZkYTVhOWRiZDJjNjgxZjAyMzQyZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4MmE0Yjk4ODEwZDBlYTI0NmM4ZGU2Mzk1ZmE2ZjhmZDk4ZmExYTJhOWRiNDE5Nzk0YzY5ZjdhMmZiZmNhZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5MTg4ZTg2ZjU0MzI4OTMzYmMwODc3YWYzYjc5M2IyOTQ2MjMyODFjZDYzYmI5M2YzMTBiZWViNTdmYjg0NDIifQ"
         },
         {
-          "resource": "repo://backend/src/app/domain/workspace.py",
-          "version": "repo-file-v1:sha256:1b28f44f598c115b5747c8563c85a581496104d49830e9c25bc10c157e969d68"
-        },
-        {
-          "resource": "repo://frontend/src/app/planning/page.tsx",
-          "version": "repo-file-v1:sha256:79a16719e5385ae9b2409d3eb80e92b1f63c172244cbc95c45defc17f8bde93b"
+          "resource": "repo://backend/src/app/domain/agent_data.py#L157-L178",
+          "version": "repo-lines-v1:sha256:d4e094830203b7d16b7e37dbc17b93cd2bc283693f51279f72ffb9c50f0cbd88:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2OTUxMDc1MWIxOGU2MDgzMDQyY2I4NDNkY2NmZjdiNTZmNGE1YTUzYzQ1MDU1NmNkNjBhZWEwYmVlOWQyMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlMWM4YTIzMzQ5NzUwNTEyYjc2YjJkY2JmNjNmMDI4NzBkNTkzNmNjYTc4ODNjNDliNjUxZmYwM2E4NGQxNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzMWIzNzMyYmE1MWVjMmE2NmY2NzIwZTViYTA0MjE1ZGMxZDMwNDllYzUxMTkzODEwNDA3MDYwMjM0OTQ4YzIifQ"
         }
       ]
     },
@@ -332,7 +314,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/drafting.py",
-          "version": "repo-file-v1:sha256:d58f559a7d9ac75e7cb4ba19b0011cd8a51ca4f3f8caf750ec19ea66103c8856"
+          "version": "repo-file-v1:sha256:7199ca6f6b7e3c99313daf5330aa922e7b14b14b2871e99eb47d2aa79fc22e67"
         },
         {
           "resource": "repo://backend/tests/test_private_guidance.py",
@@ -350,13 +332,91 @@
         },
         {
           "resource": "repo://backend/src/app/tools/agent_tools.py",
-          "version": "repo-file-v1:sha256:9a9b55df2f34c1a62ce060534612a55faa0cfb2d847afdb77b303615b45dc274"
+          "version": "repo-file-v1:sha256:610bd94d2a7cc58e6ed8bcafcbfaceb6c963f03109711cc2398d86bc3501a146"
+        }
+      ]
+    },
+    {
+      "id": "claim_f575a0bc3463474a9e0b5860d686347e",
+      "statement": "Budget-justification Action generation requires an open call with current main budget items, filters generated justifications against those items by partner and category, and retains previously saved justifications for items not rewritten; an empty usable result is rejected rather than saved.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L250-L264",
+          "version": "repo-lines-v1:sha256:8de3bc25cd7bfb60d3c4c3911ec1df015516949264445ffd9e752b0b6bcbe1a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjN2I3Y2Q5ODczNjZkNTNlODFlN2U5MzQ5NDc3MWZkMTI5NTk3ZTRjZGQ1NzM5MTkwZmQ3NGY2NDgzZjJiZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MGM2MDBhYjM5ZWRhMDgyMTU3NmM2NjY2MmY3MThhOTJhNTNlZjZhZmRmNjk3NmJhZjkxMmI5YjY4NGU0YjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjM2IyNDJkMDlkM2QyM2QxMmYzN2IxMmUzYzBmNDg5NzA3YWFiMmU2MzY0NzczN2FjN2E0MGI1MmQwYWQ1YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllMDU4NTJmOWFhNmFmMDE4ZmJmN2FiMzY3ZjllMmRmM2I3ZDE4ZjFlNGJmMzhhZjFmYTQxM2QyMzU4YmZhMmEifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L333-L376",
+          "version": "repo-lines-v1:sha256:b53f6cc68458c4469c0bb9032ea2fbdcd319cf9cabafabca4f7eeda592025b16:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxOThiNjczZDU1YThiOTkxYjljMzRmN2IwOWE5ZjhmMTc5MjllNjBkNzgxYWNlMzhiZDllMjY5N2ZhNTFjYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiODI2ZWEwZDRiMzlhOGNhZGNjYjkzOTZmMDQ1NDNhNTQ4MzNiMjczMzQ4MjlmYzJmNWVjYzcyNzgxZmNhZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3NWUzMzY5NjJjYjk5OTk2Zjc3NzFmYzU3OTc0MmRjZTU1NTZhMzE1MDJiNTkxMTE1NjM1MGMzMTFlYWQ4MjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0OWQzOGE3NzRiZDkyZmUzNmRkNGRjOWQ0OWY4Mzk4NmI0OTY4NjI0ZTBmOGE3NzAxYzAzMTAyYWViMjY5ZmMifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L400-L403",
+          "version": "repo-lines-v1:sha256:c2b244c1450062c3f9e183b3b4021d8f70579e049dc30433b3e2f8bb5b1b9391:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2I1NDAxMDQzZjM4M2QxYTFhNTBmNzlhMmY4MjIyN2U3Yzk1NmM0ZDEyNDMxYmM2ODJhN2RjZTI1MzZkMmI2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjg1MDU3NTkxNzA5ZGE4NTdlNWJlZjMyNTZkN2I0ZjMxZGYxMWYzNDkxNTRmODJhNzIyZmUzNGU5ODE2OTE2NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGJiODYwYTBkM2Y0Njc2OWVlY2I0ZDc1ZDlhZTUxMzE0OTBmNWIwZjMyM2ZlNGQ2NDM0YWZkYzc5MDUyNWVjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjc3ODA1ZjBkZTc2YjQ3NjE0YzhhNjQzNjJlY2ZkMGRmNWY0YzVhNTEwN2RhYTZhMDgyMzRjOWY2YTU3MmY3YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f8450066e4c1447ca29a76029be68fc3",
+      "statement": "Idea results undergo a post-generation citation grounding step: citations are checked against fetched papers and OpenAlex, confirmed missing papers are saved as unverified citations, and lookup failures remain unchecked rather than being marked missing.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L499-L502",
+          "version": "repo-lines-v1:sha256:66a44069978f5b37acfee9c68029150f5950be30a67117d58acd1d824c19146f:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAzNDMzNzVmMjY2NmYxYmYzZDQ3OTcyMTk3ODFhYjBhYmMxZDZjN2JhYjAyMzM4NjVjMGVjM2ExOWQ4N2I5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTRhZGI5ZjQ5ODE2OGU3NDhmMjQ4NjVhMDdhZjliYjQ2NjI2OTljMTI4OTMzMDQ4MTcyNTcwZjg5Y2IzOTYwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmJjYjczMTg2MjA3MTE1ZDgzODQxYzc0YmQwZGVmZGMxZGFiZmRjNWY5NjBjOTM4ODBkNGE4NGZiZDE5YjFlNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWQxOTExYTgwOWU5MTc3OGJmYzJiOTMwOWNjNjdmYWU5OTVkNDQ0YjkzZDUwMDQ5NTc2YzA2NjhmYWM2OGU5YSJ9"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/citations.py#L52-L111",
+          "version": "repo-lines-v1:sha256:c503d80c2c83bc047304696e02f926b9dac3834e815a8aa986f7c7c3609cdd8b:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZTg1Y2M4N2ZjZDZiNjY1OWRmYjc5OTI3ZTg4ODUzYmY0ZDU2NjM4ODdjNDk1ZTk4YjI5NGQ3ZDZhNDE5NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4ZmUxZjE2MGMyZTIyZDgzYTYzMWJjZTBmZDUxZjlmNDZlOWVmOWE5NDkyNjczNDkwYTM3ZTg4MmRkN2FjZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5NjdjYTgzNTc5NDMzZTEzYzJhYTk5ZjJiYmE5MzBkNDNlODIxZDhkYTYwYTdiMmEyODY2ODg0MWRiOTFjNmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ad8d94769f6409988a965fd2b499ffe",
+      "statement": "Action results and pauses are guarded against Workspace deletion and call changes: persistence checks the selected call, database save repeats the check under row lock, and changed-call non-chat checkpoints are deleted rather than written into another call's results.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L426-L447",
+          "version": "repo-lines-v1:sha256:189eefa24dff924c42f6fb78ffd02334d7640869b91b840aa6ed2743cfcc1523:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMjI0ZTZmY2Y3MGE3OWQ3MDk0OGJiNjliY2M1ZTkyNGYzODZkNmEwNWU3MjAzYWNlZDZlZWVjZmIyZjJlZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNDk3OTI3NDU3YzJhYzcwNGQ0MzAwMDQwMGU0ZDRmZDQ0YzhkZmUzYjNmYTE3ZDZmMTI0ZjkwY2U5NWMxYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5Mjg3NmYxZTVhYjFiNWUwM2UzZTk4ZmE4YWFjOTMxMGM2M2QzYThjZTk2MjMyMGU5MWFkM2VmNTc2YTUyYTcifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/db/repositories.py#L87-L112",
+          "version": "repo-lines-v1:sha256:50617c6ebfe40b4ca13bbcf4d35e7da69f13491435b7530ba3ecdf43c1238f14:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NWQ2OWFlMzQxYzk0ZjlkY2VlZDkyNjQxOTJmNzg4NjIzMDE2NzQzZTFiZjU1MWY4ZDJmNTk1ZmFiNWVmZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwMDY3MTg4NTIxYzJmZjlkNjkzYTE4ZDI4YzFjYmE1ZjM0ODZjODgwMTNmYTkxMjhmYmZiYTdhYzBjZmI0ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiNDY4YWQwYWJkNWRmODYyMGJiOTRiZGZmZTg1ZjQyMTEwZWNkYThhZjc2NGE0ZDVjM2JhMDZiYWE1Zjc3M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1MTRlYTc0M2ViMWJmNmQ2OWUyZTRlODFmODg4Mjk5ZWI5Zjc4MTkxYjZiM2QxNTFjYTFiNWZiYjhkM2NhODgifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_draft_work_plan.py#L202-L241",
+          "version": "repo-lines-v1:sha256:03917b7c82d4e3dd10e29ef1f9242b5ed60bf331edc9a5fbba30a7dd1ffba498:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1MmQyNDhjYjE1YzYyZjVkYmVhMThlNzhhYjY3YmE0OGQ2ZGI5ZjRmNWE5NTM0NjQ0NTlhNjVhZWUxYTJmMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliMTJmZDg5MjdlMmVhMjg3NGNmOGRkM2U1MzNmNzc1YTRkNzVkNGUzMmVjNzQ4MDJlZWI3NmYzNzExYTJiOTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkODgyMzE2MWJkZTgyYTU5NjkxOGY0ZTI2ODIxYTUzOWZmODIwMGUyN2MzY2Q1YjBiMjZjOWYzNGU2ODAyMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzYWRlZDRkOTFkMDc0YTQ5ZjI0MjMzZGI4M2RhZGVhNDdkMGJhYTNmOGIyZGVjYWJiN2Q0MmU2MjU1MzAxYWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d8da8b50a9d748b38991eee462f42cfb",
+      "statement": "Structured SEA/PM Actions configured with call checks receive at most one structured self-check against the selected call and one repair pass when issues are found; chats and Actions without check enabled do not use that check.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L75-L119",
+          "version": "repo-lines-v1:sha256:1982d28fff00393fed6ea06075bfab89a9a35e1432d7c3ed60920351d4e40ef0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MTk2YWU5N2NlMTBlYzBhYzJhYTEzOTFkNjFmNmI3YTYxYTZlOWRkZDA5NmMyNjE5NDEyMzgxZjA2YmI5ZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3NWYyZTczNmUyMWY4ZGYxNTczYzY1YzhlNDc2ZDE2MmM0OTk0MGE0YjVmYWJlOGZiZDhkNWU5Yjk3ZjAwOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhZmNiZDkzMGY1NzFiMDFmNDMzZTIyZDM4YjRlM2YyMTFkMWY4NThlYmNiZTZjNzY5OWI3YmRmOThmNWY0ZjIifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/graphs/react.py#L224-L261",
+          "version": "repo-lines-v1:sha256:7d7c85e551ebbfe6392424d7c91320a49d0e7c86b6f43df1fef6c64143093cd3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNWE0ODExYTg4ZmMyMTFmMmViYTNmNWUxNjA2NDkxYTkxZDJkN2E5NmI3MmE1ZGZmOTNmNWNlMmUwOGE4MjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3MTEzYjMxYmRlMGUyZWJjNGRmMzg4NTY4Mjg1NGM0MWFiNTY3MmI3ZTEwY2FhNzEzMzcyMjMzZjM1OWJiOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxOWVmYzI5NDcwZGE2YjM4YTNiNGIxMzZlZWFiMTczNDFlNGZjNTU4ZGZlYjQ4NzBkY2FkOGU0MGJjNjI4YjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_af0a180968994275888c9879c64bad44",
+      "statement": "Proposal writers receive Workspace context, already written draft parts, retrieved knowledge-base evidence and owner-filtered revision feedback; the separate Evaluator judges the assembled draft against call text and, for Four Page, section 3 tables, without using the writer evidence retrieval results.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/drafting.py#L174-L221",
+          "version": "repo-lines-v1:sha256:e5262ad57241a66fa1d8adc51810f2df139142a0356306450aeb2d61286ba8f1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwYjc2YWI5MjM5YTNkN2ZkYmFjYWM2ZGE2NWEyODI0ZDAyMDg3OTcwZTk5MTc2MzRiMGE3YjQzNzQ5Nzc1ZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0ODI0ZWFiYzYzYjZlOGQ2NGVjMGVkMGI3YzdlYTljYWI5OTM1NWY2NTc0NGZjN2M3Y2ZiMmM3YWUwYjg1ODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkZjc2YTQ5MWU3ZmY4NmM5MTQzZmE5MzJlN2M1YmM1MjAwNjc4MGI2Y2IzMTU4OGJmNjI5ZTZkNjE4ZjFmZWYifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/drafting.py#L224-L285",
+          "version": "repo-lines-v1:sha256:c005dbf4b4a61e704bb720915b1003cdb1557066b74b49d41c84e165f036fdc2:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhZDE4OWEzOTM0MWRiMDI5N2M3YzNkZjY2YzcyNDM2OWEzOWUxODc3ZDc0MjExNGI0ZWIzM2ZiYzAxMWE1ZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlY2E4ZTVhNjRkY2VjZjI0Y2UwZDkxYjE1ODkyMWI5NmEyNDBmMTJkYjYxMGU5ZGExMGFlZTIwMWZkZTFiZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0N2JmMTM0MTdlMTYwZTg1YmQxNmRkODc1YzUwMDUxMTA5MzFjN2FkODQ5Yjc0OGJmZDkzZWQ2ZmFkNThmMWMifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-04T06:22:34.463Z"
+    "at": "2026-12-10T12:40:11.696Z"
   }
 }

@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:da66a79695cbdf470216dc6bd35fa3597be5547d80a3dbc399d8c704740199b7",
+  "claims": [
+    {
+      "id": "claim_1d14635921c94e6c90219efee59f8ae5",
+      "statement": "A startup profile and its latest matches, outreach, shortlist, and visit markers are account-owned state keyed by the authenticated user; startup profile routes do not accept a client-selected profile ID, while country/options endpoints are public.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/api/startups.py",
+          "version": "repo-file-v1:sha256:72444b4eb7e392e5c4a3cda9a180a4b6d2a18df0bb0b0943a3910f008877c811"
+        },
+        {
+          "resource": "repo://backend/src/app/db/database.py",
+          "version": "repo-file-v1:sha256:05e327c67057be51ebc784851fadc08bf728595798aff761b8a6ee9edce14da2"
+        },
+        {
+          "resource": "repo://backend/src/app/db/startups.py",
+          "version": "repo-file-v1:sha256:259bc105a223389fc3abf1ecf289df7e6e61e145ed4aace08c474a2d3a89bee5"
+        },
+        {
+          "resource": "repo://backend/tests/test_startups.py",
+          "version": "repo-file-v1:sha256:095c53665aeff8e92d062c463b17366c58f9a0997e78f25330ab0f2882ed644e"
+        }
+      ]
+    },
+    {
+      "id": "claim_5572a6e4e0914455aa31d864952ab8a0",
+      "statement": "Saving a Startup Profile validates bounded profile fields and upserts only the profile data; it does not automatically run matching or erase saved matches and outreach, so the user must explicitly rerun actions after changing the profile.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/api/startups.py",
+          "version": "repo-file-v1:sha256:72444b4eb7e392e5c4a3cda9a180a4b6d2a18df0bb0b0943a3910f008877c811"
+        },
+        {
+          "resource": "repo://backend/src/app/db/startups.py",
+          "version": "repo-file-v1:sha256:259bc105a223389fc3abf1ecf289df7e6e61e145ed4aace08c474a2d3a89bee5"
+        },
+        {
+          "resource": "repo://backend/src/app/domain/startups.py",
+          "version": "repo-file-v1:sha256:73c58e7ee5dde76bbb10434e6197ecb77fa958a85c790644bc2cbe0490fb3411"
+        },
+        {
+          "resource": "repo://backend/tests/test_startup_matches.py",
+          "version": "repo-file-v1:sha256:ff578d9c7c3ec320d317c9cad2bcf809696278074cc34d92d3294b3f0da12896"
+        }
+      ]
+    },
+    {
+      "id": "claim_daee6c3deace4f2ebd8e0e98d9d0b7e1",
+      "statement": "Find matches refuses a missing profile or one without expertise and keywords, checks profile free text before matching, stops on guard refusal, and fails closed for AI explanations if the guard cannot check while allowing rank-only results.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/startup_matches.py",
+          "version": "repo-file-v1:sha256:e8d4462f57d4238c3e4d0c071921bcf47df21fe7bc9383c9e9df1c48cad65806"
+        },
+        {
+          "resource": "repo://backend/src/app/api/startups.py",
+          "version": "repo-file-v1:sha256:72444b4eb7e392e5c4a3cda9a180a4b6d2a18df0bb0b0943a3910f008877c811"
+        },
+        {
+          "resource": "repo://backend/tests/test_startup_matches.py",
+          "version": "repo-file-v1:sha256:ff578d9c7c3ec320d317c9cad2bcf809696278074cc34d92d3294b3f0da12896"
+        }
+      ]
+    },
+    {
+      "id": "claim_a5872b201c8f4c83b7ae7f69c646afa3",
+      "statement": "Matching filters out closed calls, scores live Portal calls using keyword overlap and semantic similarity when embeddings are available, falls back to keyword ranking or example calls when sources fail, and returns at most ten positive-scoring calls.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/startup_matches.py",
+          "version": "repo-file-v1:sha256:e8d4462f57d4238c3e4d0c071921bcf47df21fe7bc9383c9e9df1c48cad65806"
+        },
+        {
+          "resource": "repo://backend/tests/test_startup_matches.py",
+          "version": "repo-file-v1:sha256:ff578d9c7c3ec320d317c9cad2bcf809696278074cc34d92d3294b3f0da12896"
+        }
+      ]
+    },
+    {
+      "id": "claim_92257c5acfe445e18efc75f533a5cbb7",
+      "statement": "CORDIS-based PM Organisation discovery searches matching OpenAlex CORDIS awards from up to three profile-derived queries, removes duplicate and single-beneficiary projects, groups coordinators by project count and recency, and returns project evidence without investigator names or contact details.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/startup_matches.py",
+          "version": "repo-file-v1:sha256:e8d4462f57d4238c3e4d0c071921bcf47df21fe7bc9383c9e9df1c48cad65806"
+        },
+        {
+          "resource": "repo://backend/src/app/clients/openalex.py",
+          "version": "repo-file-v1:sha256:90748700a119cee9e50acafcf2ef284e783c5147d1f215b4825d7c0e9c6d2dcb"
+        },
+        {
+          "resource": "repo://backend/tests/test_startup_matches.py",
+          "version": "repo-file-v1:sha256:ff578d9c7c3ec320d317c9cad2bcf809696278074cc34d92d3294b3f0da12896"
+        }
+      ]
+    },
+    {
+      "id": "claim_d54e2d655aeb4298bacb219a8027651f",
+      "statement": "Call-fit explanations are generated only after a successful profile guard check; the action constrains cited scope items to call Scope or Expected Outcome text, strips contact details, preserves old explanations for still-matching calls when the new run has none, and can return rankings if explanation generation fails.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/startup_matches.py",
+          "version": "repo-file-v1:sha256:e8d4462f57d4238c3e4d0c071921bcf47df21fe7bc9383c9e9df1c48cad65806"
+        },
+        {
+          "resource": "repo://backend/tests/test_startup_matches.py",
+          "version": "repo-file-v1:sha256:ff578d9c7c3ec320d317c9cad2bcf809696278074cc34d92d3294b3f0da12896"
+        }
+      ]
+    },
+    {
+      "id": "claim_f2a642ace7e945e6aeee525c1e972438",
+      "statement": "The optional typical SME contribution estimate is computed from local imported CORDIS participant rows for matching consortium projects, using positive SME-partner EU contributions; missing participant data, no matching projects, or no qualifying contributions produce explanatory no-figure results.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/startup_matches.py",
+          "version": "repo-file-v1:sha256:e8d4462f57d4238c3e4d0c071921bcf47df21fe7bc9383c9e9df1c48cad65806"
+        },
+        {
+          "resource": "repo://backend/src/app/clients/cordis.py",
+          "version": "repo-file-v1:sha256:1296cec1fdd33f1253966ffdb27a7d99efcc415b326bdbb3ba558413faa75d15"
+        },
+        {
+          "resource": "repo://backend/src/app/db/cordis.py",
+          "version": "repo-file-v1:sha256:77cf2e6b37b3195a0b2b81da96f17bcc7fea8ad929287a881b9be05cb1dcdfbd"
+        },
+        {
+          "resource": "repo://backend/src/app/domain/startups.py",
+          "version": "repo-file-v1:sha256:73c58e7ee5dde76bbb10434e6197ecb77fa958a85c790644bc2cbe0490fb3411"
+        }
+      ]
+    },
+    {
+      "id": "claim_cafd8e6c946942df9dce81a0f56c9b75",
+      "statement": "Outreach requires a saved matching call and one to five selected organisations from the same user's saved matches, requires an available model and successful guard check, and produces saved copyable email and Capability Statement drafts without sending messages.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/startup_outreach.py",
+          "version": "repo-file-v1:sha256:13eb7fec7e8ac178b118ca01455ca0f9ce07449660803af2826b92e79257d090"
+        },
+        {
+          "resource": "repo://backend/src/app/api/startups.py",
+          "version": "repo-file-v1:sha256:72444b4eb7e392e5c4a3cda9a180a4b6d2a18df0bb0b0943a3910f008877c811"
+        },
+        {
+          "resource": "repo://backend/src/app/db/startups.py",
+          "version": "repo-file-v1:sha256:259bc105a223389fc3abf1ecf289df7e6e61e145ed4aace08c474a2d3a89bee5"
+        },
+        {
+          "resource": "repo://backend/tests/test_startup_outreach.py",
+          "version": "repo-file-v1:sha256:4bd3be1245efadf5867897184bcbd80d3bcd162aa6569ea4ada6122846efe528"
+        },
+        {
+          "resource": "repo://frontend/src/views/StartupsView.tsx",
+          "version": "repo-file-v1:sha256:653741e6842e027f5ee672dcee6fd61a8b251b7a5504f9cce8127eb92e3f4945"
+        }
+      ]
+    },
+    {
+      "id": "claim_7022f95e27504e878a3c71b6883d3a0c",
+      "statement": "Outreach grounding derives call identity and key facts from saved call/profile data, removes generated contact details, discards emails for unselected organisations, adds missing call/role context to emails, and leaves the previous saved draft intact when generation fails before saving.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/startup_outreach.py",
+          "version": "repo-file-v1:sha256:13eb7fec7e8ac178b118ca01455ca0f9ce07449660803af2826b92e79257d090"
+        },
+        {
+          "resource": "repo://backend/src/app/api/startups.py",
+          "version": "repo-file-v1:sha256:72444b4eb7e392e5c4a3cda9a180a4b6d2a18df0bb0b0943a3910f008877c811"
+        },
+        {
+          "resource": "repo://backend/tests/test_startup_outreach.py",
+          "version": "repo-file-v1:sha256:4bd3be1245efadf5867897184bcbd80d3bcd162aa6569ea4ada6122846efe528"
+        }
+      ]
+    },
+    {
+      "id": "claim_996fdf8cfa5d480ab049578ec5391ea8",
+      "statement": "Shortlist entries are account-owned copies of calls and PM Organisations; only items in current saved matches can be added, duplicate additions remain singular, and saved copies can be removed after a later match search no longer returns them; row locking makes edits transactional.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/db/startups.py",
+          "version": "repo-file-v1:sha256:259bc105a223389fc3abf1ecf289df7e6e61e145ed4aace08c474a2d3a89bee5"
+        },
+        {
+          "resource": "repo://backend/src/app/domain/startup_follow_up.py",
+          "version": "repo-file-v1:sha256:14e0eec6d03d5863cc25f2e16ec158cdd9986acc464b092f0e97cd7eccfdf1fe"
+        },
+        {
+          "resource": "repo://backend/tests/test_startup_follow_up.py",
+          "version": "repo-file-v1:sha256:f878edf838b3feb581471c34403f8af34afa58df0e423c492828b8d51b2dda0f"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a5e6806db234cd2b8b998b37d749ba9",
+      "statement": "A page visit starts anew only after at least one hour away; quick reloads retain the existing visit boundary, and matching calls are marked new only when their database first-seen timestamp is later than that boundary, with the database clock used for both markers.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/db/database.py",
+          "version": "repo-file-v1:sha256:05e327c67057be51ebc784851fadc08bf728595798aff761b8a6ee9edce14da2"
+        },
+        {
+          "resource": "repo://backend/src/app/db/startups.py",
+          "version": "repo-file-v1:sha256:259bc105a223389fc3abf1ecf289df7e6e61e145ed4aace08c474a2d3a89bee5"
+        },
+        {
+          "resource": "repo://backend/src/app/domain/startup_follow_up.py",
+          "version": "repo-file-v1:sha256:14e0eec6d03d5863cc25f2e16ec158cdd9986acc464b092f0e97cd7eccfdf1fe"
+        },
+        {
+          "resource": "repo://backend/tests/test_startup_follow_up.py",
+          "version": "repo-file-v1:sha256:f878edf838b3feb581471c34403f8af34afa58df0e423c492828b8d51b2dda0f"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a8cb9663d2449aabc30373e6093d492",
+      "statement": "A new Workspace can be opened only for a call in the user's current matches or shortlist and only while its valid ISO deadline has not passed; the new Workspace selects that call, places the startup as partner 1 while retaining default partners, and adds the user as owner.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/api/startups.py",
+          "version": "repo-file-v1:sha256:72444b4eb7e392e5c4a3cda9a180a4b6d2a18df0bb0b0943a3910f008877c811"
+        },
+        {
+          "resource": "repo://backend/src/app/db/repositories.py",
+          "version": "repo-file-v1:sha256:900888eaece485e60be98c7cdb5bc576776a6fb1e87a2b111a8a173aed844850"
+        },
+        {
+          "resource": "repo://backend/src/app/domain/startup_follow_up.py",
+          "version": "repo-file-v1:sha256:14e0eec6d03d5863cc25f2e16ec158cdd9986acc464b092f0e97cd7eccfdf1fe"
+        },
+        {
+          "resource": "repo://backend/tests/test_startup_follow_up.py",
+          "version": "repo-file-v1:sha256:f878edf838b3feb581471c34403f8af34afa58df0e423c492828b8d51b2dda0f"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe085f2c8bc74ea4b96ea71904c97934",
+      "statement": "Startup agent actions use a configurable per-user hourly limit counted at run start under a database lock, so concurrent requests cannot all pass and failed runs still consume a slot; matching and outreach disable Workspace tracing because they are account-level actions.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/startup_runs.py",
+          "version": "repo-file-v1:sha256:e718258f52180d8aca0cf5483dfb1139fa14ee1e6e0781944f61bc4362fc2c80"
+        },
+        {
+          "resource": "repo://backend/src/app/api/startups.py",
+          "version": "repo-file-v1:sha256:72444b4eb7e392e5c4a3cda9a180a4b6d2a18df0bb0b0943a3910f008877c811"
+        },
+        {
+          "resource": "repo://backend/src/app/config.py",
+          "version": "repo-file-v1:sha256:deb2b890cb5b3482b041d5c2b3a0e370c0026db4729acf1943c842d41c5b6972"
+        },
+        {
+          "resource": "repo://backend/src/app/db/repositories.py",
+          "version": "repo-file-v1:sha256:900888eaece485e60be98c7cdb5bc576776a6fb1e87a2b111a8a173aed844850"
+        },
+        {
+          "resource": "repo://backend/tests/test_startup_matches.py",
+          "version": "repo-file-v1:sha256:ff578d9c7c3ec320d317c9cad2bcf809696278074cc34d92d3294b3f0da12896"
+        },
+        {
+          "resource": "repo://backend/tests/test_startup_outreach.py",
+          "version": "repo-file-v1:sha256:4bd3be1245efadf5867897184bcbd80d3bcd162aa6569ea4ada6122846efe528"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-10T12:40:11.696Z"
+  }
+}

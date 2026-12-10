@@ -1,26 +1,38 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:787f16366f82d18f075597479d4ffb011518248c991225c6839521c799f9a77c",
+  "pageVersion": "sha256:34930c4f80250ec5fc9a16924cefdcac8b593e0ec9a3e51b9189489ae37228cc",
   "claims": [
     {
       "id": "claim_aabe6f846f914b90828027e37d724a3a",
-      "statement": "The workspace Search API calls `run_search` and retrieves funding calls from the Funding & Tenders Portal. SSE agent Actions instead execute SEA/PM stages whose tools can retrieve OpenAlex papers, CORDIS award records, and RAG content; SEA stages include arXiv tools, which check `AgentContext.use_arxiv` before making source requests. These research tools are not direct Search API endpoints.",
+      "statement": "Workspace Search calls `run_search` to retrieve Portal calls. SSE agent Actions run SEA/PM stages whose tools can retrieve OpenAlex papers, CORDIS award records, arXiv material, and RAG content; arXiv access is gated by `AgentContext.use_arxiv`. Separately, startup matching calls the Portal and OpenAlex CORDIS-award queries. These research sources are not direct workspace Search API endpoints.",
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/context.py",
+          "version": "repo-file-v1:sha256:16be64f97083cf4b5f1c33dc22a94ed3a252b38156760d873b643b293c6d1b3c"
         },
         {
           "resource": "repo://backend/src/app/agents/search.py",
-          "version": "repo-file-v1:sha256:8758d4eec7c727b5cf7aa052eee90d75749e41cd238a3772b3b4d5ebd625cd1a"
+          "version": "repo-file-v1:sha256:1dca164435239df8c1efea267b29f557ee03bafd6d8c322228d8fbfe13c1d56d"
+        },
+        {
+          "resource": "repo://backend/src/app/agents/startup_matches.py",
+          "version": "repo-file-v1:sha256:e8d4462f57d4238c3e4d0c071921bcf47df21fe7bc9383c9e9df1c48cad65806"
         },
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
+        },
+        {
+          "resource": "repo://backend/src/app/api/startups.py",
+          "version": "repo-file-v1:sha256:72444b4eb7e392e5c4a3cda9a180a4b6d2a18df0bb0b0943a3910f008877c811"
         },
         {
           "resource": "repo://backend/src/app/tools/agent_tools.py",
-          "version": "repo-file-v1:sha256:9a9b55df2f34c1a62ce060534612a55faa0cfb2d847afdb77b303615b45dc274"
+          "version": "repo-file-v1:sha256:610bd94d2a7cc58e6ed8bcafcbfaceb6c963f03109711cc2398d86bc3501a146"
         }
       ]
     },
@@ -54,7 +66,7 @@
         },
         {
           "resource": "repo://backend/src/app/clients/openalex.py",
-          "version": "repo-file-v1:sha256:efc2aa57f844ad4eefbb6aa854706d8cdf1bcdef906c9e15f7fabbe9189c820b"
+          "version": "repo-file-v1:sha256:90748700a119cee9e50acafcf2ef284e783c5147d1f215b4825d7c0e9c6d2dcb"
         }
       ]
     },
@@ -68,11 +80,11 @@
         },
         {
           "resource": "repo://backend/src/app/clients/openalex.py",
-          "version": "repo-file-v1:sha256:efc2aa57f844ad4eefbb6aa854706d8cdf1bcdef906c9e15f7fabbe9189c820b"
+          "version": "repo-file-v1:sha256:90748700a119cee9e50acafcf2ef284e783c5147d1f215b4825d7c0e9c6d2dcb"
         },
         {
           "resource": "repo://backend/src/app/config.py",
-          "version": "repo-file-v1:sha256:2c80499471bcd37898c5843214813cc33a6bb475534a8ab5d1815ddab31cd79c"
+          "version": "repo-file-v1:sha256:deb2b890cb5b3482b041d5c2b3a0e370c0026db4729acf1943c842d41c5b6972"
         }
       ]
     },
@@ -92,11 +104,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/db/database.py",
-          "version": "repo-file-v1:sha256:6239cfb7c0ea7b53444e46ec471e86c19334fd4e57217b18776240068a67d4e4"
+          "version": "repo-file-v1:sha256:05e327c67057be51ebc784851fadc08bf728595798aff761b8a6ee9edce14da2"
         },
         {
           "resource": "repo://backend/src/app/db/repositories.py",
-          "version": "repo-file-v1:sha256:72d7711b2005c69780fd3d4b38f3c0b6aeadcdc47c1cfc50abcd8ec390279ca5"
+          "version": "repo-file-v1:sha256:900888eaece485e60be98c7cdb5bc576776a6fb1e87a2b111a8a173aed844850"
         }
       ]
     },
@@ -106,7 +118,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/search.py",
-          "version": "repo-file-v1:sha256:8758d4eec7c727b5cf7aa052eee90d75749e41cd238a3772b3b4d5ebd625cd1a"
+          "version": "repo-file-v1:sha256:1dca164435239df8c1efea267b29f557ee03bafd6d8c322228d8fbfe13c1d56d"
         },
         {
           "resource": "repo://backend/src/app/domain/rules_table.py",
@@ -120,11 +132,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/errors.py",
-          "version": "repo-file-v1:sha256:00158209deb4d275a98bb63bb1e483ba5b99d400c53faf8719880f28f7676a5b"
+          "version": "repo-file-v1:sha256:67b66674fcd1d0f6055b987cc5744ee1752965b94f3d74d388fd2fee095e376f"
         }
       ]
     },
@@ -134,7 +146,7 @@
       "evidence": [
         {
           "resource": "repo://backend/tests/test_portal.py",
-          "version": "repo-file-v1:sha256:fedcfa0454b3594d8475d2b46be298671cf63bb01915418203af9042d147cbd0"
+          "version": "repo-file-v1:sha256:d4603818522262581e126f81cab10cfdea8b4dc2d8e6d50c005ad5829381cd37"
         },
         {
           "resource": "repo://backend/tests/test_search_and_rules.py",
@@ -148,11 +160,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/search.py",
-          "version": "repo-file-v1:sha256:8758d4eec7c727b5cf7aa052eee90d75749e41cd238a3772b3b4d5ebd625cd1a"
+          "version": "repo-file-v1:sha256:1dca164435239df8c1efea267b29f557ee03bafd6d8c322228d8fbfe13c1d56d"
         },
         {
           "resource": "repo://backend/src/app/db/database.py",
-          "version": "repo-file-v1:sha256:6239cfb7c0ea7b53444e46ec471e86c19334fd4e57217b18776240068a67d4e4"
+          "version": "repo-file-v1:sha256:05e327c67057be51ebc784851fadc08bf728595798aff761b8a6ee9edce14da2"
         },
         {
           "resource": "repo://backend/src/app/rag.py",
@@ -160,7 +172,7 @@
         },
         {
           "resource": "repo://backend/src/app/tools/agent_tools.py",
-          "version": "repo-file-v1:sha256:9a9b55df2f34c1a62ce060534612a55faa0cfb2d847afdb77b303615b45dc274"
+          "version": "repo-file-v1:sha256:610bd94d2a7cc58e6ed8bcafcbfaceb6c963f03109711cc2398d86bc3501a146"
         }
       ]
     },
@@ -170,11 +182,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/config.py",
-          "version": "repo-file-v1:sha256:2c80499471bcd37898c5843214813cc33a6bb475534a8ab5d1815ddab31cd79c"
+          "version": "repo-file-v1:sha256:deb2b890cb5b3482b041d5c2b3a0e370c0026db4729acf1943c842d41c5b6972"
         }
       ]
     },
@@ -184,15 +196,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/src/app/agents/context.py",
-          "version": "repo-file-v1:sha256:0533d354c672603682f18635863407b11791c01ec74b3236a281bf2a94cd7566"
+          "version": "repo-file-v1:sha256:16be64f97083cf4b5f1c33dc22a94ed3a252b38156760d873b643b293c6d1b3c"
         },
         {
           "resource": "repo://backend/src/app/tools/agent_tools.py",
-          "version": "repo-file-v1:sha256:9a9b55df2f34c1a62ce060534612a55faa0cfb2d847afdb77b303615b45dc274"
+          "version": "repo-file-v1:sha256:610bd94d2a7cc58e6ed8bcafcbfaceb6c963f03109711cc2398d86bc3501a146"
         }
       ]
     },
@@ -202,15 +214,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/src/app/agents/search.py",
-          "version": "repo-file-v1:sha256:8758d4eec7c727b5cf7aa052eee90d75749e41cd238a3772b3b4d5ebd625cd1a"
+          "version": "repo-file-v1:sha256:1dca164435239df8c1efea267b29f557ee03bafd6d8c322228d8fbfe13c1d56d"
         },
         {
           "resource": "repo://backend/src/app/config.py",
-          "version": "repo-file-v1:sha256:2c80499471bcd37898c5843214813cc33a6bb475534a8ab5d1815ddab31cd79c"
+          "version": "repo-file-v1:sha256:deb2b890cb5b3482b041d5c2b3a0e370c0026db4729acf1943c842d41c5b6972"
         },
         {
           "resource": "repo://backend/src/app/llm.py",
@@ -232,7 +244,7 @@
         },
         {
           "resource": "repo://backend/src/app/tools/agent_tools.py",
-          "version": "repo-file-v1:sha256:9a9b55df2f34c1a62ce060534612a55faa0cfb2d847afdb77b303615b45dc274"
+          "version": "repo-file-v1:sha256:610bd94d2a7cc58e6ed8bcafcbfaceb6c963f03109711cc2398d86bc3501a146"
         }
       ]
     },
@@ -242,7 +254,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/search.py",
-          "version": "repo-file-v1:sha256:8758d4eec7c727b5cf7aa052eee90d75749e41cd238a3772b3b4d5ebd625cd1a"
+          "version": "repo-file-v1:sha256:1dca164435239df8c1efea267b29f557ee03bafd6d8c322228d8fbfe13c1d56d"
         },
         {
           "resource": "repo://backend/tests/test_search_and_rules.py",
@@ -256,11 +268,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/src/app/agents/preview.py",
-          "version": "repo-file-v1:sha256:94385a77392ea084cadc13bc1cf3fb449a78260050187fdd00a8b3a82eb83a83"
+          "version": "repo-file-v1:sha256:17975e189786b38b0d8fa9d34b8abdf98ec77d7f302d0e782ea402b51ff185b4"
         },
         {
           "resource": "repo://backend/tests/test_preview.py",
@@ -274,11 +286,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/src/app/tools/agent_tools.py",
-          "version": "repo-file-v1:sha256:9a9b55df2f34c1a62ce060534612a55faa0cfb2d847afdb77b303615b45dc274"
+          "version": "repo-file-v1:sha256:610bd94d2a7cc58e6ed8bcafcbfaceb6c963f03109711cc2398d86bc3501a146"
         }
       ]
     },
@@ -288,7 +300,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/search.py",
-          "version": "repo-file-v1:sha256:8758d4eec7c727b5cf7aa052eee90d75749e41cd238a3772b3b4d5ebd625cd1a"
+          "version": "repo-file-v1:sha256:1dca164435239df8c1efea267b29f557ee03bafd6d8c322228d8fbfe13c1d56d"
         },
         {
           "resource": "repo://backend/src/app/clients/funding_tenders.py",
@@ -302,15 +314,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/tools/agent_tools.py",
-          "version": "repo-file-v1:sha256:9a9b55df2f34c1a62ce060534612a55faa0cfb2d847afdb77b303615b45dc274"
+          "version": "repo-file-v1:sha256:610bd94d2a7cc58e6ed8bcafcbfaceb6c963f03109711cc2398d86bc3501a146"
         }
       ]
     },
@@ -324,7 +336,7 @@
         },
         {
           "resource": "repo://backend/src/app/tools/agent_tools.py",
-          "version": "repo-file-v1:sha256:9a9b55df2f34c1a62ce060534612a55faa0cfb2d847afdb77b303615b45dc274"
+          "version": "repo-file-v1:sha256:610bd94d2a7cc58e6ed8bcafcbfaceb6c963f03109711cc2398d86bc3501a146"
         },
         {
           "resource": "repo://backend/tests/test_call_scope.py",
@@ -341,10 +353,68 @@
           "version": "repo-file-v1:sha256:22976dbcfdb8828d7c4515ac6222d7915db0701f04b0a18a0bcb6d44a42802fe"
         }
       ]
+    },
+    {
+      "id": "claim_350efa6d51e94246a4895cef01b7ecc6",
+      "statement": "Startup matching checks the saved profile with its guard before source retrieval; refused text stops the graph, while an unavailable guard permits call and organisation ranking without generating new LLM explanations. Its allowlist and tool-call budget bound Portal, call-embedding, CORDIS-award, and institution requests; Portal unavailability switches call candidates to examples and the graph may continue to awards.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/startup_matches.py",
+          "version": "repo-file-v1:sha256:e8d4462f57d4238c3e4d0c071921bcf47df21fe7bc9383c9e9df1c48cad65806"
+        },
+        {
+          "resource": "repo://backend/src/app/api/startups.py",
+          "version": "repo-file-v1:sha256:72444b4eb7e392e5c4a3cda9a180a4b6d2a18df0bb0b0943a3910f008877c811"
+        },
+        {
+          "resource": "repo://backend/tests/test_startup_matches.py",
+          "version": "repo-file-v1:sha256:ff578d9c7c3ec320d317c9cad2bcf809696278074cc34d92d3294b3f0da12896"
+        }
+      ]
+    },
+    {
+      "id": "claim_84742518a84c4e96b505eb9f9ca4a251",
+      "statement": "Startup organisation matching queries OpenAlex for CORDIS-provenance awards using up to three short profile-derived queries, ranks coordinators of matching consortium projects by project count and recency, excludes single-beneficiary schemes, and optionally fetches public institution homepages.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/startup_matches.py",
+          "version": "repo-file-v1:sha256:e8d4462f57d4238c3e4d0c071921bcf47df21fe7bc9383c9e9df1c48cad65806"
+        },
+        {
+          "resource": "repo://backend/src/app/clients/openalex.py",
+          "version": "repo-file-v1:sha256:90748700a119cee9e50acafcf2ef284e783c5147d1f215b4825d7c0e9c6d2dcb"
+        },
+        {
+          "resource": "repo://backend/tests/test_startup_matches.py",
+          "version": "repo-file-v1:sha256:ff578d9c7c3ec320d317c9cad2bcf809696278074cc34d92d3294b3f0da12896"
+        }
+      ]
+    },
+    {
+      "id": "claim_29d0d7c07b214c22a649bd5443b40dd0",
+      "statement": "Startup matching's SME contribution estimate joins OpenAlex award results to a separately imported PostgreSQL CORDIS participant dataset; missing data or no qualifying SME contributions produces an explanatory result rather than preventing call matches.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/startup_matches.py",
+          "version": "repo-file-v1:sha256:e8d4462f57d4238c3e4d0c071921bcf47df21fe7bc9383c9e9df1c48cad65806"
+        },
+        {
+          "resource": "repo://backend/src/app/db/cordis.py",
+          "version": "repo-file-v1:sha256:77cf2e6b37b3195a0b2b81da96f17bcc7fea8ad929287a881b9be05cb1dcdfbd"
+        },
+        {
+          "resource": "repo://backend/src/app/import_cordis.py",
+          "version": "repo-file-v1:sha256:d92d793436997aad9df7bbda233685025bc48163a61e92e07d30002e22230d99"
+        },
+        {
+          "resource": "repo://backend/tests/test_startup_knowledge.py",
+          "version": "repo-file-v1:sha256:79770a07e9d115d2c9fdbc8352b6b9ad2c66fd8b243c6b9c10dfe3fb2b44e143"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-04T06:51:15.176Z"
+    "at": "2026-12-10T12:40:11.696Z"
   }
 }

@@ -1,28 +1,36 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:08169da6cce91bc33ad611cabb465bdce6d6e983ed0b76bc953a575b5307a211",
+  "pageVersion": "sha256:ce6f68ef43ee986857a72649f8e91609211e6d626993a4867a564486a192115f",
   "claims": [
     {
       "id": "claim_abcacf90fe014867b332bbd7a36780ae",
-      "statement": "The backend Pydantic Workspace schema defines project inputs and flexible agent_data with defaults for a starter consortium, general RIA target, work packages, and costs; Pydantic ignores unknown model extras, while the API PATCH independently rejects unknown root keys.",
+      "statement": "The backend Pydantic Workspace schema defines project inputs and flexible agent_data with defaults for a starter consortium, general RIA target, and work packages; budget fields default empty. Pydantic ignores unknown model extras, while the API PATCH independently rejects unknown root keys.",
       "evidence": [
         {
-          "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "resource": "repo://backend/src/app/api/main.py#L166-L197",
+          "version": "repo-lines-v1:sha256:369d1a6b7ec3185775bab276b927fec64af143c4e70142993c868d27f7bc5ba8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZWVhM2E3MzEwODhkM2UyMmQyMWZhNDdmY2NjMGM1MTc2N2EwNDAwOTgyMGY1NDRiN2JmOWIzMWY1YzUyY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5MTUyN2E5MTBjNWQ3ZGM4MGEwZGMyZDE2NmM3NjExYjczNzdlMzY5NTRiOTk0YWI2MjFjODgxZjI3NmRlMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2MjMzYTE1MTVmYzE5YzM1ZjAwY2I4OWM0YTc2NmE4YzhlNzExNjgyZmY0ZjU3ZmNlMWI3Y2ZhMjY1OWQxNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhNjg0MGVmYzM3N2NiYzY1NjIzMDU2MmVhYzZkNWExNmRlZmI0ZGMxNTgxNjIzNzg2NmNhZjBkMDdmMjExYmIifQ"
         },
         {
-          "resource": "repo://backend/src/app/domain/workspace.py",
-          "version": "repo-file-v1:sha256:1b28f44f598c115b5747c8563c85a581496104d49830e9c25bc10c157e969d68"
+          "resource": "repo://backend/src/app/domain/workspace.py#L144-L202",
+          "version": "repo-lines-v1:sha256:247dc181767423ae57ecb3b379db16ae2e89d9836e097ea6606cddc863f9ddc2:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxY2VlODBkYjRhYTVmN2NjMjBlYWYwY2RlMDFkZjcxYjczODlmMzc1ZjNjMzU4M2ZjMzFlZTRjODg1MTg1MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhM2I2YjkxZmRiMTk1MzI0NDk4ZjRiMDZjNjM2NjBhMWY0Y2ZkNzI2NDdkMmVkMjZhYWQ4YzIxNDYzZmI5NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3ZTkwY2UzM2Q2ZWFiNWZmMDBiNGUwN2U4MmM4YjY2MTZiNzIxYzZkZTNhNzA2NWVhZWJlNTE0MTE1OWFjZTAifQ"
         }
       ]
     },
     {
       "id": "claim_fac278e66dd74d849bbbb2ff6d7f0dc3",
-      "statement": "Workspace JSONB saves lock the existing row and merge only changed root Workspace fields and changed agent_data keys against each loaded copy's base, preserving concurrent edits to distinct fields; edits to the same root value/key can still conflict, while an unbased new copy is written whole.",
+      "statement": "Workspace JSONB saves lock the row and merge changed root fields and agent_data keys against each loaded copy's base, preserving concurrent edits to distinct fields; ordinary edits to the same root field/key may overwrite one another, while pending Action metadata is specially merged per run. A loaded copy whose row was deleted cannot recreate it, while an unbased new copy is written whole.",
       "evidence": [
         {
-          "resource": "repo://backend/src/app/db/repositories.py",
-          "version": "repo-file-v1:sha256:72d7711b2005c69780fd3d4b38f3c0b6aeadcdc47c1cfc50abcd8ec390279ca5"
+          "resource": "repo://backend/src/app/db/repositories.py#L37-L99",
+          "version": "repo-lines-v1:sha256:08b4d7d2aeb76341ef73e1b8102318c612f83213fa5144cc7d97f50660c6e34a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiZDU3ODY3ZTYyZjQxZTM0YmZlMzVkN2M0YmNlNTczY2ViMjgzNGMwNWFlYzMyZjk3YTQxNTNkZGVjMjYyMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNGI2N2IxODExNWJhZTE0YzY3MzliMTMyZDFjNzVkMmNlYTZkNjRiYTQ4YTk3ODIyZDMzMTNlM2E3ZmVlMDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkYjhmNDMwOGQzMGY3MmJkY2EwNmFiOWZlM2U5ZjgyZjk0YjYxODliMDgxMzlhYTU2Zjk4ZDgzZmNhNWU5OWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyYjIyZDlmOTZlODBjNDViZWIxYjQwMzAwNzI0MzgwNzI5YjI1Njg0MzViYjExNWI3NmUyNmNjMGJiZDcwM2MifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_draft_work_plan.py#L290-L310",
+          "version": "repo-lines-v1:sha256:b8dc153b0e68e41e51dde8f0b1a73f5200350118911b4c88bc30844029b50767:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MjYzNGY0Y2IzNGExNmI5OGFjOTE4ODU2ZWYzY2MzNmY5ZjYwYzkyMThlMWRlZmMwNGQ3NTllNzcyMzQ5YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzOTVmZWNhNDgzZWJmNzg0NzMzMWY2MGM5OGUxZWU0ZDllMTBlZDgwMWM5ZDZmZDdiMTUyZTZkM2M3ZTI5NmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlZjkzNGYxNzQyN2U0NDI3OTgyMTA0NDU3OTI0NzMyNGNkZGQ5ZTEwM2QwYmVlMDFhYjBmNDlkYTQ1MjVlY2MifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_privacy.py#L260-L295",
+          "version": "repo-lines-v1:sha256:2c18df244a44f623130c57e3cc7144beca3c8bb4ccdf16db62fc6de1789116da:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MWMzMDg3NDYwYmExNGIyOWVmMTExOWQ5NGQzYTUxNDY1ZDA1N2ZlMWUwZGE4M2Q1ZTdlYTk0YWUwYjUxMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmMTgxNmYwYzgyMzI2NGVkOTkyNGYyYWIzMjA1OTM0MTI1NzE4YTY1OThhNzk0ZDU2OGM4ZGUxOWU0NTkwNjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMzNjZDcyM2JiZjc1OThjMjU1MThkMjA2MTEzZjIyYTY5OTY5NTc1YzEwOThhZmEzZjAyN2Q4YTEyMDQ5OTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -31,16 +39,16 @@
       "statement": "Workspace PATCH overlays and validates submitted root fields, ignores id and agent_data, rejects unknown or invalid values, and persists the result. A target change shelves/restores call-specific data and discards a simultaneous key_answers patch; changes to projects, pubs, or target also trigger knowledge reindexing.",
       "evidence": [
         {
-          "resource": "repo://backend/src/app/agents/project_list.py",
-          "version": "repo-file-v1:sha256:fac113d43a33a1614c6d9aeccb519dd4d08f3da222713ace7bcde1e6639a71f3"
+          "resource": "repo://backend/src/app/agents/project_list.py#L54-L89",
+          "version": "repo-lines-v1:sha256:68264418be1608d4766ebb623814ad3d7b01d3cb622a1ec428ea794d3c425f2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5ZDQ2ZTQ0NDExNzkxZjk2Y2YzZGJmMTAwNTkxYjgzZTEyYmFhYTBkNjRlMmQ2NDk0NzExY2FkNGE4MTU4MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxOTJjNjFkZTkyOGRlZDE3NTRhODEzMWUzMDU3NWQxYjYxNmQ2MjM3ODNhYjAwZjNkZDI5NWI2MzdkMGQ4NTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxYmU5ZGEyYTRmNGE3NmQwMDQ4ODAzNjBkNzA2NDUwMzE2MTY2NDdmNzg1OGM2OTljZWJhYzMxYTRkMWM0MzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "resource": "repo://backend/src/app/api/main.py#L166-L199",
+          "version": "repo-lines-v1:sha256:f572b99324e3fccb922219a14cadb333d1148f348f6fca443c9ff0aaf7d1a330:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZWVhM2E3MzEwODhkM2UyMmQyMWZhNDdmY2NjMGM1MTc2N2EwNDAwOTgyMGY1NDRiN2JmOWIzMWY1YzUyY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmZDZhMDUxMTFhMzRmYTFlZDIxMWMwNDY2MTg2ZjkwMjkxM2ZkMWI5ZjdhYjhlYjMwOTFiMzk5NGI0YmQwNWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2MjMzYTE1MTVmYzE5YzM1ZjAwY2I4OWM0YTc2NmE4YzhlNzExNjgyZmY0ZjU3ZmNlMWI3Y2ZhMjY1OWQxNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhNGExYmIyN2IxY2ZmMmYzMzUzYThiNTMwYTI5YzM1NTdmOThhNzZjNGFkOGRlOGFjYTVmOTlkMjNjMjRkYmQifQ"
         },
         {
-          "resource": "repo://backend/src/app/domain/workspace.py",
-          "version": "repo-file-v1:sha256:1b28f44f598c115b5747c8563c85a581496104d49830e9c25bc10c157e969d68"
+          "resource": "repo://backend/src/app/domain/workspace.py#L214-L243",
+          "version": "repo-lines-v1:sha256:95a148d9992a77a035868a0233a5a64dede6c930bd16b5c8d9f31f990371d160:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZTJhNDY1MDA5NWZhOTVkMGUyYmI0MWIyZGIyOTA5NGQzNDA0ZDI4Y2UxMjMzOWVjODhiYjRiNWM1YmU4ZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiOTE1MDk3NTRiMThjM2E4OWJmMDk3OTEyOThiY2M1NDBmMDliZDg1OWU0MDJmMzUzZThjNDkyNjBjMWZmNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -50,11 +58,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/api/share_links.py",
-          "version": "repo-file-v1:sha256:5baf059a5bc86d4b4fa8236a0505042fc95ba73b604dbe5c0d642f53db1bb820"
+          "version": "repo-file-v1:sha256:7d084360621361460edbdc688498d66d4002d80c602f057b4c892125cdc676e7"
         },
         {
           "resource": "repo://frontend/src/app/join/page.tsx",
@@ -62,7 +70,7 @@
         },
         {
           "resource": "repo://frontend/src/lib/workspace.tsx",
-          "version": "repo-file-v1:sha256:c65bd81164c8d3caa42b0a1b710032ee8dbf1f92e7580ce526a6c6357558a37e"
+          "version": "repo-file-v1:sha256:dedbc2b266cbdf41308c6f5810887b3725932a8e7a321d4b18e1ffb4e3c884bb"
         }
       ]
     },
@@ -72,19 +80,19 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/auth.py",
-          "version": "repo-file-v1:sha256:be410aa41e1b242c014c17d26999c1fae58385d270f7507b64225640a774d785"
+          "version": "repo-file-v1:sha256:08f8804153638d17bd2a9431fcef30f240187c33e3a94bf6b5b3613b1f10d691"
         },
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/api/members.py",
-          "version": "repo-file-v1:sha256:1c8055cd07eeb21b9d039b792046a276b58a1ecca76240ca58f849bf68f3db65"
+          "version": "repo-file-v1:sha256:45781494cfb5f73a3cdf74be318d5afac96aa35f9dc8d3cb747971650a4710a1"
         },
         {
           "resource": "repo://backend/src/app/api/share_links.py",
-          "version": "repo-file-v1:sha256:5baf059a5bc86d4b4fa8236a0505042fc95ba73b604dbe5c0d642f53db1bb820"
+          "version": "repo-file-v1:sha256:7d084360621361460edbdc688498d66d4002d80c602f057b4c892125cdc676e7"
         }
       ]
     },
@@ -94,25 +102,29 @@
       "evidence": [
         {
           "resource": "repo://frontend/src/lib/workspace.tsx",
-          "version": "repo-file-v1:sha256:c65bd81164c8d3caa42b0a1b710032ee8dbf1f92e7580ce526a6c6357558a37e"
+          "version": "repo-file-v1:sha256:dedbc2b266cbdf41308c6f5810887b3725932a8e7a321d4b18e1ffb4e3c884bb"
         }
       ]
     },
     {
       "id": "claim_54fe4e228bec43568d8bc0c3a5964199",
-      "statement": "The search page explicitly saves current search and partner inputs before requesting results, and the eligibility page saves target and partners before requesting eligibility and target options.",
+      "statement": "The search page explicitly saves current search and partner inputs before requesting results. The eligibility check saves partners before loading rules and options for the selected call; changing that selected call does not change the Workspace target until the user explicitly saves the call and Workspace name.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/app/eligibility/page.tsx",
-          "version": "repo-file-v1:sha256:6d6004c97f363bd54dbc46c3d29ef164b539aca73ecd68d97142d7ef10acfb11"
+          "resource": "repo://frontend/src/app/eligibility/page.tsx#L26-L42",
+          "version": "repo-lines-v1:sha256:2654a5fd7af202fdaded6acf4559cb2d25aa5aafb70ee6b596e8e172b6d567b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NjZmYmZhODg5OThkYTc0NjU2YzUwMTk0OTU2YzI1ZjA4NDk0NTc2NjBjMDA5ZmU2M2QxZTlmYTlkYzkzMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5NGQ2NjliMzMyZTk3MDg4ODMzOWI1NDI2NjU3YjI2NDFlMDVhNWU0NDU3ZjRmOTk4ZmMyZDYyNzk3ZmE5OTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxYTQ4MzQ4NmYyNTIxMzE4ZTE1OWJlOWU5NjQ1YTk4MDY5NDgxMTFmMjZlMzI0NDAwNzRkNTVjMzExZTFkNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1ZDFmYmI1YjAxZWU2YjQwMzVmZDhkMzJlNzA2Y2I0NWJjMjhjNjA1YTg4MTFlOTYyNzlkZTQzY2RhZTUyMjMifQ"
         },
         {
-          "resource": "repo://frontend/src/app/search/page.tsx",
-          "version": "repo-file-v1:sha256:37879417d414546f8da44d76535b88c11f6d7c539068fee6753fe88e4db882a7"
+          "resource": "repo://frontend/src/app/eligibility/page.tsx#L91-L102",
+          "version": "repo-lines-v1:sha256:2c9d34281ccf4f9abee11f655e8e72a025fe1aac8d862c0a382dfaf03efd513d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyYTE2ZTc2MjE4MzU2N2M5NjNlYmQ3NTVhMjViYWY3ZGNjNTA2ZmY0NTUyOWM1NTYwMDBlZDc4MjczYzAzOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3MWYzZjVjM2Y0YzU4YzBlZmQ2YjBiMjAyNmZhNTgzZGViMTRkNzlkMWMzYjZhMjg4MDM0MDNiMzg2YjEzNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiNGUxMTJkNmI4YmViYjk1MTVjNTcwYjg2OWZiMDYwODBlMmZmMjdiNTM4NTMxYWFkNmQwYjE0YmU2NmRkZDkifQ"
         },
         {
-          "resource": "repo://frontend/src/lib/workspace.tsx",
-          "version": "repo-file-v1:sha256:c65bd81164c8d3caa42b0a1b710032ee8dbf1f92e7580ce526a6c6357558a37e"
+          "resource": "repo://frontend/src/app/search/page.tsx#L43-L58",
+          "version": "repo-lines-v1:sha256:0277f7d84ad95dd4843a5f60364125a46f6824e49116bd2f114c35a7d2854c11:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyYzNjMTg0YzMyY2FkYTUyNWYxYzMwMGYzMDM1ODM4OGY4NTBiZmEwNGJkNzlmYTdmZWM0ZWQxZmUwOTgwZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxOTc4NDQ1YzA3MmM2NTRhZTdmNzM4Mjc5ZjY0NjI2YTc3NTI5YjMwZDJmOGU4YmEwMjdkNDVmYTMyNTVmYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyNWI0NDUwM2ZjZGY5YzEwYjhlYjBlZDAyM2UyYzRjNzViZGM2ZGE5Mjk1NWM0NDQ4NDUyYTNkNDM5NTQyYjcifQ"
+        },
+        {
+          "resource": "repo://frontend/src/lib/workspace.tsx#L394-L402",
+          "version": "repo-lines-v1:sha256:253ccc2f43ff955a39da21338e2b9e307e599d424a6b2268498127e00f4c370c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzU3NjkxNGIzYzIxZDBjMTM3ZjIzYjkzM2I1NTcwNDhiN2JhOGExYzEwYjE2OTg4OGJlNzRjMzMzMTMxNjIwNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTA5ZTFjZGMxZTU1OTM0NWVmOWQ5Mjc3ZTE4YTM2YzNhYzM3YzY2NGYzNTVjNzVhZDdjMjg2ZWEwNWMzMjBmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDdmZmU3MDBmMWEwODE5MGY2NDYzOWNkY2ZjOWRlMDU1YzE4MTE0NzlkYTllYjE2ZTJkZmFkYzY0NDFmMTk1ZiJ9"
         }
       ]
     },
@@ -122,7 +134,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         }
       ]
     },
@@ -132,7 +144,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/db/database.py",
-          "version": "repo-file-v1:sha256:6239cfb7c0ea7b53444e46ec471e86c19334fd4e57217b18776240068a67d4e4"
+          "version": "repo-file-v1:sha256:05e327c67057be51ebc784851fadc08bf728595798aff761b8a6ee9edce14da2"
         },
         {
           "resource": "repo://backend/src/app/rag.py",
@@ -150,11 +162,11 @@
         },
         {
           "resource": "repo://backend/src/app/db/database.py",
-          "version": "repo-file-v1:sha256:6239cfb7c0ea7b53444e46ec471e86c19334fd4e57217b18776240068a67d4e4"
+          "version": "repo-file-v1:sha256:05e327c67057be51ebc784851fadc08bf728595798aff761b8a6ee9edce14da2"
         },
         {
           "resource": "repo://backend/src/app/db/repositories.py",
-          "version": "repo-file-v1:sha256:72d7711b2005c69780fd3d4b38f3c0b6aeadcdc47c1cfc50abcd8ec390279ca5"
+          "version": "repo-file-v1:sha256:900888eaece485e60be98c7cdb5bc576776a6fb1e87a2b111a8a173aed844850"
         }
       ]
     },
@@ -164,15 +176,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/db/database.py",
-          "version": "repo-file-v1:sha256:6239cfb7c0ea7b53444e46ec471e86c19334fd4e57217b18776240068a67d4e4"
+          "version": "repo-file-v1:sha256:05e327c67057be51ebc784851fadc08bf728595798aff761b8a6ee9edce14da2"
         },
         {
           "resource": "repo://backend/src/app/db/repositories.py",
-          "version": "repo-file-v1:sha256:72d7711b2005c69780fd3d4b38f3c0b6aeadcdc47c1cfc50abcd8ec390279ca5"
+          "version": "repo-file-v1:sha256:900888eaece485e60be98c7cdb5bc576776a6fb1e87a2b111a8a173aed844850"
         }
       ]
     },
@@ -182,7 +194,7 @@
       "evidence": [
         {
           "resource": "repo://backend/tests/conftest.py",
-          "version": "repo-file-v1:sha256:b5106201b0971af2d6f316a2163721d69c5863552128afcd8523efbc36954feb"
+          "version": "repo-file-v1:sha256:dd6abe34292abe8226711d3db044fac888dc3d88e66fac336354a094b77aae47"
         },
         {
           "resource": "repo://backend/tests/test_accounts.py",
@@ -200,15 +212,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/graphs/runtime.py",
-          "version": "repo-file-v1:sha256:8124f11894e6a75c82e3e64ee6dcead54007eae91e1233ca2e798367b317fde7"
+          "version": "repo-file-v1:sha256:ad3f9f0c443b709f43a077d77b2307a01ad2d9a170c5a11d661f870e542d7971"
         }
       ]
     },
@@ -218,7 +230,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/drafting.py",
-          "version": "repo-file-v1:sha256:d58f559a7d9ac75e7cb4ba19b0011cd8a51ca4f3f8caf750ec19ea66103c8856"
+          "version": "repo-file-v1:sha256:7199ca6f6b7e3c99313daf5330aa922e7b14b14b2871e99eb47d2aa79fc22e67"
         },
         {
           "resource": "repo://backend/src/app/agents/project_list.py",
@@ -226,11 +238,11 @@
         },
         {
           "resource": "repo://backend/src/app/graphs/react.py",
-          "version": "repo-file-v1:sha256:7882239111d304f2ff52ada1ab09ce8e15da4e3c3a6a9aef1030be48f494b12a"
+          "version": "repo-file-v1:sha256:a006fc1520d75bff90da315cd0ed8e28f897e3e6af7ffe56275519fa6bcc39ca"
         },
         {
           "resource": "repo://backend/src/app/graphs/runtime.py",
-          "version": "repo-file-v1:sha256:8124f11894e6a75c82e3e64ee6dcead54007eae91e1233ca2e798367b317fde7"
+          "version": "repo-file-v1:sha256:ad3f9f0c443b709f43a077d77b2307a01ad2d9a170c5a11d661f870e542d7971"
         }
       ]
     },
@@ -240,15 +252,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/tools/agent_tools.py",
-          "version": "repo-file-v1:sha256:9a9b55df2f34c1a62ce060534612a55faa0cfb2d847afdb77b303615b45dc274"
+          "version": "repo-file-v1:sha256:610bd94d2a7cc58e6ed8bcafcbfaceb6c963f03109711cc2398d86bc3501a146"
         }
       ]
     },
@@ -262,7 +274,7 @@
         },
         {
           "resource": "repo://backend/tests/test_v02_backend.py",
-          "version": "repo-file-v1:sha256:dbfedc0a7bae6fc4bb0762be32f8feb191a9bda9fcbf537a05c70526eb182100"
+          "version": "repo-file-v1:sha256:4692286cad9faee635946d0f1d6d08eb0d85907c64a82b53bc3c044093fc2946"
         }
       ]
     },
@@ -272,15 +284,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/db/database.py",
-          "version": "repo-file-v1:sha256:6239cfb7c0ea7b53444e46ec471e86c19334fd4e57217b18776240068a67d4e4"
+          "version": "repo-file-v1:sha256:05e327c67057be51ebc784851fadc08bf728595798aff761b8a6ee9edce14da2"
         },
         {
           "resource": "repo://backend/src/app/graphs/runtime.py",
-          "version": "repo-file-v1:sha256:8124f11894e6a75c82e3e64ee6dcead54007eae91e1233ca2e798367b317fde7"
+          "version": "repo-file-v1:sha256:ad3f9f0c443b709f43a077d77b2307a01ad2d9a170c5a11d661f870e542d7971"
         }
       ]
     },
@@ -290,7 +302,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/tests/test_preview.py",
@@ -304,7 +316,7 @@
       "evidence": [
         {
           "resource": "repo://backend/tests/conftest.py",
-          "version": "repo-file-v1:sha256:b5106201b0971af2d6f316a2163721d69c5863552128afcd8523efbc36954feb"
+          "version": "repo-file-v1:sha256:dd6abe34292abe8226711d3db044fac888dc3d88e66fac336354a094b77aae47"
         },
         {
           "resource": "repo://backend/tests/test_preview.py",
@@ -318,15 +330,15 @@
       "evidence": [
         {
           "resource": "repo://backend/src/app/agents/actions.py",
-          "version": "repo-file-v1:sha256:d0f852f568771c00308a0decd5cb5f322f45106debb9f74b792618c95abd9df1"
+          "version": "repo-file-v1:sha256:03d050c3389690656a4b291a775bb0ac0588fe1612ac81c883e017066906fe2d"
         },
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/src/app/domain/workspace.py",
-          "version": "repo-file-v1:sha256:1b28f44f598c115b5747c8563c85a581496104d49830e9c25bc10c157e969d68"
+          "version": "repo-file-v1:sha256:e421d04e8210785225f9a94882f155bed6da38672578ae053fa622418366781f"
         },
         {
           "resource": "repo://backend/tests/test_call_scope.py",
@@ -344,17 +356,101 @@
         },
         {
           "resource": "repo://backend/src/app/api/main.py",
-          "version": "repo-file-v1:sha256:c242224548edb3c2598ff4aae8e16b89fe381f0d317143c1ae96d6ae3453b027"
+          "version": "repo-file-v1:sha256:5afb4332be3443b8a8d418d25ee46382fbd5d3039c197b787772fedb5536fc96"
         },
         {
           "resource": "repo://backend/tests/test_v15_backend.py",
           "version": "repo-file-v1:sha256:5f4090ba0bf39367af3fc11107e27042f965c25befee35182b7ef858eb828c68"
         }
       ]
+    },
+    {
+      "id": "claim_eea2b28753074f558d51be59bb08f8d1",
+      "statement": "Startup Profiles and their saved match, outreach, shortlist, and visit data are account-owned rather than Workspace-owned: `startup_profiles.user_id` is the row key and references the user with cascade deletion, while profile and follow-up API routes operate on the signed-in user's id.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/api/startups.py#L93-L170",
+          "version": "repo-lines-v1:sha256:fa07eddf2b180e5bc8f97d028c6f6d696dd9d7869822fb8979d04168633b5993:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxOWEzZTNmM2E0YzVkNzdlZGUyNzM1YTYzNDE0NzA0YzUzNjMyNGVlOTJhNmVmNzdmNWU4MzU0MGJiNzg3M2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlZmVjZjM0YWVhNzc1NjIwMDFhOTZjNGM0NjY0Y2ExNmU3N2VlNTI5YzBjYjg0YTA5ZTIyZDUyMzFkNzc5OTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkY2Q0NmI1MzNmZjQxNTMxOWM3MzYyMjkzYTVjZTlkNGQ0YTA2ZGQ2OGRlMjUxNzAwZDMyOWZlMzM2MmRiMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmYTQ4MTYwMjIyNWU2ODkwNjA3N2Y0NGRmOGJiYmM3NTUyODVmYzI3MWJhZDliMTEyN2U2MzZjNjJkMmE2YzkifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/db/database.py#L121-L128",
+          "version": "repo-lines-v1:sha256:b7164c6961a2cd7e0a01ef25d7b0f72343b059620bc63f303542aeaf842befd7:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDk4NzhjZjAzZjk3YmQ3NmVkYzM3YjEyODM4ZmQzZWFhZjEwOGIyM2FkNTg1ZjYyYzZiYWNkMWQ5MWIxYzRjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2YxNmUyMWRmNjJmNTU0Yjc2ZWY4ODkwNGRiZTlkYjk3MTc5MjNjNDg5N2M5OTg2ZjEzNDZiMzUxMDBjNTgxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2NmM2Y1NGQ5MDg3OWU2YWJlODQ5NmYyN2YwNTg2NTY3NmE2ZmE5YjUyZDVhZTg1YWY1NWU0ZGIyMmMxMTA5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGViYWNhOTQ4NTdmOTlkMTcwYjEyMDk1NmUyMzg4YmNhMDA5ZWJmZmUyNmJlODEwZTJjOGFhOGNmYzgyMTRkNyJ9"
+        },
+        {
+          "resource": "repo://backend/src/app/db/database.py#L58-L60",
+          "version": "repo-lines-v1:sha256:d569c2cb48704859a3c52b66002b86c24554db19060f7fe8bf6f15c814ea2f0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM4ZDhjMDZiYjUxOTYwMmY0N2Y0MzY2NDE4MDBhZmMxZjEzNGNiZDA1MDAwNWNiMDMzMWZjOGJmNDkwNTUxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTAwOTFmZWY3NWI2N2JjM2Q4MmM5ZGIzMTE5MTc1Nzg5MjZlZjBlYzdmMDY5OGRhZjEyMGEwNzAyOWFmMzYzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzNlNTU1NmQxMDliYjFiODZlMGUyZTk1NzQyYzZiYzQyM2E2ZTFlNDViNWY1ZjFiMTZhY2UxODI2Y2U4M2M3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTg2ZDBhMzgwOTUxNTgzODEzMWU3M2RjN2RiN2Y1NzdkMWYyZjAzZDc1MTA2MzQzNGJhNDljYWNjZjU5OWI0MiJ9"
+        },
+        {
+          "resource": "repo://backend/src/app/db/startups.py#L12-L23",
+          "version": "repo-lines-v1:sha256:61b7d929d536cefbbcebc6b85bc6892cd8a53a1772857c9c10bf41a455ef1a56:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2OTAzYjhiMTEyYjdlNjBmMmRmN2U0MTMwNzZkNjI5N2UzNTcwNzkyNGJkNDMzNDM1M2MwYWI5N2ZjYjc1MTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwYWRiZWRhN2NjZWYwMzMxODg4MzZjNGQxNWNhMzM3YWI1MWMxZTY2ZTAyZmVlODM1NjZlYjcyNGRiNTg4YjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwODY3MjAxMTFlN2Q5NGUyYjU4NGQ4MTM0ODhkOTkxYWQyNjljMTczMGMzOGM3ZmE3ZTNkYjQ2ZTA4ODJiODcifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/db/startups.py#L69-L123",
+          "version": "repo-lines-v1:sha256:ba370061a8312424d5b0b6e88521fbecd40fdba6da035de7596f0cd894f3dbca:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhOWY4YzJiYzdhMTQxYTAyMmFmM2ZlYjhhYjUwMDhlYzI1NzU3ZWYyNGFjZDA0OWY1MDg5YTc0YjdjOWFlODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzMTQyMWJhZTUwNzVlNGRiMDViMDExMThkZDNkNjc5NDY3YmQ4Y2VkMmMwZDM4NmQ3ZTkwMmRiZjk3N2FlOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7247c4e5a9a40838661eab49cd1f22e",
+      "statement": "Opening a startup call creates a separate consortium Workspace only when the call is in that user's matching results or shortlist and is not closed; it seeds partner 1 from the profile and selects/saves the call, then grants the user owner membership without moving the account-owned profile data into the Workspace.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/api/startups.py#L169-L196",
+          "version": "repo-lines-v1:sha256:15b56c079331b055fe34368d6b997884d458be900d6cc665ab5824204a1e3fb6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNmQ1Nzk0N2U3NjViYjdmZWZhYWIxY2I4ZmYyNDhmZmIzYzZjOGEzYTUyYzgzMmU1ZWFjMjgxNWViYzY1MDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllNjZiOWE0Y2E3MGFmMDk5MjExNTA2ZDQ1OTMwMzZhYWU4MWU3ZGZlYTcyNTZlZjVjNmI4MGUwZmE3OGExNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5NjU2Mzg2ODI5MzUwYjU1ZTI0ZTYwMGUyMjVjMjk5MjZlNmEwMTRmNzlhMjE2NzU5ZDI1NjY0YTY2Y2VhNWEifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/db/database.py#L58-L60",
+          "version": "repo-lines-v1:sha256:d569c2cb48704859a3c52b66002b86c24554db19060f7fe8bf6f15c814ea2f0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM4ZDhjMDZiYjUxOTYwMmY0N2Y0MzY2NDE4MDBhZmMxZjEzNGNiZDA1MDAwNWNiMDMzMWZjOGJmNDkwNTUxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTAwOTFmZWY3NWI2N2JjM2Q4MmM5ZGIzMTE5MTc1Nzg5MjZlZjBlYzdmMDY5OGRhZjEyMGEwNzAyOWFmMzYzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzNlNTU1NmQxMDliYjFiODZlMGUyZTk1NzQyYzZiYzQyM2E2ZTFlNDViNWY1ZjFiMTZhY2UxODI2Y2U4M2M3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTg2ZDBhMzgwOTUxNTgzODEzMWU3M2RjN2RiN2Y1NzdkMWYyZjAzZDc1MTA2MzQzNGJhNDljYWNjZjU5OWI0MiJ9"
+        },
+        {
+          "resource": "repo://backend/src/app/domain/startup_follow_up.py#L102-L123",
+          "version": "repo-lines-v1:sha256:43d1be0c496aaa2188f0475b333326ce148f6824071ddf4bde8a026dda221d83:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5NjU2Mzg2ODI5MzUwYjU1ZTI0ZTYwMGUyMjVjMjk5MjZlNmEwMTRmNzlhMjE2NzU5ZDI1NjY0YTY2Y2VhNWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzZmJhOTQwZWQ3Njc5ODhmMGU0MzY5MzkzZTBiMmQzZDY3MjdhZjZmMzBhODNjNTAzMjQ4NGE4MWQ3ZWZmMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd80f2ef73fa4820a3674855233b4cfd",
+      "statement": "Workspace deletion is owner-only and removes LangGraph Store items and checkpoint threads before deleting Workspace-scoped documents and usage and then the relational Workspace row; foreign keys cascade memberships and share tokens. If graph cleanup fails first, relational deletion has not yet run, leaving a Workspace that can be retried.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/api/privacy.py#L43-L54",
+          "version": "repo-lines-v1:sha256:a764718a03183b3dcf8f24a49468beea19d757ecc5e7794a72b115559acb19ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiZjExNDdhMGY5YTliMTZlNWVjYmJhZTcxOTMwNTY5ZjBlYWY2YjAxMDVmNjZlYjQzNjI3MDk1YWQ4Y2NjNzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmNTg4MjRmNWU2NGRkN2QzOWZmNjZhNzNjNWIxYTc1ZWZkY2FjMjY2ZDdkOTc3OTk1NmE5NDQ3YzY1NTFiMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/db/database.py#L27-L51",
+          "version": "repo-lines-v1:sha256:291a7a8c0c60bf48b40fac01adc7625de6307fb639c88146d6129e3c09db17f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5ZGJkMDQzMDU1NDQ2NjMyZmIyNGQ4NjAwZmU4NWFmMTM0NTliYTkxNzRjYzRiOWRmYTM2OGE3OWFhZjk4ZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwZTAzOTM1M2IzM2FmOWMzM2Y4NzQ0MzA3MTcxMDdkMDkzN2M0NjFhOWYzZDY0MDRiMTFkNGRhOGQ3NTg3ZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OWIwMGVmMWQyZGIxNGMxN2ZhMmEyYjUwZTkwY2UxN2U0YTZhMTU1ZjdlOTkwNTJkZjczNzMwNDIxZDQ3YzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3YTY1MjY1NjUxNDRkZWM2MzhjNTFjZGJkYjdlMDQ5MTAxMDM2MjUyMjk4Y2M0MzExMzM3YmE0OTRkZDRmY2UifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/db/repositories.py#L128-L137",
+          "version": "repo-lines-v1:sha256:3fe15a5d6e3480ae1f717d71cacc8590fc74823434f62dcb50d0cc702d7fecb9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhODlmNmY5MWMzYTE3ZjllNWJkYmFmMmE4YTEyMWJlMmYyYzY4YTUyOTJmYjFkYjlmMjc5MWI3YjgxNTNiNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmZmQyNjNjZTQxOWE3YzdmMmNlN2EyZjhjYmFmNTZjNzA0M2JjNzA3MGQyOTczZDE1YmVkYjBjOWNmOGQwYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZGYyYWNmMDZlOGMzZjAzYzcxMzVjNmU4YWM1YTljYTU0MzJhYmUwNmE3NGFjYTBmZGQ5YTUzYTAwOGY5ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlYjBjNmQ2NmVhZmVhMGQwNTQwNGM4OGU1NDY5YmMxYTE0ZTYyMGVmY2Q0MGYwMjIyZmE4ZWU5YWZhODgyN2QifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/graphs/runtime.py#L54-L74",
+          "version": "repo-lines-v1:sha256:2c0260ebb3a590465feeb9f0c6cfe4064c66fa0d6e55ef36834eae8c238a528d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMTdhZmUyNTE0ZGVmZDZkMjMxNzg0NjkxZjkxZDY2MTBiZTU4ODkwMTcxZDY0YzBmZjhlMzY4MmZlNGNlYmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkOWU5YTkyNjE4MzdlYWIxODBlOTI5YTkxNGIxOGZkYzQyNGY5NTk2MjAyOTRlMzAzMDc2NjUwY2ViMzcwODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjODJlYTRkYTY2MDhjNjc3MTE0ZTBiYWZkNWJiMDJjZjQ1NmU1ODk5MjA0OGU3M2NmMGE0NTc1ZWJkNjNlODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_22e6d5b4b54c4f1d9c4a2e7a91f15048",
+      "statement": "Actions that overlap Workspace deletion cannot resurrect the deleted JSONB row: save rejects a missing row for a previously loaded copy, and Action finalization performs a second cleanup of Workspace-associated graph data and usage if the Workspace disappeared while it ran.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/app/agents/actions.py#L466-L490",
+          "version": "repo-lines-v1:sha256:cf3defcf9714cbe83e5d72e20a000c0aa9e3b208d277f4dba19fd9a9c8ce79ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZmRjMzVjMDk1MTkxM2VmZDM1MzhkYmQ5M2Q1MmU1N2Q0ODc5MjQ2Mjk2ZTdiYzFlM2EzMDZiZTNmMGU3MDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmYWY1ZmFjMjM1ZmIwZDliODdmOTNlMzEzMzhiNTY2NWQ5OTdiYzk4OTFhMjk5NWJkOWVlOTQyYjI4NTdiZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjNmZiY2Y1YjUyODU0Y2RiZjU5MzViNjMyMDg3NjQ1ZDA3NjM1N2FjYmYzY2YxZTUyMzVjNGY4NGM3ZDZjMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0ZTg0Nzg3NWMyNzY2N2ZmOTM1YTA2YjIyZjc5MDVlYTYxMTVhOTQxOTMwMDFiMTM3ZjI4ODQ4NzhkYzlhMzUifQ"
+        },
+        {
+          "resource": "repo://backend/src/app/db/repositories.py#L76-L95",
+          "version": "repo-lines-v1:sha256:da58a29104ef99cc3692bd5a0c8538c7760360a0c3917fc38850112612e5b04d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhY2FlMmE4Yjc2Y2VhMDkzZmNiODJiMTY1ODJjNTMzMTk1ZGQ3NTZmMWQ5MzYzMzhiNTczYjE3MmFhZGJmNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4MjI5MjYxYjg2YWFmMWJmOGMyOTUxYTY2ZWU3NDAyZjNjMTU1YTdhMTdhMmE0MTdkODZiMWIyMGE4Y2I0MmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzMTllNzM0NTIxZjAxNWRjMDU5YjhiMWJlNzI3MzQwMjg1YzRmMDJjOTEzMzliMjZjYTU2NDkyYmJjNGJkOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhMmIwZjZlYjRkM2JlOGRkYjg5NTllODIzZjI1MzRkMjgzNjI2ZGE5MDlmNGQyZTNkYjBhZjM0ZTdjOWM3MDIifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_privacy.py#L260-L295",
+          "version": "repo-lines-v1:sha256:2c18df244a44f623130c57e3cc7144beca3c8bb4ccdf16db62fc6de1789116da:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MWMzMDg3NDYwYmExNGIyOWVmMTExOWQ5NGQzYTUxNDY1ZDA1N2ZlMWUwZGE4M2Q1ZTdlYTk0YWUwYjUxMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmMTgxNmYwYzgyMzI2NGVkOTkyNGYyYWIzMjA1OTM0MTI1NzE4YTY1OThhNzk0ZDU2OGM4ZGUxOWU0NTkwNjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMzNjZDcyM2JiZjc1OThjMjU1MThkMjA2MTEzZjIyYTY5OTY5NTc1YzEwOThhZmEzZjAyN2Q4YTEyMDQ5OTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-04T06:51:15.176Z"
+    "at": "2026-12-10T12:40:11.696Z"
   }
 }
