@@ -17,7 +17,7 @@ merged to `main` by its own pull request and tagged.
 | v1.5 | ✅ done | The call comes first: call brief (numbered EO/S, activities, linked initiatives, regulations), `read_call_section` tool, self-check node; "What idea do you have?" assessment; 📚 Project list (Store per call, indexed into RAG, `add_to_project_list` tool) | #54 |
 | v1.6 | ✅ done | The TRL comes from the call, never a default: read from the Work Programme topic's own "Technology Readiness Level" section (then conditions/EO/Scope, only a clear project target), exact quote and General Annex B scale; a call without a TRL says so and the agents do not invent one; the consortium may set its own estimate (labelled as such) | v1.6 PR |
 
-## Capstone Project (in progress, deadline Thursday 2026-12-10 18:00)
+## Capstone Project (in progress, deadline Thursday 2026-12-10 23:59)
 
 Requirements and reviewer scoring: `AE.CAP_afa.md`. The plan also follows the Sprint 3 review.
 The Full-Proposal is dropped from scope; draft export is out of scope.
