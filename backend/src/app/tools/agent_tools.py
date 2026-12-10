@@ -80,7 +80,9 @@ async def search_papers(query: str, eu_funded: bool = False) -> str:
 @tool
 async def find_cordis_projects(query: str) -> str:
     """Find EU-funded CORDIS Projects (via OpenAlex awards) similar to a topic: what the EU
-    already funded, by whom (coordinator) and how big. Use for the state of the art and partners."""
+    already funded, by whom (coordinator) and how big. Searches all of CORDIS, so use this tool
+    whenever the question is about EU-funded projects or their coordinators, for the state of
+    the art and partners."""
     _progress(f"🗂️ Searching CORDIS Projects: {query[:60]}")
     try:
         projects = await OpenAlexClient().find_cordis_projects(query)
@@ -174,8 +176,10 @@ async def fetch_arxiv_fulltext(arxiv_ids: list[str], titles: list[str]) -> str: 
 
 @tool
 async def search_knowledge(query: str, sources: list[str] | None = None) -> str:  # noqa: E501
-    """Search the knowledge base (RAG over PostgreSQL): cached calls, papers, CORDIS Projects,
-    arXiv texts, the consortium's Funded Projects and publications, and its Project list.
+    """Search the knowledge base (RAG over PostgreSQL): only what is already stored here, such
+    as cached calls, papers, CORDIS Projects an earlier tool call fetched, arXiv texts, the
+    consortium's Funded Projects and publications, and its Project list. To find EU-funded
+    projects or their coordinators, call find_cordis_projects first: it searches all of CORDIS.
     Optional `sources` filter: call, paper, cordis, arxiv, funded_project, publication,
     project_list."""
     ctx = current_ctx()

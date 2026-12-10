@@ -48,7 +48,7 @@ reference; the **total variation distance** between the two distributions (0 = t
 
 When the evidence ranking has Widening organisations, at least 3 of the 10 suggestions come
 from Widening countries (`WIDENING_QUOTA`, `with_widening_quota` in
-`backend/src/app/clients/openalex.py`): the best-evidenced Widening organisations replace the
+`backend/src/app/tools/agent_tools.py`): the best-evidenced Widening organisations replace the
 last others, each keeps its place in the evidence order, and the tool marks them
 "Widening country" so the agent can say why it suggests them. Tests:
 `tests/test_bias.py` (`test_at_least_three_of_ten_suggestions_come_from_widening_countries`,

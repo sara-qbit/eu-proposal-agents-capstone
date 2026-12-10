@@ -88,3 +88,14 @@ _Avoid_: Customer, stakeholder (alone)
 **Action**:
 One user-triggered run of an agent graph, such as "Search", "Generate ideas" or "Generate Pager".
 _Avoid_: Job, task, request
+
+**PM Organisation**:
+An organisation that coordinates or manages EU projects in a field, found as the coordinator of matching
+CORDIS Projects and suggested to a startup as a consortium to contact (with the "suggestions only, not
+affiliated" disclaimer). Ranked by the number of matching CORDIS Projects it coordinated, then the most recent.
+_Avoid_: Project manager (a person), lead partner
+
+**Budget justification**:
+The Project Manager agent's text for the "resources" part of a proposal: for each main cost item of the
+🧾 Financial Administration/Budget, what it pays for and in which work package.
+_Avoid_: Budget narrative, cost explanation

@@ -1,24 +1,24 @@
 {
- "recorded_on": "2026-12-08",
- "seconds": 14,
- "cost_usd": 0.00127,
+ "recorded_on": "2026-12-10",
+ "seconds": 8,
+ "cost_usd": 0.00075,
  "metrics": {
   "tool_ok": 1.0,
   "params_ok": 1.0,
   "args_valid": 1.0,
-  "answer_quality": 0.7,
+  "answer_quality": 0.8,
   "judges_agree": 1.0
  },
  "details": {
   "chosen": "add_to_project_list",
   "args": {
    "kind": "regulation",
-   "name": "EU Artificial Intelligence Act (Regulation (EU) 2024/1689)",
-   "note": "Treat as a regulation the project must respect. Assess applicability and risk classification for each AI system/use case, and address relevant requirements (including governance, risk management, data governance, technical documentation, transparency, human oversight, robustness/cybersecurity, and monitoring) in design, validation, and the operating model."
+   "name": "EU Artificial Intelligence Act (AI Act)",
+   "note": "Treat as a regulation the project must respect. Ensure AI tools, models, data governance, risk management, transparency, human oversight and deployment practices comply with applicable AI Act requirements, including assessing which provisions and timelines apply to each use case."
   },
-  "answer": "Added the EU Artificial Intelligence Act (Regulation (EU) 2024/1689) to the Project list as a regulation the project must respect. Its applicability and requirements should be assessed for each AI system and use case.",
+  "answer": "Added the EU Artificial Intelligence Act (AI Act) to the Project list as a regulation the project must respect. The project should assess which requirements and timelines apply to each AI use case.",
   "grades": [
-   3,
+   4,
    4
   ]
  },
@@ -32,14 +32,14 @@
       {
        "kind": "other",
        "value": "",
-       "label": "China-controlled entities are ineligible",
+       "label": "Chinese-controlled entities are ineligible",
        "quote": "In line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action.",
        "confident": true
       },
       {
        "kind": "other",
        "value": "",
-       "label": "Use Copernicus and/or Galileo/EGNOS for satellite-based data and services",
+       "label": "Use Copernicus and/or Galileo/EGNOS for specified satellite data and services",
        "quote": "If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).",
        "confident": true
       }
@@ -50,8 +50,8 @@
     "schema": "Grade",
     "model": "gpt-6-luna",
     "output": {
-     "score": 3,
-     "reason": "The agent confirms the requested addition, but adds legal guidance about assessing applicability and requirements that is not supported by the provided evidence."
+     "score": 4,
+     "reason": "The agent confirms the AI Act was added as a regulation the project must respect, but adds an unrequested recommendation about assessing applicable requirements and timelines."
     }
    },
    {
@@ -59,7 +59,7 @@
     "model": "claude-haiku-5.5",
     "output": {
      "score": 4,
-     "reason": "The agent confirms the AI Act was added as a regulation the project must respect, matching the reference and the tool output, with only a small unneeded note about assessing applicability per AI system that is reasonable advice rather than an unsupported fact."
+     "reason": "The agent correctly confirms the AI Act was added to the Project list as a regulation the project must respect, matching the reference, and the tool output supports this; the extra advice about assessing requirements and timelines is a small unneeded detail but not an unsupported fact."
     }
    }
   ],
@@ -71,15 +71,15 @@
       "name": "add_to_project_list",
       "args": {
        "kind": "regulation",
-       "name": "EU Artificial Intelligence Act (Regulation (EU) 2024/1689)",
-       "note": "Treat as a regulation the project must respect. Assess applicability and risk classification for each AI system/use case, and address relevant requirements (including governance, risk management, data governance, technical documentation, transparency, human oversight, robustness/cybersecurity, and monitoring) in design, validation, and the operating model."
+       "name": "EU Artificial Intelligence Act (AI Act)",
+       "note": "Treat as a regulation the project must respect. Ensure AI tools, models, data governance, risk management, transparency, human oversight and deployment practices comply with applicable AI Act requirements, including assessing which provisions and timelines apply to each use case."
       },
-      "id": "call_f70c361be8bf4affae0a7a10110ff680"
+      "id": "call_18e8190a2954498e9f568087f710bd99"
      }
     ]
    },
    {
-    "content": "Added the EU Artificial Intelligence Act (Regulation (EU) 2024/1689) to the Project list as a regulation the project must respect. Its applicability and requirements should be assessed for each AI system and use case.",
+    "content": "Added the EU Artificial Intelligence Act (AI Act) to the Project list as a regulation the project must respect. The project should assess which requirements and timelines apply to each AI use case.",
     "tool_calls": []
    }
   ],
@@ -87,11 +87,11 @@
    {
     "name": "add_to_project_list",
     "args": {
-     "name": "EU Artificial Intelligence Act (Regulation (EU) 2024/1689)",
+     "name": "EU Artificial Intelligence Act (AI Act)",
      "kind": "regulation",
-     "note": "Treat as a regulation the project must respect. Assess applicability and risk classification for each AI system/use case, and address relevant requirements (including governance, risk management, data governance, technical documentation, transparency, human oversight, robustness/cybersecurity, and monitoring) in design, validation, and the operating model."
+     "note": "Treat as a regulation the project must respect. Ensure AI tools, models, data governance, risk management, transparency, human oversight and deployment practices comply with applicable AI Act requirements, including assessing which provisions and timelines apply to each use case."
     },
-    "output": "Added to the Project list: EU Artificial Intelligence Act (Regulation (EU) 2024/1689)."
+    "output": "Added to the Project list: EU Artificial Intelligence Act (AI Act)."
    }
   ]
  }

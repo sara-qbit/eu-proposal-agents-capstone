@@ -81,13 +81,13 @@ Scores of drafts that went through the review loop (total out of 15; threshold 1
 <!-- regression:start -->
 ## Regression suite (ticket 23)
 
-Recorded live on 2026-12-08 with `uv run --group eval python -m eval.live` (cost $0.09). Every case runs through the app's own code; the normal test run (`uv run pytest`, `tests/test_evals.py`) replays these recordings on every change and fails when a score falls below its baseline. Judges: `gpt-6-luna` (the Evaluator) and `claude-haiku-5.5` (another provider), same rubric.
+Recorded live on 2026-12-10 with `uv run --group eval python -m eval.live` (cost $0.09). Every case runs through the app's own code; the normal test run (`uv run pytest`, `tests/test_evals.py`) replays these recordings on every change and fails when a score falls below its baseline. Judges: `gpt-6-luna` (the Evaluator) and `claude-haiku-5.5` (another provider), same rubric.
 
 | Suite | What it checks | Cases | Criteria met | Scores (mean) |
 |---|---|---|---|---|
 | search_ranking | Search ranks the fixed pool of 14 real calls for an idea (hybrid score). | 3 | 100% | hit_at_3 1.00, mrr 1.00 |
 | rag_answer | Hybrid search over two calls' texts, then the agent answers the question. | 3 | 100% | right_call 1.00, context_recall 1.00, answer_facts 0.72, answer_quality 0.93, judges_agree 1.00 |
-| tool_choice | The agent picks a tool and its arguments, runs it, and answers with it. | 11 | 100% | tool_ok 0.91, params_ok 0.91, args_valid 1.00, answer_quality 0.83, judges_agree 0.91 |
+| tool_choice | The agent picks a tool and its arguments, runs it, and answers with it. | 11 | 100% | tool_ok 1.00, params_ok 1.00, args_valid 1.00, answer_quality 0.83, judges_agree 0.91 |
 | drafts | Pager and Four Page drafts scored by the Evaluator and by the second judge. | 3 | 33% | primary_total 0.53, second_total 0.57, judges_agree 1.00, b3_names_tables 1.00 |
 | work_plan | The PM agent's 'Draft work plan' (all section 3 tables, partner numbers). | 2 | 100% | valid 1.00, partners_with_effort 1.00, wps_with_deliverable 1.00, pilot_keyed_right 1.00 |
 | budget_justification | The PM agent justifies each main cost item of the budget. | 2 | 100% | coverage 1.00, wps_valid 1.00, personnel_wps_match 1.00, grounded 1.00 |
@@ -102,8 +102,6 @@ Before: the run of 2026-12-08. After: this run.
 
 | Suite | Metric | Before | After |
 |---|---|---|---|
-| tool_choice | tool_ok | 1.00 | 0.91 |
-| tool_choice | params_ok | 1.00 | 0.91 |
 | tool_choice | answer_quality | 0.78 | 0.83 |
 | tool_choice | judges_agree | 1.00 | 0.91 |
 | drafts | primary_total | 0.54 | 0.53 |
@@ -118,9 +116,7 @@ Before: the run of 2026-12-08. After: this run.
 
 ### Lower than the previous live run
 
-- `tool_choice/add-ai-act`: answer_quality 0.700 < baseline 0.900
-- `tool_choice/cordis-threat`: tool_ok 0.000 < baseline 1.000; params_ok 0.000 < baseline 1.000; answer_quality 0.700 < baseline 0.800
-- `tool_choice/quote-conditions`: answer_quality 0.800 < baseline 0.900; judges_agree 0.000 < baseline 1.000
+- `tool_choice/arxiv-edge`: judges_agree 0.000 < baseline 1.000
 
 ### How the cases were chosen and judged
 
@@ -177,4 +173,10 @@ Before: the run of 2026-12-08. After: this run.
    12 of 12 found. See `docs/bias-and-grounding-audit.md`, also for the country bias audit.
 10. **Run-to-run noise:** `tool_choice/cordis-threat` chose `search_knowledge` (sources: cordis)
     instead of `find_cordis_projects` in the 2026-12-08 run (carry-over C75).
+11. **CORDIS questions routed to the right tool (C75 fixed, ticket 27):** a re-run on 2026-12-10
+    showed the same confusion in another case: `tool_choice/cordis-twins` also chose
+    `search_knowledge` (sources: cordis), tool_ok 1.00 → 0.91. The two descriptions now say that
+    `find_cordis_projects` searches all of CORDIS and that `search_knowledge` holds only what is
+    already stored (`tools/agent_tools.py`). After: all 11 cases choose the right tool and
+    arguments (tool_ok 1.00, params_ok 1.00), both CORDIS cases with `find_cordis_projects`.
 <!-- regression:end -->

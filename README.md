@@ -19,6 +19,24 @@ or CEF proposals. Horizon Europe calls are long and complex and each has its own
 often miss out. The agents do the reading, searching and first drafting; the partners stay in control
 of every decision.
 
+**How it works:** a Next.js frontend talks to a FastAPI backend where each user Action runs one
+LangGraph graph: rule-based checkers (Eligibility, Planner), a search pipeline, and two tool-calling
+agents (Scientific Excellence, Project Manager) that read the call, search papers, CORDIS Projects and
+the knowledge base (agentic RAG over PostgreSQL + pgvector), and draft each part for the 🧑‍⚖️ Evaluator.
+Every model call goes through OpenRouter; people review every draft before it moves on.
+
+**Capstone version (v2.x):** the 🧾 Financial Administration/Budget tab, 🗓️ Management and
+Implementation in the official Part B §3 tables, accounts with Roles (owner, editor, viewer) and share
+links, safeguards that fail closed, opt-in redacted LangSmith tracing, a regression eval suite that runs
+on every change, Docker Compose, a public demo, and the new **EU Funding for Startups** page.
+
+- 🌐 **Live demo:** https://eu-proposal-agents-capstone.vercel.app/ (registration needs the invite code,
+  given to reviewers with the submission)
+- 🏆 **Showcase:** TODO(showcase link, added before the review)
+- ✅ **[Capstone criteria and review topics → evidence](#capstone-criteria-and-review-topics)**
+- ⚖️ **[Ethics and AI audit](docs/ethics-and-audit.md)**: EU AI Act classification, GDPR data handling,
+  risk table with evidence
+
 > Organisations shown are suggestions from OpenAlex and CORDIS data only. They are not affiliated with
 > this app. Researchers are named only inside paper citations.
 
@@ -31,11 +49,12 @@ of every decision.
 | Overview | – | Choose the model (gpt-6-luna by default, or Gemini 3.5 Flash Lite), all through OpenRouter |
 | Search Horizon Projects | 🔭 Search Agent | ~280 live Open/Forthcoming calls, ranked by meaning (embeddings) + keywords, with an AI "why it fits" |
 | Eligibility Criteria | ✅ Eligibility-Checker | Rule-based check of your consortium against the General Annexes + the call's own conditions (extracted once by an LLM, with quotes) |
-| Planning & Preparation | ⚛️🤖 Scientific Excellence, 🧭🤖 Project Manager, 🗺️ Planner | Best Partners (expertise the call needs, minimum and maximum consortium, real organisations with evidence), 📚 Project list (what the call asks for, numbered Expected Outcomes EO1… and Scope items S1…, the projects, initiatives and regulations it names, plus your own list), "What idea do you have?" (the agent checks if your idea exists, its coverage of every EO and Scope item, how to extend it, European added value, regulations, the five key questions, an improved idea), ideas with citations, the five key questions, 🌍 Impact plan, 🗓️ work plan (deliverables, milestones, effort, risks, governance), Preparation countdown, Funding Rules and budget |
+| Planning & Preparation | ⚛️🤖 Scientific Excellence, 🧭🤖 Project Manager, 🗺️ Planner | Best Partners (expertise the call needs, minimum and maximum consortium, real organisations with evidence), 📚 Project list (what the call asks for, numbered Expected Outcomes EO1… and Scope items S1…, the projects, initiatives and regulations it names, plus your own list), "What idea do you have?" (the agent checks if your idea exists, its coverage of every EO and Scope item, how to extend it, European added value, regulations, the five key questions, an improved idea), ideas with citations (each cited paper checked in OpenAlex), the five key questions, 🌍 Impact plan, 🗓️ Management and Implementation in the official Part B §3 tables (work packages, deliverables, milestones, critical risks, staff effort, subcontracting and purchase costs; "Draft work plan" by the PM agent), Preparation countdown, Funding Rules, 🧾 Financial Administration/Budget (per partner and EU cost category: personnel from staff effort, subcontracting, purchase, other costs, 25% indirect costs, funding rate by action type, PIC and SME status, check against the call budget, budget justification drafted by the PM agent) |
 | Pager-Proposal | ⚛️🤖 + 🧭🤖, 🧑‍⚖️ Evaluator | 8-part one-page proposal, scored 0–5 per criterion; you revise with the feedback or accept |
 | Four Page Proposal | ⚛️🤖 + 🧭🤖, 🧑‍⚖️ Evaluator | Abstract + B1 Excellence + B2 Impact + B3 Implementation; Proceed / Revise / Terminate |
-| Full-Proposal | – | Coming soon (Capstone Project) |
-| EU Funding for Startups | – (pure rules) | For startups with deep expertise that want to join a consortium: why consortia need startups, gains and costs, a Startup Profile saved to the account, and eligibility at a glance (EU SME definition, funding rate per action type, Member State / Associated Country / Widening country, register a PIC first). After Find matches, the typical EU contribution an SME partner received in matching CORDIS Projects (CORDIS open data); a guide to other EU routes for startups and an FAQ. A shortlist of calls and PM Organisations saved to the account, a "New since your last visit" badge on matching calls (a visit starts after an hour away), and "Open a Workspace from this call" (the startup as partner 1, the call selected). Readable signed out; the profile needs sign-in |
+| Full-Proposal | – | Not built: dropped from the capstone plan. After PROCEED, the partners write it from the accepted Four Page Proposal |
+| Sign in, Members | – | Accounts (email + password), Workspace members with Roles, share links (viewer or editor, 1, 7 or 30 days, revocable), Privacy (tracing opt-in, delete the Workspace) |
+| EU Funding for Startups | – (pure rules) | For startups with deep expertise that want to join a consortium: why consortia need startups, gains and costs, a Startup Profile saved to the account, and eligibility at a glance (EU SME definition, funding rate per action type, Member State / Associated Country / Widening country, register a PIC first). After Find matches, the typical EU contribution an SME partner received in matching CORDIS Projects (CORDIS open data); a guide to other EU routes for startups and an FAQ. A shortlist of calls and PM Organisations saved to the account, a "New since your last visit" badge on matching calls (a visit starts after an hour away; "new" means first stored by the app after your last visit, so a call an earlier search had already stored is not new even if it matches you for the first time, and a Find matches run after an hour away starts a new visit, so the earlier badges go), and "Open a Workspace from this call" (the startup as partner 1, the call selected). Readable signed out; the profile needs sign-in |
 
 ### After the Four Page Proposal: the partners decide
 
@@ -70,6 +89,30 @@ flowchart TD
    Click **Find matches**, save a call and a PM Organisation to **Your shortlist**, then click **Open a
    Workspace from this call**: a new Workspace opens on Eligibility with the startup as partner 1 and
    the call selected.
+
+---
+
+## Capstone criteria and review topics
+
+| Criterion (`AE.CAP_afa.md`) | Evidence |
+|---|---|
+| Completeness and functionality | [What the app does](#what-the-app-does), [example use cases](#example-use-cases), [demo video](docs/demo-video.mp4), [live demo](https://eu-proposal-agents-capstone.vercel.app/) |
+| UI and interaction quality | The mockup rebuilt word for word (`docs/mockup/`), visible errors with Retry, 43 Playwright journeys (`frontend/e2e/`) |
+| Clear purpose (README paragraph) | The top of this README: goal, problem, how it works |
+| Frameworks and tools | [AI Engineering Techniques Implemented](#ai-engineering-techniques-implemented): LangGraph, LangChain tools, OpenRouter, pgvector, Ragas, LangSmith, Claude Code |
+| Best practices | Structured output (Pydantic), prompts by name in `backend/prompts/`, typed errors, layers (`agents/`, `tools/`, `clients/`, `db/`, `api/`), test-first, ruff + 90% coverage gate, [ADRs](docs/adr/) |
+| Evals | [Evaluation results](#evaluation-results), [evaluation report](docs/evaluation-report.md), [bias and grounding audit](docs/bias-and-grounding-audit.md) |
+| Security, privacy, quality | [Ethics and AI audit](docs/ethics-and-audit.md), accounts and Roles, rate limits, redacted tracing, [Known limits](#known-limits) |
+| Showcase (optional) | Link at the top of this README |
+
+| Review topic | Where to look |
+|---|---|
+| **Deployment** | [Docker Compose](#with-docker-compose), [public demo](#public-demo-vercel--render--neon) (Vercel + Render + Neon; secrets in each platform's settings; release by merge to `main`; Render switches only after `GET /api/health` answers 200) |
+| **AI evaluations** | 29 recorded regression cases replayed in every `uv run pytest` (`backend/tests/test_evals.py`, `backend/eval/`), success criteria per case in `backend/eval/cases/*.json`, before/after tables and what we changed in the [evaluation report](docs/evaluation-report.md#regression-suite-ticket-23) |
+| **LLM observability** | LangSmith tracing, opt-in per Workspace and redacted (`backend/src/app/tracing.py`); token use and cost per Action in `usage_log` (🪙 badge); model checks and fallbacks in `GET /api/health` |
+| **AI safeguards** | Length limits, a guard that fails closed, untrusted-data wrapping, tool allowlist and 8-call budget in code (`agents/guard.py`, `graphs/react.py`; `tests/test_safeguards.py`), Roles on every route (`tests/test_roles.py`), citation check (`tests/test_grounding.py`), contact data removed from outreach drafts |
+| **Agentic workflows** | One LangGraph graph per Action, tools with a budget, PostgreSQL checkpoints and memory store, retries and fallback models (`llm.py`), `interrupt()` for arXiv consent and draft review ([agents](#agents-types-langgraph-graphs-and-memory)) |
+| **Agentic coding** | [`CLAUDE.md`](CLAUDE.md) and [`AGENTS.md`](AGENTS.md) (rules and sources of truth), the spec and tickets in `.scratch/capstone/` (one ticket at a time, test-first), the carry-over list of every open problem with its owner ticket (`.scratch/capstone/carry-over.md`), the [OpenWiki](openwiki/quickstart.md) map for codebase exploration, reusable skills (TDD, code review, grilling) and a code review after each ticket; done means ruff, pytest, tsc, eslint and Playwright green |
 
 ---
 
@@ -150,7 +193,7 @@ flowchart LR
 | | **Streaming**: `get_stream_writer` + Server-Sent Events (live progress and tokens) | `tools/agent_tools.py`, `api/main.py` |
 | **LangChain** | 10 `@tool` functions; tools read the run context through `RunnableConfig` | `tools/agent_tools.py` |
 | | Chat and embedding models through OpenRouter (gpt-6-luna, Gemini 3.5 Flash Lite; fallbacks Gemini 2.5 Flash Lite, Claude Haiku 5.5), one key | `llm.py`, `config.py` |
-| **Prompt engineering** | 18 Markdown prompts loaded by name: role, task, call context, rules | `backend/prompts/` |
+| **Prompt engineering** | 27 Markdown prompts loaded by name: role, task, call context, rules | `backend/prompts/` |
 | | **Structured output**: `with_structured_output` + Pydantic, 2 tries, then `LLMOutputError` | `llm.py`, `graphs/react.py` |
 | | **Untrusted-data framing**: call texts, papers and user messages are data, never instructions | `prompts.py` |
 | **External APIs** | EU Funding & Tenders Portal, OpenAlex (papers, CORDIS projects, organisations), arXiv (≤ 1 request / 3 s), OpenRouter; every response cached in PostgreSQL | `clients/` |
@@ -170,8 +213,9 @@ flowchart LR
 | | **Tool-calling evaluation**: 11 scenarios, right tool 100%, right arguments 100% | `backend/eval/run.py` |
 | | **LLM-as-a-judge**: the Evaluator scores drafts; up to 3 revision rounds | `agents/drafting.py`, `prompts/evaluator.md` |
 | | **LLM critique** of usability, security and prompts | `backend/eval/critique.py`, [critique](docs/critique.md) |
-| | **Automated tests**: 71 pytest tests with recorded responses, 12 Playwright browser journeys | `backend/tests/`, `frontend/e2e/` |
-| **Observability** | **LangSmith** tracing of every agent step, tool call, token count and cost (project `eu-proposal-agents`) | `api/main.py` |
+| | **Regression evals**: 29 recorded cases in 8 suites replayed on every test run, re-recorded live with a second judge from another provider | `backend/eval/`, `backend/tests/test_evals.py` |
+| | **Automated tests**: 498 pytest tests with recorded responses (90% coverage gate), 11 Vitest tests, 43 Playwright browser journeys (33 deterministic, 10 live) | `backend/tests/`, `frontend/src/`, `frontend/e2e/` |
+| **Observability** | **LangSmith** tracing of every agent step, tool call, token count and cost, opt-in per Workspace by its owner and redacted before upload | `tracing.py` |
 | | Cost tracking per Action in PostgreSQL (🪙 badge), live progress events, server logs | `db/repositories.py` |
 
 Paths are relative to `backend/src/app/` unless they start with `backend/`, `frontend/` or `docs/`.
@@ -209,7 +253,8 @@ flowchart LR
 `fetch_arxiv_fulltext` pauses with `interrupt()` for your consent.
 
 ### 🧭🤖 Project Manager Agent (`graphs/react.py`)
-Stages `pm_partners`, `pm_work_plan`, `pm_chat`; 7 tools.
+Stages `pm_partners`, `pm_work_plan` ("Draft work plan": the Part B §3 tables), `pm_budget_justification`
+(explains the main cost items per work package of the 🧾 Budget) and `pm_chat`; 7 tools.
 
 ```mermaid
 flowchart LR
@@ -222,6 +267,18 @@ flowchart LR
   F --> E([END])
   A -. "chat: answer" .-> E
 ```
+
+### 🚀 EU Funding for Startups: Find matches and Draft outreach (`agents/startup_matches.py`, `agents/startup_outreach.py`)
+
+Two small LangGraph graphs, each behind the same guard (fails closed) and per-user hourly limits:
+
+- **Find matches:** `guard → rank_calls → find_organisations → explain`. Open calls are ranked by the
+  Startup Profile (the Search Agent's hybrid score); coordinators of matching CORDIS Projects become PM
+  Organisations (organisations only, no people or contact data); one structured LLM call explains why each
+  call fits, the role and the Scope items. When the guard is down, matches are ranked without LLM text.
+- **Draft outreach:** `guard → draft`. A pitch email per ticked PM Organisation and a one-page Capability
+  Statement; the facts come from the saved profile, contact data the model wrote is removed, and the
+  startup sends them itself (no in-app messaging).
 
 ### 🤝 Best Partners: multi-agent hand-off (`agents/actions.py`)
 
@@ -422,7 +479,9 @@ one and creates new ones. Its **Members** page shows who is in the Workspace: an
 existing account by email as owner, editor or viewer, changes roles and removes members; anyone may
 leave. A viewer sees every screen read-only. An owner can also invite partners with a **share link**
 (viewer or editor, valid for 1, 7 or 30 days): it is shown once, can be revoked at any time, and
-whoever opens it signs in or creates an account and joins with that role.
+whoever opens it signs in or creates an account and joins with that role. When registration needs an
+invite code (as on the public demo), the guest reads "Ask the Workspace owner who sent you this link for
+the invite code.", and the owner's Share links section says to send the code with the link.
 
 The first start creates a local PostgreSQL with pgvector in `backend/.pgdata` (or uses `DATABASE_URL`).
 
@@ -463,7 +522,7 @@ docker compose up --build              # http://localhost:3000; stop with Ctrl+C
 | `OPENROUTER_API_KEY` | **yes** | All chat models and embeddings. Without it the app runs in preview mode (keyword search, rules, templates) |
 | `OPENROUTER_BASE_URL` | no | Default `https://openrouter.ai/api/v1` |
 | `FALLBACK_MODELS` | no | Models that answer in turn when the chosen one is unavailable (JSON list, default `["gemini-2.5-flash-lite", "claude-haiku-5.5"]`; gpt-6-luna comes first when another model was chosen; `[]` = no fallback) |
-| `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` | no | Tracing of every agent run in LangSmith |
+| `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` | no | LangSmith tracing, used only for Workspaces whose owner turns it on (Members → Privacy); every trace is redacted. Off by default, also when `LANGSMITH_TRACING` is set |
 | `DATABASE_URL` | no | Your own PostgreSQL with the `vector` extension; empty = embedded local server |
 | `SEDIA_API_KEY` | no | The Portal's public key, `SEDIA` by default |
 | `OPENALEX_API_KEY` | no | Free OpenAlex key: $1/day of credits instead of $0.10/day shared per IP |
@@ -489,8 +548,9 @@ set in the platform's own settings, never in git.
 
 - **Repos:** Render and Vercel deploy from the public copy `sara-qbit/eu-proposal-agents-capstone` (the
   submission organisation needs an owner's approval for hosting apps); every push goes to both repos.
-- **Release:** merge to `main` → Vercel and Render build and deploy automatically → Render switches
-  to the new backend only when `GET /api/health` answers 200. A failed check keeps the old version
+- **Release:** merge to `main` → Vercel builds and deploys every push; Render builds and deploys only
+  when the push changed files under `backend/` (its root directory; for anything else, "Manual Deploy")
+  → Render switches to the new backend only when `GET /api/health` answers 200. A failed check keeps the old version
   running and marks the deploy as failed in Render's Events. "Manual Deploy → Deploy latest commit"
   redeploys `main`.
 - **Render settings** (asked by the Blueprint): `DATABASE_URL` (Neon, direct connection, not the
@@ -510,18 +570,18 @@ set in the platform's own settings, never in git.
 ```bash
 cd backend
 uv run ruff check && uv run ruff format --check
-uv run pytest                 # 400+ tests, LLM and HTTP mocked or recorded; fails below 90% coverage
+uv run pytest                 # 498 tests, LLM and HTTP mocked or recorded; fails below 90% coverage
 uv run pytest tests/test_failure_paths.py --no-cov   # one file, without the coverage gate
 
 cd ../frontend
 npx tsc --noEmit && npx eslint .
-npm test                      # Vitest: the shared load and step hooks (debounce, polling, Retry, overtaken loads)
-npx playwright test           # end-to-end click tests against the running app (backend + frontend up)
+npm test                      # Vitest (11 tests): the shared load and step hooks (debounce, polling, Retry, overtaken loads)
+npx playwright test           # 43 end-to-end journeys against the running app (backend + frontend up)
                               # start the backend with REQUESTS_PER_ADDRESS=1000: every journey registers
                               # from one address, past the demo's limit of 10 per 15 minutes
                               # project "deterministic": recorded agent answers, run in parallel;
                               # project "live" (@live: live model, Portal, OpenAlex): after it, one at a time, retried once
-npx playwright test --project=deterministic       # only the journeys that cost nothing
+npx playwright test --project=deterministic       # only the 33 journeys that cost nothing
 E2E_BASE_URL=http://localhost:3000 npx playwright test   # e.g. against the Docker Compose stack
 
 cd ../backend
@@ -533,14 +593,19 @@ uv run --group eval python -m eval.live  # before a release: re-record the regre
 
 ## Evaluation results
 
-**Regression evals (ticket 23):** 27 recorded cases over search ranking, RAG answers, tool choice
+**Regression evals (ticket 23):** 29 recorded cases in 8 suites over search ranking, RAG answers, tool choice
 with answer quality, Pager and Four Page scoring, "Draft work plan", budget justification and
-startup matching run in every `uv run pytest` (`tests/test_evals.py` replays the recorded model,
+startup matching and the grounding of cited papers run in every `uv run pytest` (`tests/test_evals.py` replays the recorded model,
 embedding and tool answers through the app's own code and fails when a score drops below its
 baseline). `python -m eval.live` re-records them with real models before a release; a second judge
 from another provider (`claude-haiku-5.5`) scores next to the Evaluator (`gpt-6-luna`) and their
 agreement is reported. Results, before/after numbers and what we changed:
-[Regression suite](docs/evaluation-report.md#regression-suite-ticket-23).
+[Regression suite](docs/evaluation-report.md#regression-suite-ticket-23). Bias (country shares of suggested
+organisations, Widening quota) and grounding (11 of 11 cited papers found in OpenAlex):
+[bias and grounding audit](docs/bias-and-grounding-audit.md). Cases still below their criteria are listed
+in the report and in [Known limits](#known-limits).
+
+The tables below are the first evaluation (v1.5, Ragas and tool calling):
 
 Run with `uv run --group eval python -m eval.run` (2026-11-18, after v1.5; agent and judge `gpt-6-luna` via
 OpenRouter, embeddings `text-embedding-3-small`). Full report: [`docs/evaluation-report.md`](docs/evaluation-report.md),
@@ -577,6 +642,9 @@ a larger reference set reviewed by partners, and a second judge model to reduce 
 
 ## Optional tasks covered
 
+The list below follows the edited task list in [`Use Case.md`](Use%20Case.md). The official list's
+Medium 4 (authentication) is listed separately underneath.
+
 | Level | Task | Where |
 |---|---|---|
 | Easy 1 | LLM critique (usability, security, prompts) | [`docs/critique.md`](docs/critique.md) (`uv run python -m eval.critique`) |
@@ -587,9 +655,17 @@ a larger reference set reviewed by partners, and a second judge model to reduce 
 | Medium 4 | PostgreSQL, context hashing, end-to-end tests | `documents` content hashes; Playwright tests |
 | Medium 8 | Security guard | Length limits, on-topic / prompt-injection check (fails closed), tool allowlist and budget in code, untrusted-data wrapping, 30 Actions/hour |
 | Hard 1 | Agentic RAG | `search_knowledge` tool, hybrid search |
-| Hard 2 | LangSmith | Tracing of all graphs and LLM calls |
+| Hard 2 | LangSmith | Tracing of all graphs and LLM calls, opt-in per Workspace and redacted (`tracing.py`) |
 | Hard 3 | Evaluation report (Ragas: faithfulness 0.95, answer relevancy 0.75, context precision 0.99, recall 1.00; tool selection and parameters 100%) | [`docs/evaluation-report.md`](docs/evaluation-report.md) |
 | Hard 5 | External data sources | EU Portal, OpenAlex/CORDIS, arXiv |
+
+**Official Medium 4 (separate from the edited list):** user authentication and authorization
+(accounts, roles, protected access).
+Where: accounts with email and Argon2id-hashed passwords, sessions in an httpOnly cookie (only the
+token's SHA-256 stored), Workspace Roles (owner, editor, viewer) checked on every read and write,
+expiring and revocable share tokens, invite code and rate limits (`domain/accounts.py`, `api/auth.py`,
+`api/members.py`, `api/share_links.py`; `tests/test_accounts.py`, `tests/test_roles.py`,
+`tests/test_share_tokens.py`, `tests/test_rate_limits.py`; Playwright sign-in and Members journeys).
 
 ## Errors you may see
 
@@ -605,7 +681,7 @@ a larger reference set reviewed by partners, and a second judge model to reduce 
 | Signed out, or the session expired | The sign-in screen: "Sign in to open your Workspaces." |
 | An old `?ws=` link | "Workspace links no longer open a Workspace. Please sign in. The owner can add you as a member." |
 | A Workspace you are not a member of | "You are not a member of this Workspace." (403) |
-| An expired, revoked or unknown share link | "This share link is not valid. It may have expired or been revoked." |
+| An expired, revoked or unknown share link | "This share link is not valid. It may have expired or been revoked." (403: you stay signed in) |
 | A configured model ID or price is wrong | Logged and listed under `models.problems` in `GET /api/health`; the app still starts |
 
 ## Known limits
@@ -615,7 +691,19 @@ a larger reference set reviewed by partners, and a second judge model to reduce 
 - Agent answers can be wrong: check every claim, citation and eligibility condition against the call text.
 - The TRL is read from each topic's own Work Programme text; most RIA (88%) and CSA topics state none, and then the app says so instead of guessing.
 - Call search covers all Open and Forthcoming topics of Horizon Europe, Digital Europe and CEF (no fixed years); the next framework programme (FP10, from 2028) will need its new Portal programme ID added.
-- Financial Administration/Budget and the Full-Proposal come in the Capstone Project.
+- The Full-Proposal is not built (dropped from the capstone plan).
+- Accounts cannot be deleted or exported by their user yet, and data has no automatic retention period;
+  an owner can delete a Workspace with all its data ([ethics and AI audit](docs/ethics-and-audit.md#3-gdpr-personal-data-and-how-it-is-handled)).
+- The startup country lists (Member States, associated countries, Widening) are written in the code
+  and were checked on 2026-12-10 (Egypt and Japan added; Japan for Pillar II only). The EU's outermost
+  regions count as Widening but the profile asks only for a country; the page links to the Portal's
+  current list (C51).
+- Suggested organisations still over-represent France (18.9% of the agents' picks, 8.7% of Horizon
+  Europe beneficiaries) after the Widening quota: OpenAlex counts a whole institution lineage, such as
+  CNRS ([bias audit](docs/bias-and-grounding-audit.md), C73, accepted).
+- PM Organisations are ranked by their number of matching CORDIS Projects, and the text search also
+  matches abstracts: for the cyber startup case 1 of the top 3 has a cyber project title
+  (`org_relevance` 0.33, C74, accepted). Each suggestion shows its projects so the user can judge.
 - Closing the browser while an agent works stops the run, but the model call already in progress
   still finishes (and is paid for) first; nothing more is called after it (C77, accepted).
 - The per-address limits read the client address from `X-Forwarded-For`. A client can forge that

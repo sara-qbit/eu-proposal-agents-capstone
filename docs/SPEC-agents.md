@@ -91,7 +91,7 @@ Fixed pipeline: fetch (Portal + filters, cached) → filter → score → "why i
   "Data from OpenAlex and CORDIS. Organisations listed are suggestions only and are not affiliated with this website."
 - Tools: `find_organisations`, `find_cordis_projects`, `search_knowledge`, `check_eligibility`, `remember`.
 - Fed: SEA's context + SEA's core partners + work packages + duration + Funding Rules figures.
-- Outputs: `PartnerPlan`, `Risks`, `WorkPlan`, `DraftSections`. ≤ 8 tool calls per Action.
+- Outputs: `PartnerPlan`, `Risks`, `WorkPlan`, `DraftSections`, `BudgetJustification` (capstone, § 15). ≤ 8 tool calls per Action.
 - Best Partners Action: SEA then PM, in one graph.
 
 ### 5.4 Planner 🗺️ (#12)
@@ -306,3 +306,16 @@ tool selection, parameter extraction, answer quality; Evaluator first vs final s
 
 Each version: one branch + PR merged to `main`, tagged; `uv run ruff check`, `uv run ruff format --check`
 and `uv run pytest` green.
+
+## 15. Capstone additions (v2.x, synced in ticket 27)
+
+| Area | What the code does |
+|---|---|
+| 🧭🤖 Project Manager | Stages `pm_partners`, `pm_work_plan` ("Draft work plan": the official Part B §3 tables, partners keyed by beneficiary number) and `pm_budget_justification` (each main cost item of the 🧾 Budget: what it pays for, which work package). Tools: `find_organisations`, `find_cordis_projects`, `search_knowledge`, `check_eligibility`, `read_call_section`, `add_to_project_list`, `remember`. |
+| 🗺️ Planner | Also checks the Part B §3 tables and the 🧾 Budget (personnel from staff effort, subcontracting and purchase from the §3 tables, 25% indirect costs, funding rate by action type, check against the call budget). |
+| 🚀 Find matches | Own graph `guard → rank_calls → find_organisations → explain` (`agents/startup_matches.py`): calls ranked by the Startup Profile, PM Organisations from matching CORDIS Projects (no people, no contact data), one structured call explains the fit. Guard down: ranked, no LLM text. Tool allowlist, `TOOL_BUDGET` 8. |
+| 🚀 Draft outreach | Own graph `guard → draft` (`agents/startup_outreach.py`): a pitch email per ticked PM Organisation and a Capability Statement; facts from the saved profile; contact data removed; no tools. |
+| Safeguards | The guard fails closed; tool allowlist and 8-call budget in code; request-scoped agent context; validated agent-data writes; 30 Actions per Workspace per hour; per-user hourly limits on Find matches and outreach; model IDs and prices checked against OpenRouter, fallback chain gpt-6-luna → Gemini 2.5 Flash Lite → Claude Haiku 5.5. |
+| Accounts | Email + Argon2id password, Roles owner / editor / viewer on every route, expiring and revocable Share tokens, invite code, rate limits. |
+| Observability | LangSmith tracing opt-in per Workspace, redacted (`tracing.py`); token use and cost per Action in `usage_log`. |
+| Evaluation | Regression suite: 29 recorded cases in 8 suites replayed in every `uv run pytest`; `python -m eval.live` re-records them with two judges (`gpt-6-luna`, `claude-haiku-5.5`). Bias and grounding audit in `docs/bias-and-grounding-audit.md`; ethics in `docs/ethics-and-audit.md`. |

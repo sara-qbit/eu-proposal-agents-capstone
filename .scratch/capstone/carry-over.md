@@ -41,9 +41,9 @@ ticket leaves, always with an owner ticket.
 | C28 | A changed role shows only after a reload | 09 | 21 | solved (227b876) |
 | C29 | A viewer's reads can spend LLM credit and write a repair | 17 | 26 | solved (ticket 17 commit) |
 | C30 | Adding a member by email tells an owner whether an account exists | 26 | 09 | solved (ticket 26 commit) |
-| C31 | A refused share link answers 403, the spec's example says 401 | 26 | 27 | decided (26: keep 403, spec line corrected) |
+| C31 | A refused share link answers 403, the spec's example says 401 | 26 | 27 | decided (26: keep 403, spec line corrected; 27: README errors table says 403, the user stays signed in) |
 | C32 | Share-link joins are not rate-limited | 26 |  | solved (ticket 26 commit) |
-| C33 | A guest invited by share link still needs the invite code to register | 26 | 27 | solved (ticket 26 commit: reminders on the sign-in screen and Share links) |
+| C33 | A guest invited by share link still needs the invite code to register | 26 | 27 | solved (ticket 26 commit: reminders on the sign-in screen and Share links; 27: README text) |
 | C34 | The share-link lengths (1, 7, 30 days) are written in the frontend and the backend | 21 |  | solved (ticket 21 commit) |
 | C35 | The OpenWiki pages must describe the final code at submission | 27 | 10-26 | open |
 | C36 | An Action running while its Workspace is deleted can leave memories or checkpoints behind | 13 | 17 | solved (7ad3d18) |
@@ -61,7 +61,7 @@ ticket leaves, always with an owner ticket.
 | C48 | An autosave flush did not wait for a save already on its way | 15 | 22 | solved (ticket 15 commit) |
 | C49 | A justified non-personnel cost item can be saved with no work package, without a warning | 21 | 15 | solved (ticket 21 commit) |
 | C50 | The Pager's "Main costs" line lists every cost category, not only the largest few | 21 | 15 | solved (ticket 21 commit) |
-| C51 | The startup country lists must match the Portal's list at submission (Egypt, outermost regions) | 27 | 16, 19 | open |
+| C51 | The startup country lists must match the Portal's list at submission (Egypt, outermost regions) | 27 | 16, 19 | solved (27: Egypt and Japan (Pillar II only) added, tests; outermost regions a README Known limit, no field: the user) |
 | C52 | The Startup Profile route takes an untyped body, so it has no OpenAPI schema | 21 | 16 | solved (ticket 21 commit) |
 | C53 | The Startup Profile's text limits are written in the backend and the frontend | 21 | 16 | solved (ticket 21 commit) |
 | C54 | "Team size" stands for the SME headcount, which the EU counts in annual work units | 19 | 16 | open |
@@ -76,20 +76,21 @@ ticket leaves, always with an owner ticket.
 | C63 | The CORDIS participant data must be imported on each server (and refreshed monthly) | 25 | 27 | solved (ticket 25 commit: one-off `cordis-import` service; README) |
 | C64 | The typical SME contribution is one figure for the profile, not one per matching call | 21 | 19 | decided (ticket 21) |
 | C65 | A shortlisted call past its deadline can still open a Workspace | 21 | 20 | solved (ticket 21 commit) |
-| C66 | "New since your last visit" means first stored by the app, and Find matches can start a new visit | 27 | 20 | open |
+| C66 | "New since your last visit" means first stored by the app, and Find matches can start a new visit | 27 | 20 | solved (27: README EU Funding for Startups row explains both; no per-startup time: the user) |
 | C67 | An unnamed partner is "Partner N" by list position in 3.1f and the budget names, while the budget numbers only beneficiaries | 22 | 14, 21 | solved (ticket 22 commit) |
 | C68 | Small timing edges: the closed-call clock (browser vs UTC) and a late overtaken search clearing the newer one's toast | 22 | 21 | solved (ticket 22 commit); the flaky backend test moved to 25 with C22, solved there (ticket 25 commit) |
 | C69 | The C15 test closes `_sse` directly, not through a real HTTP disconnect | 25 | 22 | solved (ticket 25 commit: real uvicorn server and client); finding in C77 |
 | C70 | With an affiliated entity before an unnamed beneficiary, the agent sees two numbers for one partner | 23 | 22 | solved (ticket 23 commit) |
 | C71 | A long OpenAlex query from the agent can return unrelated papers | 24 | 23 | solved (ticket 24 commit) |
 | C72 | The Startup matching eval does not label which PM Organisations are relevant | 24 | 23 | solved (ticket 24 commit) |
-| C73 | Suggested organisations still over-represent France, the UK and Korea | 27 | 24 | open |
-| C74 | The cyber startup case's top PM Organisations coordinate projects on other topics (org_relevance 0.33) | 27 | 24, 17 | open |
-| C75 | `tool_choice/cordis-threat` chose `search_knowledge` instead of `find_cordis_projects` in one live run | 27 | 24, 23 | open |
+| C73 | Suggested organisations still over-represent France, the UK and Korea | 27 | 24 | decided (27: accepted, no further cap: the user; ethics risk table R5 + README Known limits) |
+| C74 | The cyber startup case's top PM Organisations coordinate projects on other topics (org_relevance 0.33) | 27 | 24, 17 | decided (27: accepted as a known limit: the user; ethics risk table R6 + README Known limits) |
+| C75 | `tool_choice/cordis-threat` chose `search_knowledge` instead of `find_cordis_projects` in one live run | 27 | 24, 23 | solved (27: repeated as cordis-twins; both tool descriptions sharpened with the user's OK; live re-run 11 of 11) |
 | C76 | The Docker Compose stack has not been run yet (Docker is not installed on the development PC) | 25 | 26 | solved (ticket 25: Docker run, healthy, no secrets in images, Search worked) |
-| C77 | A browser that leaves mid-run still pays for the model call in flight | 25 | 27 | decided (ticket 25: accepted, README Known limits) |
-| C78 | The per-address limit trusts `X-Forwarded-For`, which a direct call to the Render address can forge | 26 | 27 | decided (26: accepted, README Known limits) |
-| C79 | The README's release line does not say Render rebuilds only when `backend/` changes | 27 | 26 | open |
+| C77 | A browser that leaves mid-run still pays for the model call in flight | 25 | 27 | decided (ticket 25: accepted, README Known limits; 27: checked) |
+| C78 | The per-address limit trusts `X-Forwarded-For`, which a direct call to the Render address can forge | 26 | 27 | decided (26: accepted, README Known limits; 27: checked, also in ethics risk table R13) |
+| C79 | The README's release line does not say Render rebuilds only when `backend/` changes | 27 | 26 | solved (27: README release line) |
+| C80 | Users cannot delete or export their account; no automatic retention period | 27 | 07, 10 | decided (27: accepted, the user; ethics doc section 3 + README Known limits) |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -602,6 +603,8 @@ user is signed in, and the frontend treats 401 `not_signed_in` as "signed out". 
 
 **Decided (26, the user, 2026-12-09):** keep 403 (the user stays signed in); the spec's example now reads "a revoked share link returns 403 and the user stays signed in".
 
+**Checked (27):** the README's errors table now says the refused share link answers 403 and the user stays signed in.
+
 ## C32: Share-link joins are not rate-limited
 
 **Found in:** 09: Share tokens
@@ -629,6 +632,8 @@ or say on the sign-in screen that the owner also has to send the invite code (an
 **Status:** open
 
 **Decided and solved (26, the user, 2026-12-09):** the invite code stays required. When registration needs it, a guest who opened a share link reads "Ask the Workspace owner who sent you this link for the invite code.", and the owner's Share links section says to send the code with the link. Playwright: `e2e/v37.spec.ts`. README text: ticket 27.
+
+**Checked (27):** the README's Install and run section quotes the guest's reminder and the owner's note.
 
 ## C34: The share-link lengths (1, 7, 30 days) are written in the frontend and the backend
 
@@ -869,6 +874,8 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Status:** open
 
+**Solved (27, the user, 2026-12-10):** the Portal's PDF list moved (404), so the lists were checked against Commission news and other sources: Egypt (associated, concluded 2025) and Japan (associated 30 July 2026, Pillar II only) added, 23 associated countries as in the Commission's list v4.2 (7 Oct 2026). Neither is marked Widening. No outermost-regions field (the user): README Known limits. Tests in `test_startups.py`.
+
 ## C52: The Startup Profile route takes an untyped body, so it has no OpenAPI schema
 
 **Found in:** 16: EU Funding for Startups: page, overview and Startup Profile (standards review)
@@ -1027,6 +1034,8 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Status:** open
 
+**Solved (27, the user):** the README's EU Funding for Startups row explains what "new" means and that Find matches after an hour away starts a new visit. No per-startup "first matched" time.
+
 ## C67: An unnamed partner is "Partner N" by list position, while the budget numbers only beneficiaries
 
 **Found in:** 21: Typed views (spec review of C46)
@@ -1105,6 +1114,8 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Status:** open
 
+**Decided (27, the user):** document only, no per-country cap. Ethics and AI audit (`docs/ethics-and-audit.md`) risk R5 and README Known limits.
+
 ## C74: The cyber startup case's top PM Organisations coordinate projects on other topics
 
 **Found in:** 24: Bias and grounding audit (C72's new metric)
@@ -1115,6 +1126,8 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 
 **Status:** open
 
+**Decided (27, the user):** a known limit, no change to the ranking. Ethics and AI audit risk R6 and README Known limits.
+
 ## C75: `tool_choice/cordis-threat` chose another tool in one live run
 
 **Found in:** 24: Bias and grounding audit (live re-run of `tool_choice`)
@@ -1124,6 +1137,8 @@ agent result, such as the Impact table, stays queued). e2e/v27 checks this for a
 **Solve in 27:** re-run `python -m eval.live tool_choice` before submission; if it repeats, sharpen the two tools' descriptions and ask the user. Owner set provisionally to 27.
 
 **Status:** open
+
+**Solved (27, the user, 2026-12-10):** the live re-run picked the right tool for `cordis-threat` but `cordis-twins` chose `search_knowledge` (sources: cordis), so the confusion repeated. With the user's OK both descriptions in `tools/agent_tools.py` now say that `find_cordis_projects` searches all of CORDIS and `search_knowledge` holds only what is already stored. Live re-run: 11 of 11 right tool and arguments. Recorded in `docs/evaluation-report.md` (item 11).
 
 ## C76: The Docker Compose stack has not been run yet
 
@@ -1178,3 +1193,20 @@ send a shared secret header that the backend requires.
 anything else").
 
 **Status:** open
+
+**Solved (27):** the README's release line says Vercel deploys every push and Render only when `backend/` changed (Manual Deploy otherwise).
+
+## C80: Users cannot delete or export their account
+
+**Found in:** 27: Documentation (GDPR check for the ethics and AI audit)
+
+**Problem:** an owner can delete a Workspace with all its data (ticket 10), but a user cannot delete their own
+account (email, password hash, Startup Profile) or export their data, and no data has an automatic retention
+period. GDPR gives users the rights to erasure and to data portability.
+
+**Decided (27, the user, 2026-12-10):** accepted as a known limit, not built before the deadline: the ethics
+and AI audit (section 3, "Gaps") and the README's Known limits say so; on the demo such requests are handled
+by hand by the project team. A `DELETE /api/auth/me` (cascading to sessions, memberships, Startup Profile) would
+solve it.
+
+**Status:** decided
