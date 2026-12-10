@@ -48,6 +48,20 @@ def test_count_only_records_hits_and_full_says_whether_a_key_is_at_its_limit():
     assert not window.full("a@example.com")
 
 
+def test_addresses_not_seen_for_a_whole_window_are_forgotten():
+    """Many one-off addresses (forged ones too) must not make the memory grow without end."""
+    clock = Clock()
+    window = SlidingWindow(limit=5, seconds=60, clock=clock, max_keys=3)
+    for ip in ("a", "b", "c"):
+        window.hit(ip)
+    clock.now += 30
+    window.hit("d")  # over max_keys, but a, b and c are still inside the window
+    assert len(window) == 4
+    clock.now += 31  # a, b and c are now older than the window; d is not
+    window.hit("e")
+    assert len(window) == 2
+
+
 # --- through the HTTP API -----------------------------------------------------------------
 
 import httpx  # noqa: E402

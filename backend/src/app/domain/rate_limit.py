@@ -9,12 +9,21 @@ from collections.abc import Callable
 
 class SlidingWindow:
     def __init__(
-        self, limit: int, seconds: float, clock: Callable[[], float] = time.monotonic
+        self,
+        limit: int,
+        seconds: float,
+        clock: Callable[[], float] = time.monotonic,
+        max_keys: int = 10_000,
     ) -> None:
         self.limit = limit
         self.seconds = seconds
         self._clock = clock
+        self._max_keys = max_keys  # past this, keys without a hit in the window are dropped
         self._hits: dict[str, deque[float]] = {}
+
+    def __len__(self) -> int:
+        """How many keys are kept."""
+        return len(self._hits)
 
     def _recent(self, key: str) -> deque[float]:
         hits = self._hits.get(key, deque())
@@ -34,6 +43,14 @@ class SlidingWindow:
         hits = self._recent(key)
         hits.append(self._clock())
         self._hits[key] = hits
+        if len(self._hits) > self._max_keys:
+            self._forget_idle()
+
+    def _forget_idle(self) -> None:
+        """Drop every key whose last hit is older than the window (it counts nothing)."""
+        oldest = self._clock() - self.seconds
+        for key in [k for k, hits in self._hits.items() if hits[-1] <= oldest]:
+            del self._hits[key]
 
     def hit(self, key: str) -> bool:
         """Count one hit and say whether it is allowed; a refused hit is not counted."""
