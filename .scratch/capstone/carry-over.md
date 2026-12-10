@@ -64,7 +64,7 @@ ticket leaves, always with an owner ticket.
 | C51 | The startup country lists must match the Portal's list at submission (Egypt, outermost regions) | 27 | 16, 19 | solved (27: Egypt and Japan (Pillar II only) added, tests; outermost regions a README Known limit, no field: the user) |
 | C52 | The Startup Profile route takes an untyped body, so it has no OpenAPI schema | 21 | 16 | solved (ticket 21 commit) |
 | C53 | The Startup Profile's text limits are written in the backend and the frontend | 21 | 16 | solved (ticket 21 commit) |
-| C54 | "Team size" stands for the SME headcount, which the EU counts in annual work units | 19 | 16 | open |
+| C54 | "Team size" stands for the SME headcount, which the EU counts in annual work units | 19 | 16 | solved (a235bce) |
 | C55 | Find matches answers in one request, with no progress events | 21 | 17 | decided (ticket 21) |
 | C56 | Scope items the model paraphrased are dropped, so a call can show none | 23 | 17 | solved (ticket 23 commit: measured, none dropped) |
 | C57 | The Find matches limit counts finished runs only | 26 | 17, 18 | solved (ticket 26 commit) |
