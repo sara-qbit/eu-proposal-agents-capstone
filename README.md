@@ -479,11 +479,16 @@ The model selector is on the Overview page; the choice is stored in your browser
 
 ### Public demo (Vercel + Render + Neon)
 
+**Demo:** https://eu-proposal-agents-capstone.vercel.app/ (registration needs the invite code, given to
+reviewers with the submission, never in this repo).
+
 The demo runs the same code: the frontend on **Vercel** (project root `frontend/`), the backend on
 **Render** (`render.yaml` Blueprint: `backend/Dockerfile`, region Frankfurt) and PostgreSQL +
 pgvector on **Neon** (the backend runs `CREATE EXTENSION vector` at its first start). Every secret is
 set in the platform's own settings, never in git.
 
+- **Repos:** Render and Vercel deploy from the public copy `sara-qbit/eu-proposal-agents-capstone` (the
+  submission organisation needs an owner's approval for hosting apps); every push goes to both repos.
 - **Release:** merge to `main` → Vercel and Render build and deploy automatically → Render switches
   to the new backend only when `GET /api/health` answers 200. A failed check keeps the old version
   running and marks the deploy as failed in Render's Events. "Manual Deploy → Deploy latest commit"
@@ -613,6 +618,7 @@ a larger reference set reviewed by partners, and a second judge model to reduce 
 - Financial Administration/Budget and the Full-Proposal come in the Capstone Project.
 - Closing the browser while an agent works stops the run, but the model call already in progress
   still finishes (and is paid for) first; nothing more is called after it (C77, accepted).
-- The per-address limits read the client address from `X-Forwarded-For`, which Vercel sets. A
-  client calling the Render address directly can forge that header; the per-email limit on wrong
-  passwords still holds for every account (C78).
+- The per-address limits read the client address from `X-Forwarded-For`. A client can forge that
+  header (checked on the demo, also through Vercel) and so avoid the per-address limit. Still in place:
+  5 wrong passwords per email, the invite code for registering, the hourly limit on agent runs and the
+  spending limit of the OpenRouter key (C78, accepted).

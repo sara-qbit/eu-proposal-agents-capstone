@@ -36,7 +36,7 @@ ticket leaves, always with an owner ticket.
 | C23 | In private browser mode a reload loses unsaved edits without a warning | 11 |  | solved (30b2bf4) |
 | C24 | Two overlapping Workspace saves can lose an edit | 08 | 11 | solved (7b08314) |
 | C25 | No rate limit on sign-in and register | 26 | 17 | solved (ticket 26 commit) |
-| C26 | The session cookie must be HTTPS-only on the public demo | 26 | 25 | open (26: `COOKIE_SECURE=true` in render.yaml; check `Set-Cookie` on the live demo) |
+| C26 | The session cookie must be HTTPS-only on the public demo | 26 | 25 | solved (ticket 26: `Set-Cookie` of the demo has `Secure`) |
 | C27 | Overlapping saves of the same agent-data key still lose one side | 13 | 11 | solved (7ad3d18) |
 | C28 | A changed role shows only after a reload | 09 | 21 | solved (227b876) |
 | C29 | A viewer's reads can spend LLM credit and write a repair | 17 | 26 | solved (ticket 17 commit) |
@@ -88,7 +88,7 @@ ticket leaves, always with an owner ticket.
 | C75 | `tool_choice/cordis-threat` chose `search_knowledge` instead of `find_cordis_projects` in one live run | 27 | 24, 23 | open |
 | C76 | The Docker Compose stack has not been run yet (Docker is not installed on the development PC) | 25 | 26 | solved (ticket 25: Docker run, healthy, no secrets in images, Search worked) |
 | C77 | A browser that leaves mid-run still pays for the model call in flight | 25 | 27 | decided (ticket 25: accepted, README Known limits) |
-| C78 | The per-address limit trusts `X-Forwarded-For`, which a direct call to the Render address can forge | 26 | 27 | open (user to decide: accept, or a shared proxy secret) |
+| C78 | The per-address limit trusts `X-Forwarded-For`, which a direct call to the Render address can forge | 26 | 27 | decided (26: accepted, README Known limits) |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -523,7 +523,7 @@ behind HTTPS), and check the `Set-Cookie` header of the deployed demo.
 
 **Status:** open
 
-**Seen in 26:** `render.yaml` sets `COOKIE_SECURE=true` for the demo backend. Still to check: the `Set-Cookie` header of the deployed demo shows `Secure`.
+**Solved in 26 (2026-12-10):** `render.yaml` sets `COOKIE_SECURE=true`; registering on the demo (https://eu-proposal-agents-capstone.vercel.app) answered `Set-Cookie: eu_session=…; HttpOnly; Max-Age=1209600; Path=/; SameSite=lax; Secure`.
 
 ## C27: Overlapping saves of the same agent-data key still lose one side
 
@@ -1161,3 +1161,7 @@ needs the invite code.
 send a shared secret header that the backend requires.
 
 **Status:** open
+
+**Checked on the demo (26):** 11 share-link joins through the Vercel address, each with another forged `X-Forwarded-For`, were all answered (no 429): Vercel passes the claimed address on, so the limit can be avoided through the public site too.
+
+**Decided (26, the user, 2026-12-10):** accepted as a known limit (README Known limits). Still in place: 5 wrong passwords per email, the invite code, the hourly Action limit and the OpenRouter key's spending limit.

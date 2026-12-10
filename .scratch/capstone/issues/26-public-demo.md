@@ -6,8 +6,8 @@
 
 **Blocked by:** 25: Docker Compose
 
-**Status:** ready-for-human
+**Status:** done (2026-12-10)
 
-- [ ] The public URL works behind the login
-- [ ] A failed health check is visible; a redeploy from main works
-- [ ] Spending cap set
+- [x] The public URL works behind the login (https://eu-proposal-agents-capstone.vercel.app: signed out 401, register refused without the invite code, `Secure` session cookie)
+- [x] A failed health check is visible; a redeploy from main works (Render `healthCheckPath: /api/health`: a failed check marks the deploy failed in Render's Events and on the GitHub deployment, the old version keeps running; a push to `main` redeploys Render and Vercel)
+- [x] Spending cap set (OpenRouter key `eu-demo` with its own credit limit)
