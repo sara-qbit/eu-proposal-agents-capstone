@@ -29,4 +29,5 @@ eu-funding-agents-site.zip
 
 # Private, local-only content (never committed)
 backend/private/
+.scratch/capstone/private/
 .coverage

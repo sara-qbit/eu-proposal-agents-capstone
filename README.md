@@ -11,8 +11,9 @@ https://github.com/user-attachments/assets/31561b34-39e9-4306-a567-202864aa2fa3
 🎬 **[Demo video (3:46)](docs/demo-video.mp4)**: press ▶ above to watch it here, or open the full-quality file. The app used live on a real Horizon Europe call, from
 search to an accepted Pager and a Four Page Proposal ([script](docs/video-script.md)).
 
-📄 **[Demo presentation (PDF)](docs/demo-presentation.pdf)**: the problem, the agents, LangGraph diagrams,
-Agentic RAG, memory, evaluation and the AI engineering techniques implemented.
+📄 **[Demo presentation (PDF)](docs/demo-presentation.pdf)**: the capstone talk (SCR): one energy proposal from call
+search to a scored draft, the startup path, agent-loop mechanics, the six review topics with evidence, ethics and
+limits ([HTML source](docs/presentation/demo-presentation.html)).
 
 **Who it is for:** research managers, coordinators and partners preparing Horizon Europe, Digital Europe
 or CEF proposals. Horizon Europe calls are long and complex and each has its own rules, so strong ideas

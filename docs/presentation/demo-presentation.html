@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EU Proposal Funding Agents · Capstone presentation</title>
+<!-- Source of docs/demo-presentation.pdf. One <section class="slide"> per slide (1280 × 720).
+     Export: node docs/presentation/export-pdf.mjs (uses the frontend's Playwright). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1f2a44; --blue: #3b5b92; --muted: #5b6678; --line: #d9e0ea; --bg: #f3f5f9;
+    --card: #ffffff; --soft: #e9eef6; --red-bg: #f6e4e1; --red: #a8473b; --green: #2f7d57;
+    --green-bg: #e3f1e9; --amber: #9a6a12; --amber-bg: #fbf1d9; --violet: #6b4fa0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #c9ced8; }
+  body { font-family: Inter, system-ui, "Segoe UI", sans-serif; color: var(--ink); }
+  @page { size: 1280px 720px; margin: 0; }
+  .slide {
+    width: 1280px; height: 720px; margin: 24px auto; padding: 44px 60px 40px;
+    background: var(--bg); position: relative; overflow: hidden; break-after: page;
+    display: flex; flex-direction: column;
+  }
+  @media print { html, body { background: none; } .slide { margin: 0; } }
+  .kicker { font: 600 12.5px "JetBrains Mono", Consolas, monospace; letter-spacing: .16em;
+            text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .kicker b { color: var(--blue); }
+  h1 { font-size: 38px; line-height: 1.12; margin: 0 0 8px; font-weight: 800; letter-spacing: -.01em; }
+  h1 em { font-style: normal; color: var(--blue); }
+  h2 { font-size: 19px; margin: 0 0 6px; }
+  h3 { font-size: 15.5px; margin: 0 0 4px; }
+  p { margin: 0 0 6px; }
+  .lead { font-size: 17.5px; color: var(--muted); max-width: 1060px; line-height: 1.45; margin-bottom: 16px; }
+  .small { font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .tiny { font-size: 11.5px; color: var(--muted); }
+  code, .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: .86em;
+                background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+  .grid { display: grid; gap: 14px; }
+  .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); } .g5 { grid-template-columns: repeat(5, 1fr); }
+  .g6 { grid-template-columns: repeat(6, 1fr); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+          font-size: 14px; line-height: 1.42; }
+  .card .label { font: 600 11px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase;
+                 color: var(--muted); margin-bottom: 5px; }
+  .card.problem { background: var(--red-bg); border-color: #efcfc9; } .card.problem .label { color: var(--red); }
+  .card.solution .label { color: var(--green); }
+  .card.new { border: 2px solid var(--blue); }
+  .card.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .card.dark .label { color: #b9c6e4; }
+  .card.soft { background: var(--soft); border-color: var(--soft); }
+  .pill { display: inline-block; font: 600 11px "JetBrains Mono", monospace; letter-spacing: .06em;
+          padding: 3px 8px; border-radius: 999px; background: var(--soft); color: var(--blue); margin: 0 4px 4px 0; }
+  .pill.green { background: var(--green-bg); color: var(--green); }
+  .pill.amber { background: var(--amber-bg); color: var(--amber); }
+  .pill.red { background: var(--red-bg); color: var(--red); }
+  .pill.new { background: var(--blue); color: #fff; }
+  .num { font-size: 34px; font-weight: 800; color: var(--blue); line-height: 1; }
+  .num small { font-size: 15px; color: var(--muted); font-weight: 600; }
+  ul.tight { margin: 4px 0 0; padding-left: 18px; } ul.tight li { margin-bottom: 3px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.2px; background: #fff; border-radius: 10px; overflow: hidden; }
+  th { text-align: left; font: 600 11px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase;
+       color: var(--muted); background: var(--soft); padding: 7px 10px; }
+  td { padding: 6px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+  td.ok { color: var(--green); font-weight: 700; } td.warn { color: var(--amber); font-weight: 700; }
+  .foot { position: absolute; left: 60px; right: 60px; bottom: 16px; display: flex; justify-content: space-between;
+          font: 500 10.5px "JetBrains Mono", monospace; color: #8a94a6; letter-spacing: .06em; }
+  .spacer { flex: 1; }
+  .flow { display: flex; align-items: stretch; gap: 8px; }
+  .flow .step { flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 11px; font-size: 13px; line-height: 1.35; }
+  .flow .step > b:first-child { display: block; font-size: 14px; margin-bottom: 3px; }
+  .flow .arrow { align-self: center; color: var(--muted); font-size: 18px; }
+  .flow .step.hl { border: 2px solid var(--blue); }
+  .note { background: var(--amber-bg); border-radius: 10px; padding: 10px 14px; font-size: 13.5px; line-height: 1.4; }
+  .note b { color: var(--amber); }
+  .scr { position: absolute; top: 40px; right: 60px; font: 700 12px "JetBrains Mono", monospace; letter-spacing: .1em; }
+  .scr span { padding: 4px 8px; border-radius: 6px; margin-left: 4px; color: #8a94a6; background: #e6eaf1; }
+  .scr span.on { color: #fff; background: var(--blue); }
+  svg text { font-family: Inter, sans-serif; }
+  .timeline { position: relative; height: 92px; margin: 6px 0 10px; }
+  .bar { display: flex; height: 54px; border-radius: 10px; overflow: hidden; }
+  .bar div { padding: 8px 14px; font-size: 14px; }
+  .ticks { display: flex; justify-content: space-between; font: 500 11px "JetBrains Mono", monospace; color: var(--muted); margin-top: 6px; border-top: 3px solid var(--ink); padding-top: 4px; }
+</style>
+</head>
+<body>
+
+<!-- 1 · TITLE -->
+<section class="slide">
+  <div class="kicker">Turing College · AI Engineering Capstone · <b>app v2.x</b></div>
+  <h1 style="font-size:58px;margin-top:70px">EU Proposal <em>Funding Agents</em></h1>
+  <p class="lead" style="font-size:21px;max-width:980px">A team of AI agents that helps a research consortium go from an idea to an EU funding
+    proposal: find a real call, check eligibility, build the best consortium and idea, plan the project
+    (impact, work plan, budget) and write the Pager and the Four Page Proposal, which an Evaluator agent scores
+    before the partners decide.</p>
+  <div class="grid g3" style="max-width:980px;margin-top:18px">
+    <div class="card"><div class="label">Sprint 3 (v1.6)</div>Search, Eligibility, Planning, Pager and Four Page Proposal, six agents</div>
+    <div class="card new"><div class="label">Capstone (v2.x)</div>🧾 Budget, 🚀 EU Funding for Startups, accounts, safeguards, regression evals, deployment</div>
+    <div class="card"><div class="label">Live demo</div><span class="mono">eu-proposal-agents-capstone.vercel.app</span><br><span class="small">sign-in with an invite code</span></div>
+  </div>
+  <div class="spacer"></div>
+  <p class="tiny">Organisation names are suggestions from OpenAlex and CORDIS data only, not affiliated with this app.</p>
+</section>
+
+<!-- 2 · SITUATION -->
+<section class="slide">
+  <div class="scr"><span class="on">S</span><span>C</span><span>R</span></div>
+  <div class="kicker">Situation</div>
+  <h1>The most important work happens <em>before the final call is out</em></h1>
+  <p class="lead">An EU call is usually published as a draft about 7 months before the deadline. The final version follows later,
+    and from then on the consortium has 3 to 4 months to prepare and write. The planning months decide whether the proposal can win.</p>
+  <div class="timeline">
+    <div class="bar">
+      <div style="flex:3.5;background:var(--blue);color:#fff"><b>Planning phase (draft call)</b><br><span style="font-size:12.5px;opacity:.85">SEA and PM shape the scope, the idea and the consortium</span></div>
+      <div style="flex:3.5;background:var(--soft)"><b>Preparation and writing (final call)</b><br><span style="font-size:12.5px;color:var(--muted)">3 to 4 months to write and submit</span></div>
+    </div>
+    <div class="ticks"><span>−7 months · draft call</span><span>−4 · final call</span><span>0 · deadline</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:8px">
+    <div class="card"><div class="label">The science side</div><h3>⚛️ Scientific Excellence lead (SEA)</h3>
+      Reads the scope, scans the state of the art and funded projects, and shapes an idea that goes beyond them.</div>
+    <div class="card"><div class="label">The project side</div><h3>🧭 Project Manager (PM)</h3>
+      Finds and selects the partners, checks the call rules, and plans work packages, budget and risks.</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="note"><b>Who it is for:</b> research managers, coordinators and partners preparing Horizon Europe, Digital Europe or CEF
+    proposals, and startups with deep expertise that want to join a consortium.</div>
+</section>
+
+<!-- 3 · COMPLICATION -->
+<section class="slide">
+  <div class="scr"><span>S</span><span class="on">C</span><span>R</span></div>
+  <div class="kicker">Complication</div>
+  <h1>Huge effort, little time, <em>and the AI cannot write it for you</em></h1>
+  <div class="grid g4" style="margin-top:10px">
+    <div class="card problem"><div class="label">Problem</div><h3>Finding the right partners</h3>Connecting partners who can deliver the Expected Outcomes takes weeks.</div>
+    <div class="card problem"><div class="label">Problem</div><h3>What was already funded?</h3>Reading CORDIS projects, the state of the art and new preprints.</div>
+    <div class="card problem"><div class="label">Problem</div><h3>Keeping every requirement</h3>Expected Outcomes, Scope items, eligibility rules and regulations get lost.</div>
+    <div class="card problem"><div class="label">Problem</div><h3>Startups stay outside</h3>Deep-tech startups do not know which calls fit them or whom to contact.</div>
+  </div>
+  <h2 style="margin-top:20px">And a useful tool for real consortia must also be…</h2>
+  <div class="grid g4">
+    <div class="card"><div class="label">Trustworthy</div>EU programmes do not accept AI-written proposals; invented citations or wrong eligibility would hurt the consortium.</div>
+    <div class="card"><div class="label">Safe</div>Calls, papers and chat are untrusted text: prompt injection could steer an agent that has tools.</div>
+    <div class="card"><div class="label">Private and shared</div>Several partners work on one confidential proposal: accounts, roles, no data in traces.</div>
+    <div class="card"><div class="label">Measured and affordable</div>LLM answers change with prompts and models; every run costs money.</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="note"><b>Question for this talk:</b> how do you turn a multi-agent prototype into something a consortium can safely use on a real call?</div>
+</section>
+
+<!-- 4 · RESOLUTION: THE AGENTS -->
+<section class="slide">
+  <div class="scr"><span>S</span><span>C</span><span class="on">R</span></div>
+  <div class="kicker">Resolution · the agents</div>
+  <h1>Six agents, <em>people decide</em></h1>
+  <p class="lead">Two agents are rule-based, so their answers are exact. The others use the model chosen on the Overview
+    (gpt-6-luna by default, or Gemini 3.5 Flash Lite), all through OpenRouter, with cheaper fallbacks.</p>
+  <div class="grid g6">
+    <div class="card"><div style="font-size:26px">🔭</div><h3>Search</h3><span class="pill amber">utility</span><br>Ranks ~280 live calls: 0.7 meaning + 0.3 keywords.</div>
+    <div class="card"><div style="font-size:26px">✅</div><h3>Eligibility</h3><span class="pill green">rule-based</span><br>Countries, types, minimum consortium.</div>
+    <div class="card"><div style="font-size:26px">⚛️🤖</div><h3>Scientific Excellence</h3><span class="pill">AI agent</span><br>Ideas, key questions, Impact.</div>
+    <div class="card"><div style="font-size:26px">🧭🤖</div><h3>Project Manager</h3><span class="pill">AI agent</span><br>Partners, work plan, <b>budget justification</b>.</div>
+    <div class="card"><div style="font-size:26px">🗺️</div><h3>Planner</h3><span class="pill green">rule-based</span><br>Countdown and funding rules.</div>
+    <div class="card"><div style="font-size:26px">🧑‍⚖️</div><h3>Evaluator</h3><span class="pill amber">AI judge</span><br>Scores drafts out of 15, names who fixes what.</div>
+  </div>
+  <h2 style="margin-top:18px">The user journey</h2>
+  <div class="flow">
+    <div class="step"><b>🔭 Search</b>a real call</div><div class="arrow">→</div>
+    <div class="step"><b>✅ Eligibility</b>the consortium</div><div class="arrow">→</div>
+    <div class="step"><b>🗺️ Planning</b>partners, idea, Impact, work plan, <span class="pill new">🧾 Budget</span></div><div class="arrow">→</div>
+    <div class="step"><b>Pager-Proposal</b>scored, revised</div><div class="arrow">→</div>
+    <div class="step"><b>Four Page</b>Proceed / Revise / Terminate</div>
+  </div>
+  <div class="flow" style="margin-top:8px">
+    <div class="step hl" style="flex:2"><b>🚀 EU Funding for Startups <span class="pill new">new</span></b>Startup Profile → matching calls and organisations → a Workspace from the call</div>
+    <div class="step" style="flex:2"><b>👥 Accounts and Members <span class="pill new">new</span></b>Roles (owner, editor, viewer), expiring share links</div>
+    <div class="step" style="flex:1.4"><b>Full-Proposal</b><span class="small">dropped from the capstone plan</span></div>
+  </div>
+</section>
+
+<!-- 5 · WALKTHROUGH 1: SEARCH + ELIGIBILITY -->
+<section class="slide">
+  <div class="kicker">One proposal, end to end · <b>steps 1–2</b></div>
+  <h1>From an idea to <em>a real, eligible call</em></h1>
+  <div class="card soft" style="font-size:16px;margin-bottom:14px"><div class="label">The idea we follow</div>
+    "Frugal federated AI for real-time operation of distribution grids, validated with two DSOs in an operational grid" · expertise: power systems, edge machine learning</div>
+  <div class="grid g2">
+    <div class="card"><div class="label">1 · 🔭 Search</div>
+      <ul class="tight">
+        <li>Fetches all Open and Forthcoming calls from the <b>EU Funding &amp; Tenders Portal</b> API, cached in PostgreSQL; own status from the deadline (the Portal's "Open" flag is often stale).</li>
+        <li>Utility score: <b>0.7 × meaning</b> (embeddings) <b>+ 0.3 × keywords</b>, eligibility per call, then an LLM writes "why it fits" for the top 10.</li>
+      </ul>
+      <div class="card dark" style="margin-top:10px"><div class="label">Top result</div>
+        <b>HORIZON-CL5-2027-02-D3-24</b> · Innovation Action · Cluster 5 · €10M · deadline 31 Mar 2027<br>
+        <span style="font-size:13px;opacity:.85">"Large scale operational validation and upscaling of (Generative) AI tools … powering a next generation digital energy system"</span></div>
+    </div>
+    <div class="card"><div class="label">2 · ✅ Eligibility (rule-based)</div>
+      <table>
+        <tr><th>Partner</th><th>Country</th><th>Type</th></tr>
+        <tr><td>Grid Lab (coordinator)</td><td>Germany · MS</td><td>University</td></tr>
+        <tr><td>Partner 2 (Spain)</td><td>Spain · MS</td><td>SME</td></tr>
+        <tr><td>Partner 3 (Norway)</td><td>Norway · AC</td><td>Research org.</td></tr>
+      </table>
+      <ul class="tight" style="margin-top:8px">
+        <li>General Annexes as if-then rules: ≥ 3 independent entities from 3 countries, at least one in a Member State → <b class="mono">✓ eligible</b>.</li>
+        <li>The call's own extra conditions are extracted <b>once</b> by an LLM <b>with quotes</b>; unclear ones become "check this yourself".</li>
+        <li>An unnamed partner is labelled by its role and number, never invented.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · WALKTHROUGH 2: PLANNING -->
+<section class="slide">
+  <div class="kicker">One proposal, end to end · <b>steps 3–4</b></div>
+  <h1>Planning: <em>the call comes first</em></h1>
+  <p class="lead">A call brief is extracted once and given to every agent: numbered Expected Outcomes (EO1–EO4 for this call) and Scope items
+    (S1…), required activities, linked initiatives and regulations.</p>
+  <div class="grid g4">
+    <div class="card"><div class="label">🤝 Best Partners</div><b>SEA → PM hand-off.</b> SEA names the missing expertise; PM suggests real organisations with evidence ("2 CORDIS projects, 55 papers"), at least 3 of 10 from Widening countries when the evidence has them.</div>
+    <div class="card"><div class="label">💡 Ideas</div>"What idea do you have?" checks if the idea already exists, its coverage of every EO and S item, and proposes an improved idea. <b>Every cited paper is looked up in OpenAlex</b>.</div>
+    <div class="card"><div class="label">🌍 Impact</div>Expected Outcome → our result, lead users, results → outcomes → impacts, KPIs; a <b>self-check</b> sends the agent back once if it ignores the call.</div>
+    <div class="card new"><div class="label">🗓️ Management and Implementation</div>"Draft work plan" by the PM agent fills the <b>official Part B §3 tables</b>: work packages, deliverables, milestones, critical risks, staff effort.</div>
+  </div>
+  <h2 style="margin-top:16px">Work plan for our energy consortium</h2>
+  <table>
+    <tr><th>WP</th><th>Name</th><th>Months</th><th>Lead</th></tr>
+    <tr><td>1</td><td>Project management</td><td>1–36</td><td>Grid Lab (1)</td></tr>
+    <tr><td>2</td><td>Research and design</td><td>1–18</td><td>Partner 3 (Norway)</td></tr>
+    <tr><td>3</td><td>Pilots with two DSOs</td><td>12–33</td><td>Partner 2 (Spain), the SME</td></tr>
+    <tr><td>4</td><td>Dissemination, exploitation and communication</td><td>1–36</td><td>Grid Lab (1)</td></tr>
+  </table>
+  <p class="tiny" style="margin-top:6px">Eval <span class="mono">work_plan</span>: valid tables, every partner has effort, every WP a deliverable, the pilots keyed to the right partner number: 100%.</p>
+</section>
+
+<!-- 7 · WALKTHROUGH 3: BUDGET -->
+<section class="slide">
+  <div class="kicker">One proposal, end to end · <b>step 5</b> · <span class="pill new">new in the capstone</span></div>
+  <h1>🧾 Financial Administration <em>and Budget</em></h1>
+  <p class="lead">The budget is built from the work plan, per partner and EU cost category, and checked against the call. The numbers are
+    plain Python rules; the PM agent only writes the justification.</p>
+  <div class="flow">
+    <div class="step"><b>Staff effort</b>person-months per partner and WP (from §3)</div><div class="arrow">×</div>
+    <div class="step"><b>Monthly rate</b>per partner (e.g. €6,000)</div><div class="arrow">=</div>
+    <div class="step"><b>A. Personnel</b></div><div class="arrow">+</div>
+    <div class="step"><b>B. Subcontracting · C. Purchase · D. Other</b>from the §3 tables</div><div class="arrow">+</div>
+    <div class="step"><b>E. Indirect 25%</b>of direct costs without subcontracting</div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><div class="label">Funding rate by action type</div>This call is an <b>IA: 70%</b> for companies, <b>100%</b> for non-profit partners; RIA and CSA: 100%.</div>
+    <div class="card"><div class="label">Checks</div>Total EU contribution against the call budget per project (€10M here); PIC and SME status per partner; an unnamed partner keeps its row and is asked for its legal name.</div>
+    <div class="card new"><div class="label">🧭🤖 Budget justification</div>The PM agent explains each main cost item per work package. Eval <span class="mono">budget_justification</span>: every item covered, WPs valid, grounded: <b>100%</b>.</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="note"><b>A bug the evals found:</b> the Pager said "Total costs: €0" before any budget existed, and all 4 evaluations marked it down. Now it says
+    "the budget is not planned yet; the call budget per project is …": 4 of 4 → 0 of 4.</div>
+</section>
+
+<!-- 8 · WALKTHROUGH 4: DRAFTS -->
+<section class="slide">
+  <div class="kicker">One proposal, end to end · <b>steps 6–7</b></div>
+  <h1>A scored first draft, <em>and the partners decide</em></h1>
+  <div class="grid g2">
+    <div class="card"><div class="label">Pager-Proposal · 8 parts on one page</div>
+      Prepared in the order 1 → 5 → 4 → 2 → 3 → 6 → 7 → 8: topic, expected results, background (5 key questions), title, objective, phases,
+      organisations, costs. Parts 1 and 8 come from the call and the rules (no LLM), 2–5 from SEA, 6–7 from PM.
+      <div style="display:flex;gap:16px;margin-top:12px;align-items:flex-end">
+        <div><div class="num">6.0 → 8.0<small> / 15</small></div><div class="small">energy Pager, one revision round, accepted</div></div>
+      </div>
+    </div>
+    <div class="card"><div class="label">Four Page Proposal · one page per part</div>
+      Abstract, <b>B1 Excellence</b> (SEA), <b>B2 Impact</b> (SEA), <b>B3 Implementation</b> (PM, names every WP and deliverable code of §3).
+      The thread: every B1 objective leads to a B2 outcome; every B3 work package serves both.
+      <div style="margin-top:12px"><span class="pill">Proceed</span><span class="pill amber">Revise (max 3)</span><span class="pill red">Terminate</span></div>
+    </div>
+  </div>
+  <h2 style="margin-top:16px">🧑‍⚖️ The Evaluator</h2>
+  <div class="grid g3">
+    <div class="card">Scores Excellence, Impact and Implementation 0–5 like an EU expert: <b>proceed if the total ≥ 10 and each ≥ 3</b>.</div>
+    <div class="card">Each weakness names its <b>owner</b> (SEA or PM) and a fix; on revise, only those parts are rewritten.</div>
+    <div class="card">The graph <b>pauses with <span class="mono">interrupt()</span></b>; the run is saved and resumes when the partners decide.</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="note"><b>The proposal stays human:</b> every draft carries "⚠️ AI-generated draft, check before submitting". Nothing is submitted to the Portal.</div>
+</section>
+
+<!-- 9 · STARTUP PATH -->
+<section class="slide">
+  <div class="kicker">The startup path · <span class="pill new">new in the capstone</span></div>
+  <h1>🚀 EU Funding for Startups: <em>from idea to first email</em></h1>
+  <p class="lead">For startups with deep expertise that want to join a consortium. The rules are plain Python; two small LangGraph graphs do the AI work behind the same guard.</p>
+  <div class="flow">
+    <div class="step"><b>1 · Startup Profile</b>Estonia, 8 people, €0.9M turnover, technology provider and pilot site. Saved to the account.</div><div class="arrow">→</div>
+    <div class="step"><b>2 · Eligibility at a glance</b>Micro enterprise (EU SME definition), 100% funding in RIA, 70% in IA, a <b>Widening</b> Member State, register a PIC first.</div><div class="arrow">→</div>
+    <div class="step hl"><b>3 · Find matches</b><span class="mono">guard → rank_calls → find_organisations → explain</span><br>calls + coordinators of matching CORDIS projects</div><div class="arrow">→</div>
+    <div class="step"><b>4 · Shortlist</b>saved calls and organisations, "New since your last visit"</div><div class="arrow">→</div>
+    <div class="step hl"><b>5 · Draft outreach</b><span class="mono">guard → draft</span><br>pitch email + one-page Capability Statement</div><div class="arrow">→</div>
+    <div class="step"><b>6 · Open a Workspace</b>the startup as partner 1, the call selected → the proposal path</div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><div class="label">Safe by design</div>Organisations only, no people or contact data; contact details the model writes are removed; the startup sends the email itself.</div>
+    <div class="card"><div class="label">Limits</div>Per-user hourly limits on Find matches and outreach; allowlist of 4 tools and a budget of 8 calls in code. Guard down → matches ranked without LLM text.</div>
+    <div class="card"><div class="label">Eval <span class="mono">startup_matching</span></div>3 profiles: right call in the top 3 (hit@3 1.00), every match explained, no phone numbers. Open: cyber organisations relevance 0.33.</div>
+  </div>
+</section>
+
+<!-- 10 · AGENT LOOP 1 -->
+<section class="slide">
+  <div class="kicker">Agent-loop mechanics · 1</div>
+  <h1>Inside one agent: <em>ReAct, a budget and a self-check</em></h1>
+  <p class="lead">SEA and PM are one builder (<span class="mono">build_agent_graph</span> in <span class="mono">graphs/react.py</span>), compiled per stage with its own prompt and tools.</p>
+  <svg viewBox="0 0 1160 250" width="1160" height="250">
+    <defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5b6678"/></marker></defs>
+    <g font-size="14" fill="#1f2a44">
+      <rect x="10" y="100" width="90" height="44" rx="22" fill="#fff" stroke="#1f2a44"/><text x="55" y="127" text-anchor="middle" font-weight="700">START</text>
+      <rect x="150" y="170" width="160" height="56" rx="8" fill="#fff" stroke="#9aa6b8" stroke-dasharray="5 4"/><text x="230" y="194" text-anchor="middle" font-weight="700">trim</text><text x="230" y="213" text-anchor="middle" font-size="12" fill="#5b6678">20 msgs + summary (chat)</text>
+      <rect x="360" y="92" width="190" height="60" rx="8" fill="#3b5b92"/><text x="455" y="118" text-anchor="middle" fill="#fff" font-weight="700">agent</text><text x="455" y="137" text-anchor="middle" fill="#dbe3f3" font-size="12">LLM + allowed tools</text>
+      <rect x="380" y="6" width="150" height="50" rx="8" fill="#fff" stroke="#1f2a44"/><text x="455" y="28" text-anchor="middle" font-weight="700">tools</text><text x="455" y="46" text-anchor="middle" font-size="12" fill="#5b6678">allowlist · ≤ 8 calls</text>
+      <rect x="640" y="92" width="180" height="60" rx="8" fill="#fff" stroke="#1f2a44"/><text x="730" y="118" text-anchor="middle" font-weight="700">finalize</text><text x="730" y="137" text-anchor="middle" font-size="12" fill="#5b6678">Pydantic, 2 tries</text>
+      <polygon points="960,72 1040,122 960,172 880,122" fill="#fff" stroke="#1f2a44"/><text x="960" y="119" text-anchor="middle" font-weight="700">self_check</text><text x="960" y="136" text-anchor="middle" font-size="11.5" fill="#5b6678">against the call</text>
+      <rect x="1080" y="100" width="70" height="44" rx="22" fill="#fff" stroke="#1f2a44"/><text x="1115" y="127" text-anchor="middle" font-weight="700">END</text>
+    </g>
+    <g stroke="#5b6678" stroke-width="1.6" fill="none" marker-end="url(#a)">
+      <path d="M100,122 L358,122"/>
+      <path d="M80,144 Q90,198 148,198" stroke-dasharray="5 4"/><path d="M310,198 Q350,198 400,154" stroke-dasharray="5 4"/>
+      <path d="M430,92 L430,58"/><path d="M480,58 L480,90"/>
+      <path d="M550,122 L638,122"/><path d="M820,122 L878,122"/><path d="M1040,122 L1078,122"/>
+      <path d="M960,172 Q960,240 700,240 Q470,240 460,154"/>
+    </g>
+    <g font-size="12" fill="#5b6678" font-family="JetBrains Mono, monospace">
+      <text x="300" y="38">tool calls</text><text x="488" y="78">results</text><text x="560" y="114">no tool calls</text>
+      <text x="1030" y="112">ok</text><text x="620" y="234">issues found → 1 retry</text>
+    </g>
+  </svg>
+  <div class="grid g4" style="margin-top:6px">
+    <div class="card"><div class="label">Reason → act → observe</div>The model chooses the tool and its arguments; the ToolNode runs it; the result goes back as a message.</div>
+    <div class="card"><div class="label">Limits in code, not in the prompt</div>A tool off the allowlist is rejected; after 8 calls, calls are not run and the agent must answer.</div>
+    <div class="card"><div class="label">Typed result</div><span class="mono">with_structured_output</span> into a Pydantic model; invalid twice → <span class="mono">LLMOutputError</span> with its own message.</div>
+    <div class="card"><div class="label">Reflection</div><span class="mono">self_check</span> for ideas, idea assessment and Impact: one correction if an EO or Scope item is ignored.</div>
+  </div>
+</section>
+
+<!-- 11 · AGENT LOOP 2 -->
+<section class="slide">
+  <div class="kicker">Agent-loop mechanics · 2</div>
+  <h1>Many agents, <em>no hidden supervisor</em></h1>
+  <p class="lead">Every button starts an Action; a fixed table in <span class="mono">agents/actions.py</span> chooses the graphs (ADR 0001). The user already chose the agent by clicking, so an LLM router would only add cost and risk.</p>
+  <div class="grid g2">
+    <div class="card"><div class="label">🤝 Best Partners: sequential hand-off</div>
+      <div class="flow" style="margin-top:6px">
+        <div class="step"><b>sea_partners</b>⚛️ PartnerNeeds</div><div class="arrow">→</div>
+        <div class="step"><b>Workspace</b>PostgreSQL</div><div class="arrow">→</div>
+        <div class="step"><b>pm_partners</b>🧭 PartnerPlan</div>
+      </div>
+      <p class="small" style="margin-top:8px">The SEA result is saved first, so the PM graph reads it as context.</p>
+    </div>
+    <div class="card"><div class="label">🧑‍⚖️ Drafting graph (<span class="mono">agents/drafting.py</span>)</div>
+      <div class="flow" style="margin-top:6px">
+        <div class="step"><b>write_auto</b>facts</div><div class="arrow">→</div>
+        <div class="step"><b>write_sea</b>⚛️</div><div class="arrow">→</div>
+        <div class="step"><b>write_pm</b>🧭</div><div class="arrow">→</div>
+        <div class="step"><b>evaluate</b>/15</div><div class="arrow">→</div>
+        <div class="step hl"><b>review</b>interrupt</div>
+      </div>
+      <p class="small" style="margin-top:8px">Revise → back to the writers (max 3 rounds); accept / proceed / terminate → END.</p>
+    </div>
+  </div>
+  <div class="grid g4" style="margin-top:14px">
+    <div class="card"><div class="num">2</div>human pauses: arXiv consent (titles, time and cost shown) and draft review</div>
+    <div class="card"><div class="num">8</div>tool calls at most per run, counted in graph state</div>
+    <div class="card"><div class="num">3</div>revision rounds at most; recursion limit 60 per graph run</div>
+    <div class="card"><div class="num">SSE</div>live progress and tokens streamed to the page</div>
+  </div>
+  <div class="spacer"></div>
+  <p class="small">Agent types shown on purpose: goal-oriented (SEA, PM), utility-based (Search, Evaluator), rule-based (Eligibility, Planner), and the whole app as a multi-agent system.</p>
+</section>
+
+<!-- 12 · TOOLS, DATA, MEMORY -->
+<section class="slide">
+  <div class="kicker">Tools, data and memory</div>
+  <h1>Real sources, <em>searched by meaning and by words</em></h1>
+  <div class="grid g2" style="grid-template-columns:1.1fr 1fr">
+    <div class="card"><div class="label">10 tools shared by SEA (8) and PM (7)</div>
+      <table style="font-size:12.5px">
+        <tr><td class="mono">read_call_section</td><td>exact text of the selected call</td></tr>
+        <tr><td class="mono">search_papers</td><td>OpenAlex, recent and highly cited</td></tr>
+        <tr><td class="mono">find_cordis_projects</td><td>what the EU already funded</td></tr>
+        <tr><td class="mono">find_organisations</td><td>real organisations, ranked by evidence</td></tr>
+        <tr><td class="mono">check_eligibility</td><td>runs the rule-based checker</td></tr>
+        <tr><td class="mono">search_knowledge</td><td>hybrid RAG over stored texts</td></tr>
+        <tr><td class="mono">add_to_project_list · remember</td><td>📚 list, 🧠 long-term memory</td></tr>
+        <tr><td class="mono">search_arxiv · fetch_arxiv_fulltext</td><td>technical calls; full text after consent</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px"><div class="label">Agentic RAG</div>
+        The agent decides when to retrieve. Chunks of 3,200 characters (400 overlap), call sections kept whole;
+        <span class="mono">text-embedding-3-small</span> → pgvector with a content hash; vector + PostgreSQL full text merged by
+        <b>RRF (k = 60)</b>, <b>only for the selected call</b>.</div>
+      <div class="card" style="margin-bottom:12px"><div class="label">Memory, all in PostgreSQL, kept per call</div>
+        Short-term: last 20 messages + summary · Checkpoints: <span class="mono">AsyncPostgresSaver</span> · Long-term 🧠: <span class="mono">AsyncPostgresStore</span> + <span class="mono">remember</span></div>
+      <div class="card"><div class="label">Cost rules</div>Every external response cached in PostgreSQL; OpenAlex filters before search, never PDF downloads (100× cost); arXiv ≤ 1 request / 3 s.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · REVIEW TOPIC 1: DEPLOYMENT -->
+<section class="slide">
+  <div class="kicker">Review topic 1 / 6 · <b>Deployment</b></div>
+  <h1>Where it runs, <em>and what happens when something fails</em></h1>
+  <div class="grid g2">
+    <div class="card"><div class="label">Local: Docker Compose, one command</div>
+      <span class="mono">docker compose up --build</span>: PostgreSQL + pgvector → backend → frontend, each with a health check, plus a one-off
+      <span class="mono">cordis-import</span> job. The database password has no default and the database is not published to the host.
+      <span class="mono">.dockerignore</span> keeps <span class="mono">.env</span> files out of both images.</div>
+    <div class="card"><div class="label">Public demo</div>
+      <div class="flow" style="margin-top:4px">
+        <div class="step"><b>Vercel</b>Next.js</div><div class="arrow">→ /api/*</div>
+        <div class="step"><b>Render</b>FastAPI · Frankfurt</div><div class="arrow">→</div>
+        <div class="step"><b>Neon</b>PostgreSQL + pgvector</div>
+      </div>
+      <p class="small" style="margin-top:6px">The browser only talks to Vercel, which forwards <span class="mono">/api/*</span>: the session cookie stays first-party and <span class="mono">Secure</span>.</p></div>
+  </div>
+  <div class="grid g4" style="margin-top:14px">
+    <div class="card"><div class="label">Secrets</div>Pydantic Settings from <span class="mono">.env</span> locally; each platform's own settings on the demo. Never in git or in the browser. OpenRouter key with a spending limit.</div>
+    <div class="card"><div class="label">Release</div>Merge to <span class="mono">main</span> → Vercel deploys; Render deploys backend changes and switches <b>only after <span class="mono">GET /api/health</span> answers 200</b>.</div>
+    <div class="card"><div class="label">Failures</div>A failed health check keeps the old version. Model down → fallback chain. Portal down → example calls, labelled. OpenAlex down → the agent says so.</div>
+    <div class="card"><div class="label">Access</div>Sign-in required on every page; registration needs an invite code; 10 attempts per address per 15 min.</div>
+  </div>
+  <div class="spacer"></div>
+  <p class="small">Trade-off: Render's free plan sleeps after 15 minutes, so the first request takes about a minute.</p>
+</section>
+
+<!-- 14 · REVIEW TOPIC 2: EVALS -->
+<section class="slide">
+  <div class="kicker">Review topic 2 / 6 · <b>AI evaluations</b></div>
+  <h1>29 recorded cases, <em>replayed on every change</em></h1>
+  <p class="lead" style="margin-bottom:10px"><span class="mono">tests/test_evals.py</span> replays recorded model, embedding and tool answers through the app's own code in every
+    <span class="mono">uv run pytest</span>, and fails when a score drops below its baseline. <span class="mono">python -m eval.live</span> re-records them before a release ($0.09).</p>
+  <table>
+    <tr><th>Suite</th><th>What it checks</th><th>Cases</th><th>Criteria met</th><th>Key scores</th></tr>
+    <tr><td class="mono">search_ranking</td><td>right call among 14 real calls</td><td>3</td><td class="ok">100%</td><td>hit@3 1.00, MRR 1.00</td></tr>
+    <tr><td class="mono">rag_answer</td><td>hybrid search, then the answer</td><td>3</td><td class="ok">100%</td><td>context recall 1.00, answer quality 0.93</td></tr>
+    <tr><td class="mono">tool_choice</td><td>tool, arguments, run, answer</td><td>11</td><td class="ok">100%</td><td>tool 1.00, params 1.00, answer 0.83</td></tr>
+    <tr><td class="mono">work_plan</td><td>all §3 tables, partner numbers</td><td>2</td><td class="ok">100%</td><td>valid 1.00, pilots keyed right 1.00</td></tr>
+    <tr><td class="mono">budget_justification</td><td>every cost item justified</td><td>2</td><td class="ok">100%</td><td>coverage 1.00, grounded 1.00</td></tr>
+    <tr><td class="mono">ideas</td><td>cited papers exist in OpenAlex</td><td>2</td><td class="ok">100%</td><td>citations found 11 of 11</td></tr>
+    <tr><td class="mono">startup_matching</td><td>calls and organisations for a profile</td><td>3</td><td class="warn">67%</td><td>hit@3 1.00, org relevance 0.78</td></tr>
+    <tr><td class="mono">drafts</td><td>Pager / Four Page by two judges</td><td>3</td><td class="warn">33%</td><td>judges agree 1.00, total 0.53</td></tr>
+  </table>
+  <div class="grid g3" style="margin-top:12px">
+    <div class="card"><div class="label">Representative tasks</div>Real calls from 3 domains (energy, cyber, quantum), real consortia incl. tricky partner numbering, 3 startup profiles.</div>
+    <div class="card"><div class="label">Success criteria per case</div>Written in <span class="mono">eval/cases/*.json</span>; code computes what it can (ranking, coverage, grounding); judges score the rest.</div>
+    <div class="card"><div class="label">Two judges</div><span class="mono">gpt-6-luna</span> and <span class="mono">claude-haiku-5.5</span> (another provider), same rubric: agree on 94% of 17 judged cases.</div>
+  </div>
+</section>
+
+<!-- 15 · EVALS: WHAT CHANGED -->
+<section class="slide">
+  <div class="kicker">Review topic 2 / 6 · <b>AI evaluations</b> · how we used them</div>
+  <h1>The evals found real problems, <em>and proved the fixes</em></h1>
+  <table style="font-size:14px">
+    <tr><th>What the eval found</th><th>What we changed</th><th>Before</th><th>After</th></tr>
+    <tr><td>Pager said "Total costs: €0" before a budget existed</td><td>Says the budget is not planned yet, with the call's budget</td><td>4 of 4 marked down</td><td class="ok">0 of 4</td></tr>
+    <tr><td>CORDIS questions went to the knowledge base (C75)</td><td>Sharper tool descriptions: what each tool holds</td><td>tool_ok 0.91</td><td class="ok">1.00 (11/11)</td></tr>
+    <tr><td>Long paper queries returned unrelated papers (C71)</td><td>Request words dropped; retry with 3 keywords</td><td>papers 0.5</td><td class="ok">1.0</td></tr>
+    <tr><td>Suggested organisations skewed against Widening countries</td><td>Widening quota: ≥ 3 of 10 when the evidence has them</td><td>8.8%</td><td class="ok">22.4% (ref. 22.2%)</td></tr>
+    <tr><td>A CORDIS project in IEEE style was flagged as a fake paper</td><td>Citation check reads both styles</td><td>1 false flag</td><td class="ok">0</td></tr>
+    <tr><td>Judges saw less context than the agent</td><td>Fixed the eval, not the app</td><td>answer 0.78</td><td class="ok">0.80</td></tr>
+  </table>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><div class="label">No silent regressions</div>Recordings run in every pytest; live runs list every case "lower than the previous live run". A <b>mutation check</b> (breaking partner keying) makes both work plan cases fail.</div>
+    <div class="card"><div class="label">Noise is measured</div>The same unchanged Four Page scored 9 then 8 of 15: single scores move about one point, so we read cases, not trends.</div>
+    <div class="card"><div class="label">Sprint 3 baseline (Ragas)</div>Faithfulness 0.95 · context precision 0.99 · context recall 1.00 · answer relevancy 0.75 (short yes/no answers).</div>
+  </div>
+</section>
+
+<!-- 16 · REVIEW TOPIC 3: OBSERVABILITY -->
+<section class="slide">
+  <div class="kicker">Review topic 3 / 6 · <b>LLM observability</b></div>
+  <h1>See how the agents worked, <em>never what the consortium wrote</em></h1>
+  <div class="grid g3">
+    <div class="card"><div class="label">LangSmith traces</div>Every graph node, model request, tool call, tokens, latency and cost. <b>Off by default</b>; a Workspace owner turns it on (Members → Privacy).</div>
+    <div class="card new"><div class="label">Redacted before upload</div>Texts, numbers and flags become <span class="mono">REDACTED</span>; only the mechanics stay (<span class="mono">tracing.py</span>, <span class="mono">tests/test_privacy.py</span>).</div>
+    <div class="card"><div class="label">Cost in the app</div>Model, tokens and US dollars per Action in <span class="mono">usage_log</span> (no prompt text), shown in the status line and the 🪙 badge.</div>
+    <div class="card"><div class="label">Live progress</div>A status line after each step and tool, streamed by SSE; the UI and the chat say which model answered.</div>
+    <div class="card"><div class="label">Health</div><span class="mono">GET /api/health</span>: database, LLM provider, model checks. Model IDs and prices checked against OpenRouter at startup and daily.</div>
+    <div class="card"><div class="label">Server logs</div>Errors logged with detail; the user sees a typed, clear message (<span class="mono">ExternalAPIError</span>, <span class="mono">LLMOutputError</span>, <span class="mono">UserInputError</span>).</div>
+  </div>
+  <h2 style="margin-top:16px">How it helped diagnose problems</h2>
+  <div class="grid g3">
+    <div class="card soft">The recorded tool call showed the long OpenAlex query behind unrelated papers → C71 fix (0.5 → 1.0).</div>
+    <div class="card soft">A wrong model ID or price is logged and listed in <span class="mono">/api/health</span> at startup, before a user request fails.</div>
+    <div class="card soft">The logged costs tell what a check costs: a full eval re-record $0.09, the agents bias audit about $0.25.</div>
+  </div>
+</section>
+
+<!-- 17 · REVIEW TOPIC 4: SAFEGUARDS -->
+<section class="slide">
+  <div class="kicker">Review topic 4 / 6 · <b>AI safeguards</b> · the security reasoning</div>
+  <h1>Assume the prompt can be injected: <em>the boundary is in code</em></h1>
+  <p class="lead" style="margin-bottom:10px">Calls, papers, Portal texts and chat messages are untrusted. A prompt rule can be talked around, so every layer that matters is enforced outside the model.</p>
+  <div class="flow">
+    <div class="step"><b>1 · Input checks</b>length limits, Pydantic on every request → reject</div><div class="arrow">→</div>
+    <div class="step"><b>2 · Guard model</b>off-topic and injection → refuse; <b>guard down → fail closed</b>: run without tools or refuse</div><div class="arrow">→</div>
+    <div class="step"><b>3 · Data framing</b>fetched text wrapped in <span class="mono">&lt;data&gt;</span>; helps, not a boundary</div><div class="arrow">→</div>
+    <div class="step hl"><b>4 · Tool allowlist + budget</b>only the graph's own tools, ≤ 8 calls, in graph state</div><div class="arrow">→</div>
+    <div class="step"><b>5 · Output checks</b>Pydantic schemas, citations checked, contact data removed</div>
+  </div>
+  <div class="grid g4" style="margin-top:14px">
+    <div class="card"><div class="label">Access control</div>Accounts (Argon2id), sessions stored as SHA-256, Roles checked on every route; share links expire and can be revoked.</div>
+    <div class="card"><div class="label">Tool permissions</div>No tool can write outside the Workspace or send anything; arXiv full text needs the user's consent.</div>
+    <div class="card"><div class="label">Sensitive data</div>Keys only in the backend; traces redacted and opt-in; IP addresses in memory only; owners delete a Workspace with all its data.</div>
+    <div class="card"><div class="label">Cost abuse</div>30 Actions per Workspace per hour, per-user startup limits, OpenRouter spending limit, cheapest fallbacks.</div>
+  </div>
+  <div class="spacer"></div>
+  <p class="small">Evidence: <span class="mono">tests/test_safeguards.py</span> (guard-down path, rejected tool, spent budget), <span class="mono">test_roles.py</span>, <span class="mono">test_share_tokens.py</span>, <span class="mono">test_rate_limits.py</span>, <span class="mono">test_privacy.py</span>. Accepted limit: a forged <span class="mono">X-Forwarded-For</span> avoids the per-address limit (C78); the other limits still hold.</p>
+</section>
+
+<!-- 18 · REVIEW TOPIC 5: AGENTIC WORKFLOWS -->
+<section class="slide">
+  <div class="kicker">Review topic 5 / 6 · <b>Agentic workflows</b></div>
+  <h1>Multi-step tasks that <em>can stop, resume and fall back</em></h1>
+  <table style="font-size:14.5px">
+    <tr><th style="width:18%">Need</th><th>How the app does it</th><th style="width:24%">Where</th></tr>
+    <tr><td><b>Tools</b></td><td>10 LangChain tools; they read the run context through <span class="mono">RunnableConfig</span>; each graph has its own allowlist</td><td class="mono">tools/agent_tools.py</td></tr>
+    <tr><td><b>Saved state</b></td><td>Graph state as a <span class="mono">TypedDict</span> with reducers; PostgreSQL checkpoints; results saved to the Workspace per call, so two calls never mix</td><td class="mono">graphs/runtime.py</td></tr>
+    <tr><td><b>Retries</b></td><td>Structured output: 2 tries, then <span class="mono">LLMOutputError</span>. Timeouts, 429 and 500 retried first; then the next model answers from the start: gpt-6-luna → Gemini 2.5 Flash Lite → Claude Haiku 5.5. The guard never falls back</td><td class="mono">llm.py</td></tr>
+    <tr><td><b>Execution limits</b></td><td>8 tool calls per run, 3 revision rounds, 1 self-check retry, recursion limit 60, 30 Actions per hour; closing the browser stops the run</td><td class="mono">graphs/react.py, agents/drafting.py</td></tr>
+    <tr><td><b>Human oversight</b></td><td><span class="mono">interrupt()</span> for arXiv consent and every draft review, resumed with <span class="mono">Command(resume=…)</span>; partners Proceed / Revise / Terminate</td><td class="mono">agents/drafting.py</td></tr>
+  </table>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><div class="label">Tested failure paths</div><span class="mono">test_failure_paths.py</span>: retries exhausted, external API down, Evaluator revise and terminate, resume after an interrupt.</div>
+    <div class="card"><div class="label">Why one graph per Action</div>Predictable cost and behaviour; each graph is tested and traced alone.</div>
+    <div class="card"><div class="label">Accepted limit (C77)</div>Closing the browser stops the run, but the model call already in progress still finishes and is paid for.</div>
+  </div>
+</section>
+
+<!-- 19 · REVIEW TOPIC 6: AGENTIC CODING -->
+<section class="slide">
+  <div class="kicker">Review topic 6 / 6 · <b>Agentic coding</b></div>
+  <h1>Built with Claude Code, <em>kept on track by written rules and checks</em></h1>
+  <div class="grid g3">
+    <div class="card"><div class="label">Instructions</div><span class="mono">CLAUDE.md</span> and <span class="mono">AGENTS.md</span>: sources of truth, scope, 7 decisions, engineering rules (structured output, prompts by name, typed errors, layers, test-first, cost).</div>
+    <div class="card"><div class="label">Planning</div>A spec and <b>28 tickets</b>, one at a time, each blocked by the one before; a <b>carry-over list</b> gives every open problem an owner ticket (80 items, checked at the start and end of each ticket).</div>
+    <div class="card"><div class="label">Codebase exploration</div>The <b>OpenWiki</b> map of the repo, regenerated after each version and spot-checked against the code; ADRs and a glossary.</div>
+    <div class="card"><div class="label">Reusable skills</div>Grilling to sharpen the specs, TDD (red → green → refactor), and a code review against the spec and the standards after each ticket.</div>
+    <div class="card"><div class="label">Verifying generated code</div>Done means: <span class="mono">ruff</span>, <span class="mono">pytest</span> (498 tests, 90% coverage gate), <span class="mono">tsc</span>, <span class="mono">eslint</span>, Vitest and 43 Playwright journeys green, plus a code review per ticket.</div>
+    <div class="card"><div class="label">People keep the decisions</div>Scope, models, defaults and wording were the developer's call: the agent asks before deciding and never removes a working feature.</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="note"><b>What I learnt:</b> the agent writes code fast; the written spec, the tests and the carry-over list are what keep it aligned with the requirements over 28 tickets.</div>
+</section>
+
+<!-- 20 · ETHICS -->
+<section class="slide">
+  <div class="kicker">Ethics, privacy and bias · <span class="mono">docs/ethics-and-audit.md</span></div>
+  <h1>Limited risk, <em>with evidence for every mitigation</em></h1>
+  <div class="grid g3">
+    <div class="card"><div class="label">EU AI Act</div><b>Limited-risk</b>: not Annex III, it evaluates no people and decides no access. Art. 50 transparency met: agents are named, every draft is labelled as AI-generated.</div>
+    <div class="card"><div class="label">GDPR</div>No names, phones or addresses asked; passwords as Argon2 hashes; traces opt-in and redacted; Workspace erasure with memories and checkpoints. Gap: no self-service account deletion yet.</div>
+    <div class="card"><div class="label">Real names</div>Organisations are suggestions only, "not affiliated"; researchers appear only in paper citations.</div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><div class="label">Country bias</div><div class="num">8.8% → 22.4%</div>Widening share of suggested organisations (reference 22.2% of Horizon Europe beneficiaries, CORDIS file of 119,404 participations).</div>
+    <div class="card"><div class="label">Grounding</div><div class="num">11 / 11</div>cited papers found in OpenAlex; a made-up citation is flagged "not found" next to the idea.</div>
+    <div class="card"><div class="label">Remaining skew (accepted)</div><div class="num">18.9%</div>France in the agents' picks vs 8.7% reference: OpenAlex counts whole lineages like CNRS. Shown, not hidden.</div>
+  </div>
+  <div class="spacer"></div>
+  <p class="small">16 risks in the table, each with its code, test, trace or eval. This is the project team's own assessment, not legal advice.</p>
+</section>
+
+<!-- 21 · TECHNIQUES -->
+<section class="slide">
+  <div class="kicker">AI engineering techniques implemented</div>
+  <h1>Everything <em>in one view</em></h1>
+  <div class="grid g4" style="font-size:13px">
+    <div class="card"><div class="label">Agentic AI</div>ReAct loop · reflection (<span class="mono">self_check</span>) · human in the loop · goal-oriented, utility-based and rule-based agents · multi-agent hand-off and Evaluator</div>
+    <div class="card"><div class="label">LangGraph / LangChain</div><span class="mono">StateGraph</span>, conditional edges, <span class="mono">ToolNode</span> · TypedDict state with reducers · Postgres checkpointer and store · streaming · 10 tools</div>
+    <div class="card"><div class="label">Data and RAG</div>EU Portal, OpenAlex, CORDIS, arXiv · pgvector · hybrid search with RRF · content-hash dedupe · cache of every external response</div>
+    <div class="card"><div class="label">Prompts and output</div>27 Markdown prompts by name · structured output with Pydantic · untrusted-data framing · typed errors</div>
+    <div class="card"><div class="label">Models</div>OpenRouter, one key · model selector · fallback chain, cheapest first · model and price checks</div>
+    <div class="card"><div class="label">Evals</div>Ragas · tool-calling eval · LLM-as-a-judge with a second judge · 29 regression cases · bias and grounding audit · LLM critique</div>
+    <div class="card"><div class="label">Security and privacy</div>Guard that fails closed · allowlist and tool budget · accounts and Roles · rate limits · redacted opt-in tracing</div>
+    <div class="card"><div class="label">Engineering</div>FastAPI + Next.js · Docker Compose · Vercel + Render + Neon · 498 pytest · 43 Playwright · 11 Vitest</div>
+  </div>
+</section>
+
+<!-- 22 · LIMITS AND NEXT -->
+<section class="slide">
+  <div class="kicker">Challenges, limits and next steps</div>
+  <h1>What was hard, <em>and what it does not do yet</em></h1>
+  <div class="grid g3">
+    <div class="card"><div class="label">Hardest problems</div>
+      <ul class="tight">
+        <li>Making safeguards hold when the guard model is down: fail closed, limits in code.</li>
+        <li>Partner numbering (affiliated and unnamed partners) consistent across work plan, budget and drafts.</li>
+        <li>Evals that are stable enough to run on every change: recordings + live re-records.</li>
+      </ul></div>
+    <div class="card"><div class="label">Known limits (accepted)</div>
+      <ul class="tight">
+        <li>Drafts score below the 10/15 criterion without a full Impact and work plan (drafts 33%).</li>
+        <li>France over-represented (C73); cyber organisations relevance 0.33 (C74).</li>
+        <li>Forged <span class="mono">X-Forwarded-For</span> (C78); no self-service account deletion.</li>
+        <li>Agents can be wrong: check every claim against the call.</li>
+      </ul></div>
+    <div class="card"><div class="label">Next</div>
+      <ul class="tight">
+        <li>Feedback from real SEAs, PMs and startups.</li>
+        <li>A larger reference set reviewed by partners; scores per prompt version.</li>
+        <li>Account deletion and data export; a retention period.</li>
+        <li>FP10 (from 2028) programme ID when the Portal adds it.</li>
+      </ul></div>
+  </div>
+  <div class="spacer"></div>
+  <div class="card dark" style="font-size:17px"><div class="label">Resolution</div>
+    The app does not replace the scientists or the project manager, and it does not write the proposal to submit. It shortens the planning
+    months, gives the consortium and the startups a clear picture early, and keeps every requirement of the call in view: safely, measurably, and running.</div>
+</section>
+
+<!-- 23 · CLOSE -->
+<section class="slide" style="justify-content:center">
+  <div class="kicker">Thank you</div>
+  <h1 style="font-size:52px">Questions?</h1>
+  <div class="grid g3" style="max-width:1000px;margin-top:20px">
+    <div class="card"><div class="label">Live demo</div><span class="mono">eu-proposal-agents-capstone.vercel.app</span></div>
+    <div class="card"><div class="label">Evidence</div>README → "Capstone criteria and review topics"</div>
+    <div class="card"><div class="label">Docs</div>evaluation report · ethics and AI audit · bias and grounding audit</div>
+  </div>
+  <p class="tiny" style="position:absolute;bottom:22px;left:60px">EU Proposal Funding Agents · Turing College AI Engineering Capstone · organisation names are suggestions only, not affiliated.</p>
+</section>
+
+<script>
+  // Page numbers in the corner of each slide.
+  document.querySelectorAll('.slide').forEach((s, i, all) => {
+    const f = document.createElement('div'); f.className = 'foot';
+    f.innerHTML = '<span>EU PROPOSAL FUNDING AGENTS · CAPSTONE</span><span>' + (i + 1) + ' / ' + all.length + '</span>';
+    s.appendChild(f);
+  });
+</script>
+</body>
+</html>
