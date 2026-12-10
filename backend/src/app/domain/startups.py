@@ -118,13 +118,14 @@ MEMBER_STATES = [
     "Lithuania", "Luxembourg", "Malta", "Netherlands", "Poland", "Portugal", "Romania",
     "Slovakia", "Slovenia", "Spain", "Sweden",
 ]  # fmt: skip
-# countries associated to Horizon Europe (Canada, New Zealand and the Republic of Korea:
-# Pillar II only); the page links to the Portal's current list
+# countries associated to Horizon Europe (Canada, Japan, New Zealand and the Republic of Korea:
+# Pillar II only); checked 2026-12-10 (Egypt and Japan added, 23 countries); the page links
+# to the Portal's current list
 ASSOCIATED_COUNTRIES = [
-    "Albania", "Armenia", "Bosnia and Herzegovina", "Canada", "Faroe Islands", "Georgia",
-    "Iceland", "Israel", "Kosovo", "Moldova", "Montenegro", "New Zealand", "North Macedonia",
-    "Norway", "Republic of Korea", "Serbia", "Switzerland", "Tunisia", "Türkiye", "Ukraine",
-    "United Kingdom",
+    "Albania", "Armenia", "Bosnia and Herzegovina", "Canada", "Egypt", "Faroe Islands",
+    "Georgia", "Iceland", "Israel", "Japan", "Kosovo", "Moldova", "Montenegro", "New Zealand",
+    "North Macedonia", "Norway", "Republic of Korea", "Serbia", "Switzerland", "Tunisia",
+    "Türkiye", "Ukraine", "United Kingdom",
 ]  # fmt: skip
 # Widening countries (Horizon Europe Programme Guide): low research and innovation performance
 WIDENING = {
@@ -138,7 +139,7 @@ WIDENING_ISO = {
     "BG", "HR", "CY", "CZ", "EE", "GR", "HU", "LV", "LT", "MT", "PL", "PT", "RO", "SK", "SI",
     "AL", "AM", "BA", "FO", "GE", "XK", "MD", "ME", "MK", "RS", "TN", "TR", "UA",
 }  # fmt: skip
-PILLAR_II_ONLY = {"Canada", "New Zealand", "Republic of Korea"}
+PILLAR_II_ONLY = {"Canada", "Japan", "New Zealand", "Republic of Korea"}
 _ALIASES = {"czech republic": "Czechia", "turkey": "Türkiye", "uk": "United Kingdom",
             "south korea": "Republic of Korea", "korea": "Republic of Korea"}  # fmt: skip
 _BY_KEY = {c.lower(): c for c in MEMBER_STATES + ASSOCIATED_COUNTRIES} | _ALIASES

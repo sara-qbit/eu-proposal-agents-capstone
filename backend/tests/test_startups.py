@@ -53,6 +53,8 @@ def test_without_financial_figures_the_sme_status_is_to_be_confirmed():
         ("United Kingdom", "AC", False),
         ("Ukraine", "AC", True),  # a Widening Associated Country
         ("Türkiye", "AC", True),
+        ("Egypt", "AC", False),  # associated since 2025 (checked in ticket 27)
+        ("Japan", "AC", False),  # associated since 30 July 2026, Pillar II only
         ("United States", "OTHER", False),
         (" poland ", "MS", True),  # typed names are matched loosely
     ],
@@ -172,9 +174,10 @@ def test_one_missing_financial_figure_never_rules_a_startup_out():
 
 
 def test_pillar_ii_only_associated_countries_say_so():
-    for country in ("Canada", "Republic of Korea", "New Zealand"):
+    for country in ("Canada", "Republic of Korea", "New Zealand", "Japan"):
         assert "Pillar II" in country_status(country).text
     assert "Pillar II" not in country_status("Norway").text
+    assert "Pillar II" not in country_status("Egypt").text
 
 
 async def test_the_page_options_come_from_the_backend(clean_db):
