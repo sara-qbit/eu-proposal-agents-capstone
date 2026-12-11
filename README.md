@@ -2,15 +2,22 @@
 
 ## Problem statement
 
-An EU call is usually published as a draft about 7 months before its deadline; once the final
-version is out, a consortium has only 3 to 4 months to write. The planning months decide whether a
-proposal can win, and they take a huge effort: finding partners who can deliver the call's Expected
-Outcomes, reading what the EU already funded (CORDIS) and the latest papers, and keeping every
-Expected Outcome, Scope item, eligibility rule and regulation in view. Horizon Europe calls are long
-and complex and each has its own rules, so strong ideas often miss out. Startups with deep expertise
-rarely know which calls fit them or which consortia to contact. And AI cannot simply write the
-proposal: EU programmes do not accept AI-generated proposals, so a useful tool must support the
-people who write it, and be trustworthy, safe, private and affordable.
+**1. Consortia spend too long on a single application.** Applying to one EU call takes 10 to 11
+months: about 7 months of planning, which often starts before the draft call is published, then 3 to 4
+months of preparation and writing once the final call is out. The planning months decide whether a
+proposal can win. In that time the consortium must find partners who can deliver the call's Expected
+Outcomes, learn what the EU has already funded (CORDIS) and what the latest papers say, and keep every
+Expected Outcome, Scope item, eligibility rule and regulation in view. Each Horizon Europe call is long,
+complex and has its own rules, so this work takes a huge effort, and when it falls short, strong ideas
+miss out. Worse, while the team focuses on one application for most of a year, the organisation misses
+other calls and chances. These long phases (planning, preparation and writing) need to be shortened and
+managed better.
+
+**2. Startups stay outside.** Startups with deep expertise rarely know which calls fit them or which
+consortia to contact.
+
+It is worth noting that EU funding programmes do not accept AI-generated proposals, so a useful tool
+must support the people who write the proposal, and be trustworthy, safe, private and affordable.
 
 ## Solution
 
