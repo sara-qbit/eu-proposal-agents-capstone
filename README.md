@@ -23,12 +23,26 @@ must support the people who write the proposal, and be trustworthy, safe, privat
 
 ## Solution
 
-A team of AI agents that helps a research consortium go from an idea to an EU funding proposal:
-it **finds a real call** on the EU Funding & Tenders Portal, **checks the consortium's eligibility**,
-**builds the best consortium and idea**, **plans the project** (impact, work plan, budget) and **writes
-the Pager-Proposal and the Four Page Proposal**, which an **Evaluator agent scores** before the partners
-decide. Startups get their own path: a Startup Profile, matching calls and EU project coordinators,
-a drafted pitch email, and a Workspace on the chosen call.
+A team of AI agents that shortens and organises the long months of an EU application, so a consortium
+spends less time on each proposal and can go after more calls.
+
+**For consortia (problem 1):** the agents **find a real call** on the EU Funding & Tenders Portal,
+**check the consortium's eligibility** with exact rules, **build the best consortium and idea** from real
+CORDIS projects, papers and organisations, **plan the project** (impact, work plan and budget, in the
+official Part B tables) and **write a first Pager-Proposal and Four Page Proposal**, which an
+**Evaluator agent scores** like an EU expert. Every Expected Outcome, Scope item and rule of the call is
+numbered and tracked through to the drafts, so nothing is forgotten and the team is ready for the next
+call sooner.
+
+**For startups (problem 2):** the **EU Funding for Startups** page tells a startup whether it qualifies
+(SME status, funding rate, country), finds the calls that fit its expertise and the organisations that
+coordinate EU projects in its field, drafts a pitch email and a Capability Statement, and opens a
+Workspace on the chosen call.
+
+**People stay in charge:** the drafts are a planning aid, labelled as AI-generated; the partners decide
+at every step (accept, revise or terminate) and write the final proposal themselves. Accounts and Roles,
+safeguards that fail closed, private tracing and cost limits keep the tool trustworthy, safe, private and
+affordable.
 
 **Who it is for:** research managers, coordinators and partners preparing Horizon Europe, Digital Europe
 or CEF proposals, and startups that want to join a consortium. The agents do the reading, searching
