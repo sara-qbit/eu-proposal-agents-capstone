@@ -143,6 +143,52 @@ not affiliated". Details are in the [ethics and AI audit](docs/ethics-and-audit.
 **Evaluation data:** 29 test cases on real calls, consortia and startup profiles, each with its written
 success criteria (`backend/eval/cases/`).
 
+## Evaluation
+
+**Principle.** An LLM system is only as reliable as its evaluation. Prompts, models and data change all
+the time, so every core AI function has a test set, written success criteria and a baseline that a change
+can't fall below without the build failing.
+
+**What we measure: the core AI functions, end to end**
+
+| Capability | How it is measured | Result |
+|---|---|---|
+| Finding the right call | Hit@3 and MRR over a fixed pool of 14 real calls | 1.00 / 1.00 |
+| Answering from the call (RAG) | Ragas: faithfulness, context precision, context recall | 0.95 / 0.99 / 1.00 |
+| Choosing and using tools | Right tool, right arguments, answer quality (11 scenarios) | 11 of 11 · 11 of 11 · 0.83 |
+| Planning | Work plan: valid Part B §3 tables, effort and deliverables per partner | 100% of criteria |
+| Budget | Every main cost item justified, grounded, mapped to the right work package | 100% of criteria |
+| Grounding | Every cited paper found in OpenAlex | 11 of 11 |
+| Startup matching | Right call in the top 3; relevance of suggested coordinators | 1.00; 0.78 |
+| Draft quality | Pager and Four Page scored by two independent judges | Judges agree; scores below target (see limits) |
+
+**How regressions are prevented**
+- **29 recorded cases in 8 suites** replay through the application's own code on **every test run**. A
+  score below its baseline fails the build.
+- **Live re-recording before each release** against the real models, about $0.09 per full run, flags every
+  case that scores lower than in the previous run.
+- **Two judges from different providers** (`gpt-6-luna` and `claude-haiku-5.5`) score with the same rubric
+  and agree in **94%** of cases. This limits self-preference bias.
+- **A mutation test** shows that the suite actually detects a deliberately broken component.
+- **The noise is measured:** a single draft score varies by about one point out of 15 between runs, so
+  decisions are made per case, not on small trends.
+
+**What the evaluations changed**
+- A drafting defect ("Total costs: €0") was found and fixed: 4 of 4 evaluations affected → 0.
+- Tool routing was corrected through sharper tool descriptions: 11 of 11 correct tool choices.
+- Paper search was repaired for long queries: answer quality 0.5 → 1.0.
+- A country-bias audit against 119,404 Horizon Europe participations led to a Widening quota:
+  under-represented countries 8.8% → 22.4% (reference 22.2%).
+
+**Known limits, reported rather than hidden**
+- Drafts written without a complete Impact and work plan score below our 10/15 target (2 of 3 draft cases).
+- One startup profile (cybersecurity) gets less relevant coordinator suggestions (0.33).
+- The reference sets are small and built by the project team; the next step is a larger set reviewed by
+  real proposal writers.
+
+Full results, per-case scores and before/after tables: [evaluation report](docs/evaluation-report.md) ·
+[bias and grounding audit](docs/bias-and-grounding-audit.md) · [all evaluation results](#evaluation-results).
+
 ---
 
 ## What the app does
