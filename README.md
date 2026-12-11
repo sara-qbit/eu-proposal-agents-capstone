@@ -110,6 +110,39 @@ It also gives **startups** the chance to find consortia and funding programmes t
 > Organisations shown are suggestions from OpenAlex and CORDIS data only. They are not affiliated with
 > this app. Researchers are named only inside paper citations.
 
+## Data
+
+All data is real and public, or entered by the users themselves. Nothing is scraped, and every external
+answer is cached in PostgreSQL, so the same request never costs twice.
+
+**Sources**
+
+| Source | What the app takes from it | How it is used |
+|---|---|---|
+| **EU Funding & Tenders Portal** (search API) | All Open and Forthcoming calls of Horizon Europe, Digital Europe and CEF (~280): title, Expected Outcomes, Scope, conditions, budget, deadline | 🔭 Search and every agent. The status comes from the deadline, because the Portal's "Open" flag is often stale. Example calls are the offline fallback |
+| **OpenAlex** | Papers, institutions and CORDIS projects | State of the art, partner suggestions with evidence, and checking that every cited paper exists. Filters are used before search, and PDFs are never downloaded (100× the cost) |
+| **CORDIS open data** | EU-funded projects and their participants (one import of about 95 MB) | Typical EU contribution of an SME partner (startup page); the reference for the country-bias audit (119,404 participations) |
+| **arXiv** | The latest preprints | Technical calls only; full text only after the user's consent; at most 1 request every 3 seconds |
+| **The users** | Consortium partners, funded projects, publications, the 📚 Project list, the Startup Profile | Stays in the user's Workspace or account, visible only to its members |
+
+**How the data is prepared**
+1. **Call brief:** each call is read once by an LLM and turned into numbered Expected Outcomes (EO1…),
+   Scope items (S1…), required activities, linked initiatives and regulations, with exact quotes. Then
+   it's cached.
+2. **Chunking:** call sections are kept whole; long texts are cut into chunks of 3,200 characters with a
+   400-character overlap.
+3. **Embedding:** `text-embedding-3-small`, stored in **pgvector**. A content hash makes sure nothing is
+   embedded twice.
+4. **Search:** hybrid vector + full-text search, merged by Reciprocal Rank Fusion, **only for the
+   selected call**, so two calls never mix.
+
+**Personal data:** only email and password (hashed) for sign-in. No names, phone numbers or addresses are
+asked for. Researchers appear only in paper citations, and organisations are shown as "suggestions only,
+not affiliated". Details are in the [ethics and AI audit](docs/ethics-and-audit.md).
+
+**Evaluation data:** 29 test cases on real calls, consortia and startup profiles, each with its written
+success criteria (`backend/eval/cases/`).
+
 ---
 
 ## What the app does
