@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>After the Four Page Proposal: the partners decide to proceed, revise or terminate</title>
+  <defs>
+    <marker id="g" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#2f7d57"/></marker>
+    <marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#9a6a12"/></marker>
+    <marker id="r" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#a8473b"/></marker>
+    <marker id="n" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1f2a44"/></marker>
+  </defs>
+  <rect width="1200" height="470" fill="#ffffff"/>
+  <text x="24" y="38" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" letter-spacing="2.2" fill="#5b6678">AFTER THE FOUR PAGE PROPOSAL: THE PARTNERS DECIDE</text>
+
+  <!-- Four Page Proposal: four stacked pages -->
+  <rect x="24" y="96" width="330" height="236" rx="16" fill="#e9eef6"/>
+  <text x="44" y="126" font-size="17" font-weight="700" fill="#1f2a44">Four Page Proposal</text>
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="44" y="142" width="66" height="88" rx="6" fill="#ffffff" stroke="#9aa6b8"/>
+    <text x="77" y="166" fill="#1f2a44">Abstract</text>
+    <rect x="118" y="142" width="66" height="88" rx="6" fill="#ffffff" stroke="#9aa6b8"/>
+    <text x="151" y="166" fill="#3b5b92">B1</text><text x="151" y="182" font-size="10.5" font-weight="400" fill="#5b6678">Excellence</text>
+    <rect x="192" y="142" width="66" height="88" rx="6" fill="#ffffff" stroke="#9aa6b8"/>
+    <text x="225" y="166" fill="#3b5b92">B2</text><text x="225" y="182" font-size="10.5" font-weight="400" fill="#5b6678">Impact</text>
+    <rect x="266" y="142" width="66" height="88" rx="6" fill="#ffffff" stroke="#9aa6b8"/>
+    <text x="299" y="166" fill="#3b5b92">B3</text><text x="299" y="182" font-size="10.5" font-weight="400" fill="#5b6678">Implement.</text>
+  </g>
+  <g stroke="#d9e0ea" stroke-width="3" stroke-linecap="round">
+    <line x1="54" y1="196" x2="100" y2="196"/><line x1="54" y1="208" x2="92" y2="208"/>
+    <line x1="128" y1="196" x2="174" y2="196"/><line x1="128" y1="208" x2="166" y2="208"/>
+    <line x1="202" y1="196" x2="248" y2="196"/><line x1="202" y1="208" x2="240" y2="208"/>
+    <line x1="276" y1="196" x2="322" y2="196"/><line x1="276" y1="208" x2="314" y2="208"/>
+  </g>
+  <rect x="44" y="246" width="290" height="70" rx="12" fill="#1f2a44"/>
+  <text x="62" y="274" font-size="20">🧑‍⚖️</text>
+  <text x="94" y="272" font-size="14.5" font-weight="700" fill="#ffffff">Evaluator scores out of 15</text>
+  <text x="94" y="294" font-size="12.5" fill="#b9c6e4">recommends: proceed if total ≥ 10</text>
+  <text x="94" y="309" font-size="12.5" fill="#b9c6e4">and every criterion ≥ 3</text>
+
+  <!-- decision -->
+  <path d="M354,214 L452,214" stroke="#1f2a44" stroke-width="2.5" marker-end="url(#n)"/>
+  <polygon points="540,128 630,214 540,300 450,214" fill="#ffffff" stroke="#1f2a44" stroke-width="2.5"/>
+  <text x="540" y="204" text-anchor="middle" font-size="26">🤝</text>
+  <text x="540" y="230" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2a44">Partners</text>
+  <text x="540" y="248" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2a44">convinced?</text>
+  <text x="540" y="318" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" fill="#5b6678">people decide, not the AI</text>
+
+  <!-- PROCEED -->
+  <path d="M600,170 C650,120 690,104 736,104" fill="none" stroke="#2f7d57" stroke-width="3" marker-end="url(#g)"/>
+  <text x="640" y="116" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#2f7d57">YES</text>
+  <rect x="740" y="60" width="436" height="96" rx="14" fill="#e3f1e9"/>
+  <text x="760" y="92" font-size="20">✅</text>
+  <text x="794" y="90" font-size="17" font-weight="700" fill="#1f2a44">PROCEED to the full proposal</text>
+  <text x="760" y="118" font-size="13.5" fill="#5b6678">Keep the 4 pages updated as the writing goes on. They</text>
+  <text x="760" y="138" font-size="13.5" fill="#5b6678">become the opening page of Abstract, B1, B2 and B3.</text>
+
+  <!-- TERMINATE -->
+  <path d="M630,214 L736,214" fill="none" stroke="#a8473b" stroke-width="3" marker-end="url(#r)"/>
+  <text x="652" y="206" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#a8473b">NO</text>
+  <rect x="740" y="176" width="436" height="76" rx="14" fill="#f6e4e1"/>
+  <text x="760" y="208" font-size="20">⛔</text>
+  <text x="794" y="206" font-size="17" font-weight="700" fill="#1f2a44">TERMINATE the proposal</text>
+  <text x="760" y="234" font-size="13.5" fill="#5b6678">Stop early and save the consortium's time for a better call.</text>
+
+  <!-- REVISE -->
+  <path d="M600,258 C650,310 690,326 736,326" fill="none" stroke="#9a6a12" stroke-width="3" marker-end="url(#a)"/>
+  <text x="664" y="350" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#9a6a12">NOT YET</text>
+  <rect x="740" y="282" width="436" height="88" rx="14" fill="#fbf1d9"/>
+  <text x="760" y="314" font-size="20">🔁</text>
+  <text x="794" y="312" font-size="17" font-weight="700" fill="#1f2a44">REVISE the 4 pages</text>
+  <text x="760" y="338" font-size="13.5" fill="#5b6678">Back to the critical stage with the Evaluator's feedback;</text>
+  <text x="760" y="358" font-size="13.5" fill="#5b6678">only the named parts are rewritten (max 3 rounds).</text>
+  <!-- loop back -->
+  <path d="M958,370 C958,440 190,440 190,334" fill="none" stroke="#9a6a12" stroke-width="2.5" stroke-dasharray="8 7" marker-end="url(#a)"/>
+  <text x="574" y="452" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" fill="#9a6a12">scored again by the Evaluator</text>
+</svg>

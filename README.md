@@ -271,15 +271,7 @@ Full results, per-case scores and before/after tables: [evaluation report](docs/
 
 ### After the Four Page Proposal: the partners decide
 
-```mermaid
-flowchart TD
-  F["Four Page Proposal<br/>scored by the 🧑‍⚖️ Evaluator"] --> Q{"Partners convinced?"}
-  Q -- "YES" --> P["PROCEED to the full proposal<br/>keep the 4 pages updated as the writing goes on"]
-  Q -- "NO" --> R["REVISE the 4 pages<br/>back to the critical stage"]
-  Q -- "NO" --> T["TERMINATE the proposal"]
-  R --> F
-  P --> O["The 4 pages become the opening page<br/>of Abstract, B1, B2 and B3"]
-```
+![After the Four Page Proposal, scored by the Evaluator, the partners decide: proceed to the full proposal, revise the 4 pages (max 3 rounds) or terminate](docs/images/partners-decide.svg)
 
 ### Example use cases
 
