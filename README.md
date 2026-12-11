@@ -94,6 +94,8 @@ It also gives **startups** the chance to find consortia and funding programmes t
   the idea, the consortium and the plan
 - **Startups and SMEs** with deep expertise that want to join a consortium
 
+## Quick links
+
 - 🌐 **Live demo:** https://eu-proposal-agents-capstone.vercel.app/ (registration needs the invite code,
   given to reviewers with the submission)
 - 🏆 **Showcase:** TODO(showcase link, added before the review)
