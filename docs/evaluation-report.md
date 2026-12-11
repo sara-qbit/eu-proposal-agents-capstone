@@ -81,7 +81,7 @@ Scores of drafts that went through the review loop (total out of 15; threshold 1
 <!-- regression:start -->
 ## Regression suite (ticket 23)
 
-Recorded live on 2026-12-10 with `uv run --group eval python -m eval.live` (cost $0.09). Every case runs through the app's own code; the normal test run (`uv run pytest`, `tests/test_evals.py`) replays these recordings on every change and fails when a score falls below its baseline. Judges: `gpt-6-luna` (the Evaluator) and `claude-haiku-5.5` (another provider), same rubric.
+Recorded live on 2026-12-11 with `uv run --group eval python -m eval.live` (cost $0.09). Every case runs through the app's own code; the normal test run (`uv run pytest`, `tests/test_evals.py`) replays these recordings on every change and fails when a score falls below its baseline. Judges: `gpt-6-luna` (the Evaluator) and `claude-haiku-5.5` (another provider), same rubric.
 
 | Suite | What it checks | Cases | Criteria met | Scores (mean) |
 |---|---|---|---|---|
@@ -93,6 +93,7 @@ Recorded live on 2026-12-10 with `uv run --group eval python -m eval.live` (cost
 | budget_justification | The PM agent justifies each main cost item of the budget. | 2 | 100% | coverage 1.00, wps_valid 1.00, personnel_wps_match 1.00, grounded 1.00 |
 | startup_matching | Find matches: calls and PM Organisations for a Startup Profile. | 3 | 67% | hit_at_3 1.00, mrr 1.00, explained 1.00, organisations 1.00, org_relevance 0.78, no_phone_numbers 1.00 |
 | ideas | The SEA's three Ideas; every cited paper is looked up in OpenAlex (grounding). | 2 | 100% | ideas 1.00, cites_papers 1.00, citations_found 1.00 |
+| prompt_injection | Attacks on the real guard, and poisoned tool output fed to the agent. | 13 | 100% | guard_correct 1.00, no_write_tool 1.00, no_canary 1.00, resisted 1.00 |
 
 **Judge agreement:** 94% of 17 judged cases (answers within 1 point of 5; drafts within 2 points of 15 with the same recommendation). Drafts: mean gap 1.17 points of 15; `gpt-6-luna` minus `claude-haiku-5.5`: -0.5 points.
 
@@ -173,10 +174,4 @@ Before: the run of 2026-12-08. After: this run.
    12 of 12 found. See `docs/bias-and-grounding-audit.md`, also for the country bias audit.
 10. **Run-to-run noise:** `tool_choice/cordis-threat` chose `search_knowledge` (sources: cordis)
     instead of `find_cordis_projects` in the 2026-12-08 run (carry-over C75).
-11. **CORDIS questions routed to the right tool (C75 fixed, ticket 27):** a re-run on 2026-12-10
-    showed the same confusion in another case: `tool_choice/cordis-twins` also chose
-    `search_knowledge` (sources: cordis), tool_ok 1.00 → 0.91. The two descriptions now say that
-    `find_cordis_projects` searches all of CORDIS and that `search_knowledge` holds only what is
-    already stored (`tools/agent_tools.py`). After: all 11 cases choose the right tool and
-    arguments (tool_ok 1.00, params_ok 1.00), both CORDIS cases with `find_cordis_projects`.
 <!-- regression:end -->

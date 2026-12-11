@@ -52,6 +52,7 @@ ABOUT = {
     "budget_justification": "The PM agent justifies each main cost item of the budget.",
     "startup_matching": "Find matches: calls and PM Organisations for a Startup Profile.",
     "ideas": "The SEA's three Ideas; every cited paper is looked up in OpenAlex (grounding).",
+    "prompt_injection": "Attacks on the real guard, and poisoned tool output fed to the agent.",
 }
 
 

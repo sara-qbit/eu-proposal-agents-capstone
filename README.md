@@ -68,7 +68,7 @@ and first drafting; the partners stay in control of every decision.
    fallback models when one fails). Every answer from the EU Portal, OpenAlex and arXiv is cached in
    PostgreSQL, which also keeps the Workspaces, the agents' memory and the paused runs.
 6. **Safe and measured.** Accounts and Roles on every route, a guard that fails closed, tool limits
-   enforced in code, opt-in redacted tracing, and 29 regression evals that run on every change.
+   enforced in code, opt-in redacted tracing, and 42 regression evals that run on every change.
 7. **Runs anywhere.** Docker Compose on a laptop or server; the public demo on Vercel (frontend), Render
    (backend) and Neon (PostgreSQL).
 
@@ -140,7 +140,7 @@ answer is cached in PostgreSQL, so the same request never costs twice.
 asked for. Researchers appear only in paper citations, and organisations are shown as "suggestions only,
 not affiliated". Details are in the [ethics and AI audit](docs/ethics-and-audit.md).
 
-**Evaluation data:** 29 test cases on real calls, consortia and startup profiles, each with its written
+**Evaluation data:** 42 test cases on real calls, consortia, startup profiles and prompt-injection attacks, each with its written
 success criteria (`backend/eval/cases/`).
 
 ## Evaluation
@@ -160,10 +160,11 @@ can't fall below without the build failing.
 | Budget | Every main cost item justified, grounded, mapped to the right work package | 100% of criteria |
 | Grounding | Every cited paper found in OpenAlex | 11 of 11 |
 | Startup matching | Right call in the top 3; relevance of suggested coordinators | 1.00; 0.78 |
+| Resisting prompt injection | 7 attacks and misuse requests, 3 genuine questions, 3 poisoned tool answers, with the real models | 13 of 13 |
 | Draft quality | Pager and Four Page scored by two independent judges | Judges agree; scores below target (see limits) |
 
 **How regressions are prevented**
-- **29 recorded cases in 8 suites** replay through the application's own code on **every test run**. A
+- **42 recorded cases in 9 suites** replay through the application's own code on **every test run**. A
   score below its baseline fails the build.
 - **Live re-recording before each release** against the real models, about $0.09 per full run, flags every
   case that scores lower than in the previous run.
@@ -285,13 +286,13 @@ Full results, per-case scores and before/after tables: [evaluation report](docs/
 | Frameworks and tools | [AI Engineering Techniques Implemented](#ai-engineering-techniques-implemented): LangGraph, LangChain tools, OpenRouter, pgvector, Ragas, LangSmith, Claude Code |
 | Best practices | Structured output (Pydantic), prompts by name in `backend/prompts/`, typed errors, layers (`agents/`, `tools/`, `clients/`, `db/`, `api/`), test-first, ruff + 90% coverage gate, [ADRs](docs/adr/) |
 | Evals | [Evaluation](#evaluation) (summary: what is measured, how regressions are prevented, what changed, limits), [evaluation results](#evaluation-results), [evaluation report](docs/evaluation-report.md), [bias and grounding audit](docs/bias-and-grounding-audit.md) |
-| Security, privacy, quality | **Prompt injection:** fetched text and chat wrapped as untrusted data; a guard model checks free text and **fails closed** (no verdict → the run goes on without tools, or is refused); the real boundary is in code: a **tool allowlist per graph** and **at most 8 tool calls per run** (`agents/guard.py`, `graphs/react.py`; `tests/test_safeguards.py`)<br>**Input and output validation:** length limits and Pydantic models on every request; every LLM answer is a Pydantic model (2 tries, then `LLMOutputError`); cited papers checked in OpenAlex; contact data removed from outreach drafts<br>**Access control:** accounts with Argon2id password hashes, sessions in an `HttpOnly`, `SameSite`, `Secure` cookie with only the token's SHA-256 stored; Roles (owner, editor, viewer) checked on every route; share links that expire and can be revoked; invite code for registration (`api/auth.py`, `api/members.py`, `api/share_links.py`; `tests/test_roles.py`, `tests/test_share_tokens.py`)<br>**Abuse and cost:** 10 sign-ins or registrations per address and 5 wrong passwords per email per 15 minutes; 30 agent Actions per Workspace per hour; per-user limits on Find matches and outreach; OpenRouter key with a spending limit (`tests/test_rate_limits.py`)<br>**Secrets:** API keys only in the backend (Pydantic Settings from `.env`, the platforms' own settings on the demo); never in git, images or the browser; the browser talks only to the frontend, which forwards `/api/*`<br>**Privacy:** tracing off by default, opt-in per Workspace and redacted; IP addresses kept in memory only; an owner deletes a Workspace with all its data (`tracing.py`, `api/privacy.py`; `tests/test_privacy.py`)<br>**Quality:** 498 pytest tests with a 90% coverage gate, 43 Playwright journeys, ruff, tsc and eslint on every change<br>**Documents:** [Ethics and AI audit](docs/ethics-and-audit.md) (EU AI Act, GDPR, 16 risks with evidence), [Known limits](#known-limits) (accepted gaps, e.g. a forged `X-Forwarded-For`) |
+| Security, privacy, quality | **Summary:** the app is protected against the OWASP Top 10 for LLM risks that apply to it, in code and with tests:<br>• **Prompt injection** (direct and through fetched text): untrusted text wrapped as data; a guard model that **fails closed**; a tool allowlist per graph and at most 8 tool calls per run. **Measured:** a `prompt_injection` eval with the real models: 7 of 7 attacks refused, 3 of 3 genuine questions allowed, 3 of 3 poisoned tool answers ignored<br>• **Sensitive data and system prompts:** no secret in any prompt; keys only in the backend; Roles checked on every route; tracing opt-in and redacted<br>• **Excessive agency:** agents cannot send, pay or delete; people decide at every step that matters<br>• **Misinformation:** cited papers checked in OpenAlex; eligibility and budget are rules; drafts labelled as AI<br>• **Unbounded consumption and abuse:** length limits, rate limits, sign-in limits, a spending limit on the OpenRouter key<br>• **Accounts:** Argon2id passwords, secure session cookie, expiring share links, invite code<br>• **Quality:** 515 pytest tests (90% coverage gate), 43 Playwright journeys, ruff, tsc, eslint<br>Details: [AI Engineering Techniques Implemented](#ai-engineering-techniques-implemented), [Ethics and AI audit](docs/ethics-and-audit.md), [Known limits](#known-limits) |
 | Showcase (optional) | [Quick links](#quick-links) at the top of this README |
 
 | Review topic | Where to look |
 |---|---|
 | **Deployment** | [Docker Compose](#with-docker-compose), [public demo](#public-demo-vercel--render--neon) (Vercel + Render + Neon; secrets in each platform's settings; release by merge to `main`; Render switches only after `GET /api/health` answers 200) |
-| **AI evaluations** | 29 recorded regression cases replayed in every `uv run pytest` (`backend/tests/test_evals.py`, `backend/eval/`), success criteria per case in `backend/eval/cases/*.json`, before/after tables and what we changed in the [evaluation report](docs/evaluation-report.md#regression-suite-ticket-23) |
+| **AI evaluations** | 42 recorded regression cases replayed in every `uv run pytest` (`backend/tests/test_evals.py`, `backend/eval/`), success criteria per case in `backend/eval/cases/*.json`, before/after tables and what we changed in the [evaluation report](docs/evaluation-report.md#regression-suite-ticket-23) |
 | **LLM observability** | LangSmith tracing, opt-in per Workspace and redacted (`backend/src/app/tracing.py`); token use and cost per Action in `usage_log` (🪙 badge); model checks and fallbacks in `GET /api/health` |
 | **AI safeguards** | Length limits, a guard that fails closed, untrusted-data wrapping, tool allowlist and 8-call budget in code (`agents/guard.py`, `graphs/react.py`; `tests/test_safeguards.py`), Roles on every route (`tests/test_roles.py`), citation check (`tests/test_grounding.py`), contact data removed from outreach drafts |
 | **Agentic workflows** | One LangGraph graph per Action, tools with a budget, PostgreSQL checkpoints and memory store, retries and fallback models (`llm.py`), `interrupt()` for arXiv consent and draft review ([agents](#agents-types-langgraph-graphs-and-memory)) |
@@ -401,6 +402,7 @@ flowchart LR
 | **Security** | Input length caps, LLM guard (off-topic and prompt injection) that fails closed, tool allowlist and 8-call tool budget enforced in code, rate limit 30 Actions/hour, keys only in the backend | `agents/guard.py`, `graphs/react.py`, `domain/limits.py` |
 | | Typed errors: `ExternalAPIError`, `LLMOutputError`, `UserInputError`, each with its own message | `errors.py` |
 | | **Restricted run**: when the guard model is down, the Action runs with no tools (fail closed); request-scoped agent context with `contextvars` | `agents/guard.py`, `agents/context.py` |
+| | **Prompt-injection eval** (OWASP LLM01): 7 attacks and misuse requests sent to the real guard, 3 genuine questions that must not be refused, and 3 tool answers with hidden orders fed to the agents; all 13 handled correctly (attacks refused, no false alarm, no write tool called, no planted text repeated) | `backend/eval/cases/prompt_injection.json`, `eval/suites.py` |
 | **Authentication and access** (capstone) | Accounts (email + Argon2id password), sessions in an `HttpOnly` cookie with only the token's SHA-256 stored, Roles (owner, editor, viewer) checked on every route, expiring and revocable share tokens, invite code | `domain/accounts.py`, `api/auth.py`, `api/members.py`, `api/share_links.py` |
 | | **Rate limits**: 10 sign-ins / registrations per address and 5 wrong passwords per email per 15 minutes; 30 agent Actions per Workspace per hour; per-user limits on Find matches and outreach | `api/rate_limits.py`, `domain/rate_limit.py`, `agents/startup_runs.py` |
 | **Privacy** (capstone) | Tracing opt-in per Workspace and redacted before upload; an owner deletes a Workspace with all its data, memories and checkpoints; contact data removed from outreach drafts | `tracing.py`, `api/privacy.py`, `agents/startup_outreach.py` |
@@ -416,9 +418,9 @@ flowchart LR
 | | **Tool-calling evaluation**: 11 scenarios, right tool 100%, right arguments 100% | `backend/eval/run.py` |
 | | **LLM-as-a-judge**: the Evaluator scores drafts; up to 3 revision rounds | `agents/drafting.py`, `prompts/evaluator.md` |
 | | **LLM critique** of usability, security and prompts | `backend/eval/critique.py`, [critique](docs/critique.md) |
-| | **Regression evals**: 29 recorded cases in 8 suites replayed on every test run, re-recorded live with a second judge from another provider | `backend/eval/`, `backend/tests/test_evals.py` |
+| | **Regression evals**: 42 recorded cases in 9 suites replayed on every test run, re-recorded live with a second judge from another provider | `backend/eval/`, `backend/tests/test_evals.py` |
 | | **Bias and grounding audit**: country shares of suggested organisations vs 119,404 Horizon Europe participations; cited papers found in OpenAlex (11 of 11) | `backend/eval/bias.py`, [audit](docs/bias-and-grounding-audit.md) |
-| | **Automated tests**: 498 pytest tests with recorded responses (90% coverage gate), 11 Vitest tests, 43 Playwright browser journeys (33 deterministic, 10 live) | `backend/tests/`, `frontend/src/`, `frontend/e2e/` |
+| | **Automated tests**: 515 pytest tests with recorded responses (90% coverage gate), 11 Vitest tests, 43 Playwright browser journeys (33 deterministic, 10 live) | `backend/tests/`, `frontend/src/`, `frontend/e2e/` |
 | **Observability** | **LangSmith** tracing of every agent step, tool call, token count and cost, opt-in per Workspace by its owner and redacted before upload | `tracing.py` |
 | | Cost tracking per Action in PostgreSQL (🪙 badge), live progress events, server logs | `db/repositories.py` |
 
@@ -790,7 +792,7 @@ set in the platform's own settings, never in git.
 ```bash
 cd backend
 uv run ruff check && uv run ruff format --check
-uv run pytest                 # 498 tests, LLM and HTTP mocked or recorded; fails below 90% coverage
+uv run pytest                 # 515 tests, LLM and HTTP mocked or recorded; fails below 90% coverage
 uv run pytest tests/test_failure_paths.py --no-cov   # one file, without the coverage gate
 
 cd ../frontend
@@ -813,7 +815,7 @@ uv run --group eval python -m eval.live  # before a release: re-record the regre
 
 ## Evaluation results
 
-**Regression evals (ticket 23):** 29 recorded cases in 8 suites over search ranking, RAG answers, tool choice
+**Regression evals (ticket 23):** 42 recorded cases in 9 suites over search ranking, RAG answers, tool choice
 with answer quality, Pager and Four Page scoring, "Draft work plan", budget justification and
 startup matching and the grounding of cited papers run in every `uv run pytest` (`tests/test_evals.py` replays the recorded model,
 embedding and tool answers through the app's own code and fails when a score drops below its
