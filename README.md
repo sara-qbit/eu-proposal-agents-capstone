@@ -76,9 +76,9 @@ links, safeguards that fail closed, opt-in redacted LangSmith tracing, a regress
 on every change, Docker Compose, a public demo (Vercel + Render + Neon), and the new **EU Funding for
 Startups** page.
 
-https://github.com/user-attachments/assets/31561b34-39e9-4306-a567-202864aa2fa3
+[![Demo video: press to watch](docs/demo-video-preview.jpg)](docs/demo-video-github.mp4)
 
-🎬 **[Demo video (3:46)](docs/demo-video.mp4)**: press ▶ above to watch it here, or open the full-quality file. The app used live on a real Horizon Europe call, from
+🎬 **[Demo video (3:46)](docs/demo-video.mp4)**: click the picture above to watch it (9.6 MB), or open the full-quality file. The app used live on a real Horizon Europe call, from
 search to an accepted Pager and a Four Page Proposal ([script](docs/video-script.md)).
 
 - 🌐 **Live demo:** https://eu-proposal-agents-capstone.vercel.app/ (registration needs the invite code,
