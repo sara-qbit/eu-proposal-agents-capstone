@@ -48,6 +48,8 @@ affordable.
 or CEF proposals, and startups that want to join a consortium. The agents do the reading, searching
 and first drafting; the partners stay in control of every decision.
 
+![From the problems to the solutions: consortia and startups go through the agent engine; people stay in charge](docs/images/problem-to-solution.svg)
+
 ## AI-Engineering: How it works
 
 1. **Web app and backend.** A Next.js web app, rebuilt from the design mockup, talks to a FastAPI

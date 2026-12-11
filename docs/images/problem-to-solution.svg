@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>How EU Proposal Funding Agents turns the problems into solutions</title>
+  <defs>
+    <linearGradient id="flowIn" x1="0" x2="1"><stop offset="0" stop-color="#f6e4e1"/><stop offset="1" stop-color="#e9eef6"/></linearGradient>
+    <linearGradient id="flowOut" x1="0" x2="1"><stop offset="0" stop-color="#e9eef6"/><stop offset="1" stop-color="#e3f1e9"/></linearGradient>
+    <marker id="arr" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#9a6a12"/></marker>
+  </defs>
+  <rect width="1200" height="780" fill="#ffffff"/>
+
+  <!-- column titles -->
+  <text x="24" y="38" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" letter-spacing="2.2" fill="#a8473b">THE PROBLEMS</text>
+  <text x="600" y="38" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" letter-spacing="2.2" fill="#3b5b92">THE AGENT ENGINE</text>
+  <text x="1176" y="38" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" letter-spacing="2.2" fill="#2f7d57">THE SOLUTIONS</text>
+
+  <!-- flow bands behind -->
+  <path d="M370,90 C420,90 420,300 452,330 L452,390 C420,420 420,478 370,478 Z" fill="url(#flowIn)" opacity=".9"/>
+  <path d="M830,330 C870,330 870,150 830,150 Z" fill="none"/>
+  <path d="M748,330 C780,300 780,90 830,90 L830,478 C780,478 780,420 748,390 Z" fill="url(#flowOut)" opacity=".9"/>
+
+  <!-- lane labels -->
+  <text x="24" y="70" font-size="14" font-weight="700" fill="#1f2a44">① Consortia</text>
+  <text x="24" y="568" font-size="14" font-weight="700" fill="#1f2a44">② Startups</text>
+
+  <!-- PROBLEMS: consortia -->
+  <g>
+    <rect x="24" y="82" width="346" height="104" rx="12" fill="#f6e4e1"/>
+    <text x="42" y="116" font-size="24">⏳</text>
+    <text x="78" y="112" font-size="16" font-weight="700" fill="#1f2a44">10 to 11 months on one application</text>
+    <text x="42" y="142" font-size="13.5" fill="#5b6678">7 months of planning + 3 to 4 of writing,</text>
+    <text x="42" y="161" font-size="13.5" fill="#5b6678">while other calls are missed</text>
+    <!-- one long bar -->
+    <rect x="42" y="170" width="300" height="8" rx="4" fill="#a8473b" opacity=".75"/>
+  </g>
+  <g>
+    <rect x="24" y="198" width="346" height="88" rx="12" fill="#f6e4e1"/>
+    <text x="42" y="232" font-size="24">🔍</text>
+    <text x="78" y="228" font-size="16" font-weight="700" fill="#1f2a44">Huge effort to search</text>
+    <text x="42" y="256" font-size="13.5" fill="#5b6678">partners who can deliver, what the EU already</text>
+    <text x="42" y="275" font-size="13.5" fill="#5b6678">funded (CORDIS), the latest papers</text>
+  </g>
+  <g>
+    <rect x="24" y="298" width="346" height="88" rx="12" fill="#f6e4e1"/>
+    <text x="42" y="332" font-size="24">📋</text>
+    <text x="78" y="328" font-size="16" font-weight="700" fill="#1f2a44">Requirements get lost</text>
+    <text x="42" y="356" font-size="13.5" fill="#5b6678">Expected Outcomes, Scope items, eligibility</text>
+    <text x="42" y="375" font-size="13.5" fill="#5b6678">rules and regulations in long, complex calls</text>
+  </g>
+  <g>
+    <rect x="24" y="398" width="346" height="88" rx="12" fill="#f6e4e1"/>
+    <text x="42" y="432" font-size="24">💶</text>
+    <text x="78" y="428" font-size="16" font-weight="700" fill="#1f2a44">Plan and budget by hand</text>
+    <text x="42" y="456" font-size="13.5" fill="#5b6678">work packages, effort, cost categories and</text>
+    <text x="42" y="475" font-size="13.5" fill="#5b6678">funding rates for every partner</text>
+  </g>
+  <!-- PROBLEMS: startups -->
+  <g>
+    <rect x="24" y="580" width="346" height="88" rx="12" fill="#f6e4e1"/>
+    <text x="42" y="614" font-size="24">🚪</text>
+    <text x="78" y="610" font-size="16" font-weight="700" fill="#1f2a44">Startups stay outside</text>
+    <text x="42" y="638" font-size="13.5" fill="#5b6678">which calls fit our expertise?</text>
+    <text x="42" y="657" font-size="13.5" fill="#5b6678">which consortia should we contact?</text>
+  </g>
+
+  <!-- ENGINE -->
+  <circle cx="600" cy="360" r="150" fill="#1f2a44"/>
+  <circle cx="600" cy="360" r="168" fill="none" stroke="#3b5b92" stroke-width="2" stroke-dasharray="4 8"/>
+  <text x="600" y="262" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Six agents, one Workspace</text>
+  <g font-size="30" text-anchor="middle">
+    <text x="530" y="312">🔭</text><text x="600" y="312">✅</text><text x="670" y="312">⚛️</text>
+    <text x="530" y="372">🧭</text><text x="600" y="372">🗺️</text><text x="670" y="372">🧑‍⚖️</text>
+  </g>
+  <g font-size="11" text-anchor="middle" fill="#b9c6e4">
+    <text x="530" y="330">Search</text><text x="600" y="330">Eligibility</text><text x="670" y="330">Science</text>
+    <text x="530" y="390">Project Mgr</text><text x="600" y="390">Planner</text><text x="670" y="390">Evaluator</text>
+  </g>
+  <text x="600" y="414" text-anchor="middle" font-size="13" fill="#dbe3f3">real data: EU Portal · CORDIS ·</text>
+  <text x="600" y="431" text-anchor="middle" font-size="13" fill="#dbe3f3">OpenAlex · arXiv</text>
+  <text x="600" y="456" text-anchor="middle" font-size="12.5" font-weight="600" fill="#f4d27a">rules where exact,</text><text x="600" y="472" text-anchor="middle" font-size="12.5" font-weight="600" fill="#f4d27a">AI where it helps</text>
+
+  <!-- startup lane arrows through the engine -->
+  <path d="M370,624 C470,624 520,560 560,520" fill="none" stroke="#9a6a12" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+  <path d="M640,520 C680,560 730,624 828,624" fill="none" stroke="#9a6a12" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+
+  <!-- SOLUTIONS: consortia -->
+  <g>
+    <rect x="830" y="82" width="346" height="104" rx="12" fill="#e3f1e9"/>
+    <text x="848" y="116" font-size="24">⚡</text>
+    <text x="884" y="112" font-size="16" font-weight="700" fill="#1f2a44">Faster planning, more calls</text>
+    <text x="848" y="142" font-size="13.5" fill="#5b6678">a scored first draft early; several projects</text>
+    <text x="848" y="161" font-size="13.5" fill="#5b6678">at once, each in its own Workspace</text>
+    <rect x="848" y="170" width="92" height="8" rx="4" fill="#2f7d57" opacity=".75"/>
+    <rect x="948" y="170" width="92" height="8" rx="4" fill="#2f7d57" opacity=".55"/>
+    <rect x="1048" y="170" width="92" height="8" rx="4" fill="#2f7d57" opacity=".35"/>
+  </g>
+  <g>
+    <rect x="830" y="198" width="346" height="88" rx="12" fill="#e3f1e9"/>
+    <text x="848" y="232" font-size="24">🤝</text>
+    <text x="884" y="228" font-size="16" font-weight="700" fill="#1f2a44">Partners and ideas with evidence</text>
+    <text x="848" y="256" font-size="13.5" fill="#5b6678">real organisations, CORDIS projects and papers;</text>
+    <text x="848" y="275" font-size="13.5" fill="#5b6678">every cited paper checked in OpenAlex</text>
+  </g>
+  <g>
+    <rect x="830" y="298" width="346" height="88" rx="12" fill="#e3f1e9"/>
+    <text x="848" y="332" font-size="24">✅</text>
+    <text x="884" y="328" font-size="16" font-weight="700" fill="#1f2a44">Nothing forgotten</text>
+    <text x="848" y="356" font-size="13.5" fill="#5b6678">EO1…, S1… numbered and tracked to the drafts;</text>
+    <text x="848" y="375" font-size="13.5" fill="#5b6678">eligibility checked by exact rules</text>
+  </g>
+  <g>
+    <rect x="830" y="398" width="346" height="88" rx="12" fill="#e3f1e9"/>
+    <text x="848" y="432" font-size="24">🧾</text>
+    <text x="884" y="428" font-size="16" font-weight="700" fill="#1f2a44">Plan and Budget in the EU tables</text>
+    <text x="848" y="456" font-size="13.5" fill="#5b6678">work plan by the PM agent; budget by rules,</text>
+    <text x="848" y="475" font-size="13.5" fill="#5b6678">justification by the agent</text>
+  </g>
+  <!-- SOLUTIONS: startups -->
+  <g>
+    <rect x="830" y="580" width="346" height="88" rx="12" fill="#fbf1d9"/>
+    <text x="848" y="614" font-size="24">🚀</text>
+    <text x="884" y="610" font-size="16" font-weight="700" fill="#1f2a44">Startups find their way in</text>
+    <text x="848" y="638" font-size="13.5" fill="#5b6678">matching calls and coordinators, a pitch email,</text>
+    <text x="848" y="657" font-size="13.5" fill="#5b6678">and a Workspace on the chosen call</text>
+  </g>
+
+  <!-- guard rail -->
+  <rect x="24" y="700" width="1152" height="56" rx="28" fill="#1f2a44"/>
+  <text x="56" y="734" font-size="20">🛡️</text>
+  <text x="92" y="726" font-size="15" font-weight="700" fill="#ffffff">People stay in charge: EU programmes do not accept AI-generated proposals</text>
+  <text x="92" y="746" font-size="13" fill="#b9c6e4">drafts labelled as AI · partners accept, revise or terminate · accounts and Roles · safeguards that fail closed · private tracing · cost limits</text>
+</svg>
