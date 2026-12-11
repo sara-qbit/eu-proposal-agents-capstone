@@ -81,10 +81,6 @@ https://github.com/user-attachments/assets/31561b34-39e9-4306-a567-202864aa2fa3
 🎬 **[Demo video (3:46)](docs/demo-video.mp4)**: press ▶ above to watch it here, or open the full-quality file. The app used live on a real Horizon Europe call, from
 search to an accepted Pager and a Four Page Proposal ([script](docs/video-script.md)).
 
-📄 **[Demo presentation (PDF)](docs/demo-presentation.pdf)**: the capstone talk (SCR): one energy proposal from call
-search to a scored draft, the startup path, agent-loop mechanics, the six review topics with evidence, ethics and
-limits ([HTML source](docs/presentation/demo-presentation.html)).
-
 - 🌐 **Live demo:** https://eu-proposal-agents-capstone.vercel.app/ (registration needs the invite code,
   given to reviewers with the submission)
 - 🏆 **Showcase:** TODO(showcase link, added before the review)
