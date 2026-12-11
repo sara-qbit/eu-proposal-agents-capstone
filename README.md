@@ -78,9 +78,6 @@ Startups** page.
 
 [![Demo video: press to watch](docs/demo-video-preview.jpg)](docs/demo-video-github.mp4)
 
-🎬 **[Demo video (3:46)](docs/demo-video.mp4)**: click the picture above to watch it (9.6 MB), or open the full-quality file. The app used live on a real Horizon Europe call, from
-search to an accepted Pager and a Four Page Proposal ([script](docs/video-script.md)).
-
 - 🌐 **Live demo:** https://eu-proposal-agents-capstone.vercel.app/ (registration needs the invite code,
   given to reviewers with the submission)
 - 🏆 **Showcase:** TODO(showcase link, added before the review)
