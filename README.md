@@ -76,6 +76,24 @@ links, safeguards that fail closed, opt-in redacted LangSmith tracing, a regress
 on every change, Docker Compose, a public demo (Vercel + Render + Neon), and the new **EU Funding for
 Startups** page.
 
+## What it offers you as a user
+
+The project helps you find and develop the **Excellence** and **Impact** of your **proposal** in the early
+phases of preparation, while saving time. Specialised AI agents help you develop the **Pager-Proposal** and
+the **Four Page Proposal**, the whole **Management and Implementation** part, and the **Financial
+Administration/Budget**.
+
+You can also search for calls, check eligibility and find partners. Another important feature: you can plan
+and prepare **several EU-funded projects at the same time**, each in its own Workspace.
+
+It also gives **startups** the chance to find consortia and funding programmes that match their expertise.
+
+**Target users:**
+- **Research managers and coordinators** preparing Horizon Europe, Digital Europe or CEF proposals
+- **Scientific leads and project managers** in universities, research organisations and companies who shape
+  the idea, the consortium and the plan
+- **Startups and SMEs** with deep expertise that want to join a consortium
+
 - 🌐 **Live demo:** https://eu-proposal-agents-capstone.vercel.app/ (registration needs the invite code,
   given to reviewers with the submission)
 - 🏆 **Showcase:** TODO(showcase link, added before the review)
