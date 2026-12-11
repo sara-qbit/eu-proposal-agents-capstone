@@ -23,6 +23,8 @@ must support the people who write the proposal, and be trustworthy, safe, privat
 
 ## Solution
 
+![From the problems to the solutions: consortia and startups go through the agent engine; people stay in charge](docs/images/problem-to-solution.svg)
+
 A team of AI agents that shortens and organises the long months of an EU application, so a consortium
 spends less time on each proposal and can go after more calls.
 
@@ -47,8 +49,6 @@ affordable.
 **Who it is for:** research managers, coordinators and partners preparing Horizon Europe, Digital Europe
 or CEF proposals, and startups that want to join a consortium. The agents do the reading, searching
 and first drafting; the partners stay in control of every decision.
-
-![From the problems to the solutions: consortia and startups go through the agent engine; people stay in charge](docs/images/problem-to-solution.svg)
 
 ## AI-Engineering: How it works
 
