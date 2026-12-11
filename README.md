@@ -78,6 +78,8 @@ Startups** page.
 
 ## What it offers you as a user
 
+![What it offers you as a user: Excellence and Impact early, Pager and Four Page drafts, plan and budget, calls, eligibility and partners, several projects at once, a way in for startups](docs/images/what-it-offers.svg)
+
 The project helps you find and develop the **Excellence** and **Impact** of your **proposal** in the early
 phases of preparation, while saving time. Specialised AI agents help you develop the **Pager-Proposal** and
 the **Four Page Proposal**, the whole **Management and Implementation** part, and the **Financial
