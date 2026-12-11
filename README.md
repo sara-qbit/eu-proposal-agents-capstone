@@ -868,22 +868,26 @@ a larger reference set reviewed by partners, and a second judge model to reduce 
 
 ## Optional tasks covered
 
-The list below follows the edited task list in [`Use Case.md`](Use%20Case.md). The official list's
-Medium 4 (authentication) is listed separately underneath.
+The list below follows the edited task list in [`Use Case.md`](Use%20Case.md), updated for the capstone.
+The official list's Medium 4 (authentication) is listed separately underneath.
 
 | Level | Task | Where |
 |---|---|---|
 | Easy 1 | LLM critique (usability, security, prompts) | [`docs/critique.md`](docs/critique.md) (`uv run python -m eval.critique`) |
-| Easy 3 | Choose the LLM | Overview model selector |
-| Medium 1 | Token usage and cost | Status line after every Action; 🪙 badge in the header |
-| Medium 2 | Short- and long-term memory | Chat threads + `remember` / 🧠 Memory panel |
-| Medium 3 | External API tools | Portal, OpenAlex, arXiv |
-| Medium 4 | PostgreSQL, context hashing, end-to-end tests | `documents` content hashes; Playwright tests |
-| Medium 8 | Security guard | Length limits, on-topic / prompt-injection check (fails closed), tool allowlist and budget in code, untrusted-data wrapping, 30 Actions/hour |
-| Hard 1 | Agentic RAG | `search_knowledge` tool, hybrid search |
+| Easy 3 | Choose the LLM | Overview model selector (gpt-6-luna by default, Gemini); when a model fails, the cheapest fallbacks answer and the UI says which model did |
+| Medium 1 | Token usage and cost | Status line after every Action; 🪙 badge in the header; every LLM use in `usage_log` per Workspace or user |
+| Medium 2 | Short- and long-term memory | Chat threads and paused runs in PostgreSQL checkpoints (short term); `remember` and the 🧠 Memory panel, fed to the agents in later runs (long term) |
+| Medium 3 | External API tools | EU Funding & Tenders Portal, OpenAlex (papers, organisations, CORDIS projects), arXiv |
+| Medium 4 | PostgreSQL, context hashing, end-to-end tests | PostgreSQL + pgvector (embedded locally, Docker Compose, Neon in the demo); `documents` content hashes so nothing is embedded twice; 43 Playwright browser journeys |
+| Medium 8 | Security guard | Length limits, on-topic / prompt-injection check that fails closed, tool allowlist and 8-call budget in code, untrusted-data wrapping, rate limits (30 Actions per Workspace per hour, sign-in limits); measured by the `prompt_injection` eval (13 of 13); developer settings kept apart from the user experience (only the model selector on the Overview) |
+| Hard 1 | Agentic RAG | `search_knowledge` tool: hybrid vector + full-text search (Reciprocal Rank Fusion) over the selected call only |
 | Hard 2 | LangSmith | Tracing of all graphs and LLM calls, opt-in per Workspace and redacted (`tracing.py`) |
-| Hard 3 | Evaluation report (Ragas: faithfulness 0.95, answer relevancy 0.75, context precision 0.99, recall 1.00; tool selection and parameters 100%) | [`docs/evaluation-report.md`](docs/evaluation-report.md) |
-| Hard 5 | External data sources | EU Portal, OpenAlex/CORDIS, arXiv |
+| Hard 3 | Evaluation report | Ragas (faithfulness 0.95, answer relevancy 0.75, context precision 0.99, recall 1.00); tool selection and parameters 11 of 11; 42 recorded regression cases in 9 suites with two judges from different providers; bias and grounding audit: [`docs/evaluation-report.md`](docs/evaluation-report.md), [Evaluation](#evaluation) |
+| Hard 5 | External data sources | EU Portal, OpenAlex/CORDIS, arXiv, and the CORDIS open data import (EU contributions of SMEs, bias reference) |
+
+**Partly covered:** Medium 5 and Hard 4 (learning from user feedback). Users edit the Evaluator's
+feedback and click *Revise with this feedback*, and the facts and preferences they state are remembered
+and fed to the agents in later runs. There is no rating of answers and no automatic tuning from ratings.
 
 **Official Medium 4 (separate from the edited list):** user authentication and authorization
 (accounts, roles, protected access).
