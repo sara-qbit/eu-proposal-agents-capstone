@@ -273,35 +273,13 @@ Full results, per-case scores and before/after tables: [evaluation report](docs/
 
 ![After the Four Page Proposal, scored by the Evaluator, the partners decide: proceed to the full proposal, revise the 4 pages (max 3 rounds) or terminate](docs/images/partners-decide.svg)
 
-### Example use cases
-
-1. **Find a call for an idea.** On *Search*, type "AI for flexible electricity grids with high renewable
-   shares" and add your team's expertise ("machine learning, power systems"). The Search Agent ranks the
-   live calls; the top one (a Cluster 5 call, €10M) explains why it fits. Click **Check eligibility →**.
-2. **Check and complete the consortium.** On *Eligibility*, the checker reads the call's own conditions
-   (e.g. "Member States, Iceland, Norway or associated countries only") and shows ✓ / ✕ / ! for every
-   rule. Change a partner to "Other country" and see the verdict change live. In *Planning → Best
-   Partners*, the agents read the call, decide the expertise it needs, size the consortium and suggest
-   real organisations with evidence (e.g. "2 CORDIS projects, 55 papers on the topic").
-3. **Write and improve a Pager.** Generate ideas and the impact and work plans in *Planning*, then
-   **Generate Pager-Proposal**. The Evaluator scores it (e.g. 8.0/15, below the threshold), lists the
-   weaknesses with their owner and a fix; edit the fixes, click **Revise with this feedback**, watch the
-   score improve (8.0 → 8.5), then **Accept**. The Four Page Proposal reuses the accepted Pager.
-4. **A startup checks whether it can join.** Open **EU Funding for Startups** from the Overview. Fill in
-   the Startup Profile (e.g. Estonia, 8 people, €0.9M turnover, technology provider and pilot site) and
-   save. Eligibility at a glance says: micro enterprise (an SME), 100% funding in research actions and 70%
-   in innovation actions, Estonia is a Widening Member State, and the first step is registering a PIC.
-   Click **Find matches**, save a call and a PM Organisation to **Your shortlist**, then click **Open a
-   Workspace from this call**: a new Workspace opens on Eligibility with the startup as partner 1 and
-   the call selected.
-
 ---
 
 ## Capstone criteria and review topics
 
 | Criterion (`AE.CAP_afa.md`) | Evidence |
 |---|---|
-| Completeness and functionality | [What the app does](#what-the-app-does), [example use cases](#example-use-cases), [demo video](docs/demo-video.mp4), [live demo](https://eu-proposal-agents-capstone.vercel.app/) |
+| Completeness and functionality | [What the app does](#what-the-app-does), [demo video](docs/demo-video.mp4), [live demo](https://eu-proposal-agents-capstone.vercel.app/) |
 | UI and interaction quality | The mockup rebuilt word for word (`docs/mockup/`), visible errors with Retry, 43 Playwright journeys (`frontend/e2e/`) |
 | Clear purpose (README paragraph) | The top of this README: goal, problem, how it works |
 | Frameworks and tools | [AI Engineering Techniques Implemented](#ai-engineering-techniques-implemented): LangGraph, LangChain tools, OpenRouter, pgvector, Ragas, LangSmith, Claude Code |
