@@ -1,10 +1,43 @@
 # EU Proposal Funding Agents Supporters
 
+## Problem statement
+
+An EU call is usually published as a draft about 7 months before its deadline; once the final
+version is out, a consortium has only 3 to 4 months to write. The planning months decide whether a
+proposal can win, and they take a huge effort: finding partners who can deliver the call's Expected
+Outcomes, reading what the EU already funded (CORDIS) and the latest papers, and keeping every
+Expected Outcome, Scope item, eligibility rule and regulation in view. Horizon Europe calls are long
+and complex and each has its own rules, so strong ideas often miss out. Startups with deep expertise
+rarely know which calls fit them or which consortia to contact. And AI cannot simply write the
+proposal: EU programmes do not accept AI-generated proposals, so a useful tool must support the
+people who write it, and be trustworthy, safe, private and affordable.
+
+## Solution
+
 A team of AI agents that helps a research consortium go from an idea to an EU funding proposal:
 it **finds a real call** on the EU Funding & Tenders Portal, **checks the consortium's eligibility**,
 **builds the best consortium and idea**, **plans the project** (impact, work plan, budget) and **writes
 the Pager-Proposal and the Four Page Proposal**, which an **Evaluator agent scores** before the partners
-decide.
+decide. Startups get their own path: a Startup Profile, matching calls and EU project coordinators,
+a drafted pitch email, and a Workspace on the chosen call.
+
+**Who it is for:** research managers, coordinators and partners preparing Horizon Europe, Digital Europe
+or CEF proposals, and startups that want to join a consortium. The agents do the reading, searching
+and first drafting; the partners stay in control of every decision.
+
+## How it works
+
+A Next.js frontend talks to a FastAPI backend where each user Action runs one LangGraph graph:
+rule-based checkers (Eligibility, Planner), a search pipeline, and two tool-calling agents (Scientific
+Excellence, Project Manager) that read the call, search papers, CORDIS Projects and the knowledge base
+(agentic RAG over PostgreSQL + pgvector), and draft each part for the 🧑‍⚖️ Evaluator. Every model call
+goes through OpenRouter; people review every draft before it moves on.
+
+**Capstone version (v2.x):** the 🧾 Financial Administration/Budget tab, 🗓️ Management and
+Implementation in the official Part B §3 tables, accounts with Roles (owner, editor, viewer) and share
+links, safeguards that fail closed, opt-in redacted LangSmith tracing, a regression eval suite that runs
+on every change, Docker Compose, a public demo (Vercel + Render + Neon), and the new **EU Funding for
+Startups** page.
 
 https://github.com/user-attachments/assets/31561b34-39e9-4306-a567-202864aa2fa3
 
@@ -14,22 +47,6 @@ search to an accepted Pager and a Four Page Proposal ([script](docs/video-script
 📄 **[Demo presentation (PDF)](docs/demo-presentation.pdf)**: the capstone talk (SCR): one energy proposal from call
 search to a scored draft, the startup path, agent-loop mechanics, the six review topics with evidence, ethics and
 limits ([HTML source](docs/presentation/demo-presentation.html)).
-
-**Who it is for:** research managers, coordinators and partners preparing Horizon Europe, Digital Europe
-or CEF proposals. Horizon Europe calls are long and complex and each has its own rules, so strong ideas
-often miss out. The agents do the reading, searching and first drafting; the partners stay in control
-of every decision.
-
-**How it works:** a Next.js frontend talks to a FastAPI backend where each user Action runs one
-LangGraph graph: rule-based checkers (Eligibility, Planner), a search pipeline, and two tool-calling
-agents (Scientific Excellence, Project Manager) that read the call, search papers, CORDIS Projects and
-the knowledge base (agentic RAG over PostgreSQL + pgvector), and draft each part for the 🧑‍⚖️ Evaluator.
-Every model call goes through OpenRouter; people review every draft before it moves on.
-
-**Capstone version (v2.x):** the 🧾 Financial Administration/Budget tab, 🗓️ Management and
-Implementation in the official Part B §3 tables, accounts with Roles (owner, editor, viewer) and share
-links, safeguards that fail closed, opt-in redacted LangSmith tracing, a regression eval suite that runs
-on every change, Docker Compose, a public demo, and the new **EU Funding for Startups** page.
 
 - 🌐 **Live demo:** https://eu-proposal-agents-capstone.vercel.app/ (registration needs the invite code,
   given to reviewers with the submission)
@@ -173,6 +190,17 @@ flowchart LR
 | Everything external is cached in PostgreSQL | Cost and speed; the second search is instant |
 | Embedded PostgreSQL (`pgserver`) when `DATABASE_URL` is empty | Runs on a laptop without Docker; pgvector included |
 | Agent work is kept per call (v1.4) | Switching the call shelves the agents' results, chats, memories and call texts of the previous call and restores the selected call's, so agents never mix two calls |
+| **Capstone (v2.x)** | |
+| Safeguards enforced in code; the guard fails closed | A prompt rule can be talked around: the tool allowlist and the 8-call budget live in the graph, and when the guard model cannot answer, the run goes on without tools or is refused, never "allowed" |
+| Request-scoped agent context (`contextvars`) instead of a process-global dict | Two users' runs in one server process can never read each other's Workspace |
+| Accounts, Roles and expiring share tokens replace the `?ws=` link | A link was the only key to a confidential proposal; now every read and write checks the member's Role, and a share link can expire and be revoked |
+| LangSmith tracing off by default, opt-in per Workspace, redacted | Traces would otherwise copy the consortium's ideas and budget to a third party; the mechanics (tokens, latency, tools) are enough to debug |
+| The 🧾 Budget is plain Python rules; the PM agent only writes the justification | Money must be exact and explainable (cost categories, 25% indirect, funding rate by action type); the LLM explains, it never calculates |
+| EU Funding for Startups: rules for the SME check and country status; two small graphs behind the guard | The SME definition and funding rates are fixed rules; only ranking explanations and outreach drafts need an LLM. The startup sends the email itself: no in-app messaging, no contact data |
+| Regression evals replay recorded answers in every `pytest`; live re-records before a release | Cheap and deterministic on every change, still tested against real models; a second judge from another provider limits self-preference |
+| Widening quota in partner suggestions; every cited paper checked in OpenAlex | The audit showed Widening countries under-represented (8.8% vs 22.2%); citations must exist before anyone trusts an Idea |
+| Docker Compose locally; Vercel + Render + Neon for the public demo | One command for a full local stack with health checks; managed free tiers with HTTPS, health-gated deploys and an EU region (Frankfurt) for the demo |
+| The browser talks only to Vercel, which forwards `/api/*` to Render | The session cookie stays first-party, `HttpOnly` and `Secure`; no CORS, keys never reach the browser |
 
 ---
 
@@ -207,6 +235,15 @@ flowchart LR
 | **PostgreSQL** | One database for workspaces, API cache, vectors, checkpoints, memory and costs (embedded locally, no setup) | `db/` |
 | **Security** | Input length caps, LLM guard (off-topic and prompt injection) that fails closed, tool allowlist and 8-call tool budget enforced in code, rate limit 30 Actions/hour, keys only in the backend | `agents/guard.py`, `graphs/react.py`, `domain/limits.py` |
 | | Typed errors: `ExternalAPIError`, `LLMOutputError`, `UserInputError`, each with its own message | `errors.py` |
+| | **Restricted run**: when the guard model is down, the Action runs with no tools (fail closed); request-scoped agent context with `contextvars` | `agents/guard.py`, `agents/context.py` |
+| **Authentication and access** (capstone) | Accounts (email + Argon2id password), sessions in an `HttpOnly` cookie with only the token's SHA-256 stored, Roles (owner, editor, viewer) checked on every route, expiring and revocable share tokens, invite code | `domain/accounts.py`, `api/auth.py`, `api/members.py`, `api/share_links.py` |
+| | **Rate limits**: 10 sign-ins / registrations per address and 5 wrong passwords per email per 15 minutes; 30 agent Actions per Workspace per hour; per-user limits on Find matches and outreach | `api/rate_limits.py`, `domain/rate_limit.py`, `agents/startup_runs.py` |
+| **Privacy** (capstone) | Tracing opt-in per Workspace and redacted before upload; an owner deletes a Workspace with all its data, memories and checkpoints; contact data removed from outreach drafts | `tracing.py`, `api/privacy.py`, `agents/startup_outreach.py` |
+| **Grounding and bias** (capstone) | Every cited paper looked up in OpenAlex (DOI, then title), a made-up one flagged; Widening quota (≥ 3 of 10 suggestions) after a country-bias audit against CORDIS | `agents/citations.py`, `tools/agent_tools.py`, `backend/eval/bias.py` |
+| **Domain rules, no LLM** (capstone) | 🧾 Budget: personnel from staff effort, subcontracting, purchase, other costs, 25% indirect, funding rate by action type, check against the call budget; startup SME check (EU definition), funding rate, Member State / Associated / Widening status | `domain/budget.py`, `domain/work_plan.py`, `domain/startups.py` |
+| **Deployment** (capstone) | **Docker Compose**: PostgreSQL + pgvector, backend, frontend and a one-off CORDIS import, each with a health check; no secrets in images (`.dockerignore`) | `compose.yaml`, `backend/Dockerfile`, `frontend/Dockerfile` |
+| | **Vercel** (Next.js frontend, forwards `/api/*` to the backend), **Render** (backend Docker image, Frankfurt, `render.yaml` Blueprint, switches only after `GET /api/health` answers 200), **Neon** (managed PostgreSQL + pgvector) | `frontend/next.config.ts`, `render.yaml` |
+| | Secrets from `.env` via Pydantic Settings locally and from each platform's settings on the demo, never in git; OpenRouter key with a spending limit | `config.py`, `.env.example` |
 | **Reliability** | Model IDs and prices (chat models, fallback, embedding model) checked in the background from startup against OpenRouter's model lists, once a day and every 5 minutes while OpenRouter is unreachable | `model_checks.py` |
 | | Fallback chain, cheapest first: gpt-6-luna → Gemini 2.5 Flash Lite → Claude Haiku 5.5 (fallback only: the cheapest non-Chinese models the OpenRouter key's guardrail allows, tested live for tool calls and structured output); the safety check never falls back; a fallback model's unusable answer passes to the next; gpt-6-luna goes to its cheapest provider; costs as OpenRouter reports them; when a model is not found or its providers fail (also inside a stream), the next one answers from the start; passing errors (timeouts, 429, 500) are retried first; a failed model is not asked again in the same request; the UI and the chat history say which model answered, and costs are logged under it | `llm.py` |
 | | `GET /api/health`: database, LLM provider and model-check status (503 only when the database is down) | `api/main.py` |
@@ -215,6 +252,7 @@ flowchart LR
 | | **LLM-as-a-judge**: the Evaluator scores drafts; up to 3 revision rounds | `agents/drafting.py`, `prompts/evaluator.md` |
 | | **LLM critique** of usability, security and prompts | `backend/eval/critique.py`, [critique](docs/critique.md) |
 | | **Regression evals**: 29 recorded cases in 8 suites replayed on every test run, re-recorded live with a second judge from another provider | `backend/eval/`, `backend/tests/test_evals.py` |
+| | **Bias and grounding audit**: country shares of suggested organisations vs 119,404 Horizon Europe participations; cited papers found in OpenAlex (11 of 11) | `backend/eval/bias.py`, [audit](docs/bias-and-grounding-audit.md) |
 | | **Automated tests**: 498 pytest tests with recorded responses (90% coverage gate), 11 Vitest tests, 43 Playwright browser journeys (33 deterministic, 10 live) | `backend/tests/`, `frontend/src/`, `frontend/e2e/` |
 | **Observability** | **LangSmith** tracing of every agent step, tool call, token count and cost, opt-in per Workspace by its owner and redacted before upload | `tracing.py` |
 | | Cost tracking per Action in PostgreSQL (🪙 badge), live progress events, server logs | `db/repositories.py` |
@@ -230,7 +268,12 @@ Paths are relative to `backend/src/app/` unless they start with `backend/`, `fro
 | **Goal-oriented** | ⚛️🤖 Scientific Excellence, 🧭🤖 Project Manager | ReAct loop: chooses its own tools until it reaches a typed result that meets the call; a `self_check` node (reflection) sends it back once if not |
 | **Utility-based** | 🔭 Search, 🧑‍⚖️ Evaluator | Scores the options: Search = 0.7 × meaning + 0.3 × keywords; Evaluator = Excellence + Impact + Implementation out of 15, proceed if total ≥ 10 and each ≥ 3 |
 | **Multi-agent system** | the whole app | SEA hands its partner needs to PM; in drafting SEA and PM write their own parts and the Evaluator scores them; a fixed Action table (no LLM supervisor); people decide at `interrupt()` |
-| **Rule-based** | ✅ Eligibility-Checker, 🗺️ Planner | If-then rules, no language model |
+| **Rule-based** | ✅ Eligibility-Checker, 🗺️ Planner, 🧾 Budget rules, the startup SME check | If-then rules, no language model |
+
+**Safeguards in every agent graph (capstone):** each graph's tool allowlist is the list of tools it was
+built with, and its `tools` node rejects any other tool; a run makes at most 8 tool calls, counted in
+graph state; when the guard model cannot judge a message, the run is restricted (no tools) or refused.
+Each run reads its Workspace through a request-scoped context (`contextvars`), so parallel runs never mix.
 
 ### ⚛️🤖 Scientific Excellence Agent (`graphs/react.py`)
 Stages `sea_partners`, `sea_ideas`, `sea_assess_idea`, `sea_key_questions`, `sea_impact`, `sea_chat`.
@@ -264,9 +307,20 @@ flowchart LR
   T -.-> A
   A -- "tool calls" --> TL["tools<br/>ToolNode"]
   TL --> A
-  A -- "no tool calls" --> F["finalize<br/>PartnerPlan / WorkPlan"]
+  A -- "no tool calls" --> F["finalize<br/>PartnerPlan / WorkPlan /<br/>BudgetJustification"]
   F --> E([END])
   A -. "chat: answer" .-> E
+```
+
+### 🧾 Financial Administration/Budget (capstone, `domain/budget.py`)
+
+The numbers are rules; the Project Manager Agent only writes the justification:
+
+```mermaid
+flowchart LR
+  WP["🗓️ §3 tables<br/>staff effort, subcontracting,<br/>purchase costs"] --> B["Budget rules<br/>A personnel = effort × monthly rate<br/>B, C, D + E 25% indirect<br/>funding rate by action type"]
+  B --> C{"check against<br/>the call budget"}
+  B --> J["pm_budget_justification graph<br/>🧭 BudgetJustification<br/>(main cost items per WP)"]
 ```
 
 ### 🚀 EU Funding for Startups: Find matches and Draft outreach (`agents/startup_matches.py`, `agents/startup_outreach.py`)
