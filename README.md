@@ -50,11 +50,25 @@ and first drafting; the partners stay in control of every decision.
 
 ## How it works
 
-A Next.js frontend talks to a FastAPI backend where each user Action runs one LangGraph graph:
-rule-based checkers (Eligibility, Planner), a search pipeline, and two tool-calling agents (Scientific
-Excellence, Project Manager) that read the call, search papers, CORDIS Projects and the knowledge base
-(agentic RAG over PostgreSQL + pgvector), and draft each part for the 🧑‍⚖️ Evaluator. Every model call
-goes through OpenRouter; people review every draft before it moves on.
+1. **Web app and backend.** A Next.js web app, rebuilt from the design mockup, talks to a FastAPI
+   backend. API keys stay in the backend; the browser never sees them.
+2. **One graph per Action.** Every button starts an Action, and each Action runs one LangGraph graph.
+   There is no hidden supervisor agent: the user chooses the agent by clicking.
+3. **Three kinds of agents.** Rules where answers must be exact (✅ Eligibility, 🗺️ Planner, the 🧾 Budget
+   numbers, the startup SME check); a pipeline that ranks live calls by meaning and keywords (🔭 Search);
+   and two tool-calling agents (⚛️🤖 Scientific Excellence, 🧭🤖 Project Manager) that read the call,
+   search papers, CORDIS Projects and the knowledge base (agentic RAG over PostgreSQL + pgvector) and
+   draft their parts.
+4. **Scored drafts, human decision.** The drafting graph writes the Pager-Proposal and the Four Page
+   Proposal, the 🧑‍⚖️ Evaluator scores them out of 15 and names who must fix what, and the graph pauses
+   until the partners accept, revise or terminate.
+5. **Models and data.** Every model call goes through OpenRouter (gpt-6-luna by default, cheaper
+   fallback models when one fails). Every answer from the EU Portal, OpenAlex and arXiv is cached in
+   PostgreSQL, which also keeps the Workspaces, the agents' memory and the paused runs.
+6. **Safe and measured.** Accounts and Roles on every route, a guard that fails closed, tool limits
+   enforced in code, opt-in redacted tracing, and 29 regression evals that run on every change.
+7. **Runs anywhere.** Docker Compose on a laptop or server; the public demo on Vercel (frontend), Render
+   (backend) and Neon (PostgreSQL).
 
 **Capstone version (v2.x):** the 🧾 Financial Administration/Budget tab, 🗓️ Management and
 Implementation in the official Part B §3 tables, accounts with Roles (owner, editor, viewer) and share
