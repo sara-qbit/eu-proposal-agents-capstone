@@ -19,6 +19,8 @@ consortia to contact.
 It is worth noting that EU funding programmes do not accept AI-generated proposals, so a useful tool
 must support the people who write the proposal, and be trustworthy, safe, private and affordable.
 
+![Life of an EU call application: about 7 months of planning, often starting before the draft call, then 3 to 4 months of preparation and writing after the final call](docs/images/eu-call-timeline.svg)
+
 ## Solution
 
 A team of AI agents that helps a research consortium go from an idea to an EU funding proposal:

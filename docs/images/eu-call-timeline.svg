@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Life of an EU call application, in months before the deadline</title>
+  <rect width="1200" height="360" fill="#ffffff"/>
+  <text x="24" y="38" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" letter-spacing="2.2" fill="#5b6678">LIFE OF AN EU CALL APPLICATION, IN MONTHS BEFORE THE DEADLINE</text>
+
+  <!-- phases: x = 24 + (11 + month) * 105.6 ; planning -11 → -4, writing -4 → 0 -->
+  <rect x="24" y="62" width="734" height="94" rx="12" fill="#3b5b92"/>
+  <text x="44" y="100" font-size="19" font-weight="600" fill="#ffffff">Planning phase (about 7 months)</text>
+  <text x="44" y="131" font-size="15" fill="#dbe3f3">SEA and PM shape the scope, the idea and the consortium; often starts before the draft call</text>
+  <rect x="764" y="62" width="412" height="94" rx="12" fill="#eef1f6"/>
+  <text x="784" y="100" font-size="19" font-weight="600" fill="#1f2a44">Preparation and writing (final call)</text>
+  <text x="784" y="131" font-size="15" fill="#5b6678">3 to 4 months to write and submit</text>
+
+  <!-- axis -->
+  <line x1="24" y1="171" x2="1186" y2="171" stroke="#1f2a44" stroke-width="3"/>
+  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="13" fill="#5b6678" stroke="#c9d0db">
+    <line x1="24" y1="173" x2="24" y2="203"/><text x="30" y="194" stroke="none">−11</text>
+    <line x1="129.6" y1="173" x2="129.6" y2="203"/><text x="136" y="194" stroke="none">−10</text>
+    <line x1="235.2" y1="173" x2="235.2" y2="203"/><text x="241" y="194" stroke="none">−9</text>
+    <line x1="340.8" y1="173" x2="340.8" y2="203"/><text x="347" y="194" stroke="none">−8</text>
+    <line x1="446.4" y1="173" x2="446.4" y2="203"/><text x="452" y="194" stroke="none">−7</text>
+    <line x1="552" y1="173" x2="552" y2="203"/><text x="558" y="194" stroke="none">−6</text>
+    <line x1="657.6" y1="173" x2="657.6" y2="203"/><text x="664" y="194" stroke="none">−5</text>
+    <line x1="763.2" y1="173" x2="763.2" y2="203"/><text x="769" y="194" stroke="none">−4</text>
+    <line x1="868.8" y1="173" x2="868.8" y2="203"/><text x="875" y="194" stroke="none">−3</text>
+    <line x1="974.4" y1="173" x2="974.4" y2="203"/><text x="980" y="194" stroke="none">−2</text>
+    <line x1="1080" y1="173" x2="1080" y2="203"/><text x="1086" y="194" stroke="none">−1</text>
+    <line x1="1185" y1="173" x2="1185" y2="203"/><text x="1170" y="194" stroke="none">0</text>
+  </g>
+
+  <!-- milestones -->
+  <circle cx="30" cy="232" r="6" fill="#3b5b92"/>
+  <text x="44" y="238" font-size="17" font-weight="600" fill="#1f2a44">Planning starts</text>
+  <text x="24" y="266" font-size="15" fill="#1f2a44">about 10 to 11 months before</text>
+
+  <circle cx="452" cy="232" r="6" fill="#3b5b92"/>
+  <text x="466" y="238" font-size="17" font-weight="600" fill="#1f2a44">Draft call published</text>
+  <text x="446" y="266" font-size="15" fill="#1f2a44">about 7 months before</text>
+
+  <circle cx="769" cy="232" r="6" fill="#b8901f"/>
+  <text x="783" y="238" font-size="17" font-weight="600" fill="#1f2a44">Final call published</text>
+  <text x="763" y="266" font-size="15" fill="#1f2a44">about 3 to 4 months before</text>
+
+  <circle cx="1088" cy="232" r="6" fill="#1f2a44"/>
+  <text x="1102" y="238" font-size="17" font-weight="600" fill="#1f2a44">Deadline</text>
+  <text x="1105" y="266" font-size="15" fill="#1f2a44">submission</text>
+
+  <!-- where the app helps -->
+  <rect x="24" y="298" width="212" height="34" rx="17" fill="#fbf1d9"/>
+  <text x="40" y="320" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" fill="#9a6a12">Where the app helps</text>
+  <text x="252" y="321" font-size="16" fill="#1f2a44">Mainly the blue planning phase, and the start of preparation and writing.</text>
+</svg>
