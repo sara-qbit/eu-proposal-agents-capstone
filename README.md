@@ -163,6 +163,19 @@ can't fall below without the build failing.
 | Resisting prompt injection | 7 attacks and misuse requests, 3 genuine questions, 3 poisoned tool answers, with the real models | 13 of 13 |
 | Draft quality | Pager and Four Page scored by two independent judges | Judges agree; scores below target (see limits) |
 
+**Evaluation methods and evidence**
+
+| Evaluation | Result | Where |
+|---|---|---|
+| **Agentic RAG evaluation (Ragas)** | faithfulness 0.95, answer relevancy 0.75, context precision 0.99, context recall 1.00 | `backend/eval/run.py` |
+| **Tool-calling evaluation** | 11 scenarios: right tool 100%, right arguments 100% | `backend/eval/run.py` |
+| **LLM-as-a-judge** | The Evaluator scores drafts /15; up to 3 revision rounds | `agents/drafting.py` |
+| **Regression evals** | 42 cases in 9 suites on every test run; a second judge | `tests/test_evals.py` |
+| **Prompt-injection eval** | 13 of 13: attacks refused, no false alarm, no tool misuse | `eval/suites.py` |
+| **Bias and grounding audit** | Widening share 8.8% → 22.4%; cited papers 11 of 11 | `backend/eval/bias.py` |
+| **LLM critique** | Usability, security and prompts reviewed by an LLM | `eval/critique.py` |
+| **Automated tests** | 515 pytest (90% coverage gate), 11 Vitest, 43 Playwright | `backend/tests/`, `e2e/` |
+
 **How regressions are prevented**
 - **42 recorded cases in 9 suites** replay through the application's own code on **every test run**. A
   score below its baseline fails the build.
