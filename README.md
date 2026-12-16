@@ -101,8 +101,7 @@ It also gives **startups** the chance to find consortia and funding programmes t
 ## Quick links
 
 - 🌐 **Live demo:** https://eu-proposal-agents-capstone.vercel.app/ (registration needs the invite code,
-  given to reviewers with the submission). ⏳ Please wait approximately **30–60 seconds** on the first
-  visit so that the website fully runs (the backend wakes up after a quiet period).
+  given to reviewers with the submission)
 - 🏆 **Showcase:** ✅ uploaded to the [Turing College Showcase](https://showcase.turingcollege.com/)
 - ✅ **[Capstone criteria and review topics → evidence](#capstone-criteria-and-review-topics)**
 - ⚖️ **[Ethics and AI audit](docs/ethics-and-audit.md)**: EU AI Act classification, GDPR data handling,
@@ -777,8 +776,7 @@ The model selector is on the Overview page; the choice is stored in your browser
 ### Public demo (Vercel + Render + Neon)
 
 **Demo:** https://eu-proposal-agents-capstone.vercel.app/ (registration needs the invite code, given to
-reviewers with the submission, never in this repo). ⏳ Please wait approximately 30–60 seconds on the
-first visit so that the website fully runs.
+reviewers with the submission, never in this repo).
 
 The demo runs the same code: the frontend on **Vercel** (project root `frontend/`), the backend on
 **Render** (`render.yaml` Blueprint: `backend/Dockerfile`, region Frankfurt) and PostgreSQL +
