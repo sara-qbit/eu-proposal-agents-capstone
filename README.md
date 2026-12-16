@@ -100,8 +100,7 @@ It also gives **startups** the chance to find consortia and funding programmes t
 
 ## Quick links
 
-- 🌐 **Live demo:** https://eu-proposal-agents-capstone.vercel.app/ (registration needs the invite code,
-  given to reviewers with the submission)
+- 🌐 **Live demo:** https://eu-proposal-agents-capstone.vercel.app/
 - 🏆 **Showcase:** ✅ uploaded to the [Turing College Showcase](https://showcase.turingcollege.com/)
 - ✅ **[Capstone criteria and review topics → evidence](#capstone-criteria-and-review-topics)**
 - ⚖️ **[Ethics and AI audit](docs/ethics-and-audit.md)**: EU AI Act classification, GDPR data handling,
