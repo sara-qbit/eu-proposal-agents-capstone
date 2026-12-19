@@ -8,6 +8,12 @@
 HORIZON-CL3-2027-02-CS-ECCC-03 (Secure PQC implementations, Cryptanalysis and Post-quantum Digital Trust, RIA), ending
 with EU Funding for Startups.
 
+## 📑 Capstone presentation slides (PDF)
+
+**[📑 Open the slides (PDF, 17 slides)](docs/capstone-presentation-slides.pdf)**: the problem, the Pager and Four Page
+Proposal, the solution, the six agents, architecture, AI techniques, data, demo, evaluation, security, ethics,
+challenges and what's next.
+
 ## Problem statement
 
 **1. Consortia spend too long on a single application.** Applying to one EU call takes 10 to 11
