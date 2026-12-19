@@ -35,6 +35,8 @@ class Partner(BaseModel):
     gep: bool = False
     role: PartnerRole = "beneficiary"
     affiliated_to: int | None = None  # the beneficiary's partner id (affiliated entities only)
+    # what the partner contributes, so every agent can give it the right tasks (C81)
+    skills: Annotated[str, capped("Partner skills and expertise", 2000)] = ""
 
 
 def partner_numbers(partners: list[Partner]) -> dict[int, int]:

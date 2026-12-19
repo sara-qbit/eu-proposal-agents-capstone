@@ -7,6 +7,7 @@
 // 5 Budget justification (ticket 15): the 🧭🤖 Project Manager Agent explains each main cost item
 // (a partner's cost category); the amounts are the budget's own, the texts stay editable.
 
+import { useState } from "react";
 import type { Partner, PartnerBudget } from "@/lib/api";
 import { useWorkspace } from "@/lib/workspace";
 import FinView, { type MoneyFmt } from "@/views/plan/FinView";
@@ -43,6 +44,32 @@ export default function FinTab() {
     update({ partners: ws.partners.map((p) => (p.id === id ? { ...p, ...patch } : p)) });
   const input = (handler: (value: string) => void) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => handler(e.target.value);  // prettier-ignore
 
+  // C81: the 🧭🤖 PM's estimated monthly rates, by partner id; they fill only empty rates
+  const estimates = (data.budget_estimate as Record<string, { rate: number; reason: string }> | undefined) || {};  // prettier-ignore
+  const estimating = agent.busy === "budget_estimate";
+  const [lastRun, setLastRun] = useState(""); // which button the agent's status line belongs to
+  const estimate = () => {
+    setLastRun("estimate");
+    return agent.run(
+      "budget_estimate",
+      {},
+      {
+        onResult: (r) => {
+          applyResult({ budget_estimate: r.budget_estimate });
+          const found = (r.budget_estimate || {}) as Record<string, { rate: number }>;
+          const next = { ...ws.budget };
+          for (const [id, e] of Object.entries(found)) {
+            if (!next[id]?.rate) next[id] = { ...next[id], rate: e.rate }; // the user's own rate stays
+          }
+          update({ budget: next });
+        },
+      },
+      async () => {
+        await saveLatest((w) => ({ budget: w.budget, partners: w.partners, wps: w.wps, duration: w.duration }))();  // prettier-ignore
+        if (!(await saveAll())) throw new Error("Some table edits are not saved yet.");
+      },
+    );
+  };
   const fmt = (m: Money) => Object.fromEntries(MONEY.map((k) => [`${k}Fmt`, euro(m[k])])) as MoneyFmt; // every column of MONEY
   const rows = (b?.rows || []).map((r: BudgetRow) => {
     const o = own(r.id);
@@ -61,6 +88,7 @@ export default function FinTab() {
       onSme: (e: React.ChangeEvent<HTMLInputElement>) => setOwn(r.id, { sme: e.target.checked }),
       onNonprofit: (e: React.ChangeEvent<HTMLInputElement>) => setOwn(r.id, { nonprofit: e.target.checked }),  // prettier-ignore
       rateValue: o.rate || "",
+      rateReason: estimates[String(r.id)]?.reason || "",
       onRate: input((v) => setOwn(r.id, { rate: amount(v) })),
       requestedValue: o.requested ?? "",
       onRequested: input((v) => setOwn(r.id, { requested: optional(v) })),
@@ -112,8 +140,9 @@ export default function FinTab() {
     };
   });
   const drafting = agent.busy === "budget_justification";
-  const draftJustification = () =>
-    agent.run(
+  const draftJustification = () => {
+    setLastRun("justification");
+    return agent.run(
       "budget_justification",
       {},
       { onResult: (r) => applyResult({ budget_justification: r.budget_justification }) },
@@ -123,6 +152,7 @@ export default function FinTab() {
         if (!(await saveAll())) throw new Error("Some table edits are not saved yet.");
       },
     );
+  };
 
   const totalOthers = OTHER_COSTS.map((c) => euro((b?.rows || []).reduce((sum, r) => sum + (r.other[c.key] || 0), 0)));  // prettier-ignore
   const g = b?.general;
@@ -154,9 +184,13 @@ export default function FinTab() {
     justification,
     hasCosts: items.length > 0,
     draftJustification,
+    estimate,
+    estimateDisabled: estimating || !!agent.busy,
+    estimateLabel: estimating ? "🧭🤖 Working…" : "🧭🤖 Estimate the monthly rates",
     draftDisabled: drafting || !items.length,
     draftLabel: drafting ? "🧭🤖 Working…" : justified.length ? "🧾 Draft the budget justification again" : "🧾 Draft budget justification",  // prettier-ignore
-    agentStatus: agent.status,
+    agentStatus: lastRun === "estimate" ? "" : agent.status,
+    estimateStatus: lastRun === "estimate" ? agent.status : "",
   };
   return <FinView v={v} />;
 }

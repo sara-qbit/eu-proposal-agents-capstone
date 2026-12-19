@@ -32,6 +32,7 @@ export type FinRow = BudgetRow & MoneyFmt & {
   onSme: OnChange;
   onNonprofit: OnChange;
   rateValue: number | string; // an input value: empty until set
+  rateReason: string; // C81: the PM agent's reason for its estimated rate
   onRate: Field;
   requestedValue: number | string; // an input value: empty until set
   onRequested: Field;
@@ -81,9 +82,13 @@ export type FinVals = {
   justification: JustificationRow[];
   hasCosts: boolean;
   draftJustification: () => void;
+  estimate: () => void;
+  estimateDisabled: boolean;
+  estimateLabel: string;
   draftDisabled: boolean;
   draftLabel: string;
   agentStatus: string;
+  estimateStatus: string; // the status line under the estimate button (C81)
 };
 
 export default function FinView({ v }: ViewProps<FinVals>) {
@@ -133,6 +138,11 @@ export default function FinView({ v }: ViewProps<FinVals>) {
 
         <h2 style={h2}>Administrative data and costs per partner</h2>
         <p style={hint}>Each partner’s PIC, legal status and own figures. Personnel costs are the person-months of table 3.1f times the monthly personnel rate. Leave the requested EU contribution empty to request the maximum, and own resources empty to cover the rest of the costs.</p>
+        <div style={{marginTop: "12px", borderRadius: "14px", padding: "14px 16px", background: "#ecfeff", border: "1px solid #a5f3fc", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px"}}>
+          <p style={{margin: "0", flex: "1 1 320px", fontSize: "14px", lineHeight: "1.5", color: "#155e75"}}>The 🧭🤖 Project Manager Agent can estimate each partner’s monthly personnel rate from its country, organisation type and skills; the person-months come from 🗓️ Management and Implementation (table 3.1f). It fills only the rates you left empty, and every number stays editable.</p>
+          <button type="button" onClick={v.estimate} disabled={v.estimateDisabled} style={{minHeight: "46px", padding: "0 20px", borderRadius: "12px", border: "none", background: "#0e7490", color: "#ffffff", font: "inherit", fontSize: "15px", fontWeight: "600", cursor: "pointer", opacity: v.estimateDisabled ? "0.7" : "1"}}>{v.estimateLabel}</button>
+        </div>
+        {v.estimateStatus && (<p role="status" style={{margin: "10px 0 0", fontSize: "14px", color: "#4b5563"}}>{v.estimateStatus}</p>)}
         <div style={{marginTop: "12px", display: "flex", flexDirection: "column", gap: "12px"}}>
           {v.rows.map((r) => (
             <div key={r.id} style={{border: "1px solid #e5e7eb", borderRadius: "14px", padding: "14px"}}>
@@ -164,6 +174,7 @@ export default function FinView({ v }: ViewProps<FinVals>) {
                   <label style={{...label, flex: "1 1 170px"}}>Monthly personnel rate €
                     <input type="number" min="0" step="100" value={r.rateValue} onChange={r.onRate} aria-label={`Monthly personnel rate of ${r.name}`} style={field} />
                     <span style={{fontSize: "12px", fontWeight: "400", color: "#6b7280"}}>{r.pmText} → personnel {r.a1Fmt}</span>
+                    {r.rateReason && (<span style={{fontSize: "12px", fontWeight: "400", color: "#0e7490"}}>🧭🤖 Estimate: {r.rateReason}</span>)}
                   </label>
                   <label style={{...label, flex: "1 1 170px"}}>Requested EU contribution (m) €
                     <input type="number" min="0" step="1000" value={r.requestedValue} onChange={r.onRequested} placeholder={r.lFmt} aria-label={`Requested EU contribution of ${r.name}`} style={field} />

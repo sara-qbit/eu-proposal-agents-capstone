@@ -95,12 +95,26 @@ def chosen_idea(ws: Workspace) -> dict | None:
     return ideas[0] if ideas else None
 
 
+def chosen_outcomes(ws: Workspace) -> list[str]:
+    """The call's Expected Outcomes the partners ticked on the Impact tab (C81)."""
+    value = ws.agent_data.get("chosen_outcomes")
+    if not isinstance(value, list):
+        return []
+    return [x.strip() for x in value if isinstance(x, str) and x.strip()]
+
+
 def build_context(ws: Workspace, target: Target, memories: list[str]) -> str:
     call = target.call
     lines = [f"Call: {target.title} ({target.meta})."]
     if call:
         if call.expected_outcome:
             lines.append(f"Expected Outcome: {call.expected_outcome[:3000]}")
+        chosen = chosen_outcomes(ws)
+        if chosen:  # the partners' choice (C81): Impact and every draft work only on these
+            lines.append(
+                "Expected Outcomes the project addresses (chosen by the partners; link and "
+                "claim only these, never the call's other Expected Outcomes): " + " | ".join(chosen)
+            )
         if call.scope:
             lines.append(f"Scope: {call.scope[:3000]}")
         if call.budget_text:
@@ -127,6 +141,7 @@ def build_context(ws: Workspace, target: Target, memories: list[str]) -> str:
     consortium = ", ".join(  # partner number = list position; the label is quoted (C67)
         f'Partner number {i + 1} = "{partner_label(ws.partners, p)}" '
         f"[{ORG_KIND.get(p.type, p.type)}, {p.status}]"
+        + (f" skills and expertise: {p.skills.strip()}" if p.skills.strip() else "")
         for i, p in enumerate(ws.partners)
     )
     lines.append("Consortium: " + (consortium or "no partners yet"))

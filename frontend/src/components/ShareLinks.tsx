@@ -153,9 +153,9 @@ export default function ShareLinks({ workspaceId }: { workspaceId: string }) {
             {links.data.map((link) => {
               const s = status(link);
               return (
-                <tr key={link.id} aria-label={`${link.role} link, ${s.label}`} style={{ borderTop: "1px solid #e5e7eb" }}>  {/* prettier-ignore */}
+                <tr key={link.id} aria-label={`${link.role} link, ${s.label}`} style={{ borderTop: "1px solid #e5e7eb" }}>
                   <td style={{ padding: "10px 0" }}>{link.role}</td>
-                  <td style={{ padding: "10px 0", color: s.active ? "#047857" : "#6b7280" }}>{s.label}</td>  {/* prettier-ignore */}
+                  <td style={{ padding: "10px 0", color: s.active ? "#047857" : "#6b7280" }}>{s.label}</td>
                   <td style={{ padding: "10px 0", color: "#6b7280", fontSize: "14px" }}>
                     {date(link.created_at)}
                     {link.created_by && ` by ${link.created_by}`}

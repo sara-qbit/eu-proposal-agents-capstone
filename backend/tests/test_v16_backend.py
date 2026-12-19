@@ -168,3 +168,45 @@ def test_context_survives_empty_rows_in_the_plans():
     ws.agent_data["work_plan"] = {"details": {"WP1": {"deliverables": [{}]}}, "risks": [{}]}
     text = build_context(ws, target(call(scope="A roadmap.")), [])
     assert "EO1" in text and "users" in text
+
+
+# --- C81: the Expected Outcomes the partners chose ---------------------------------------------
+
+
+def test_context_lists_only_the_chosen_expected_outcomes():
+    ws = Workspace(agent_data={"chosen_outcomes": ["EO1: Secure PQC implementations", " "]})
+    text = build_context(ws, target(call(expected="EO1 ... EO2 quantum hardness")), [])
+    assert "Expected Outcomes the project addresses" in text
+    assert "EO1: Secure PQC implementations" in text
+    assert "never the call's other Expected Outcomes" in text
+
+
+def test_context_without_chosen_outcomes_has_no_choice_line():
+    text = build_context(Workspace(), target(call(expected="EO1 and EO2")), [])
+    assert "Expected Outcomes the project addresses" not in text
+
+
+def test_chosen_outcomes_must_be_a_list_of_text():
+    import pytest
+
+    from app.domain.agent_data import validate_patch
+    from app.errors import UserInputError
+
+    validate_patch({"chosen_outcomes": ["EO1: a", "EO3: c"]}, {})
+    with pytest.raises(UserInputError):
+        validate_patch({"chosen_outcomes": "EO1"}, {})
+
+
+def test_impact_prompt_links_only_the_chosen_outcomes():
+    from app.prompts import render
+
+    assert "never add the call's other Expected Outcomes" in render("task_impact")
+
+
+def test_every_agent_sees_each_partners_skills():
+    from app.agents.actions import partner_list_text
+    from app.domain.workspace import Partner
+
+    ws = Workspace(partners=[Partner(id=1, country="DE", skills="post-quantum cryptography")])
+    assert "skills and expertise: post-quantum cryptography" in build_context(ws, target(None), [])
+    assert "post-quantum cryptography" in partner_list_text(ws)

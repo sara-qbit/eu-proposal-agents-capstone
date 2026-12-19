@@ -62,6 +62,10 @@ export default function ImpactPanel({
     const rows = plan[card].map((r, j) => (j === i ? { ...r, [col]: value } : r));
     onChange({ ...plan, [card]: rows });
   };
+  const removeRow = (card: keyof ImpactPlan, i: number) => {
+    if (!plan) return;
+    onChange({ ...plan, [card]: plan[card].filter((_, j) => j !== i) });
+  };
   const addRow = (card: keyof ImpactPlan) => {
     const base = plan || { outcomes: [], lead_users: [], pathway: [], dec: [] };
     onChange({ ...base, [card]: [...base[card], {}] });
@@ -108,6 +112,7 @@ export default function ImpactPanel({
                   {card.cols.map(([, label]) => (
                     <th key={label} style={{ textAlign: "left", padding: "4px 6px", color: "#374151" }}>{label}</th>  // prettier-ignore
                   ))}
+                  <th aria-hidden="true" />
                 </tr>
               </thead>
               <tbody>
@@ -124,6 +129,17 @@ export default function ImpactPanel({
                         />
                       </td>
                     ))}
+                    <td style={{ padding: "3px 4px", verticalAlign: "top" }}>
+                      <button
+                        type="button"
+                        onClick={() => removeRow(card.key, i)}
+                        aria-label={`Remove ${card.title} row ${i + 1}`}
+                        title="Remove this row"
+                        style={{ minHeight: "34px", padding: "0 6px", background: "none", border: "none", font: "inherit", fontSize: "13px", color: "#b91c1c", cursor: "pointer", whiteSpace: "nowrap" }}  // prettier-ignore
+                      >
+                        🗑 Remove
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>

@@ -186,6 +186,10 @@ SCHEMAS: dict[str, TypeAdapter] = {
     "impact_plan": TypeAdapter(StoredImpactPlan),
     "work_plan": TypeAdapter(StoredWorkPlan),
     "budget_justification": TypeAdapter(list[JustificationRow]),
+    # the call's Expected Outcomes the project addresses, ticked on the 🌍 Impact tab (C81)
+    "chosen_outcomes": TypeAdapter(
+        Annotated[list[Annotated[str, Field(max_length=2000)]], Field(max_length=40)]
+    ),
 }
 EDITABLE = frozenset(SCHEMAS)
 

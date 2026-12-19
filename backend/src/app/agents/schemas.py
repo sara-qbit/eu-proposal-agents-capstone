@@ -246,6 +246,18 @@ class BudgetJustification(BaseModel):
     items: list[CostJustificationDraft] = Field(description="One per main cost item given")
 
 
+class RateEstimate(BaseModel):
+    partner: str = Field(description="The partner number given, e.g. 1")
+    monthly_rate: float = Field(ge=0, description="Average cost of one person-month, in euro")
+    reason: str = Field(description="One sentence: country, organisation type and seniority")
+
+
+class BudgetEstimate(BaseModel):
+    """The 🧭🤖 PM's estimate of each partner's monthly personnel rate (C81)."""
+
+    rates: list[RateEstimate] = Field(description="One per partner given")
+
+
 # --- v1.5: the call brief, the idea assessment and the self-check ------------------------------
 
 

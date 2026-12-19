@@ -14,6 +14,8 @@ export type EligPartnerRow = Partner & {
   onStatus: OnChange<HTMLSelectElement>;
   onType: OnChange<HTMLSelectElement>;
   onGep: OnChange;
+  skills: string;
+  onSkills: OnChange<HTMLTextAreaElement>;
   role: NonNullable<Partner["role"]>;
   isAffiliated: boolean;
   affiliatedTo: number | "";
@@ -148,6 +150,10 @@ export default function EligView({ v }: ViewProps<EligVals>) {
                     Has a Gender Equality Plan (required for this organisation type)
                   </label>
                 </>)}
+                <label style={{marginTop: "10px", display: "flex", flexDirection: "column", gap: "4px", fontSize: "13px", fontWeight: "600", color: "#374151"}}>Skills and expertise
+                  <textarea rows={2} value={p.skills} onChange={p.onSkills} maxLength={2000} placeholder="What this partner contributes, e.g. post-quantum cryptography, side-channel testing, EUDI wallet pilots" style={{border: "1px solid #d1d5db", borderRadius: "8px", padding: "8px 10px", font: "inherit", fontSize: "14px", fontWeight: "400", lineHeight: "1.5", color: "#111827", resize: "vertical"}}></textarea>
+                  <span style={{fontSize: "12px", fontWeight: "400", color: "#6b7280"}}>The agents use this to give each partner the right tasks, roles and budget.</span>
+                </label>
               </div>
             </React.Fragment>))}
           </div>

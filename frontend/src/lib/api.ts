@@ -68,6 +68,8 @@ export type Partner = {
   /** Ticket 14: a row of the form's budget table (affiliated entities sit under their beneficiary). */
   role?: "beneficiary" | "affiliated" | "associated";
   affiliated_to?: number | null;
+  /** C81: what the partner contributes; every agent reads it. */
+  skills?: string;
 };
 
 /** Ticket 14: one partner's own budget figures and administrative data. Personnel,

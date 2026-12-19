@@ -10,6 +10,7 @@ from app.db import repositories as repo
 from app.domain.calls import Call
 from app.domain.rules_table import GENERAL
 from app.domain.workspace import Workspace
+from app.errors import ExternalAPIError
 from app.llm import Usage
 from tests.conftest import load_fixture
 
@@ -79,6 +80,35 @@ async def test_search_ranks_with_embeddings_and_writes_why(clean_db, llm_on, mon
     assert result.cards[0].why == "Fits your grid idea."
     assert result.cards[0].eligibility.ok
     assert result.usage.cost_usd > 0
+
+
+async def test_a_failed_why_it_fits_logs_the_real_reason(clean_db, llm_on, monkeypatch, caplog):
+    """The card falls back to shared keywords, and the log keeps OpenRouter's reason (C-demo)."""
+    calls = [make_call("A", "Grid flexibility with AI", eo="energy grid")]
+
+    async def fake_embed(texts):
+        return [[1.0, 0.0] + [0.0] * 1534 for _ in texts], Usage()
+
+    async def fake_sims(ids, qvec):
+        return {"A": 0.6}
+
+    async def no_credit(*args, **kwargs):
+        raise ExternalAPIError(
+            "openrouter",
+            "The AI model is not responding, please try again.",
+            detail="Error code: 402 - exceeds your available credits",
+        )
+
+    monkeypatch.setattr(search, "embed_texts", fake_embed)
+    monkeypatch.setattr(search.repo, "call_similarities", fake_sims)
+    monkeypatch.setattr(search, "structured_call", no_credit)
+    ws = Workspace(id="w1")
+    ws.search.query = "AI grid flexibility"
+    with caplog.at_level("WARNING", logger="app.agents.search"):
+        result = await run_search(ws, None, FakeClient(calls))
+    assert result.cards[0].why.startswith("Shared keywords")
+    assert result.notice == "The AI model is not responding, please try again."
+    assert "402" in caplog.text
 
 
 async def test_search_preview_mode_uses_keywords(clean_db):

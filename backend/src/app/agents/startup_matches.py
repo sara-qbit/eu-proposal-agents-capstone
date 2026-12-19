@@ -183,6 +183,7 @@ async def rank_calls(state: MatchState) -> dict:
             usage.add(u)
             similarities = await repo.call_similarities([c.id for c in calls], vector)
         except AppError as exc:
+            log.warning("find_matches: embeddings failed: %s", exc.detail or exc.user_message)
             notices.append(exc.user_message)
     ranked = []
     for call in calls:

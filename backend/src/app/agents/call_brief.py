@@ -2,6 +2,7 @@
 cached. It numbers the Expected Outcomes (EO1…) and Scope items (S1…) so every agent, the
 Project list and the coverage checks refer to the same items."""
 
+import logging
 import re
 from datetime import timedelta
 
@@ -12,6 +13,8 @@ from app.domain.calls import Call
 from app.errors import AppError
 from app.llm import Usage, structured_call
 from app.prompts import data_block, render
+
+log = logging.getLogger(__name__)
 
 BRIEF_TTL = timedelta(days=30)
 BRIEF_VERSION = 2  # v1.6.2: only regulations and initiatives related to the call's subject
@@ -110,7 +113,8 @@ async def get_call_brief(call: Call, model_key: str | None) -> tuple[CallBrief, 
         brief, usage = await structured_call(
             CallBrief, render("call_brief"), data_block("call text", text), model_key=model_key
         )
-    except AppError:
+    except AppError as exc:
+        log.warning("Call brief for %s failed: %s", call.id, exc.detail or exc.user_message)
         return heuristic_brief(call), Usage()
     known = {r.name.lower() for r in brief.regulations}
     for reg in regulations_in(text):  # never miss a regulation the text names explicitly

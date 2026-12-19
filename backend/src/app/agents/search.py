@@ -215,6 +215,7 @@ async def run_search(
             usage.add(u)
             similarities = await repo.call_similarities([c.id for c in calls], qvec)
         except AppError as exc:
+            log.warning("Search: embeddings failed: %s", exc.detail or exc.user_message)
             notice = notice or exc.user_message
             llm_on = False
 
@@ -260,7 +261,8 @@ async def run_search(
             with track_fallbacks() as fallbacks:
                 usage.add(await _why_it_fits(idea, cards[:WHY_N], model_key))
             notice = notice or fallbacks.notice
-        except AppError as exc:
+        except AppError as exc:  # the ranking stands; only the explanations are missing
+            log.warning("Search: why it fits failed: %s", exc.detail or exc.user_message)
             notice = notice or exc.user_message
     for card in cards:
         if not card.why and card.shared_keywords:

@@ -94,7 +94,8 @@ async def extract_call_rules(call: Call, model_key: str | None) -> tuple[Rules, 
             model_key=model_key,
         )
     except AppError as exc:
-        log.info("Call rules not extracted for %s: %s", call.id, exc.user_message)
+        log.warning("Call rules not extracted for %s: %s", call.id,
+                    exc.detail or exc.user_message)  # fmt: skip
         unchecked = base.model_copy(update={"call_rules_checked": False})
         return unchecked, Usage()
     rules = merge_conditions(base, extracted)

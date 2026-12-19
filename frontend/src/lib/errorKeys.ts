@@ -19,6 +19,7 @@ export const ERROR_KEYS = {
   projectList: "project-list",
   projectListEdit: "project-list-edit",
   callBrief: "call-brief",
+  impactOutcomes: "impact-outcomes",
   draftInputs: "draft-inputs",
   draftRefresh: "draft-refresh",
   workspaces: "workspaces",

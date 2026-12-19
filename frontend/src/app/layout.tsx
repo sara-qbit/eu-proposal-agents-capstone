@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AppShell from "@/components/AppShell";
+import AutoGrowTextareas from "@/components/AutoGrowTextareas";
 import { AuthProvider } from "@/lib/auth";
 import { ErrorProvider } from "@/lib/errors";
 import "./globals.css";
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <ErrorProvider>
         <AuthProvider>
+          <AutoGrowTextareas />
           <div
             style={{
               fontFamily: "Inter, system-ui, -apple-system, Segoe UI, sans-serif",

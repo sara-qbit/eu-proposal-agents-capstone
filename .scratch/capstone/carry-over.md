@@ -91,6 +91,9 @@ ticket leaves, always with an owner ticket.
 | C78 | The per-address limit trusts `X-Forwarded-For`, which a direct call to the Render address can forge | 26 | 27 | decided (26: accepted, README Known limits; 27: checked, also in ethics risk table R13) |
 | C79 | The README's release line does not say Render rebuilds only when `backend/` changes | 27 | 26 | solved (27: README release line) |
 | C80 | Users cannot delete or export their account; no automatic retention period | 27 | 07, 10 | decided (27: accepted, the user; ethics doc section 3 + README Known limits) |
+| C81 | Post-demo requests (user, 2026-12-15): steps 1-6 below | after the demo (ticket to be named by the user) | | steps 1-5 done (uncommitted, 2026-12-15); step 6 open, after the demo |
+| C82 | Whitespace text inside `<table>`, `<thead>` and `<tr>` in `WorkPlanPanel.tsx` and `ShareLinks.tsx` (3 Next.js hydration console errors) | after the demo (ticket to be named by the user) | C81 | open (the user, 2026-12-16: fix after the demo) |
+| C83 | EU Funding for Startups: a Save button for the page, a Delete button, and several named startup searches per account | after the demo (ticket to be named by the user) | C80, C82 | open (the user, 2026-12-16: build after the demo) |
 
 ## C1: Refused agent-data edit is lost without a message
 
@@ -1212,3 +1215,53 @@ by hand by the project team. A `DELETE /api/auth/me` (cascading to sessions, mem
 solve it.
 
 **Status:** decided
+
+## C81: Post-demo requests (user, 2026-12-15)
+
+**Found in:** the user's review of the live demo
+
+**Steps, in the agreed order:**
+1. Every text box grows to show all its text (all pages; no manual resizing).
+2. Impact tables: a Remove button on each row.
+3. Impact: the user ticks the call's Expected Outcomes the project covers; the agent links only those, with the chosen idea (bug: EO2 was added though the project does not target it, because task_impact.md says "every Expected Outcome").
+4. Partners: a "Skills and expertise" field per partner in Eligibility, given to every agent.
+5. Budget: the PM agent estimates person-months and costs from Management and Implementation and the partners' skills; every number stays editable.
+6. Chat: the PM and SEA agents suggest edits to items (Impact, work plan, partners, Budget) as a card; nothing changes until the user clicks Apply. After the demo.
+
+**Status:** open
+
+## C82: Whitespace text nodes inside tables (hydration console errors)
+
+**Found in:** the user's local run, 2026-12-16 (Next.js dev badge "3 Issues" on Management and Implementation)
+
+**Problem:** table lines end in two spaces plus `{/* prettier-ignore */}`, e.g. `<table ...>  {/* prettier-ignore */}`.
+JSX keeps those spaces as a text node, which HTML does not allow inside `<table>`, `<thead>` or `<tr>`. The dev
+overlay shows "In HTML, whitespace text nodes cannot be a child of <table>/<thead>/<tr>. This will cause a
+hydration error." (`WorkPlanPanel.tsx` 218:9, 219:11, 380:13). About 35 lines in `WorkPlanPanel.tsx` and 2 in
+`ShareLinks.tsx` follow the pattern (since ticket 21, commit b4b3194). No visible effect: tables render and save;
+no data is touched; production builds show no overlay.
+
+**Fix:** remove the two spaces and the `{/* prettier-ignore */}` comment on those lines (prettier is not a gate),
+then check the Management and Implementation tab and the share-links table show no console errors (tsc, eslint, Playwright).
+
+**Decided (the user, 2026-12-16):** not fixed before the demo (17 Dec, 6 pm); fix after the demo.
+
+**Status:** open
+
+## C83: EU Funding for Startups: Save, Delete and several named searches
+
+**Found in:** the user's local run, 2026-12-16 ("I want to save what has been done in EU Funding for Startups; workspace-future-funding-search to be saved or deleted by user; also a button of save")
+
+**Today:** the Startup Profile (Save profile), Find matches results, outreach drafts and the shortlist are already
+saved to the account automatically (`startup_profiles` row per user). But the only confirmation is a small
+"Saved to your account." that disappears on the next edit; there is no Delete for matches, outreach or the
+profile (the shortlist has Remove); and an account has exactly one startup search.
+
+**Steps, in the agreed order (estimates 2026-12-16):**
+1. Save button for the whole page, with a "Saved ✓" that stays visible (frontend only, about 1 hour).
+2. Delete button: clear matches and outreach, or the whole profile, with a confirmation (one backend endpoint + UI + tests, about 2-3 hours). Related to C80 (account delete/export).
+3. Several named startup searches per account, each saved or deleted by the user like Workspaces (data model change from one row per user to many, migrating the existing profile, matches, outreach and shortlist without loss; every startup endpoint; list and switcher; tests; README; about 1.5-2 days). Take a database backup before the migration.
+
+**Decided (the user, 2026-12-16):** not built before the demo (17 Dec, 6 pm); build all three after the demo, in this order.
+
+**Status:** open

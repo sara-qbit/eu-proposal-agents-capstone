@@ -236,6 +236,20 @@ WHY = {
 }
 
 
+# typical monthly personnel rates by organisation type, for the template estimate (C81)
+PREVIEW_RATES = {"HE": 5500, "RES": 6000, "PUB": 5000, "SME": 5500, "COMP": 7000, "NGO": 4500}
+
+
+def budget_estimate(ws: Workspace) -> dict:
+    return {
+        "rates": [
+            {"partner": str(i + 1), "monthly_rate": PREVIEW_RATES.get(p.type, 5500),
+             "reason": "Template value for this organisation type; check it with the partner."}
+            for i, p in enumerate(ws.partners)
+        ]
+    }  # fmt: skip
+
+
 def budget_justification(ws: Workspace, items: list) -> dict:
     """A template "Draft budget justification" answer (the agent's shape): one starting text
     per main cost item, to complete by hand."""

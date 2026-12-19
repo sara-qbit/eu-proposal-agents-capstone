@@ -64,6 +64,8 @@ export default function EligibilityPage() {
     onStatus: (e: React.ChangeEvent<HTMLSelectElement>) => upd(p.id, "status", e.target.value),
     onType: (e: React.ChangeEvent<HTMLSelectElement>) => upd(p.id, "type", e.target.value),
     onGep: (e: React.ChangeEvent<HTMLInputElement>) => upd(p.id, "gep", e.target.checked),
+    skills: p.skills || "",
+    onSkills: (e: React.ChangeEvent<HTMLTextAreaElement>) => upd(p.id, "skills", e.target.value),
     role: p.role || "beneficiary",
     isAffiliated: p.role === "affiliated",
     affiliatedTo: p.affiliated_to ?? ("" as const),
