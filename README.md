@@ -2,7 +2,7 @@
 
 ## ▶️ Watch the walkthrough video (14 min)
 
-[![Watch the 14-minute walkthrough on YouTube: EU Proposal Funding Agents, step by step, with the real call HORIZON-CL3-2027-02-CS-ECCC-03 (PQ-SHIELD) and EU Funding for Startups](https://img.youtube.com/vi/4Q1Rkdageg0/maxresdefault.jpg)](https://www.youtube.com/watch?v=4Q1Rkdageg0)
+[![Watch the 14-minute walkthrough on YouTube: EU Proposal Funding Agents, step by step, with the real call HORIZON-CL3-2027-02-CS-ECCC-03 (PQ-SHIELD) and EU Funding for Startups](docs/images/video-thumbnail.jpg)](https://www.youtube.com/watch?v=4Q1Rkdageg0)
 
 **[▶️ Watch on YouTube](https://www.youtube.com/watch?v=4Q1Rkdageg0)**: the whole app, step by step, with one real example: the PQ-SHIELD proposal for the call
 HORIZON-CL3-2027-02-CS-ECCC-03 (Secure PQC implementations, Cryptanalysis and Post-quantum Digital Trust, RIA), ending
